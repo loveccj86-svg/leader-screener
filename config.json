@@ -71,8 +71,18 @@
   "ai_model": "claude-haiku-5-5",
   "list_top_n": 200,
   "streak_watch": {
-    "_comment": "평균 순위 상위 top_n 종목의 3·4일 연속하락 감시. window = 평균 낼 최근 스크리닝 횟수",
+    "_comment": "평균 순위 상위 top_n 종목의 3·4일 연속하락 감시. window = 평균 낼 최근 스크리닝 횟수, always = 순위와 무관하게 항상 감시할 종목",
     "window": 20,
-    "top_n": 10
+    "top_n": 10,
+    "always": [
+      {
+        "symbol": "000660.KS",
+        "name": "SK하이닉스"
+      },
+      {
+        "symbol": "005930.KS",
+        "name": "삼성전자"
+      }
+    ]
   }
 }

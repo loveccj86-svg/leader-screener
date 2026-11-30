@@ -189,7 +189,8 @@ def main():
         sw = cfg.get("streak_watch", {})
         info = streak_watch.build(DATA / "history", DOCS_DATA / "streak.json",
                                   window=int(sw.get("window", streak_watch.WINDOW)),
-                                  top_n=int(sw.get("top_n", streak_watch.TOP_N)))
+                                  top_n=int(sw.get("top_n", streak_watch.TOP_N)),
+                                  always=sw.get("always"))
         print("연속하락 감시:", info)
     except Exception as e:  # noqa: BLE001  감시 생성 실패가 스크리닝을 막지 않게
         print(f"!!! 연속하락 감시 생성 실패: {e}")
