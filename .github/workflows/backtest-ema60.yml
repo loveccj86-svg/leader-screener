@@ -3,7 +3,7 @@ name: EMA60 -25% 반등 백테스트
 on:
   push:
     branches: [backtest-ema60]
-    paths: ["backtest/**", ".github/workflows/backtest-ema60.yml"]
+    paths: ["backtest/ema60_rebound.py", ".github/workflows/backtest-ema60.yml"]
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,30 @@
+name: 봇4 연속하락 백테스트
+
+on:
+  push:
+    branches: [backtest-ema60]
+    paths: ["backtest/bot4_streak.py", ".github/workflows/backtest-bot4.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install yfinance pandas numpy requests lxml html5lib finance-datareader
+      - run: mkdir -p backtest/results_bot4 && python backtest/bot4_streak.py 2>&1 | tee backtest/results_bot4/log.txt
+      - if: always()
+        run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add backtest/results_bot4
+          git commit -m "봇4 백테스트 결과 [skip ci]" || true
+          git pull --rebase || true
+          git push
