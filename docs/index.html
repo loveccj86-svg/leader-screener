@@ -628,25 +628,32 @@ function renderStreak(){
   const tv=s=>s.symbol;
   const tRow=(t,i,rank)=>{const k=t.streak||0, cls=k>=4?'s4':k>=3?'s3':'';
     return `<tr><td class="mono">${i+1}</td><td class="l">${swName(t.symbol,t.name)}<span class="sym">${esc(t.symbol.replace(/\.(KS|KQ)$/,''))}</span></td>
-    ${rank?`<td class="mono">${t.avg_rank}</td><td class="mono">${t.rank_now??'–'}</td>`:''}<td class="mono">${t.close==null?'–':price(t.close)}</td><td class="mono">${swPct(t.chg)}</td>
+    ${rank?`<td>${esc(t.src||'')}</td><td class="mono">${t.avg_rank}</td><td class="mono">${t.rank_now??'–'}</td>`:''}<td class="mono">${t.close==null?'–':price(t.close)}</td><td class="mono">${swPct(t.chg)}</td>
     <td><span class="stk ${cls}">${t.streak??'–'}</span></td><td>${t.above_ma20==null?'–':t.above_ma20?'위':'아래'} <span class="sym">${t.ma20_gap==null?'':(t.ma20_gap*100).toFixed(1)+'%'}</span></td>
     <td class="mono">${swPct(t.rs20)}</td><td>${t.weak_candle?'⚠️':''}</td><td class="mono sym">${esc(t.asof||'')}</td></tr>`;};
   const top=ib.top.map((t,i)=>tRow(t,i,true)).join('');
   const alw=(d.always||[]).map((t,i)=>tRow(t,i,false)).join('');
-  const sRow=s=>`<tr><td class="mono l">${esc(s.date)}</td><td class="l">${esc(s.index)}</td><td class="l">${swName(s.symbol,s.name)}</td>
+  const sRow=s=>`<tr><td class="mono l">${esc(s.date)}</td><td class="l">${esc(s.index)}${(s.tags||[]).length?`<span class="sym">${esc(s.tags.join(' · '))}</span>`:''}</td><td class="l">${swName(s.symbol,s.name)}</td>
     <td class="mono">${s.avg_rank??'–'}</td><td>${s.above_ma20?'위':'아래'}</td><td class="mono">${swPct(s.rs20)}</td><td>${s.weak_candle?'⚠️':''}</td>
     <td class="mono">${swPct(s.drop3)}</td><td class="mono">${swPct(s.d4_high)}</td><td class="mono">${swPct(s.d4_close)}</td><td class="l">${swRes(s.orig)}</td><td class="l">${swRes(s.new)}</td></tr>`;
   const sHead='<thead><tr><th class="l">3일째</th><th class="l">구분</th><th class="l">종목</th><th>평균순위</th><th>20일선</th><th>RS20</th><th>장대음봉</th><th>3일 낙폭</th><th>다음날 고가</th><th>다음날 종가</th><th class="l">원규칙</th><th class="l">개선안</th></tr></thead>';
   const aSig=(d.signals||[]).filter(s=>s.index==='고정 감시').map(sRow).join('');
+  const sg=d.surge||{}, surgeRows=(ib.surge||[]).map((t,i)=>{const k=t.streak||0, cls=k>=4?'s4':k>=3?'s3':'';
+    return `<tr><td class="mono">${i+1}</td><td class="l">${swName(t.symbol,t.name)}<span class="sym">${esc(t.symbol.replace(/\.(KS|KQ)$/,''))}</span></td>
+    <td class="mono">${t.rank_now??'–'}</td><td class="mono">${t.surge_x}배</td><td class="mono sym">${esc((t.surge_date||'').slice(5))}</td><td class="mono">${swPct(t.from_high)}</td>
+    <td class="mono">${t.close==null?'–':price(t.close)}</td><td class="mono">${swPct(t.chg)}</td><td><span class="stk ${cls}">${t.streak??'–'}</span></td>
+    <td>${t.above_ma20==null?'–':t.above_ma20?'위':'아래'}</td><td class="mono">${swPct(t.rs20)}</td><td>${t.weak_candle?'⚠️':''}</td></tr>`;}).join('');
   const rows=(d.signals||[]).filter(s=>s.index!=='고정 감시'&&(SW.all||s.index===S.idx)).map(sRow).join('');
-  box.innerHTML=`<div class="swcards">${swSum('개선안 (분할·+8%·2일)',d.summary_new)}${swSum('원규칙 (MA20·+6%)',d.summary_orig)}</div>
-  <div class="sub">최근 ${d.window}회 스크리닝 평균 순위 상위 ${d.top_n} · 연속하락 = 종가가 전일보다 낮은 날 연속 · RS20 = 하락 직전 20일 지수 대비 수익 · ⚠️ = 시가대비 -5% 이하 장대음봉 + 저가 근처 마감</div>
+  box.innerHTML=`<div class="swcards">${swSum('순위 종목 · 개선안 (분할·+8%·2일)',d.summary_new)}${swSum('순위 종목 · 원규칙 (MA20·+6%)',d.summary_orig)}${swSum('급증·신고가 · 개선안',d.summary_surge_new)}</div>
+  <div class="sub">연속하락 = 종가가 전일보다 낮은 날 연속 · RS20 = 하락 직전 20일 지수 대비 수익 · ⚠️ = 시가대비 -5% 이하 장대음봉 + 저가 근처 마감</div>
   <div class="swh">고정 감시 종목</div>
   <div class="tablewrap"><table style="min-width:800px"><thead><tr><th>#</th><th class="l">종목</th><th>종가</th><th>등락</th><th>연속하락</th><th>20일선</th><th>RS20</th><th>장대음봉</th><th>기준일</th></tr></thead><tbody>${alw||'<tr><td colspan="9" class="l sub">설정된 종목 없음</td></tr>'}</tbody></table></div>
   <details style="margin-top:8px"><summary class="sub" style="cursor:pointer">고정 감시 3일 연속하락 기록 (최근 120거래일${d.summary_always_new&&d.summary_always_new.n?` · 개선안 ${d.summary_always_new.n}건 승률 ${(d.summary_always_new.win*100).toFixed(0)}% PF ${d.summary_always_new.pf??'–'}`:''})</summary>
   <div class="tablewrap" style="margin-top:8px"><table>${sHead}<tbody>${aSig||'<tr><td colspan="12" class="l sub">신호 없음</td></tr>'}</tbody></table></div></details>
-  <div class="swh">현재 평균 순위 상위 ${d.top_n} — ${esc(S.idx)}</div>
-  <div class="tablewrap"><table style="min-width:900px"><thead><tr><th>#</th><th class="l">종목</th><th>평균순위</th><th>오늘순위</th><th>종가</th><th>등락</th><th>연속하락</th><th>20일선</th><th>RS20</th><th>장대음봉</th><th>기준일</th></tr></thead><tbody>${top}</tbody></table></div>
+  <div class="swh">순위 감시 — ${esc(S.idx)} <span class="sub">(최근 ${d.window}회 평균 상위 ${d.top_n} + 오늘 순위 상위 ${d.top_n})</span></div>
+  <div class="tablewrap"><table style="min-width:900px"><thead><tr><th>#</th><th class="l">종목</th><th>선정</th><th>평균순위</th><th>오늘순위</th><th>종가</th><th>등락</th><th>연속하락</th><th>20일선</th><th>RS20</th><th>장대음봉</th><th>기준일</th></tr></thead><tbody>${top}</tbody></table></div>
+  <div class="swh">거래대금 급증 + 신고가 근처 — ${esc(S.idx)} <span class="sub">(오늘 상위 100 중 · 최근 ${sg.lookback??20}일 안에 거래대금이 직전 60일 중위수의 ${sg.mult??5}배 이상 · 연속하락 직전 52주 고가 대비 ${sg.near_high!=null?Math.round(sg.near_high*100):-15}% 이내 · 일봉 120개 미만 제외)</span></div>
+  <div class="tablewrap"><table style="min-width:900px"><thead><tr><th>#</th><th class="l">종목</th><th>오늘순위</th><th>급증배수</th><th>급증일</th><th>52주고가대비</th><th>종가</th><th>등락</th><th>연속하락</th><th>20일선</th><th>RS20</th><th>장대음봉</th></tr></thead><tbody>${surgeRows||'<tr><td colspan="12" class="l sub">해당 종목 없음</td></tr>'}</tbody></table></div>
   <div class="swh">3일 연속하락 신호 기록 <label class="sub" style="margin-left:8px"><input type="checkbox" id="swAll" ${SW.all?'checked':''}> 모든 지수</label></div>
    <div class="tablewrap"><table>${sHead}
   <tbody>${rows||'<tr><td colspan="12" class="l sub">신호 없음</td></tr>'}</tbody></table></div>`;

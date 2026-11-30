@@ -190,7 +190,10 @@ def main():
         info = streak_watch.build(DATA / "history", DOCS_DATA / "streak.json",
                                   window=int(sw.get("window", streak_watch.WINDOW)),
                                   top_n=int(sw.get("top_n", streak_watch.TOP_N)),
-                                  always=sw.get("always"))
+                                  always=sw.get("always"),
+                                  surge_mult=float(sw.get("surge_mult", streak_watch.SURGE_MULT)),
+                                  surge_lookback=int(sw.get("surge_lookback", streak_watch.SURGE_LOOKBACK)),
+                                  near_high_pct=float(sw.get("near_high", streak_watch.NEAR_HIGH)))
         print("연속하락 감시:", info)
     except Exception as e:  # noqa: BLE001  감시 생성 실패가 스크리닝을 막지 않게
         print(f"!!! 연속하락 감시 생성 실패: {e}")

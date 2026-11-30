@@ -71,7 +71,7 @@
   "ai_model": "claude-haiku-5-5",
   "list_top_n": 200,
   "streak_watch": {
-    "_comment": "평균 순위 상위 top_n 종목의 3·4일 연속하락 감시. window = 평균 낼 최근 스크리닝 횟수, always = 순위와 무관하게 항상 감시할 종목",
+    "_comment": "연속하락 감시. window/top_n = 평균 순위 상위(+오늘 순위 상위) 감시, always = 항상 감시 종목, surge_* = 최근 surge_lookback일 안에 거래대금이 직전 60일 중위수의 surge_mult배 이상 + 52주 고가 대비 near_high 이내",
     "window": 20,
     "top_n": 10,
     "always": [
@@ -83,6 +83,9 @@
         "symbol": "005930.KS",
         "name": "삼성전자"
       }
-    ]
+    ],
+    "surge_mult": 5.0,
+    "surge_lookback": 20,
+    "near_high": -0.15
   }
 }

@@ -2,6 +2,9 @@
 
 - 순위 히스토리(data/history)에서 날짜별로, 그 날까지 최근 WINDOW 스크리닝의 평균 순위 상위 N을 고른다
   (그날 순위에 없던 날은 MISSING_RANK 로 계산 → 꾸준히 상위인 종목이 뽑힘). 미래 정보는 쓰지 않는다.
+- 같은 날 순위 상위 N도 합쳐서 감시(새로 뜬 주도주가 평균 때문에 늦게 잡히지 않게).
+- 거래대금 급증 + 신고가 근처: 그날 상위 100 안에서 최근 SURGE_LOOKBACK 일 중 거래대금이 직전 60일 중위수의
+  SURGE_MULT 배 이상 터진 날이 있고, 연속하락 직전 종가가 52주 고가 대비 NEAR_HIGH 이내인 종목.
 - 그 날 종가가 3일 연속 하락(종가 < 전일 종가)한 종목을 신호로 기록하고, 이후 가격으로 결과를 채운다.
 - 결과 규칙
     원규칙  : MA20 위 → 3일째 1차, 4일째 하락 시 2차 / MA20 아래 → 4일째 하락 시 1차만.
@@ -24,6 +27,10 @@ MISSING_RANK = 101   # 그날 상위 100에 없으면 101위로 계산
 COST = 0.0023        # 국장 왕복 수수료+세금 근사 (미장은 0.001)
 FNAME = re.compile(r"^(\d{4}-\d{2}-\d{2})_([A-Z]+)\.json$")
 ALWAYS = [{"symbol": "000660.KS", "name": "SK하이닉스"}, {"symbol": "005930.KS", "name": "삼성전자"}]
+SURGE_MULT = 5.0      # 거래대금 급증 배수
+SURGE_LOOKBACK = 20   # 급증이 최근 며칠 안에 있었는지
+NEAR_HIGH = -0.15     # 52주 고가 대비 이내
+MIN_BARS = 120        # 신규상장(일봉 120개 미만) 제외
 ALWAYS_DAYS = 120   # 고정 감시 종목은 최근 120거래일 신호를 기록
 INDEX_BENCH = {"KOSPI200": "^KS11", "KOSDAQ150": "^KQ11", "NASDAQ100": "^IXIC", "SP500": "^GSPC"}
 
@@ -58,6 +65,40 @@ def top_by_avg(df: pd.DataFrame, upto: int, window=WINDOW, n=TOP_N):
     seen = part.notna().sum()
     avg = avg[seen > 0].sort_values()
     return [(sym, float(avg[sym]), int(seen[sym])) for sym in avg.index[:n]]
+
+
+def select(df: pd.DataFrame, upto: int, window=WINDOW, n=TOP_N):
+    """평균 상위 n ∪ 그날 순위 상위 n. [(sym, avg, seen, src)]  src: 평균/오늘/둘다"""
+    avg_top = {sym: (avg, seen) for sym, avg, seen in top_by_avg(df, upto, window, n)}
+    today = df.iloc[upto].dropna().sort_values()
+    day_top = list(today.index[:n])
+    part = df.iloc[max(0, upto - window + 1): upto + 1]
+    out = []
+    for sym in list(avg_top) + [x for x in day_top if x not in avg_top]:
+        if sym in avg_top:
+            avg, seen = avg_top[sym]
+        else:
+            avg, seen = float(part[sym].fillna(MISSING_RANK).mean()), int(part[sym].notna().sum())
+        src = "둘다" if sym in avg_top and sym in day_top else ("평균" if sym in avg_top else "오늘")
+        out.append((sym, avg, seen, src))
+    return out
+
+
+def surge_info(d, i, mult=SURGE_MULT, lookback=SURGE_LOOKBACK):
+    """i 시점까지 최근 lookback 일 중 최대 거래대금 배수와 그 날짜 (직전 60일 중위수 대비)"""
+    amt = (d["Close"] * d["Volume"]).to_numpy(float)
+    best, best_i = 0.0, None
+    for k in range(max(61, i - lookback + 1), i + 1):
+        base = np.nanmedian(amt[k - 60:k])
+        if base > 0 and amt[k] / base > best:
+            best, best_i = amt[k] / base, k
+    return best, best_i, amt
+
+
+def near_high(d, i):
+    h = d["High"].to_numpy(float)
+    hi = np.nanmax(h[max(0, i - 249): i + 1])
+    return float(d["Close"].iloc[i] / hi - 1)
 
 
 # ------------------------------------------------------------------ 매매 결과
@@ -166,7 +207,8 @@ def make_signal(idx, day, sym, name, avg_rank, d, d3, bench, cost):
 
 
 # ------------------------------------------------------------------ 메인
-def build(hist_dir: Path, out_path: Path, download=None, window=WINDOW, top_n=TOP_N, always=None) -> dict:
+def build(hist_dir: Path, out_path: Path, download=None, window=WINDOW, top_n=TOP_N, always=None,
+          surge_mult=SURGE_MULT, surge_lookback=SURGE_LOOKBACK, near_high_pct=NEAR_HIGH) -> dict:
     if download is None:
         from .prices import download  # noqa: PLC0415
     tables, names = rank_table(hist_dir)
@@ -174,32 +216,61 @@ def build(hist_dir: Path, out_path: Path, download=None, window=WINDOW, top_n=TO
         return {"skipped": "히스토리 없음"}
     syms, benches = set(), set()
     for idx, df in tables.items():
-        for i in range(len(df)):
-            syms.update(s for s, _, _ in top_by_avg(df, i, window, top_n))
+        syms.update(df.columns)                      # 상위 100 전체 (거래대금 급증 판정용)
         if idx in INDEX_BENCH:
             benches.add(INDEX_BENCH[idx])
     always = ALWAYS if always is None else always
     syms.update(a["symbol"] for a in always)
     benches.add("^KS11")
-    px = download(sorted(syms | benches), period="1y")
+    px = download(sorted(syms | benches), period="2y")
+
+    def surge_ok(d, s0):
+        """연속하락 시작 직전(s0) 기준 거래대금 급증 + 52주 고가 근처"""
+        if d is None or s0 < 61 or len(d) < MIN_BARS:
+            return None
+        m, mi, _ = surge_info(d, s0, surge_mult, surge_lookback)
+        nh = near_high(d, s0)
+        if m >= surge_mult and nh >= near_high_pct:
+            return {"surge_x": round(float(m), 1), "surge_date": d.index[mi].strftime("%Y-%m-%d"),
+                    "from_high": round(nh, 4)}
+        return None
 
     out = {"generated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
-           "window": window, "top_n": top_n, "indexes": {}, "signals": []}
+           "window": window, "top_n": top_n,
+           "surge": {"mult": surge_mult, "lookback": surge_lookback, "near_high": near_high_pct},
+           "indexes": {}, "signals": []}
     for idx, df in tables.items():
         bench = px.get(INDEX_BENCH.get(idx, ""))
         cost = COST if idx in ("KOSPI200", "KOSDAQ150") else 0.001
-        # 현재 상위 N
+        last = len(df) - 1
+        # 현재 감시 목록: 평균 상위 ∪ 오늘 상위
         cur = []
-        for sym, avg, seen in top_by_avg(df, len(df) - 1, window, top_n):
+        for sym, avg, seen, src in select(df, last, window, top_n):
             row = now_row(sym, names.get(sym, sym), px.get(sym), bench)
-            row.update(avg_rank=round(avg, 1), days=seen,
-                       rank_now=None if pd.isna(df[sym].iloc[-1]) else int(df[sym].iloc[-1]))
+            row.update(avg_rank=round(avg, 1), days=seen, src=src,
+                       rank_now=None if pd.isna(df[sym].iloc[last]) else int(df[sym].iloc[last]))
             cur.append(row)
-        out["indexes"][idx] = {"dates": [df.index[0], df.index[-1]], "top": cur}
+        cur.sort(key=lambda r: r["avg_rank"])
+        # 거래대금 급증 + 신고가 근처 (오늘 상위 100 안에서)
+        surge = []
+        for sym in df.iloc[last].dropna().index:
+            d = px.get(sym)
+            if d is None or len(d) < MIN_BARS:
+                continue
+            i = len(d) - 1
+            k = streak_len(d["Close"].to_numpy(float), i)
+            info = surge_ok(d, i - k)
+            if info:
+                row = now_row(sym, names.get(sym, sym), d, bench)
+                row.update(info, rank_now=int(df[sym].iloc[last]))
+                surge.append(row)
+        surge.sort(key=lambda r: -r["surge_x"])
+        out["indexes"][idx] = {"dates": [df.index[0], df.index[-1]], "top": cur, "surge": surge}
 
-        # 날짜별 신호 (그 날의 상위 N 기준)
+        # 날짜별 신호 (그 날 기준 목록, 미래 정보 없음)
         for i, day in enumerate(df.index):
-            for sym, avg, seen in top_by_avg(df, i, window, top_n):
+            picked = {sym: (avg, src) for sym, avg, seen, src in select(df, i, window, top_n)}
+            for sym in df.iloc[i].dropna().index:
                 d = px.get(sym)
                 if d is None:
                     continue
@@ -210,7 +281,18 @@ def build(hist_dir: Path, out_path: Path, download=None, window=WINDOW, top_n=TO
                 c = d["Close"].to_numpy(float)
                 if d3 < 25 or streak_len(c, d3) != 3:
                     continue
+                sinfo = surge_ok(d, d3 - 3)
+                if sym not in picked and not sinfo:
+                    continue
+                avg = picked.get(sym, (float(df.iloc[max(0, i - window + 1): i + 1][sym].fillna(MISSING_RANK).mean()), None))[0]
                 sig = make_signal(idx, day, sym, names.get(sym, sym), round(avg, 1), d, d3, bench, cost)
+                tags = []
+                if sym in picked:
+                    tags.append("순위" + ("(" + picked[sym][1] + ")" if picked[sym][1] else ""))
+                if sinfo:
+                    tags.append("급증·신고가")
+                    sig.update(sinfo)
+                sig["tags"] = tags
                 out["signals"].append(sig)
 
     # 고정 감시 종목 (지수 순위와 무관하게 항상 표시)
@@ -228,9 +310,12 @@ def build(hist_dir: Path, out_path: Path, download=None, window=WINDOW, top_n=TO
                 out["signals"].append(make_signal("고정 감시", d.index[d3].strftime("%Y-%m-%d"), sym, name,
                                                   None, d, d3, kbench, COST))
     out["signals"].sort(key=lambda s: (s["date"], s["index"]), reverse=True)
-    for k, key, keep in [(k, f"summary_{k}", False) for k in ("orig", "new")] + \
-                         [(k, f"summary_always_{k}", True) for k in ("orig", "new")]:
-        done = [s[k] for s in out["signals"] if "ret" in s.get(k, {}) and (s["index"] == "고정 감시") == keep]
+    groups = {"": lambda s: s["index"] != "고정 감시" and any(t.startswith("순위") for t in s.get("tags", [])),
+              "surge_": lambda s: "급증·신고가" in s.get("tags", []),
+              "always_": lambda s: s["index"] == "고정 감시"}
+    for (g_name, flt), k in [(g, k) for g in groups.items() for k in ("orig", "new")]:
+        key = f"summary_{g_name}{k}"
+        done = [s[k] for s in out["signals"] if "ret" in s.get(k, {}) and flt(s)]
         pnl = [r["ret"] * r["buys"] for r in done]
         g, l = sum(x for x in pnl if x > 0), -sum(x for x in pnl if x < 0)
         out[key] = {"n": len(done), "win": round(float(sum(r["ret"] > 0 for r in done) / len(done)), 3) if done else None,
