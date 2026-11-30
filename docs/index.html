@@ -131,6 +131,11 @@ aside.on{transform:none}
 .views{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-bottom:10px;background:var(--panel)}
 .views button{border:0;background:none;padding:7px 14px;font:inherit;color:var(--ink2);cursor:pointer}
 .views button[aria-pressed="true"]{background:var(--ink);color:var(--panel);font-weight:600}
+.stk{display:inline-block;min-width:22px;text-align:center;border-radius:6px;padding:1px 6px;font-weight:600}
+.stk.s3{background:var(--warn-soft);color:var(--warn)}.stk.s4{background:var(--bad-soft);color:var(--bad)}
+.swcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:12px}
+.swh{font-size:13px;font-weight:600;color:var(--ink2);margin:16px 0 8px}
+.pos{color:var(--good)}.neg{color:var(--bad)}
 .svcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px}
 .svcards div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
 .svcards b{display:block;font-size:12px;color:var(--ink2);font-weight:500}
@@ -163,7 +168,7 @@ aside.on{transform:none}
   </header>
   <div id="banner"></div>
   <section class="markets" id="markets"></section>
-  <nav class="views" id="views"><button data-v="list" aria-pressed="true">주도주 후보</button><button data-v="sv" aria-pressed="false">생존 보드</button><button data-v="rk" aria-pressed="false">순위 추이</button></nav>
+  <nav class="views" id="views"><button data-v="list" aria-pressed="true">주도주 후보</button><button data-v="sv" aria-pressed="false">생존 보드</button><button data-v="rk" aria-pressed="false">순위 추이</button><button data-v="sw" aria-pressed="false">연속하락 감시</button></nav>
   <nav class="tabs" id="tabs" role="tablist"></nav>
   <div class="filters" id="filtersBar">
     <input type="search" id="q" placeholder="종목명·코드 검색">
@@ -176,6 +181,7 @@ aside.on{transform:none}
   </div>
   <div id="svWrap" hidden></div>
   <div id="rkWrap" hidden></div>
+  <div id="swWrap" hidden></div>
   <div class="tablewrap" id="listWrap"><table>
     <thead><tr id="thead"></tr></thead>
     <tbody id="tbody"></tbody>
@@ -236,9 +242,9 @@ async function load(){
     return `<button class="tab" role="tab" data-k="${k}" aria-selected="${k===S.idx}">${esc(b.label)}<span class="c">후보 ${n}</span></button>`;}).join('');
   $('#tabs').onclick = e => { const b=e.target.closest('.tab'); if(!b) return; S.idx=b.dataset.k; try{localStorage.setItem('idx',S.idx)}catch(e){}
     document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected', t.dataset.k===S.idx)); rkHide();
-    SV.view==='sv'?renderSurvival():SV.view==='rk'?renderRanks():render(); };
+    SV.view==='sv'?renderSurvival():SV.view==='rk'?renderRanks():SV.view==='sw'?renderStreak():render(); };
   let sv0=null; try{sv0=localStorage.getItem('view')}catch(e){}
-  setView(['sv','rk'].includes(sv0)?sv0:'list');
+  setView(['sv','rk','sw'].includes(sv0)?sv0:'list');
   loadRanks();
 }
 
@@ -596,13 +602,47 @@ const rkHide=()=>{$('#rkPop').hidden=true};
 function setView(v){
   SV.view=v; try{localStorage.setItem('view',v)}catch(e){}
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v));
-  const sv=v==='sv', rk=v==='rk';
-  $('#svWrap').hidden=!sv; $('#rkWrap').hidden=!rk; $('#listWrap').hidden=sv||rk;
-  $('#filtersBar').style.display=(sv||rk)?'none':'';
+  const sv=v==='sv', rk=v==='rk', sw=v==='sw';
+  $('#svWrap').hidden=!sv; $('#rkWrap').hidden=!rk; $('#swWrap').hidden=!sw; $('#listWrap').hidden=sv||rk||sw;
+  $('#filtersBar').style.display=(sv||rk||sw)?'none':'';
   rkHide();
   if(sv) renderSurvival();
   else if(rk) loadRanks().then(renderRanks);
+  else if(sw) loadStreak().then(renderStreak);
   else render();
+}
+// ---------- 연속하락 감시 (평균 순위 상위 N의 3·4일 연속하락) ----------
+const SW={data:null,all:false};
+async function loadStreak(){ if(SW.data) return SW.data;
+  try{ SW.data=await (await fetch('data/streak.json',{cache:'no-store'})).json(); }catch(e){ SW.data={}; } return SW.data; }
+const swPct=v=>v==null?'–':`<span class="${v>0?'pos':v<0?'neg':''}">${(v*100).toFixed(1)}%</span>`;
+function swRes(r){ if(!r) return '–'; if(r.ret==null) return esc(r.status)+(r.buys?` · ${r.buys}회`:'');
+  return `${swPct(r.ret)} <span class="sym">${esc(r.status)} · ${r.buys}회 · ${esc((r.exit||'').slice(5))}</span>`; }
+function swSum(name,x){ if(!x||!x.n) return `<div class="mcard"><h3>${name}</h3><div class="mmeta">청산 완료 신호 없음</div></div>`;
+  return `<div class="mcard"><h3>${name}<span class="mmeta">${x.n}건</span></h3><div class="mrow"><span class="mname">승률</span><span></span><span class="mono">${(x.win*100).toFixed(0)}%</span></div>
+  <div class="mrow"><span class="mname">평균</span><span></span><span class="mono">${swPct(x.avg)}</span></div><div class="mrow"><span class="mname">PF</span><span></span><span class="mono">${x.pf??'–'}</span></div></div>`; }
+function renderStreak(){
+  const box=$('#swWrap'), d=SW.data||{}, ib=(d.indexes||{})[S.idx];
+  if(!ib){ box.innerHTML='<div class="tablewrap"><div class="empty">연속하락 감시 데이터가 아직 없습니다. 다음 스크리닝 실행부터 표시됩니다.</div></div>'; return; }
+  const tv=s=>s.symbol;
+  const top=ib.top.map((t,i)=>{const k=t.streak||0, cls=k>=4?'s4':k>=3?'s3':'';
+    return `<tr data-sym="${esc(t.symbol)}"><td class="mono">${i+1}</td><td class="l"><span class="nm">${esc(t.name)}</span><span class="sym">${esc(t.symbol.replace(/\.(KS|KQ)$/,''))}</span></td>
+    <td class="mono">${t.avg_rank}</td><td class="mono">${t.rank_now??'–'}</td><td class="mono">${t.close==null?'–':price(t.close)}</td><td class="mono">${swPct(t.chg)}</td>
+    <td><span class="stk ${cls}">${t.streak??'–'}</span></td><td>${t.above_ma20==null?'–':t.above_ma20?'위':'아래'} <span class="sym">${t.ma20_gap==null?'':(t.ma20_gap*100).toFixed(1)+'%'}</span></td>
+    <td class="mono">${swPct(t.rs20)}</td><td>${t.weak_candle?'⚠️':''}</td><td class="mono sym">${esc(t.asof||'')}</td></tr>`;}).join('');
+  const sig=(d.signals||[]).filter(s=>SW.all||s.index===S.idx);
+  const rows=sig.map(s=>`<tr data-sym="${esc(s.symbol)}"><td class="mono l">${esc(s.date)}</td><td class="l">${esc(s.index)}</td><td class="l"><span class="nm">${esc(s.name)}</span></td>
+    <td class="mono">${s.avg_rank}</td><td>${s.above_ma20?'위':'아래'}</td><td class="mono">${swPct(s.rs20)}</td><td>${s.weak_candle?'⚠️':''}</td>
+    <td class="mono">${swPct(s.drop3)}</td><td class="mono">${swPct(s.d4_high)}</td><td class="mono">${swPct(s.d4_close)}</td><td class="l">${swRes(s.orig)}</td><td class="l">${swRes(s.new)}</td></tr>`).join('');
+  box.innerHTML=`<div class="swcards">${swSum('개선안 (분할·+8%·2일)',d.summary_new)}${swSum('원규칙 (MA20·+6%)',d.summary_orig)}</div>
+  <div class="sub">최근 ${d.window}회 스크리닝 평균 순위 상위 ${d.top_n} · 연속하락 = 종가가 전일보다 낮은 날 연속 · RS20 = 하락 직전 20일 지수 대비 수익 · ⚠️ = 시가대비 -5% 이하 장대음봉 + 저가 근처 마감</div>
+  <div class="swh">현재 평균 순위 상위 ${d.top_n} — ${esc(S.idx)}</div>
+  <div class="tablewrap"><table style="min-width:900px"><thead><tr><th>#</th><th class="l">종목</th><th>평균순위</th><th>오늘순위</th><th>종가</th><th>등락</th><th>연속하락</th><th>20일선</th><th>RS20</th><th>장대음봉</th><th>기준일</th></tr></thead><tbody>${top}</tbody></table></div>
+  <div class="swh">3일 연속하락 신호 기록 <label class="sub" style="margin-left:8px"><input type="checkbox" id="swAll" ${SW.all?'checked':''}> 모든 지수</label></div>
+  <div class="tablewrap"><table><thead><tr><th class="l">3일째</th><th class="l">지수</th><th class="l">종목</th><th>평균순위</th><th>20일선</th><th>RS20</th><th>장대음봉</th><th>3일 낙폭</th><th>다음날 고가</th><th>다음날 종가</th><th class="l">원규칙</th><th class="l">개선안</th></tr></thead>
+  <tbody>${rows||'<tr><td colspan="12" class="l sub">신호 없음</td></tr>'}</tbody></table></div>`;
+  $('#swAll').onchange=e=>{SW.all=e.target.checked;renderStreak()};
+  box.querySelectorAll('tbody tr[data-sym]').forEach(tr=>tr.onclick=()=>{ if(S.data.indexes[S.idx]&&S.data.indexes[S.idx].stocks.some(x=>x.symbol===tr.dataset.sym)) openDetail(tr.dataset.sym); });
 }
 $('#views').onclick=e=>{const b=e.target.closest('button[data-v]'); if(b) setView(b.dataset.v);};
 function ddChart(s, d, ib){
