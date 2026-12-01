@@ -23,10 +23,10 @@ def load():
     return px, st
 
 
-def prep(d):
+def prep(d, us=False):
     d = d[(d.Open > 0) & (d.Volume > 0)].sort_values("Date").reset_index(drop=True)
     d["ret"] = d.Close.pct_change()
-    lim = np.where(d.Date < "2015-06-15", 0.155, 0.305)
+    lim = 0.6 if us else np.where(d.Date < "2015-06-15", 0.155, 0.305)
     d["bad"] = (d.ret.abs() > lim).astype(int)
     d.loc[:5, "bad"] = 0
     d["kj"] = (d.High.rolling(120).max() + d.Low.rolling(120).min()) / 2
@@ -96,27 +96,33 @@ def events(t, d, idx, episodes):
     return out
 
 
-def run():
-    px, st = load()
+def run(us=False):
+    if us:
+        px = pd.read_csv(OUT / "us_leaders_px.csv.gz", parse_dates=["Date"])
+        st = pd.read_csv(OUT / "us_leaders_set.csv")
+    else:
+        px, st = load()
     idxs = {}
-    for t in ["^KS11", "^KQ11"]:
+    for t in (["^GSPC"] if us else ["^KS11", "^KQ11"]):
         x = px[px.ticker == t].set_index("Date").sort_index()
         x["e60"] = x.Close.ewm(span=60, adjust=False).mean()
         idxs[t] = x[["Close", "e60"]]
     epi = {t: list(zip(g.trough, g.peak)) for t, g in st.groupby("ticker")}
     rows = []
     for t, d in px[~px.ticker.str.startswith("^")].groupby("ticker"):
-        d = prep(d)
+        d = prep(d, us)
         if len(d) < 300:
             continue
-        rows += events(t, d, idxs["^KQ11" if t.endswith(".KQ") else "^KS11"], epi.get(t, []))
+        ix = idxs["^GSPC"] if us else idxs["^KQ11" if t.endswith(".KQ") else "^KS11"]
+        rows += events(t, d, ix, epi.get(t, []))
     ev = pd.DataFrame(rows)
     names = dict(zip(st.ticker, st.name))
     ev["name"] = ev.ticker.map(names)
-    ev.to_csv(OUT / "ath_break_events.csv", index=False, encoding="utf-8-sig")
+    ev.to_csv(OUT / ("us_ath_break_events.csv" if us else "ath_break_events.csv"), index=False, encoding="utf-8-sig")
     return ev
 
 
 if __name__ == "__main__":
-    ev = run()
+    import sys
+    ev = run(us="us" in sys.argv)
     print(len(ev), ev.sig.value_counts().to_dict())
