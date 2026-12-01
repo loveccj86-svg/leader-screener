@@ -1,0 +1,29 @@
+name: 역대 주도주 검증
+
+on:
+  push:
+    branches: [backtest-ema60]
+    paths: ["backtest/leaders_history.py", ".github/workflows/backtest-leaders.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install yfinance pandas numpy
+      - run: mkdir -p backtest/results_leaders && python backtest/leaders_history.py 2>&1 | tee backtest/results_leaders/log.txt
+      - if: always()
+        run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add backtest/results_leaders
+          git commit -m "역대 주도주 결과 [skip ci]" || true
+          git pull --rebase || true
+          git push
