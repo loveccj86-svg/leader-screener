@@ -1,0 +1,54 @@
+$043220.KQ: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-02)
+
+1 Failed download:
+['043220.KQ']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-02)
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: 066410.KQ"}}}
+$066410.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['066410.KQ']: possibly delisted; no timezone found
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: 068940.KQ"}}}
+$068940.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['068940.KQ']: possibly delisted; no timezone found
+$121800.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['121800.KQ']: possibly delisted; no timezone found
+$217480.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['217480.KQ']: possibly delisted; no timezone found
+$377460.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['377460.KQ']: possibly delisted; no timezone found
+kr universe 2534
+100/2534 rows 18911
+200/2534 rows 37793
+300/2534 rows 56828
+400/2534 rows 75564
+500/2534 rows 93530
+600/2534 rows 112148
+700/2534 rows 130404
+800/2534 rows 149154
+900/2534 rows 167112
+1000/2534 rows 184962
+1100/2534 rows 201508
+1200/2534 rows 219092
+1300/2534 rows 235548
+1400/2534 rows 251120
+1500/2534 rows 264524
+1600/2534 rows 275771
+1700/2534 rows 285161
+1800/2534 rows 293741
+1900/2534 rows 301746
+2000/2534 rows 307888
+2100/2534 rows 312919
+2200/2534 rows 316869
+2300/2534 rows 319281
+2400/2534 rows 320540
+2500/2534 rows 320819
+2534/2534 rows 322687
+saved 322687
