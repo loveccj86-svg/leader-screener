@@ -152,6 +152,33 @@ aside.on{transform:none}
 .st{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
 .st.g{background:var(--good-soft);color:var(--good)}.st.y{background:var(--warn-soft);color:var(--warn)}.st.r{background:var(--bad-soft);color:var(--bad)}.st.n{background:var(--chip);color:var(--ink2)}
 .svlegend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:8px}
+/* 과거 주도주 */
+.plctl{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.plctl .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.plctl .lb{font-size:12px;color:var(--ink3);min-width:52px}
+.plctl select{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:5px 8px;font:inherit;font-size:13px;max-width:100%}
+.pltl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px;overflow-x:auto}
+.pltl table{min-width:0;width:auto}
+.pltl th,.pltl td{padding:3px 4px;border:0;text-align:center;font-size:11.5px;cursor:default}
+.pltl th{position:static;color:var(--ink3);font-weight:500}
+.pltl td.ix{text-align:left;color:var(--ink2);font-weight:600;padding-right:8px}
+.yc{display:block;min-width:44px;border-radius:6px;padding:3px 2px;line-height:1.25;cursor:pointer;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.yc small{display:block;font-size:10px;opacity:.85;font-family:"IBM Plex Sans KR",system-ui,sans-serif}
+.yc.상승{background:var(--good-soft);color:var(--good)}.yc.하락{background:var(--bad-soft);color:var(--bad)}.yc.횡보{background:var(--chip);color:var(--ink2)}
+.yc.cnt{background:none;color:var(--ink);font-weight:600}.yc.cnt.z{color:var(--ink3);font-weight:400}
+.plyh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:18px 0 8px;scroll-margin-top:10px}
+.plyh h3{margin:0;font-size:17px;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.plyh .ixr{font-size:13px;color:var(--ink2)}
+.plyh .n{margin-left:auto;font-size:12px;color:var(--ink3)}
+.rg{font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.rg.상승{background:var(--good-soft);color:var(--good)}.rg.하락{background:var(--bad-soft);color:var(--bad)}.rg.횡보{background:var(--chip);color:var(--ink2)}
+.cyc{font-size:11.5px;color:var(--accent);background:var(--accent-soft);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.cyc.none{color:var(--ink3);background:var(--chip)}
+.thm{font-size:12.5px;color:var(--ink)}
+#plWrap table{min-width:960px}
+.views{max-width:100%;overflow-x:auto}.views button{white-space:nowrap}
+.yc .crash{color:var(--bad);font-weight:700}
+#plWrap tbody tr{cursor:default}
 </style>
 </head>
 <body>
@@ -168,7 +195,7 @@ aside.on{transform:none}
   </header>
   <div id="banner"></div>
   <section class="markets" id="markets"></section>
-  <nav class="views" id="views"><button data-v="list" aria-pressed="true">주도주 후보</button><button data-v="sv" aria-pressed="false">생존 보드</button><button data-v="rk" aria-pressed="false">순위 추이</button><button data-v="sw" aria-pressed="false">연속하락 감시</button></nav>
+  <nav class="views" id="views"><button data-v="list" aria-pressed="true">주도주 후보</button><button data-v="sv" aria-pressed="false">생존 보드</button><button data-v="rk" aria-pressed="false">순위 추이</button><button data-v="sw" aria-pressed="false">연속하락 감시</button><button data-v="pl" aria-pressed="false">과거 주도주</button></nav>
   <nav class="tabs" id="tabs" role="tablist"></nav>
   <div class="filters" id="filtersBar">
     <input type="search" id="q" placeholder="종목명·코드 검색">
@@ -182,6 +209,7 @@ aside.on{transform:none}
   <div id="svWrap" hidden></div>
   <div id="rkWrap" hidden></div>
   <div id="swWrap" hidden></div>
+  <div id="plWrap" hidden></div>
   <div class="tablewrap" id="listWrap"><table>
     <thead><tr id="thead"></tr></thead>
     <tbody id="tbody"></tbody>
@@ -244,7 +272,7 @@ async function load(){
     document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected', t.dataset.k===S.idx)); rkHide();
     SV.view==='sv'?renderSurvival():SV.view==='rk'?renderRanks():SV.view==='sw'?renderStreak():render(); };
   let sv0=null; try{sv0=localStorage.getItem('view')}catch(e){}
-  setView(['sv','rk','sw'].includes(sv0)?sv0:'list');
+  setView(['sv','rk','sw','pl'].includes(sv0)?sv0:'list');
   loadRanks();
 }
 
@@ -602,15 +630,97 @@ const rkHide=()=>{$('#rkPop').hidden=true};
 function setView(v){
   SV.view=v; try{localStorage.setItem('view',v)}catch(e){}
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v));
-  const sv=v==='sv', rk=v==='rk', sw=v==='sw';
-  $('#svWrap').hidden=!sv; $('#rkWrap').hidden=!rk; $('#swWrap').hidden=!sw; $('#listWrap').hidden=sv||rk||sw;
-  $('#filtersBar').style.display=(sv||rk||sw)?'none':'';
+  const sv=v==='sv', rk=v==='rk', sw=v==='sw', pl=v==='pl';
+  $('#svWrap').hidden=!sv; $('#rkWrap').hidden=!rk; $('#swWrap').hidden=!sw; $('#plWrap').hidden=!pl;
+  $('#listWrap').hidden=sv||rk||sw||pl;
+  $('#filtersBar').style.display=(sv||rk||sw||pl)?'none':'';
+  $('#tabs').style.display=pl?'none':'';
   rkHide();
-  if(sv) renderSurvival();
+  if(pl) loadPast().then(renderPast);
+  else if(sv) renderSurvival();
   else if(rk) loadRanks().then(renderRanks);
   else if(sw) loadStreak().then(renderStreak);
   else render();
 }
+// ---------- 과거 주도주 (리서치 2026-12-02 · 연도별 지수 장세 · 테마 장세) ----------
+const PL={data:null,m:'KR',by:'trough',reg:'',cyc:'',all:false,q:''};
+const PL_IX={KR:[['KOSPI','KOSPI'],['KOSDAQ','KOSDAQ']],US:[['SP500','S&P500'],['NASDAQ','NASDAQ']]};
+async function loadPast(){
+  if(PL.data) return PL.data;
+  try{ const r=await fetch('data/past_leaders.json',{cache:'no-store'}); if(!r.ok) throw 0; PL.data=await r.json(); }
+  catch(e){ PL.data={err:true}; }
+  return PL.data;
+}
+const plIdx=x=>x.m==='US'?'SP500':(/\.KQ$/.test(x.tk)?'KOSDAQ':'KOSPI');
+const plYear=x=>+String(x[PL.by]).slice(0,4);
+const plReg=(m,ix,y)=>((PL.data.years[m]||{})[ix]||{})[y];
+const plCyc=x=>x.cycle||'스캔 (테마 미분류)';
+function plRows(){
+  const q=PL.q.trim().toLowerCase();
+  return PL.data.leaders.filter(x=>x.m===PL.m && (PL.all||x.rep)
+    && (!PL.cyc||plCyc(x)===PL.cyc)
+    && (!PL.reg||(plReg(x.m,plIdx(x),plYear(x))||{}).regime===PL.reg)
+    && (!q||x.name.toLowerCase().includes(q)||String(x.code).toLowerCase().includes(q)||(x.theme||'').toLowerCase().includes(q)||plCyc(x).toLowerCase().includes(q)));
+}
+function renderPast(){
+  const box=$('#plWrap'), d=PL.data;
+  if(!d||d.err){ box.innerHTML='<div class="tablewrap"><div class="empty">과거 주도주 데이터(data/past_leaders.json)가 없습니다.</div></div>'; return; }
+  try{ const o=JSON.parse(localStorage.getItem('pl')||'{}'); if(!renderPast.init){ Object.assign(PL,o,{q:''}); renderPast.init=1; } }catch(e){}
+  const ms=d.leaders.filter(x=>x.m===PL.m && (PL.all||x.rep));
+  const cycs=[...new Set(ms.map(plCyc))].sort((a,b)=>a.localeCompare(b,'ko'));
+  if(PL.cyc && !cycs.includes(PL.cyc)) PL.cyc='';
+  const chip=(k,v,label)=>`<button data-pl="${k}" data-val="${esc(v)}" aria-pressed="${PL[k]===v}">${label}</button>`;
+  box.innerHTML=`<div class="plctl">
+    <div class="row svchips"><span class="lb">시장</span>${chip('m','KR','국장')}${chip('m','US','미장')}
+      <span class="lb" style="margin-left:10px">연도 기준</span>${chip('by','trough','출발(저점) 연도')}${chip('by','peak','고점 연도')}</div>
+    <div class="row svchips"><span class="lb">지수 장세</span>${chip('reg','','전체')}${chip('reg','상승','상승장')}${chip('reg','횡보','횡보장')}${chip('reg','하락','하락장')}</div>
+    <div class="row svchips"><span class="lb">테마 장세</span><select id="plCyc"><option value="">전체 테마 장세</option>${cycs.map(c=>`<option ${c===PL.cyc?'selected':''}>${esc(c)}</option>`).join('')}</select>
+      <input type="search" id="plQ" placeholder="종목·테마 검색" value="${esc(PL.q)}">
+      <label class="sub" style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="plAll" ${PL.all?'checked':''}> 스캔 결과 전체 포함</label></div>
+  </div><div id="plBody"></div>`;
+  box.querySelectorAll('button[data-pl]').forEach(b=>b.onclick=()=>{PL[b.dataset.pl]=b.dataset.val; plSave(); renderPast();});
+  $('#plCyc').onchange=e=>{PL.cyc=e.target.value; plSave(); renderPast();};
+  $('#plAll').onchange=e=>{PL.all=e.target.checked; plSave(); renderPast();};
+  $('#plQ').oninput=e=>{PL.q=e.target.value; renderPastBody();};
+  renderPastBody();
+}
+function plSave(){ try{localStorage.setItem('pl',JSON.stringify({m:PL.m,by:PL.by,reg:PL.reg,cyc:PL.cyc,all:PL.all}))}catch(e){} }
+function renderPastBody(){
+  const d=PL.data, rows=plRows(), ixs=PL_IX[PL.m];
+  const yrs=Object.keys(d.years[PL.m][ixs[0][0]]).map(Number).filter(y=>y>=2009).sort((a,b)=>a-b);
+  const cnt={}; rows.forEach(x=>{const y=plYear(x); cnt[y]=(cnt[y]||0)+1;});
+  const cell=(ix,y)=>{const r=plReg(PL.m,ix,y); if(!r) return '<td></td>';
+    return `<td><span class="yc ${r.regime}" data-y="${y}" title="${y} ${ix} 연간 ${r.ret>0?'+':''}${r.ret}% · 연중 최대낙폭 ${r.mdd}%${r.partial?' · 진행 중':''}">${r.ret>0?'+':''}${Math.round(r.ret)}%<small>${r.regime}${r.partial?'*':''}${r.mdd<=-20?'<span class="crash"> ↯</span>':''}</small></span></td>`;};
+  const tl=`<div class="pltl"><table><thead><tr><th></th>${yrs.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody>
+    ${ixs.map(([k,l])=>`<tr><td class="ix">${l}</td>${yrs.map(y=>cell(k,y)).join('')}</tr>`).join('')}
+    <tr><td class="ix">주도주</td>${yrs.map(y=>`<td><span class="yc cnt ${cnt[y]?'':'z'}" data-y="${y}">${cnt[y]||0}</span></td>`).join('')}</tr>
+  </tbody></table>
+  <div class="sub" style="margin-top:6px">연간 수익률 +${d.rule.up}% 이상 상승장 · ${d.rule.down}% 이하 하락장 · 그 사이 횡보장 (전년 마지막 종가 → 그해 마지막 종가) · ↯ 연중 고점 대비 -20% 이상 급락이 있던 해 · * 진행 중인 해 · 칸을 누르면 그 해로 이동</div></div>`;
+  const byY={}; rows.forEach(x=>(byY[plYear(x)]=byY[plYear(x)]||[]).push(x));
+  const head=`<thead><tr><th>#</th><th class="l">종목</th><th class="l">테마</th><th class="l">테마 장세</th><th>그해 지수</th><th>저점 → 고점</th><th>기간</th><th>배수</th><th>지수 대비</th><th>현재 (고점대비)</th></tr></thead>`;
+  const secs=Object.keys(byY).map(Number).sort((a,b)=>b-a).map(y=>{
+    const list=byY[y].sort((a,b)=>b.mult-a.mult);
+    const ixr=ixs.map(([k,l])=>{const r=plReg(PL.m,k,y); return r?`${l} <b class="${r.ret>=0?'pos':'neg'}">${r.ret>0?'+':''}${r.ret}%</b> <span class="rg ${r.regime}">${r.regime}장${r.partial?' (진행 중)':''}</span>${r.mdd<=-20?` <span class="sub">연중 MDD <b class="neg">${r.mdd}%</b></span>`:''}`:'';}).filter(Boolean).join(' · ');
+    const body=list.map((x,i)=>{
+      const r=plReg(x.m,plIdx(x),y);
+      return `<tr><td>${i+1}</td>
+        <td class="l"><a class="nm tvlink" href="${tvUrl({symbol:x.tk,code:x.code},x.m)}" target="_blank" rel="noopener" title="TradingView 차트 열기">${esc(x.name)}<span class="tvi">↗</span></a><span class="sym mono">${esc(x.code)}</span></td>
+        <td class="l thm">${esc(x.theme||'–')}</td>
+        <td class="l"><span class="cyc ${x.cycle?'':'none'}">${esc(plCyc(x))}</span></td>
+        <td>${r?`<span class="rg ${r.regime}" title="${plIdx(x)} ${r.ret}%">${plIdx(x)==='KOSDAQ'?'코스닥 ':plIdx(x)==='KOSPI'?'코스피 ':''}${r.regime}</span>`:'–'}</td>
+        <td class="mono">${x.trough.slice(0,7).replace('-','.')} → ${x.peak.slice(0,7).replace('-','.')}</td>
+        <td class="mono">${Math.round(x.months)}개월</td>
+        <td class="mono"><b>${x.mult.toFixed(1)}배</b></td>
+        <td class="mono">${x.rel.toFixed(1)}배</td>
+        <td class="mono ${x.now==null?'':x.now>=0?'pos':'neg'}">${x.now==null?'–':pct(x.now,0)}</td></tr>`;}).join('');
+    return `<div class="plyh" id="pl-y${y}"><h3>${y}</h3><span class="ixr">${ixr}</span><span class="n">주도주 ${list.length}</span></div>
+      <div class="tablewrap"><table>${head}<tbody>${body}</tbody></table></div>`;
+  }).join('');
+  $('#plBody').innerHTML=tl+(secs||'<div class="tablewrap"><div class="empty">조건에 맞는 종목이 없습니다.</div></div>')
+    +`<p class="note" style="margin-top:10px">출처: 주도주 리서치(2026-12-02) · 국장 1-1 사이클 대표 + 1-2 스캔 대표, 미장 1-3 대표${PL.all?' + 스캔 조건 통과 전체':''}. 배수 = 저점→고점, 지수 대비 = 같은 기간 지수 배수 대비, 현재 = ${esc(d.asof||'')} 종가의 고점 대비. 그해 지수 = 종목이 속한 지수(코스피/코스닥/S&P500)의 그해 장세. 테마는 대표 종목에만 붙어 있습니다.</p>`;
+  $('#plBody').querySelectorAll('.yc[data-y]').forEach(c=>c.onclick=()=>{const t=document.getElementById('pl-y'+c.dataset.y); if(t) t.scrollIntoView({behavior:'smooth'});});
+}
+
 // ---------- 연속하락 감시 (평균 순위 상위 N의 3·4일 연속하락) ----------
 const SW={data:null,all:false};
 async function loadStreak(){ if(SW.data) return SW.data;
