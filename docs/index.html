@@ -178,6 +178,8 @@ aside.on{transform:none}
 #plWrap table{min-width:960px}
 .views{max-width:100%;overflow-x:auto}.views button{white-space:nowrap}
 .yc .crash{color:var(--bad);font-weight:700}
+.mk{font-size:10.5px;font-weight:600;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+.mk.KR{background:var(--warn-soft);color:var(--warn)}.mk.US{background:var(--accent-soft);color:var(--accent)}
 #plWrap tbody tr{cursor:default}
 </style>
 </head>
@@ -643,8 +645,10 @@ function setView(v){
   else render();
 }
 // ---------- 과거 주도주 (리서치 2026-12-02 · 연도별 지수 장세 · 테마 장세) ----------
-const PL={data:null,m:'KR',by:'trough',reg:'',cyc:'',all:false,q:''};
-const PL_IX={KR:[['KOSPI','KOSPI'],['KOSDAQ','KOSDAQ']],US:[['SP500','S&P500'],['NASDAQ','NASDAQ']]};
+const PL={data:null,m:'ALL',by:'trough',reg:'',cyc:'',all:false,q:''};
+const PL_ALL=[['KR','KOSPI','KOSPI'],['KR','KOSDAQ','KOSDAQ'],['US','NASDAQ','NASDAQ'],['US','SP500','S&P500']];
+const plIxs=()=>PL.m==='ALL'?PL_ALL:PL_ALL.filter(a=>a[0]===PL.m);
+const plMk=x=>PL.m==='ALL'||x.m===PL.m;
 async function loadPast(){
   if(PL.data) return PL.data;
   try{ const r=await fetch('data/past_leaders.json',{cache:'no-store'}); if(!r.ok) throw 0; PL.data=await r.json(); }
@@ -657,7 +661,7 @@ const plReg=(m,ix,y)=>((PL.data.years[m]||{})[ix]||{})[y];
 const plCyc=x=>x.cycle||'스캔 (테마 미분류)';
 function plRows(){
   const q=PL.q.trim().toLowerCase();
-  return PL.data.leaders.filter(x=>x.m===PL.m && (PL.all||x.rep)
+  return PL.data.leaders.filter(x=>plMk(x) && (PL.all||x.rep)
     && (!PL.cyc||plCyc(x)===PL.cyc)
     && (!PL.reg||(plReg(x.m,plIdx(x),plYear(x))||{}).regime===PL.reg)
     && (!q||x.name.toLowerCase().includes(q)||String(x.code).toLowerCase().includes(q)||(x.theme||'').toLowerCase().includes(q)||plCyc(x).toLowerCase().includes(q)));
@@ -666,12 +670,12 @@ function renderPast(){
   const box=$('#plWrap'), d=PL.data;
   if(!d||d.err){ box.innerHTML='<div class="tablewrap"><div class="empty">과거 주도주 데이터(data/past_leaders.json)가 없습니다.</div></div>'; return; }
   try{ const o=JSON.parse(localStorage.getItem('pl')||'{}'); if(!renderPast.init){ Object.assign(PL,o,{q:''}); renderPast.init=1; } }catch(e){}
-  const ms=d.leaders.filter(x=>x.m===PL.m && (PL.all||x.rep));
+  const ms=d.leaders.filter(x=>plMk(x) && (PL.all||x.rep));
   const cycs=[...new Set(ms.map(plCyc))].sort((a,b)=>a.localeCompare(b,'ko'));
   if(PL.cyc && !cycs.includes(PL.cyc)) PL.cyc='';
   const chip=(k,v,label)=>`<button data-pl="${k}" data-val="${esc(v)}" aria-pressed="${PL[k]===v}">${label}</button>`;
   box.innerHTML=`<div class="plctl">
-    <div class="row svchips"><span class="lb">시장</span>${chip('m','KR','국장')}${chip('m','US','미장')}
+    <div class="row svchips"><span class="lb">시장</span>${chip('m','ALL','전체 비교')}${chip('m','KR','국장')}${chip('m','US','미장')}
       <span class="lb" style="margin-left:10px">연도 기준</span>${chip('by','trough','출발(저점) 연도')}${chip('by','peak','고점 연도')}</div>
     <div class="row svchips"><span class="lb">지수 장세</span>${chip('reg','','전체')}${chip('reg','상승','상승장')}${chip('reg','횡보','횡보장')}${chip('reg','하락','하락장')}</div>
     <div class="row svchips"><span class="lb">테마 장세</span><select id="plCyc"><option value="">전체 테마 장세</option>${cycs.map(c=>`<option ${c===PL.cyc?'selected':''}>${esc(c)}</option>`).join('')}</select>
@@ -686,28 +690,29 @@ function renderPast(){
 }
 function plSave(){ try{localStorage.setItem('pl',JSON.stringify({m:PL.m,by:PL.by,reg:PL.reg,cyc:PL.cyc,all:PL.all}))}catch(e){} }
 function renderPastBody(){
-  const d=PL.data, rows=plRows(), ixs=PL_IX[PL.m];
-  const yrs=Object.keys(d.years[PL.m][ixs[0][0]]).map(Number).filter(y=>y>=2009).sort((a,b)=>a-b);
-  const cnt={}; rows.forEach(x=>{const y=plYear(x); cnt[y]=(cnt[y]||0)+1;});
-  const cell=(ix,y)=>{const r=plReg(PL.m,ix,y); if(!r) return '<td></td>';
+  const d=PL.data, rows=plRows(), ixs=plIxs();
+  const yrs=[...new Set(ixs.flatMap(([m,k])=>Object.keys(d.years[m][k]).map(Number)))].filter(y=>y>=2009).sort((a,b)=>a-b);
+  const cnt={KR:{},US:{}}; rows.forEach(x=>{const y=plYear(x); cnt[x.m][y]=(cnt[x.m][y]||0)+1;});
+  const cell=(m,ix,y)=>{const r=plReg(m,ix,y); if(!r) return '<td></td>';
     return `<td><span class="yc ${r.regime}" data-y="${y}" title="${y} ${ix} 연간 ${r.ret>0?'+':''}${r.ret}% · 연중 최대낙폭 ${r.mdd}%${r.partial?' · 진행 중':''}">${r.ret>0?'+':''}${Math.round(r.ret)}%<small>${r.regime}${r.partial?'*':''}${r.mdd<=-20?'<span class="crash"> ↯</span>':''}</small></span></td>`;};
   const tl=`<div class="pltl"><table><thead><tr><th></th>${yrs.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody>
-    ${ixs.map(([k,l])=>`<tr><td class="ix">${l}</td>${yrs.map(y=>cell(k,y)).join('')}</tr>`).join('')}
-    <tr><td class="ix">주도주</td>${yrs.map(y=>`<td><span class="yc cnt ${cnt[y]?'':'z'}" data-y="${y}">${cnt[y]||0}</span></td>`).join('')}</tr>
+    ${ixs.map(([m,k,l])=>`<tr><td class="ix">${l}</td>${yrs.map(y=>cell(m,k,y)).join('')}</tr>`).join('')}
+    ${(PL.m==='ALL'?['KR','US']:[PL.m]).map(m=>`<tr><td class="ix">${PL.m==='ALL'?(m==='KR'?'국장 ':'미장 '):''}주도주</td>${yrs.map(y=>{const c=cnt[m][y]||0;
+      return `<td><span class="yc cnt ${c?'':'z'}" data-y="${y}">${c}</span></td>`;}).join('')}</tr>`).join('')}
   </tbody></table>
   <div class="sub" style="margin-top:6px">연간 수익률 +${d.rule.up}% 이상 상승장 · ${d.rule.down}% 이하 하락장 · 그 사이 횡보장 (전년 마지막 종가 → 그해 마지막 종가) · ↯ 연중 고점 대비 -20% 이상 급락이 있던 해 · * 진행 중인 해 · 칸을 누르면 그 해로 이동</div></div>`;
   const byY={}; rows.forEach(x=>(byY[plYear(x)]=byY[plYear(x)]||[]).push(x));
   const head=`<thead><tr><th>#</th><th class="l">종목</th><th class="l">테마</th><th class="l">테마 장세</th><th>그해 지수</th><th>저점 → 고점</th><th>기간</th><th>배수</th><th>지수 대비</th><th>현재 (고점대비)</th></tr></thead>`;
   const secs=Object.keys(byY).map(Number).sort((a,b)=>b-a).map(y=>{
     const list=byY[y].sort((a,b)=>b.mult-a.mult);
-    const ixr=ixs.map(([k,l])=>{const r=plReg(PL.m,k,y); return r?`${l} <b class="${r.ret>=0?'pos':'neg'}">${r.ret>0?'+':''}${r.ret}%</b> <span class="rg ${r.regime}">${r.regime}장${r.partial?' (진행 중)':''}</span>${r.mdd<=-20?` <span class="sub">연중 MDD <b class="neg">${r.mdd}%</b></span>`:''}`:'';}).filter(Boolean).join(' · ');
+    const ixr=ixs.map(([m,k,l])=>{const r=plReg(m,k,y); return r?`${l} <b class="${r.ret>=0?'pos':'neg'}">${r.ret>0?'+':''}${r.ret}%</b> <span class="rg ${r.regime}">${r.regime}장${r.partial?' (진행 중)':''}</span>${r.mdd<=-20?` <span class="sub">연중 MDD <b class="neg">${r.mdd}%</b></span>`:''}`:'';}).filter(Boolean).join(' · ');
     const body=list.map((x,i)=>{
       const r=plReg(x.m,plIdx(x),y);
       return `<tr><td>${i+1}</td>
-        <td class="l"><a class="nm tvlink" href="${tvUrl({symbol:x.tk,code:x.code},x.m)}" target="_blank" rel="noopener" title="TradingView 차트 열기">${esc(x.name)}<span class="tvi">↗</span></a><span class="sym mono">${esc(x.code)}</span></td>
+        <td class="l"><a class="nm tvlink" href="${tvUrl({symbol:x.tk,code:x.code},x.m)}" target="_blank" rel="noopener" title="TradingView 차트 열기">${esc(x.name)}<span class="tvi">↗</span></a><span class="sym mono">${esc(x.code)}</span>${PL.m==='ALL'?`<span class="mk ${x.m}">${x.m==='KR'?'국장':'미장'}</span>`:''}</td>
         <td class="l thm">${esc(x.theme||'–')}</td>
         <td class="l"><span class="cyc ${x.cycle?'':'none'}">${esc(plCyc(x))}</span></td>
-        <td>${r?`<span class="rg ${r.regime}" title="${plIdx(x)} ${r.ret}%">${plIdx(x)==='KOSDAQ'?'코스닥 ':plIdx(x)==='KOSPI'?'코스피 ':''}${r.regime}</span>`:'–'}</td>
+        <td>${r?`<span class="rg ${r.regime}" title="${plIdx(x)} ${r.ret}%">${plIdx(x)==='KOSDAQ'?'코스닥 ':plIdx(x)==='KOSPI'?'코스피 ':PL.m==='ALL'?'S&P ':''}${r.regime}</span>`:'–'}</td>
         <td class="mono">${x.trough.slice(0,7).replace('-','.')} → ${x.peak.slice(0,7).replace('-','.')}</td>
         <td class="mono">${Math.round(x.months)}개월</td>
         <td class="mono"><b>${x.mult.toFixed(1)}배</b></td>
