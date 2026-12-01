@@ -24,10 +24,6 @@ $043220.KQ: possibly delisted; no price data found  (1d 2009-01-01 -> 2026-12-02
 
 1 Failed download:
 ['043220.KQ']: possibly delisted; no price data found  (1d 2009-01-01 -> 2026-12-02)
-$214610.KQ: possibly delisted; no timezone found
-
-1 Failed download:
-['214610.KQ']: possibly delisted; no timezone found
 universe 2534
 100/2534 episodes 81
 200/2534 episodes 148
@@ -52,7 +48,7 @@ universe 2534
 2100/2534 episodes 1799
 2200/2534 episodes 1862
 2300/2534 episodes 1928
-2400/2534 episodes 1997
-2500/2534 episodes 2085
-2534/2534 episodes 2120
-passed 713
+2400/2534 episodes 1998
+2500/2534 episodes 2086
+2534/2534 episodes 2121
+passed 711
