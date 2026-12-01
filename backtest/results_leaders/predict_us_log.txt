@@ -1,0 +1,22 @@
+$CWEN-A: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-01)
+
+1 Failed download:
+['CWEN-A']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-01)
+us universe 1502
+100/1502 rows 16529
+200/1502 rows 33817
+300/1502 rows 50817
+400/1502 rows 66413
+500/1502 rows 83525
+600/1502 rows 99991
+700/1502 rows 116696
+800/1502 rows 133338
+900/1502 rows 150477
+1000/1502 rows 167912
+1100/1502 rows 184397
+1200/1502 rows 200099
+1300/1502 rows 217127
+1400/1502 rows 234320
+1500/1502 rows 250651
+1502/1502 rows 250945
+saved 250945
