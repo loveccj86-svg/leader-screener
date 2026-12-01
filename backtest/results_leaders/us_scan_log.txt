@@ -1,0 +1,25 @@
+$CWEN-A: possibly delisted; no price data found  (1d 2009-01-01 -> 2026-12-01)
+
+1 Failed download:
+['CWEN-A']: possibly delisted; no price data found  (1d 2009-01-01 -> 2026-12-01)
+SP500 503
+NDX 0
+SP400 400
+SP600 603
+100/1502 episodes 147
+200/1502 episodes 280
+300/1502 episodes 412
+400/1502 episodes 545
+500/1502 episodes 667
+600/1502 episodes 793
+700/1502 episodes 914
+800/1502 episodes 1062
+900/1502 episodes 1211
+1000/1502 episodes 1358
+1100/1502 episodes 1508
+1200/1502 episodes 1653
+1300/1502 episodes 1798
+1400/1502 episodes 1957
+1500/1502 episodes 2081
+1502/1502 episodes 2082
+passed 615
