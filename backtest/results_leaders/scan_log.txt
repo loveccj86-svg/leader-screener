@@ -1,0 +1,58 @@
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: 121800.KQ"}}}
+$121800.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['121800.KQ']: possibly delisted; no timezone found
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: 377460.KQ"}}}
+$377460.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['377460.KQ']: possibly delisted; no timezone found
+$066410.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['066410.KQ']: possibly delisted; no timezone found
+$217480.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['217480.KQ']: possibly delisted; no timezone found
+$068940.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['068940.KQ']: possibly delisted; no timezone found
+$043220.KQ: possibly delisted; no price data found  (1d 2009-01-01 -> 2026-12-02)
+
+1 Failed download:
+['043220.KQ']: possibly delisted; no price data found  (1d 2009-01-01 -> 2026-12-02)
+$214610.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['214610.KQ']: possibly delisted; no timezone found
+universe 2534
+100/2534 episodes 81
+200/2534 episodes 148
+300/2534 episodes 221
+400/2534 episodes 292
+500/2534 episodes 358
+600/2534 episodes 431
+700/2534 episodes 519
+800/2534 episodes 621
+900/2534 episodes 770
+1000/2534 episodes 905
+1100/2534 episodes 1023
+1200/2534 episodes 1100
+1300/2534 episodes 1174
+1400/2534 episodes 1272
+1500/2534 episodes 1338
+1600/2534 episodes 1408
+1700/2534 episodes 1510
+1800/2534 episodes 1582
+1900/2534 episodes 1647
+2000/2534 episodes 1728
+2100/2534 episodes 1799
+2200/2534 episodes 1862
+2300/2534 episodes 1928
+2400/2534 episodes 1997
+2500/2534 episodes 2085
+2534/2534 episodes 2120
+passed 713
