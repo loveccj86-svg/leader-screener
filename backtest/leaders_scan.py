@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 OUT = Path(__file__).parent / "results_leaders"
 OUT.mkdir(exist_ok=True)
 MULT, REL, WEEKS, MIN_AMT = 5.0, 4.0, 104, 100e8
+LIMIT_FN = None   # None이면 한국 가격제한폭, 함수면 날짜 배열 → 한도
 
 
 def universe():
@@ -74,7 +75,7 @@ def episodes(d, bench):
         pre = amt[(amt.index <= pk_day)].tail(20).median()
         seg = d[(d.index >= tr_day) & (d.index <= pk_day)]
         ret = seg.Close.pct_change().abs()
-        lim = np.where(seg.index < "2015-06-15", 0.155, 0.305)
+        lim = LIMIT_FN(seg.index) if LIMIT_FN else np.where(seg.index < "2015-06-15", 0.155, 0.305)
         first = d.index[min(5, len(d) - 1)]
         bad = int(((ret > lim) & (seg.index > first)).sum())
         out.append(dict(trough=str(tr_day.date()), peak=str(pk_day.date()),
