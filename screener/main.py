@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
-from . import ai_notes, fundamentals, prices, ranks, streak_watch, survival, universe
+from . import ai_notes, breakout_watch, fundamentals, prices, ranks, streak_watch, survival, universe
 from .common import DATA, DOCS_DATA, load_config, read_json, write_json
 from .scoring import fundamental_metrics, score
 
@@ -155,7 +155,8 @@ def main():
     out = {"generated": None, "markets": dict(prev.get("markets", {})), "indexes": dict(prev.get("indexes", {}))}
     details = read_json(DOCS_DATA / "details.json", {})
     failed = []
-    for mkt in [m.strip().upper() for m in args.markets.split(",") if m.strip()]:
+    markets = [m.strip().upper() for m in args.markets.split(",") if m.strip()]
+    for mkt in markets:
         try:
             mb, idx, det = run_market(mkt, cfg, prev, args.full)
         except Exception as e:  # noqa: BLE001  한 시장이 실패해도 나머지는 진행
@@ -197,6 +198,17 @@ def main():
         print("연속하락 감시:", info)
     except Exception as e:  # noqa: BLE001  감시 생성 실패가 스크리닝을 막지 않게
         print(f"!!! 연속하락 감시 생성 실패: {e}")
+    if "KR" in markets and "KR" not in failed:
+        try:
+            uni = []
+            for f in ("KOSPI200", "KOSDAQ150"):
+                df = universe._load(f)
+                if df is not None:
+                    uni += list(df["symbol"])
+            info = breakout_watch.build(universe_syms=uni, params=cfg.get("breakout_watch"))
+            print("약세장 신고가:", info)
+        except Exception as e:  # noqa: BLE001  실패해도 스크리닝 결과는 저장
+            print(f"!!! 약세장 신고가 생성 실패: {e}")
     print("\n저장 완료:", LATEST)
     if failed:
         raise SystemExit(f"실패한 시장: {', '.join(failed)} (위 로그 참고)")

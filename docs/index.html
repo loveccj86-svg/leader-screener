@@ -197,7 +197,7 @@ aside.on{transform:none}
   </header>
   <div id="banner"></div>
   <section class="markets" id="markets"></section>
-  <nav class="views" id="views"><button data-v="list" aria-pressed="true">주도주 후보</button><button data-v="sv" aria-pressed="false">생존 보드</button><button data-v="rk" aria-pressed="false">순위 추이</button><button data-v="sw" aria-pressed="false">연속하락 감시</button><button data-v="pl" aria-pressed="false">과거 주도주</button></nav>
+  <nav class="views" id="views"><button data-v="list" aria-pressed="true">주도주 후보</button><button data-v="sv" aria-pressed="false">생존 보드</button><button data-v="rk" aria-pressed="false">순위 추이</button><button data-v="sw" aria-pressed="false">연속하락 감시</button><button data-v="bo" aria-pressed="false">약세장 신고가</button><button data-v="pl" aria-pressed="false">과거 주도주</button></nav>
   <nav class="tabs" id="tabs" role="tablist"></nav>
   <div class="filters" id="filtersBar">
     <input type="search" id="q" placeholder="종목명·코드 검색">
@@ -211,6 +211,7 @@ aside.on{transform:none}
   <div id="svWrap" hidden></div>
   <div id="rkWrap" hidden></div>
   <div id="swWrap" hidden></div>
+  <div id="boWrap" hidden></div>
   <div id="plWrap" hidden></div>
   <div class="tablewrap" id="listWrap"><table>
     <thead><tr id="thead"></tr></thead>
@@ -274,7 +275,7 @@ async function load(){
     document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected', t.dataset.k===S.idx)); rkHide();
     SV.view==='sv'?renderSurvival():SV.view==='rk'?renderRanks():SV.view==='sw'?renderStreak():render(); };
   let sv0=null; try{sv0=localStorage.getItem('view')}catch(e){}
-  setView(['sv','rk','sw','pl'].includes(sv0)?sv0:'list');
+  setView(['sv','rk','sw','pl','bo'].includes(sv0)?sv0:'list');
   loadRanks();
 }
 
@@ -632,13 +633,14 @@ const rkHide=()=>{$('#rkPop').hidden=true};
 function setView(v){
   SV.view=v; try{localStorage.setItem('view',v)}catch(e){}
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v));
-  const sv=v==='sv', rk=v==='rk', sw=v==='sw', pl=v==='pl';
-  $('#svWrap').hidden=!sv; $('#rkWrap').hidden=!rk; $('#swWrap').hidden=!sw; $('#plWrap').hidden=!pl;
-  $('#listWrap').hidden=sv||rk||sw||pl;
-  $('#filtersBar').style.display=(sv||rk||sw||pl)?'none':'';
-  $('#tabs').style.display=pl?'none':'';
+  const sv=v==='sv', rk=v==='rk', sw=v==='sw', pl=v==='pl', bo=v==='bo';
+  $('#svWrap').hidden=!sv; $('#rkWrap').hidden=!rk; $('#swWrap').hidden=!sw; $('#plWrap').hidden=!pl; $('#boWrap').hidden=!bo;
+  $('#listWrap').hidden=sv||rk||sw||pl||bo;
+  $('#filtersBar').style.display=(sv||rk||sw||pl||bo)?'none':'';
+  $('#tabs').style.display=(pl||bo)?'none':'';
   rkHide();
   if(pl) loadPast().then(renderPast);
+  else if(bo) loadBo().then(renderBo);
   else if(sv) renderSurvival();
   else if(rk) loadRanks().then(renderRanks);
   else if(sw) loadStreak().then(renderStreak);
@@ -773,6 +775,49 @@ function renderStreak(){
    <div class="tablewrap"><table>${sHead}
   <tbody>${rows||'<tr><td colspan="12" class="l sub">신호 없음</td></tr>'}</tbody></table></div>`;
   $('#swAll').onchange=e=>{SW.all=e.target.checked;renderStreak()};
+}
+// ---------- 약세장 신고가 (국장 전 종목 · 지수 약세 중 52주/역사적 신고가) ----------
+const BO={data:null,weak:true,m:'',noHot:false,outOnly:false,sort:'def'};
+async function loadBo(){ if(BO.data) return BO.data;
+  try{ const r=await fetch('data/breakout.json',{cache:'no-store'}); if(!r.ok) throw 0; BO.data=await r.json(); }catch(e){ BO.data={}; } return BO.data; }
+const boEok=v=>v==null?'–':v>=1e12?(v/1e12).toFixed(1)+'조':Math.round(v/1e8).toLocaleString()+'억';
+const BO_TAG={'지수약세':'s4','역사적':'s3','거래대금과열':'','거래대금급증':'','유니버스밖':''};
+function boIdx(m,x){ if(!x) return ''; const st=x.below60?'EMA60 아래':x.below20?'EMA20 아래':'EMA20 위';
+  return `<div class="mcard"><h3>${m}<span class="mmeta">${esc(x.asof)}</span></h3><div class="mrow"><span class="mname">52주 고점 대비</span><span></span><span class="mono">${swPct(x.dd)}</span></div>
+  <div class="mrow"><span class="mname">추세</span><span></span><span>${st}</span></div><div class="mrow"><span class="mname">20일 수익</span><span></span><span class="mono">${swPct(x.r20)}</span></div></div>`; }
+function renderBo(){
+  const box=$('#boWrap'), d=BO.data||{};
+  if(!d.rows){ box.innerHTML='<div class="tablewrap"><div class="empty">약세장 신고가 데이터가 아직 없습니다. 다음 국장 스크리닝 실행부터 표시됩니다.</div></div>'; return; }
+  const p=d.params||{};
+  let rows=d.rows.filter(r=>(!BO.weak||r.idx_weak)&&(!BO.m||r.market===BO.m)&&(!BO.noHot||!r.tags.includes('거래대금과열'))&&(!BO.outOnly||!r.in_universe));
+  const key={def:null,rel60:r=>-r.rel60,cap:r=>r.cap??0,surge:r=>-(r.surge_x??0),seen:r=>-r.seen_days}[BO.sort];
+  if(key) rows=[...rows].sort((a,b)=>key(a)-key(b));
+  const body=rows.map((r,i)=>`<tr><td class="mono">${i+1}</td>
+    <td class="l">${swName(r.symbol,r.name)}<span class="sym">${esc(r.symbol.replace(/\.(KS|KQ)$/,''))} · ${esc(r.market)}</span></td>
+    <td class="l">${r.tags.map(t=>`<span class="stk ${BO_TAG[t]||''}" style="font-weight:500;font-size:12px;margin-right:3px">${esc(t)}</span>`).join('')}</td>
+    <td class="mono">${boEok(r.cap)}</td><td class="mono">${price(r.close)}</td><td class="mono">${swPct(r.chg)}</td>
+    <td class="mono sym">${esc(r.nh_date.slice(5))} <span class="sym">(${r.days_since}일 전 · ${r.nh_days}회)</span></td><td class="mono">${swPct(r.from_hi)}</td>
+    <td class="mono">${swPct(r.idx_at_nh.dd)}</td><td class="mono">${swPct(r.rel20)}</td><td class="mono">${swPct(r.rel60)}</td>
+    <td class="mono">${boEok(r.amt_max20)}</td><td class="mono">${r.surge_x??'–'}배</td><td class="mono">${swPct(r.e20_gap)}</td>
+    <td><span class="stk ${r.streak>=4?'s4':r.streak>=3?'s3':''}">${r.streak}</span></td><td class="mono sym">${esc((r.first_seen||'').slice(5))} · ${r.seen_days}일</td></tr>`).join('');
+  const ix=d.indexes||{};
+  box.innerHTML=`<div class="swcards">${boIdx('코스피',ix.KOSPI)}${boIdx('코스닥',ix.KOSDAQ)}<div class="mcard"><h3>스캔<span class="mmeta">${esc(d.asof||'')}</span></h3>
+    <div class="mrow"><span class="mname">대상</span><span></span><span class="mono">${d.scanned}종목</span></div><div class="mrow"><span class="mname">신고가 종목</span><span></span><span class="mono">${d.rows.length}</span></div>
+    <div class="mrow"><span class="mname">그중 지수 약세 중</span><span></span><span class="mono">${d.rows.filter(r=>r.idx_weak).length}</span></div></div></div>
+  <div class="sub">국장 전 종목(시총 ${boEok(p.min_cap)} 이상, 20일 거래대금 ${boEok(p.min_amt20)} 이상, 상장 1년 이상, 우선주·ETF·스팩 제외) 중 최근 ${p.lookback}거래일 안에 52주 신고가를 내고 지금도 고가 대비 ${Math.round((p.near||0)*100)}% 이내인 종목.
+   <b>지수약세</b> = 신고가 당일 해당 시장 지수가 EMA60 아래이거나 52주 고점 대비 ${Math.round((p.idx_dd||0)*100)}% 이하 · <b>역사적</b> = 상장 이후 최고가 · <b>거래대금과열</b> = 최근 20일 일 거래대금 ${boEok(p.hot_amt)} 이상(과거 주도주 백테스트에서 이후 눌림 반등 성과가 낮았던 구간) ·
+   <b>급증</b> = 최근 20일 최대 거래대금 ÷ 그 전 60일 중위수 · 상대20/60 = 종목 수익률 − 지수 수익률 · 첫등장 = 이 목록에 처음 들어온 날 · 연속하락 = 종가 기준</div>
+  <div class="sub" style="margin:8px 0">
+   <label><input type="checkbox" id="boWeak" ${BO.weak?'checked':''}> 지수 약세 중 신고가만</label>
+   <label style="margin-left:10px"><input type="checkbox" id="boHot" ${BO.noHot?'checked':''}> 거래대금과열 제외</label>
+   <label style="margin-left:10px"><input type="checkbox" id="boOut" ${BO.outOnly?'checked':''}> 스크리너 유니버스 밖만</label>
+   <select id="boM" style="margin-left:10px"><option value="">전체 시장</option><option value="KOSPI" ${BO.m==='KOSPI'?'selected':''}>코스피</option><option value="KOSDAQ" ${BO.m==='KOSDAQ'?'selected':''}>코스닥</option></select>
+   <select id="boSort" style="margin-left:6px">${[['def','기본(지수약세·최근 신고가)'],['rel60','상대60 높은 순'],['cap','시총 작은 순'],['surge','급증배수 순'],['seen','등장일수 순']].map(([k,t])=>`<option value="${k}" ${BO.sort===k?'selected':''}>${t}</option>`).join('')}</select></div>
+  <div class="tablewrap"><table style="min-width:1200px"><thead><tr><th>#</th><th class="l">종목</th><th class="l">태그</th><th>시총</th><th>종가</th><th>등락</th><th>최근 신고가</th><th>고가대비</th><th>그날 지수낙폭</th><th>상대20</th><th>상대60</th><th>20일 최대 거래대금</th><th>급증</th><th>EMA20 이격</th><th>연속하락</th><th>첫등장</th></tr></thead>
+  <tbody>${body||'<tr><td colspan="16" class="l sub">조건에 맞는 종목 없음</td></tr>'}</tbody></table></div>`;
+  $('#boWeak').onchange=e=>{BO.weak=e.target.checked;renderBo()}; $('#boHot').onchange=e=>{BO.noHot=e.target.checked;renderBo()};
+  $('#boOut').onchange=e=>{BO.outOnly=e.target.checked;renderBo()}; $('#boM').onchange=e=>{BO.m=e.target.value;renderBo()};
+  $('#boSort').onchange=e=>{BO.sort=e.target.value;renderBo()};
 }
 $('#views').onclick=e=>{const b=e.target.closest('button[data-v]'); if(b) setView(b.dataset.v);};
 function ddChart(s, d, ib){

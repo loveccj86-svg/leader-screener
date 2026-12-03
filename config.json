@@ -87,5 +87,15 @@
     "surge_mult": 5.0,
     "surge_lookback": 20,
     "near_high": -0.15
+  },
+  "breakout_watch": {
+    "_comment": "약세장 신고가: 국장 전 종목 중 최근 lookback일 안 52주 신고가 + 고가대비 near 이내. 지수약세 = 신고가 당일 지수가 EMA60 아래 또는 52주 고점 대비 idx_dd 이하. 금액 단위 원",
+    "min_cap": 100000000000,
+    "min_amt20": 1000000000,
+    "lookback": 10,
+    "near": -0.1,
+    "idx_dd": -0.1,
+    "hot_amt": 200000000000,
+    "surge_mult": 3.0
   }
 }
