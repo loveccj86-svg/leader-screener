@@ -102,6 +102,9 @@
     "small_kr": 500000000000,
     "small_us": 2000000000,
     "log_days": 500,
-    "dd_keep_days": 365
+    "dd_keep_days": 365,
+    "near_ema60": 0.07,
+    "dd_near_from": -0.4,
+    "peak_days": 250
   }
 }

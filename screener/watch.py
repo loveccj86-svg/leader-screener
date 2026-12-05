@@ -38,6 +38,9 @@ DEFAULTS = {
     "recent": 20,            # '최근 신호' 표시 거래일
     "near_kj": 0.07,         # 기준선 근접: 종가가 선 위 7% 이내
     "near_ema": 0.05,        # EMA20 첫 이탈 대기: 선 위 5% 이내
+    "near_ema60": 0.07,      # EMA60 첫 이탈 대기: 선 위 7% 이내
+    "dd_near_from": -0.40,   # 급락 '-50% 근접' 목록 시작 (고점대비 -40% 이하부터)
+    "peak_days": 250,        # 급락 목록: 고점이 아직 52주 신고가(250거래일 안)인 종목만
     "near_days": 120,        # 근접 목록은 마지막 신고가 후 이 일수 안 종목만
     "dd_keep_days": 365,     # 급락 '현재 감시'는 신호 후 이 일수(달력일)까지
     "fresh_days": 60,        # 신고가 후 이 일수 안의 첫 이탈만 '유효' 표시 (연구: 61일+ 기대값 급감)
@@ -212,6 +215,8 @@ def scan(d, us, c, theme_word=False, shares=None):
     # 현재 상태
     k = n - 1
     st = {"close": _r(cl[k], 2), "date": dates[k], "armed": armed,
+          "peak_date": dates[peak_i] if armed else None,
+          "cap": _r(shares * cl[k], 0) if shares else None,
           "halt": bool(np.nansum(v[-5:]) == 0),
           "dfh": (k - last_hi) if armed else None,
           "peak": _r(peak, 2) if armed else None, "dd_now": _r(cl[k] / peak - 1) if armed else None,
@@ -322,6 +327,14 @@ def build_market(mkt, px, names, cfg, theme_map=None, sources=None):
                 br_wait.append(dict(trim(s, ["sym", "code", "name", "src", "close", "dfh", "dd_now", "ema20", "ema60"]),
                                     dist20=_r(dist), dist60=_r(s["close"] / s["ema60"] - 1) if s["ema60"] else None))
     br_wait.sort(key=lambda x: x["dist20"])
+    br_wait60 = []
+    for s in states.values():
+        if s["armed"] and not s["halt"] and s["dfh"] is not None and s["dfh"] <= c["fresh_days"] and s["e60_n"] == 0 and s["ema60"]:
+            dist = s["close"] / s["ema60"] - 1
+            if 0 <= dist <= c["near_ema60"]:
+                br_wait60.append(dict(trim(s, ["sym", "code", "name", "src", "close", "dfh", "dd_now", "ema20", "ema60"]),
+                                      dist60=_r(dist), dist20=_r(s["close"] / s["ema20"] - 1) if s["ema20"] else None))
+    br_wait60.sort(key=lambda x: x["dist60"])
     br_stats = {}
     for line in ("EMA20", "EMA60"):
         for tag, cond in (("60일 이내", lambda e: e["dfh"] <= c["fresh_days"]), ("61일 이후", lambda e: e["dfh"] > c["fresh_days"])):
@@ -352,17 +365,22 @@ def build_market(mkt, px, names, cfg, theme_map=None, sources=None):
     keep_from = (pd.Timestamp(asof) - pd.Timedelta(days=c["dd_keep_days"])).strftime("%Y-%m-%d")
     for sym, e in last_dd.items():
         s = states.get(sym)
-        if not s or not s.get("dd_done") or e["date"] < keep_from or s["halt"]:
-            continue      # 이후 신고가로 초기화됐으면 감시 종료
-        dd_now.append(dict(trim(e, K_DD), close=s["close"], dd_now=s["dd_now"]))
-    # 아직 안 닿았지만 다가오는 종목 (런업 충족 + 고점대비 -40% 이하)
-    dd_wait = []
+        if not s or not s.get("dd_done") or e["date"] < keep_from or s["halt"] or (s["dfh"] or 0) > c["peak_days"]:
+            continue      # 이후 신고가로 초기화됐거나 고점이 52주를 넘으면 감시 종료
+        dd_now.append(dict(trim(e, K_DD), close=s["close"], dd_now=s["dd_now"], cap=s.get("cap")))
+    # 근접 감시: 런업 충족 + 52주 신고가 이후, 고점대비 -40~-50% → '-50% 근접', -50~-55% → '-55% 근접'
+    near50, near55 = [], []
+    keys = ["sym", "code", "name", "src", "close", "dfh", "dd_now", "peak", "peak_date", "runup", "cls", "cap"]
     for s in states.values():
-        if s.get("cls") and not s["halt"] and not s.get("dd_done") and s["dd_now"] is not None and s["dd_now"] <= -0.40:
-            th = LADDER[s["cls"]][0]
-            dd_wait.append(dict(trim(s, ["sym", "code", "name", "src", "close", "dfh", "dd_now", "peak", "runup", "cls"]),
-                                th=th, left=_r((1 + th) / (1 + s["dd_now"]) - 1)))
-    dd_wait.sort(key=lambda x: -x["left"])
+        if not s.get("cls") or s["halt"] or s["dd_now"] is None or (s["dfh"] or 0) > c["peak_days"]:
+            continue
+        dn = s["dd_now"]
+        if -0.50 < dn <= c["dd_near_from"]:
+            near50.append(dict(trim(s, keys), left=_r(0.50 / (1 + dn) - 1)))
+        elif -0.55 < dn <= -0.50:
+            near55.append(dict(trim(s, keys), left=_r(0.45 / (1 + dn) - 1)))
+    near50.sort(key=lambda x: -x["left"])
+    near55.sort(key=lambda x: -x["left"])
     dd_now.sort(key=lambda x: x["date"], reverse=True)
     dd_stats = {}
     for cls in ("실적", "테마"):
@@ -377,18 +395,19 @@ def build_market(mkt, px, names, cfg, theme_map=None, sources=None):
 
     block = {
         "asof": asof, "universe": len(states), "recent_from": recent_cut, "conf": {k: c[k] for k in (
-            "near_kj", "near_ema", "near_days", "fresh_days", "runup_kr", "runup_us", "runup_lookback", "small_kr", "small_us", "log_days")},
-        "br": {"recent": [trim(e, K_BR) for e in br if e["date"] >= recent_cut], "wait": br_wait[:60],
+            "near_kj", "near_ema", "near_ema60", "dd_near_from", "peak_days", "near_days", "fresh_days", "runup_kr", "runup_us", "runup_lookback", "small_kr", "small_us", "log_days")},
+        "br": {"recent": [trim(e, K_BR) for e in br if e["date"] >= recent_cut], "wait": br_wait[:80], "wait60": br_wait60[:80],
                "log": [trim(e, K_BR) for e in br[:400]], "stats": br_stats},
         "kj": {"near": kj_near[:80], "recent": [trim(e, K_BR) for e in kj if e["date"] >= recent_cut],
                "log": [trim(e, K_BR) for e in kj[:400]], "stats": kj_stats},
-        "dd": {"now": dd_now[:120], "wait": dd_wait[:60], "log": [trim(e, K_DD) for e in dd[:300]], "stats": dd_stats},
+        "dd": {"now": dd_now[:150], "near50": near50[:100], "near55": near55[:100], "log": [trim(e, K_DD) for e in dd[:300]], "stats": dd_stats},
     }
     doc = read_json(OUT, {})
     doc[mkt] = block
     write_json(OUT, doc)
     return {"universe": len(states), "br": len(block["br"]["recent"]), "kj_near": len(kj_near),
-            "kj": len(block["kj"]["recent"]), "dd_now": len(dd_now), "events": len(evs)}
+            "kj": len(block["kj"]["recent"]), "dd_now": len(dd_now), "near50": len(near50), "near55": len(near55),
+            "events": len(evs)}
 
 
 def leaders_for(mkt):
