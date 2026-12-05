@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
-from . import ai_notes, fundamentals, prices, ranks, streak_watch, survival, universe
+from . import ai_notes, fundamentals, prices, ranks, streak_watch, survival, universe, watch
 from .common import DATA, DOCS_DATA, load_config, read_json, write_json
 from .scoring import fundamental_metrics, score
 
@@ -142,6 +142,11 @@ def run_market(mkt, cfg, prev, full=False):
         "base_date": base.strftime("%Y-%m-%d"), "base_mode": base_mode,
         "days_since_base": int((px[mcfg["base_index"]].index[-1] - base).days),
     }
+    try:
+        info = watch.run(mkt, cfg, unis, prices.download, prices.kr_freshen)
+        print("신고가 이탈·기준선·급락 감시:", info)
+    except Exception as e:  # noqa: BLE001  감시 생성 실패가 스크리닝을 막지 않게
+        print(f"!!! 감시 생성 실패: {e}")
     return market_block, out_indexes, details
 
 

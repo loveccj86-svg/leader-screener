@@ -87,5 +87,21 @@
     "surge_mult": 5.0,
     "surge_lookback": 20,
     "near_high": -0.15
+  },
+  "watch": {
+    "_comment": "신고가 후 첫 이탈·기준선120·고점대비 급락 감시 (screener/watch.py). near_* = 근접 목록 거리, fresh_days = 신고가 후 유효 일수, runup_* = 급락 대상 런업 배수(직전 runup_lookback 거래일 저점 대비), small_* = 테마 분류 고점 시총 기준",
+    "period": "5y",
+    "recent": 20,
+    "near_kj": 0.07,
+    "near_ema": 0.05,
+    "near_days": 120,
+    "fresh_days": 60,
+    "runup_kr": 5.0,
+    "runup_us": 3.0,
+    "runup_lookback": 500,
+    "small_kr": 500000000000,
+    "small_us": 2000000000,
+    "log_days": 500,
+    "dd_keep_days": 365
   }
 }

@@ -176,6 +176,19 @@ aside.on{transform:none}
 .cyc.none{color:var(--ink3);background:var(--chip)}
 .thm{font-size:12.5px;color:var(--ink)}
 #plWrap table{min-width:960px}
+.vrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.btn.hv[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+#wWrap table{min-width:980px}
+#wWrap tbody tr{cursor:default}
+.wh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+.wh h3{margin:0;font-size:15px}.wh .sub{font-size:12px}
+.wdef{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:12.5px;color:var(--ink2);line-height:1.6;margin-bottom:6px}
+.wdef b{color:var(--ink)}
+.nb{display:inline-block;min-width:34px;text-align:center;font-size:11.5px;font-weight:600;border-radius:5px;padding:1px 6px}
+.nb.n1{background:var(--good-soft);color:var(--good)}.nb.n2{background:var(--warn-soft);color:var(--warn)}.nb.n3{background:var(--chip);color:var(--ink3)}
+.cls{font-size:11.5px;font-weight:600;border-radius:5px;padding:1px 6px}.cls.실적{background:var(--accent-soft);color:var(--accent)}.cls.테마{background:var(--warn-soft);color:var(--warn)}
+.emab{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px}
+.wst td.l{font-weight:500}
 .views{max-width:100%;overflow-x:auto}.views button{white-space:nowrap}
 .yc .crash{color:var(--bad);font-weight:700}
 .mk{font-size:10.5px;font-weight:600;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
@@ -191,13 +204,17 @@ aside.on{transform:none}
       <div class="sub" id="gen">불러오는 중…</div>
     </div>
     <div style="display:flex;gap:8px">
+      <button class="btn hv" data-v="pl" aria-pressed="false">과거 주도주</button>
       <button class="btn" id="rulesBtn">판정 기준</button>
       <button class="btn" id="themeBtn" aria-label="테마 전환">테마</button>
     </div>
   </header>
   <div id="banner"></div>
   <section class="markets" id="markets"></section>
-  <nav class="views" id="views"><button data-v="list" aria-pressed="true">주도주 후보</button><button data-v="sv" aria-pressed="false">생존 보드</button><button data-v="rk" aria-pressed="false">순위 추이</button><button data-v="sw" aria-pressed="false">연속하락 감시</button><button data-v="pl" aria-pressed="false">과거 주도주</button></nav>
+  <div class="vrow">
+    <nav class="views" id="views"><button data-v="list" aria-pressed="true">주도주 후보</button><button data-v="sv" aria-pressed="false">생존 보드</button><button data-v="rk" aria-pressed="false">순위 추이</button></nav>
+    <nav class="views" id="views2"><button data-v="sw" aria-pressed="false">연속하락 감시</button><button data-v="br" aria-pressed="false">신고가 후 첫 이탈</button><button data-v="kj" aria-pressed="false">기준선 120</button><button data-v="dd" aria-pressed="false">고점대비 급락</button></nav>
+  </div>
   <nav class="tabs" id="tabs" role="tablist"></nav>
   <div class="filters" id="filtersBar">
     <input type="search" id="q" placeholder="종목명·코드 검색">
@@ -212,6 +229,7 @@ aside.on{transform:none}
   <div id="rkWrap" hidden></div>
   <div id="swWrap" hidden></div>
   <div id="plWrap" hidden></div>
+  <div id="wWrap" hidden></div>
   <div class="tablewrap" id="listWrap"><table>
     <thead><tr id="thead"></tr></thead>
     <tbody id="tbody"></tbody>
@@ -274,7 +292,7 @@ async function load(){
     document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected', t.dataset.k===S.idx)); rkHide();
     SV.view==='sv'?renderSurvival():SV.view==='rk'?renderRanks():SV.view==='sw'?renderStreak():render(); };
   let sv0=null; try{sv0=localStorage.getItem('view')}catch(e){}
-  setView(['sv','rk','sw','pl'].includes(sv0)?sv0:'list');
+  setView(['sv','rk','sw','pl','br','kj','dd'].includes(sv0)?sv0:'list');
   loadRanks();
 }
 
@@ -631,19 +649,115 @@ const rkHide=()=>{$('#rkPop').hidden=true};
 
 function setView(v){
   SV.view=v; try{localStorage.setItem('view',v)}catch(e){}
-  document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v));
-  const sv=v==='sv', rk=v==='rk', sw=v==='sw', pl=v==='pl';
-  $('#svWrap').hidden=!sv; $('#rkWrap').hidden=!rk; $('#swWrap').hidden=!sw; $('#plWrap').hidden=!pl;
-  $('#listWrap').hidden=sv||rk||sw||pl;
-  $('#filtersBar').style.display=(sv||rk||sw||pl)?'none':'';
-  $('#tabs').style.display=pl?'none':'';
+  document.querySelectorAll('button[data-v]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v));
+  const sv=v==='sv', rk=v==='rk', sw=v==='sw', pl=v==='pl', wv=['br','kj','dd'].includes(v);
+  $('#svWrap').hidden=!sv; $('#rkWrap').hidden=!rk; $('#swWrap').hidden=!sw; $('#plWrap').hidden=!pl; $('#wWrap').hidden=!wv;
+  $('#listWrap').hidden=sv||rk||sw||pl||wv;
+  $('#filtersBar').style.display=(sv||rk||sw||pl||wv)?'none':'';
+  $('#tabs').style.display=(pl||wv)?'none':'';
   rkHide();
-  if(pl) loadPast().then(renderPast);
+  if(wv) loadWatch().then(renderWatch);
+  else if(pl) loadPast().then(renderPast);
   else if(sv) renderSurvival();
   else if(rk) loadRanks().then(renderRanks);
   else if(sw) loadStreak().then(renderStreak);
   else render();
 }
+// ---------- 신고가 후 첫 이탈 · 기준선 120 · 고점대비 급락 (screener/watch.py → data/watch.json) ----------
+const W={data:null,m:'KR'};
+async function loadWatch(){
+  if(W.data) return W.data;
+  try{ const r=await fetch('data/watch.json',{cache:'no-store'}); if(!r.ok) throw 0; W.data=await r.json(); }catch(e){ W.data={}; }
+  try{ W.m=localStorage.getItem('wm')||W.m; }catch(e){}
+  return W.data;
+}
+const wp=(v,d=1)=>v==null?'–':`<span class="${v>0?'pos':v<0?'neg':''}">${v>0?'+':''}${(v*100).toFixed(d)}%</span>`;
+const wn=v=>v==null?'–':(v>=1000?Math.round(v).toLocaleString():(+v).toFixed(2));
+const wname=(x)=>`<a class="nm tvlink" href="${tvUrl({symbol:x.sym,code:x.code},W.m)}" target="_blank" rel="noopener" title="TradingView 차트 열기">${esc(x.name||x.sym)}<span class="tvi">↗</span></a><span class="sym mono">${esc(x.code)}</span>`;
+const wsrc=x=>`<span class="sub">${esc((x.src||'').replace('KOSPI200','코스피200').replace('KOSDAQ150','코스닥150').replace('NASDAQ100','나스닥100').replace('SP500','S&P500'))}</span>`;
+const wnb=n=>`<span class="nb ${n===1?'n1':n===2?'n2':'n3'}">${n}회째</span>`;
+const wema=b=>b==null?'<span class="sub">진행 중</span>':b===0?'<span class="neg emab">회복 못함</span>':`<span class="emab">EMA${b}</span>`;
+const wflags=x=>[x.close_below?'<span class="tag warn">종가 이탈</span>':'<span class="tag good">종가 회복</span>',
+  x.bigdown?'<span class="tag bad" title="이탈일 종가가 전일 저가 아래">장대음봉</span>':'', x.volbear?'<span class="tag bad" title="거래량 20일 평균 2배 이상 음봉">거래량 음봉</span>':''].join('');
+function wstats(st, kind){
+  const keys=Object.keys(st||{}).filter(k=>st[k]&&st[k].n);
+  if(!keys.length) return '<div class="tablewrap"><div class="empty">아직 집계할 신호가 없습니다.</div></div>';
+  const rec=r=>{const o=r||{}; return ['20','60','120'].map(m=>o[m]==null?'–':Math.round(o[m]*100)+'%').join(' / ');};
+  const body=keys.map(k=>{const r=st[k]; return `<tr><td class="l">${esc(k)}</td><td class="mono">${r.n}${r.done!==r.n?` <span class="sub">(완료 ${r.done})</span>`:''}</td>
+    <td class="mono">${r.hit10==null?'–':Math.round(r.hit10*100)+'%'}</td><td class="mono">${r.win==null?'–':Math.round(r.win*100)+'%'}</td>
+    <td class="mono">${wp(r.avg)}</td><td class="mono">${r.pf??'–'}</td>
+    ${['up1','up3','up5','up10','up20'].map(h=>`<td class="mono">${wp(r[h])}</td>`).join('')}
+    <td class="mono">${rec(r.rec20)}</td><td class="mono">${rec(r.rec60)}</td></tr>`;}).join('');
+  return `<div class="tablewrap"><table class="wst"><thead><tr><th class="l">구분</th><th>건수</th><th>20일 +10% 도달</th><th>승률</th><th>평균 ${kind==='dd'?'(분할·60일)':'(20일)'}</th><th>PF</th>
+    <th>1일 최대</th><th>3일</th><th>5일</th><th>10일</th><th>20일</th><th>EMA 회복 20일<br><span class="sub">20 / 60 / 120</span></th><th>60일</th></tr></thead><tbody>${body}</tbody></table></div>`;
+}
+function wtable(head, rows, empty){
+  return `<div class="tablewrap"><table><thead><tr>${head}</tr></thead><tbody>${rows||`<tr><td colspan="20" class="l sub" style="padding:18px">${empty}</td></tr>`}</tbody></table></div>`;
+}
+const evHead=(extra='')=>`<th>#</th><th class="l">종목</th><th class="l">출처</th>${extra}<th>신호일</th><th>신고가 후</th><th>고점대비</th><th class="l">표시</th><th>진입가</th><th>5일 최대</th><th>20일 최대</th><th>20일 결과</th><th>이후 최대</th><th>현재</th><th>EMA 회복(20일)</th>`;
+const evRow=(x,i,extra='')=>`<tr><td>${i+1}</td><td class="l">${wname(x)}</td><td class="l">${wsrc(x)}</td>${extra}
+  <td class="mono">${esc(x.date)}</td><td class="mono">${x.dfh}일${x.dfh<=60?'':' <span class="sub">(지남)</span>'}</td><td class="mono">${wp(x.dd)}</td><td class="l">${wflags(x)}</td>
+  <td class="mono">${wn(x.entry)}</td><td class="mono">${wp(x.up5)}</td><td class="mono">${wp(x.up20)}</td><td class="mono">${wp(x.ret)}</td><td class="mono">${wp(x.upmax)}</td><td class="mono">${wp(x.now)}</td><td>${wema(x.best20)}</td></tr>`;
+function renderWatch(){
+  const box=$('#wWrap'), v=SV.view, b=(W.data||{})[W.m];
+  const chip=(m,l)=>`<button data-wm="${m}" aria-pressed="${W.m===m}">${l}</button>`;
+  let html=`<div class="svchips" style="margin-bottom:8px">${chip('KR','국장')}${chip('US','미장')}
+    <span class="sub" style="margin-left:8px">${b?`기준일 ${esc(b.asof)} · 감시 ${b.universe}종목 (지수 구성 + 과거 주도주) · 최근 = ${esc(b.recent_from)} 이후`:''}</span></div>`;
+  if(!b){ box.innerHTML=html+'<div class="tablewrap"><div class="empty">감시 데이터가 아직 없습니다. 다음 스크리닝 실행부터 표시됩니다.</div></div>'; wbind(); return; }
+  const c=b.conf||{};
+  if(v==='br'){
+    const d=b.br;
+    html+=`<div class="wdef"><b>신고가 후 첫 이탈</b> — 52주 신고가(역사적 신고가 포함) 갱신 뒤 장중 저가가 <b>전일 EMA20 / EMA60</b>에 처음 닿은 날. 진입가 = min(시가, 전일 선). 신고가가 다시 나면 다시 '첫 이탈'로 셉니다.
+      연구 결과: 신고가 후 ${c.fresh_days??60}일 이내가 유효, 이탈일 장대음봉·거래량 2배 음봉은 기대값이 낮음. 20일 결과 = 20일 안 +10% 익절, 못 닿으면 20일째 종가.</div>`;
+    html+=`<div class="wh"><h3>최근 첫 이탈</h3><span class="sub">${d.recent.length}건</span></div>`+
+      wtable(evHead('<th>선</th>'), d.recent.map((x,i)=>evRow(x,i,`<td class="mono">${x.line}</td>`)).join(''), '최근 신호 없음');
+    html+=`<div class="wh"><h3>EMA20 첫 이탈 대기</h3><span class="sub">신고가 후 ${c.fresh_days??60}일 이내 · 아직 EMA20에 안 닿음 · 종가가 선 위 ${Math.round((c.near_ema??0.05)*100)}% 이내</span></div>`+
+      wtable('<th>#</th><th class="l">종목</th><th class="l">출처</th><th>종가</th><th>EMA20</th><th>EMA20까지</th><th>EMA60까지</th><th>신고가 후</th><th>고점대비</th>',
+        d.wait.map((x,i)=>`<tr><td>${i+1}</td><td class="l">${wname(x)}</td><td class="l">${wsrc(x)}</td><td class="mono">${wn(x.close)}</td><td class="mono">${wn(x.ema20)}</td><td class="mono">${wp(-x.dist20)}</td><td class="mono">${wp(x.dist60==null?null:-x.dist60)}</td><td class="mono">${x.dfh}일</td><td class="mono">${wp(x.dd_now)}</td></tr>`).join(''), '해당 종목 없음');
+    html+=`<div class="wh"><h3>누적 성과</h3><span class="sub">최근 ${c.log_days??500}거래일 신호 · 매 실행마다 다시 계산</span></div>`+wstats(d.stats,'br');
+    html+=`<details style="margin-top:10px"><summary class="sub" style="cursor:pointer">전체 기록 (최근 ${d.log.length}건)</summary><div style="margin-top:8px">${wtable(evHead('<th>선</th>'), d.log.map((x,i)=>evRow(x,i,`<td class="mono">${x.line}</td>`)).join(''),'없음')}</div></details>`;
+  } else if(v==='kj'){
+    const d=b.kj;
+    html+=`<div class="wdef"><b>일목 기준선 120</b> = (120일 최고가 + 120일 최저가) / 2. 52주 신고가 뒤부터 감시하고, 장중 저가가 <b>전일 기준선</b>에 닿으면 터치로 셉니다. 같은 선에 다시 닿으려면 그 사이 종가가 선 위로 회복해야 하고, 신고가가 다시 나면 횟수가 0으로 돌아갑니다.
+      연구 결과: <b>1회째</b>가 가장 좋고(국장 PF 2.6), 3회째부터는 기대값이 거의 없음. 신고가 후 60일이 지나면 급감.</div>`;
+    html+=`<div class="wh"><h3>근접</h3><span class="sub">종가가 기준선 위 ${Math.round((c.near_kj??0.07)*100)}% 이내 · 신고가 후 ${c.near_days??120}일 이내 · 다음 터치가 몇 회째인지 표시</span></div>`+
+      wtable('<th>#</th><th class="l">종목</th><th class="l">출처</th><th>다음 터치</th><th>종가</th><th>기준선</th><th>기준선까지</th><th>신고가 후</th><th>고점대비</th>',
+        d.near.map((x,i)=>`<tr><td>${i+1}</td><td class="l">${wname(x)}</td><td class="l">${wsrc(x)}</td><td>${wnb(x.next_n)}</td><td class="mono">${wn(x.close)}</td><td class="mono">${wn(x.kj)}</td><td class="mono">${wp(-x.dist)}</td><td class="mono">${x.dfh}일</td><td class="mono">${wp(x.dd_now)}</td></tr>`).join(''), '근접 종목 없음');
+    html+=`<div class="wh"><h3>최근 터치 · 이탈</h3><span class="sub">${d.recent.length}건 · 종가 이탈 = 그날 종가가 기준선 아래</span></div>`+
+      wtable(evHead('<th>회차</th>'), d.recent.map((x,i)=>evRow(x,i,`<td>${wnb(x.n)}</td>`)).join(''), '최근 신호 없음');
+    html+=`<div class="wh"><h3>누적 성과 (회차별)</h3><span class="sub">최근 ${c.log_days??500}거래일</span></div>`+wstats(d.stats,'kj');
+    html+=`<details style="margin-top:10px"><summary class="sub" style="cursor:pointer">전체 기록 (최근 ${d.log.length}건)</summary><div style="margin-top:8px">${wtable(evHead('<th>회차</th>'), d.log.map((x,i)=>evRow(x,i,`<td>${wnb(x.n)}</td>`)).join(''),'없음')}</div></details>`;
+  } else {
+    const d=b.dd, ru=W.m==='KR'?c.runup_kr:c.runup_us, sm=W.m==='KR'?`${Math.round((c.small_kr||5e11)/1e8).toLocaleString()}억`:`$${((c.small_us||2e9)/1e9).toFixed(0)}B`;
+    html+=`<div class="wdef"><b>고점대비 급락</b> — 52주 신고가 시점에 직전 ${c.runup_lookback??500}거래일 저점 대비 <b>${ru}배 이상</b> 오른 종목이, 그 고점 대비 <b>실적주 -50% / 테마주 -55%</b>에 닿은 날부터 감시합니다.
+      분할 지정가 실적 -50/-55/-60%, 테마 -55/-57.5/-60% (60일 안 체결 수 표시). <b>테마</b> = 과거 주도주 테마 단어(코로나·초전도체·P2E 등) 또는 고점 시총 ${sm} 미만, 나머지는 <b>실적</b>.
+      반등 = 첫 체결가 대비 N일 안 최고가. EMA 회복 = 신호일에 가격 위에 있던 EMA 중 기간 안 고가로 닿은 가장 긴 선.</div>`;
+    const ddHead='<th>#</th><th class="l">종목</th><th>분류</th><th class="l">출처</th><th>고점일</th><th>런업</th><th>신호일</th><th>경과</th><th>분할 체결</th><th>평단</th><th>현재 고점대비</th><th>1일</th><th>3일</th><th>5일</th><th>10일</th><th>20일</th><th>이후 최대</th><th>현재</th><th>EMA 회복 20일</th><th>60일</th>';
+    const ddRow=(x,i)=>`<tr><td>${i+1}</td><td class="l">${wname(x)}</td><td><span class="cls ${x.cls}">${x.cls}</span></td><td class="l">${wsrc(x)}${x.theme?` <span class="sub">${esc(x.theme)}</span>`:''}</td>
+      <td class="mono">${esc(x.peak_date||'')}</td><td class="mono">${x.runup==null?'–':x.runup.toFixed(1)+'배'}</td><td class="mono">${esc(x.date)}</td><td class="mono">${x.days}일</td>
+      <td class="mono">${x.fills??0}/3</td><td class="mono">${wn(x.avg)}</td><td class="mono">${wp(x.dd_now??x.dd)}</td>
+      ${['up1','up3','up5','up10','up20'].map(h=>`<td class="mono">${wp(x[h])}</td>`).join('')}<td class="mono">${wp(x.upmax)}</td><td class="mono">${wp(x.now)}</td><td>${wema(x.best20)}</td><td>${wema(x.best60)}</td></tr>`;
+    for(const cl of ['실적','테마']){
+      const rows=d.now.filter(x=>x.cls===cl);
+      html+=`<div class="wh"><h3>${cl}주 · 고점대비 ${cl==='실적'?'-50%':'-55%'} 도달</h3><span class="sub">${rows.length}종목 · 이후 신고가가 나면 감시 종료</span></div>`+wtable(ddHead, rows.map(ddRow).join(''), '해당 종목 없음');
+    }
+    html+=`<div class="wh"><h3>다가오는 중</h3><span class="sub">런업 조건 충족 · 고점대비 -40% 이하 · 아직 기준 미도달</span></div>`+
+      wtable('<th>#</th><th class="l">종목</th><th>분류</th><th class="l">출처</th><th>런업</th><th>고점</th><th>종가</th><th>고점대비</th><th>기준까지</th>',
+        d.wait.map((x,i)=>`<tr><td>${i+1}</td><td class="l">${wname(x)}</td><td><span class="cls ${x.cls}">${x.cls}</span></td><td class="l">${wsrc(x)}</td><td class="mono">${x.runup==null?'–':x.runup.toFixed(1)+'배'}</td><td class="mono">${wn(x.peak)}</td><td class="mono">${wn(x.close)}</td><td class="mono">${wp(x.dd_now)}</td><td class="mono">${wp(x.left)}</td></tr>`).join(''), '해당 종목 없음');
+    html+=`<div class="wh"><h3>누적 성과 (분류별)</h3><span class="sub">최근 ${c.log_days??500}거래일 · 평균 = 평단 기준 60일 안 +20% 익절, 못 닿으면 60일째 종가</span></div>`+wstats(d.stats,'dd');
+    const bd=Object.entries(d.stats||{}).filter(([k,r])=>r&&r.n).map(([k,r])=>{
+      const row=hz=>{const o=(r.best||{})[hz]||{}, tot=Object.values(o).reduce((a,b)=>a+b,0)||1;
+        return ['0','5','10','20','60','120'].map(m=>`<td class="mono">${o[m]?Math.round(o[m]/tot*100)+'%':'–'}</td>`).join('');};
+      return `<tr><td class="l">${k} · 20일</td>${row('20')}</tr><tr><td class="l">${k} · 60일</td>${row('60')}</tr>`;}).join('');
+    html+=`<div class="wh"><h3>EMA 어디까지 반등했나</h3><span class="sub">기간 안에 닿은 가장 긴 EMA의 분포</span></div>`+
+      wtable('<th class="l">구분</th><th>회복 못함</th><th>EMA5</th><th>EMA10</th><th>EMA20</th><th>EMA60</th><th>EMA120</th>', bd, '아직 없음');
+    html+=`<details style="margin-top:10px"><summary class="sub" style="cursor:pointer">전체 기록 (최근 ${d.log.length}건)</summary><div style="margin-top:8px">${wtable(ddHead, d.log.map(ddRow).join(''),'없음')}</div></details>`;
+  }
+  html+=`<p class="note" style="margin-top:10px">매 스크리닝 실행마다 최근 ${c.log_days??500}거래일 신호와 이후 성과를 다시 계산합니다 (국장 장 마감 후 · 미장 장 마감 후). 감시 대상은 현재 지수 구성 종목 + 과거 주도주라 상장폐지 종목은 빠져 있습니다. 종목명을 누르면 TradingView 차트가 열립니다.</p>`;
+  box.innerHTML=html; wbind();
+}
+function wbind(){ $('#wWrap').querySelectorAll('button[data-wm]').forEach(b=>b.onclick=()=>{W.m=b.dataset.wm; try{localStorage.setItem('wm',W.m)}catch(e){} renderWatch();}); }
+
 // ---------- 과거 주도주 (리서치 2026-12-02 · 연도별 지수 장세 · 테마 장세) ----------
 const PL={data:null,m:'ALL',by:'trough',reg:'',cyc:'',all:false,q:''};
 const PL_ALL=[['KR','KOSPI','KOSPI'],['KR','KOSDAQ','KOSDAQ'],['US','NASDAQ','NASDAQ'],['US','SP500','S&P500']];
@@ -775,6 +889,8 @@ function renderStreak(){
   $('#swAll').onchange=e=>{SW.all=e.target.checked;renderStreak()};
 }
 $('#views').onclick=e=>{const b=e.target.closest('button[data-v]'); if(b) setView(b.dataset.v);};
+$('#views2').onclick=e=>{const b=e.target.closest('button[data-v]'); if(b) setView(b.dataset.v);};
+document.querySelectorAll('header button[data-v]').forEach(b=>b.onclick=()=>setView(b.dataset.v));
 function ddChart(s, d, ib){
   if(!ib||!d.dd||!ib.series) return '';
   const a=d.dd, x=ib.series, n=x.length; const vals=[...a,...x].filter(v=>v!=null); if(vals.length<10) return '';
