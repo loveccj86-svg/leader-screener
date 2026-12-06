@@ -1,7 +1,11 @@
+
+1 Failed download:
+['004370.KS']: OperationalError('database is locked')
   naver HTTP 410, 3070 bytes
   naver api KOSPI HTTP 200, 197194 bytes
   naver api KOSDAQ HTTP 200, 192403 bytes
 감시 유니버스 449종목 (지수 구성 + 과거 주도주)
+  1차 누락 1종목 재시도: 004370.KS
   국장 기준일 2026-12-04 — 야후 누락/지연 0종목 네이버로 보정
   네이버 보정 완료 0/0
 KR {'universe': 447, 'br': 16, 'kj_near': 6, 'kj': 172, 'dd_now': 138, 'near50': 2, 'near55': 0, 'events': 10318}
@@ -9,42 +13,13 @@ KR {'universe': 447, 'br': 16, 'kj_near': 6, 'kj': 172, 'dd_now': 138, 'near50':
 감시 유니버스 765종목 (지수 구성 + 과거 주도주)
   1차 누락 5종목 재시도: AES, SITM, TECH, VAL, VYLR
   재시도 후에도 없음 5종목: AES, SITM, TECH, VAL, VYLR
-US {'universe': 758, 'br': 167, 'kj_near': 80, 'kj': 501, 'dd_now': 82, 'near50': 0, 'near55': 0, 'events': 19153}
-KR near50 2 240겹침 0
-KR near55 0 240겹침 0
-KR now 138 240겹침 94
-    가온전선 실적 -0.299 -0.5485 2026-11-06
-    주성엔지니어링 실적 -0.4556 -0.5123 2026-11-06
-    심텍 실적 -0.3839 -0.4792 2026-11-06
-    케이씨텍 실적 -0.2535 -0.4987 2026-11-05
-    SK 실적 -0.3709 -0.4785 2026-10-15
-    신세계 실적 -0.674 -0.5092 2026-07-30
-    현대백화점 실적 -0.6318 -0.5092 2026-07-30
-    SK하이닉스 실적 -0.5723 -0.5917 2026-07-29
-    LS ELECTRIC 실적 -0.5352 -0.5351 2026-07-29
-    미래산업 테마 -0.5836 -0.6582 2026-07-29
-    삼성생명 실적 -0.4753 -0.5271 2026-07-29
-    GST 실적 -0.3397 -0.4842 2026-07-29
-    테스 실적 -0.6063 -0.6244 2026-07-29
-    피에스케이 실적 -0.605 -0.6089 2026-07-29
-    제주반도체 실적 -0.6145 -0.6197 2026-07-28
+US {'universe': 758, 'br': 167, 'kj_near': 80, 'kj': 501, 'dd_now': 82, 'near50': 0, 'near55': 0, 'events': 19154}
+KR near50 2 240겹침 0 진행중 0
+KR near55 0 240겹침 0 진행중 0
+KR now 138 240겹침 94 진행중 0
 KR stats {'실적': 161, '실적 · 240선 겹침': 76, '테마': 12, '테마 · 240선 겹침': 3}
-US near50 0 240겹침 0
-US near55 0 240겹침 0
-US now 82 240겹침 25
-    Western Digital Corporation Common Stock 실적 -0.605 -0.5294 2026-10-02
-    Allegro MicroSystems 실적 -0.5728 -0.4465 2026-08-24
-    Ichor Holdings, Ltd. 실적 -0.7611 -0.513 2026-08-24
-    ACM Research, Inc. 실적 -0.6728 -0.5373 2026-07-29
-    Astera Labs, Inc. Common Stock 실적 -0.5967 -0.5634 2026-07-29
-    Arm Holdings plc American Depositary Shares 실적 -0.6435 -0.5461 2026-07-29
-    Marvell Technology, Inc. Common Stock 실적 -0.5393 -0.5595 2026-07-29
-    Nebius Group N.V. Class A Ordinary Shares 실적 -0.661 -0.5267 2026-07-29
-    Penguin Solutions, Inc. 실적 -0.5126 -0.5952 2026-07-29
-    Sterling 실적 -0.7002 -0.4932 2026-07-29
-    Ultra Clean Holdings, Inc. 실적 -0.7438 -0.5523 2026-07-29
-    Amkor Technology 실적 -0.6548 -0.4508 2026-07-28
-    Bloom Energy 실적 -0.3865 -0.5079 2026-07-28
-    Corning Inc. 실적 -0.5827 -0.5073 2026-07-28
-    SolarEdge 실적 -0.7396 -0.4691 2026-07-28
+US near50 0 240겹침 0 진행중 0
+US near55 0 240겹침 0 진행중 0
+US now 82 240겹침 25 진행중 1
+    Allegro MicroSystems 실적 -0.5728 -0.4465 2026-08-24 진행중
 US stats {'실적': 178, '실적 · 240선 겹침': 31, '테마': 0}
