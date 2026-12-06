@@ -205,7 +205,7 @@ aside.on{transform:none}
     </div>
     <div style="display:flex;gap:8px">
       <button class="btn hv" data-v="pl" aria-pressed="false">과거 주도주</button>
-      <button class="btn" id="rulesBtn">판정 기준</button>
+      <button class="btn" id="memoBtn">매매 메모</button><button class="btn" id="rulesBtn">판정 기준</button>
       <button class="btn" id="themeBtn" aria-label="테마 전환">테마</button>
     </div>
   </header>
@@ -447,6 +447,25 @@ async function openDetail(sym){
 }
 function closeDetail(){ $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); }
 $('#dClose').onclick=closeDetail; $('#scrim').onclick=closeDetail; document.addEventListener('keydown',e=>{if(e.key==='Escape') closeDetail();});
+$('#memoBtn').onclick=()=>{ $('#dTitle').textContent='매매 메모'; $('#dSub').textContent='과거 주도주 첫 이탈 백테스트(2026-12) · 기간청산 없이 익절% / 손절% · 국장 기준';
+  const T=(head,rows)=>`<table class="fin"><thead><tr>${head.map((h,i)=>`<th${i?'':' class="l"'}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?'mono':'l'}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  $('#dBody').innerHTML=`<div class="sec"><h4>공통 규칙</h4><p>· 52주 신고가가 나면 모든 횟수를 0으로 → 그 뒤 <b>첫 이탈 / 첫 도달</b>만 매매. 2회째부터 기대값 급감<br>
+   · 손절가는 매수와 동시에 주문으로 걸기. 본전 이동 금지(승률 78%→52%)<br>· 비중 = 계좌 손실 한도 ÷ 손절 시 평균 손실. 갭하락으로 손실이 1.5배까지 커질 수 있음</p></div>
+  <div class="sec"><h4>매수 · 손절 · 익절</h4>${T(['매매','매수','손절','익절','승률 / PF'],[
+   ['EMA20 첫 이탈','이탈일 종가','매수가 -15%','+10%','73% / 1.72'],
+   ['EMA60 첫 이탈','이탈일 종가','매수가 -10%','+10%','64% / 1.68'],
+   ['기준선120 첫 이탈','선 50% + 선 -5% 50%','선 가격 -15% (평단 약 -13%)','+10%','77% / 1.91'],
+   ['실적형 고점 -50% 첫 도달','-50% 50% + -60% 50%','3차가 -15% (고점 -66%)','평단 +20%','76% / 1.69'],
+   ['테마형 고점 -55% 첫 도달','-55% 50% + -60% 50%','3차가 -10% (고점 -64%)','평단 +20%','69% / 1.81'],
+   ['테마형 + 240선 겹침','위와 같음 · 정상 비중','3차가 -10% (고점 -64%)','평단 +20%','86% / 4.59 (21건)']])}</div>
+  <div class="sec"><h4>필수 필터</h4><p>· 기준선120: 신고가 후 <b>60일 안</b> 첫 이탈만(61일+ PF 0.83). 신고가 이후 저점 대비 <b>+30% 이상 반등</b> 또는 <b>+20% 반등 2회 이상</b> 있었으면 제외(PF 3.4 → 1.0~1.4)<br>
+   · 고점대비 분할: <b>1차 가격은 반드시 매수</b>(2·3차만 기다리면 미체결·승률 급감)<br>
+   · 테마형: 240일선이 구간보다 <b>한참 아래</b>면 매수 안 함(PF 0.9~1.1). 240선은 매수가가 아니라 비중 판단용(240선 지정가 PF 1.53 vs 고정 % 3.66)<br>
+   · 이탈일 종가가 전일 저가 아래 or 거래량 2배 음봉 → 비중 절반 · 신고가 때 일 거래대금 과열(국장 2000억+) 종목은 보수적으로</p></div>
+  <div class="sec"><h4>비중 예시 (계좌 대비)</h4>${T(['매매','계좌 손실 한도','비중'],[
+   ['EMA20','1%','6~7%'],['EMA60','1.2%','약 11%'],['기준선120','1.5%','약 12%'],['실적형 분할 합계','2%','약 8%'],['테마형 분할 합계','0.7%','4~5%'],['테마형 + 240선 겹침','1%','약 6%']])}
+   <p class="note">사후 선정된 주도주 대상이라 실제보다 좋게 나온 수치입니다. 투자 권유 아님. 코드: backtest-ema60 브랜치 backtest/pl_entry.py · pl_entry_stops.py</p></div>`;
+  $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); };
 $('#rulesBtn').onclick=()=>{ $('#dTitle').textContent='판정 기준'; $('#dSub').textContent='보고서 3건 + CAN SLIM';
   $('#dBody').innerHTML=`<div class="sec"><h4>점수 구성 (100점)</h4><table class="fin"><tbody>
   <tr><td class="l">C 분기 EPS YoY ≥25%</td><td class="mono">15</td></tr><tr><td class="l">A 3년 EPS 연평균 ≥25% · ROE ≥17%</td><td class="mono">15</td></tr>
@@ -664,11 +683,12 @@ function setView(v){
   else render();
 }
 // ---------- 신고가 후 첫 이탈 · 기준선 120 · 고점대비 급락 (screener/watch.py → data/watch.json) ----------
-const W={data:null,m:'KR'};
+const W={data:null,m:'KR',z240:true};
 async function loadWatch(){
   if(W.data) return W.data;
   try{ const r=await fetch('data/watch.json',{cache:'no-store'}); if(!r.ok) throw 0; W.data=await r.json(); }catch(e){ W.data={}; }
   try{ W.m=localStorage.getItem('wm')||W.m; }catch(e){}
+  try{ const z=localStorage.getItem('z240'); if(z!==null) W.z240=z==='1'; }catch(e){}
   return W.data;
 }
 const wp=(v,d=1)=>v==null?'–':`<span class="${v>0?'pos':v<0?'neg':''}">${v>0?'+':''}${(v*100).toFixed(d)}%</span>`;
@@ -775,21 +795,28 @@ function renderWatch(){
     html+=`<div class="wdef"><b>고점대비 급락</b> — 52주 신고가 시점에 직전 ${c.runup_lookback??500}거래일 저점 대비 <b>${ru}배 이상</b> 오른 종목이, 그 고점 대비 <b>실적주 -50% / 테마주 -55%</b>에 닿은 날부터 감시합니다.
       <b>테마</b> = 과거 주도주 테마 단어(코로나·초전도체·P2E 등) 또는 고점 시총 ${sm} 미만, 나머지는 <b>실적</b>.
       반등 = 첫 체결가 대비 N일 안 최고가. EMA 회복 = 신호일에 가격 위에 있던 EMA 중 기간 안 고가로 닿은 가장 긴 선.</div>`;
-    const ddHead='<th>#</th><th class="l">종목</th><th>분류</th><th class="l">출처</th><th>시총</th><th>고점일</th><th>런업</th><th>신호일</th><th>경과</th><th>현재 고점대비</th><th>1일</th><th>3일</th><th>5일</th><th>10일</th><th>20일</th><th>이후 최대</th><th>현재</th><th>EMA 회복 20일</th><th>60일</th>';
+    const z240=v=>v?'<span class="cls 테마" style="background:#12a150;color:#fff">겹침</span>':'';
+    const p240=(pos,zone)=>`<td class="mono">${pos==null?'–':wp(pos)} ${z240(zone)}</td>`;
+    const zf=r=>W.z240?r.filter(v=>v.e240_zone||v.e240_zone_now):r;
+    const ddHead='<th>#</th><th class="l">종목</th><th>분류</th><th class="l">출처</th><th>시총</th><th>고점일</th><th>런업</th><th>신호일</th><th>경과</th><th>현재 고점대비</th><th>240선 (신호일·고점대비)</th><th>1일</th><th>3일</th><th>5일</th><th>10일</th><th>20일</th><th>이후 최대</th><th>현재</th><th>EMA 회복 20일</th><th>60일</th>';
     const ddRow=(x,i)=>`<tr><td>${i+1}</td><td class="l">${wname(x)}</td><td><span class="cls ${x.cls}">${x.cls}</span></td><td class="l">${wsrc(x)}${x.theme?` <span class="sub">${esc(x.theme)}</span>`:''}</td>
       <td class="mono">${wcap(x.cap??x.peak_cap)}</td><td class="mono">${esc(x.peak_date||'')}</td><td class="mono">${x.runup==null?'–':x.runup.toFixed(1)+'배'}</td><td class="mono">${esc(x.date)}</td><td class="mono">${x.days}일</td>
-      <td class="mono">${wp(x.dd_now??x.dd)}</td>
+      <td class="mono">${wp(x.dd_now??x.dd)}</td>${p240(x.e240_pos,x.e240_zone)}
       ${['up1','up3','up5','up10','up20'].map(h=>`<td class="mono">${wp(x[h])}</td>`).join('')}<td class="mono">${wp(x.upmax)}</td><td class="mono">${wp(x.now)}</td><td>${wema(x.best20)}</td><td>${wema(x.best60)}</td></tr>`;
-    const nearHead=t=>`<th>#</th><th class="l">종목</th><th>분류</th><th class="l">출처</th><th>시총</th><th>고점일</th><th>신고가 후</th><th>런업</th><th>고점</th><th>종가</th><th>현재 고점대비</th><th>${t}까지</th>`;
+    const nearHead=t=>`<th>#</th><th class="l">종목</th><th>분류</th><th class="l">출처</th><th>시총</th><th>고점일</th><th>신고가 후</th><th>런업</th><th>고점</th><th>종가</th><th>현재 고점대비</th><th>${t}까지</th><th>240선 (고점대비)</th>`;
     const nearRow=(x,i)=>`<tr><td>${i+1}</td><td class="l">${wname(x)}</td><td><span class="cls ${x.cls}">${x.cls}</span></td><td class="l">${wsrc(x)}</td><td class="mono">${wcap(x.cap)}</td>
-      <td class="mono">${esc(x.peak_date||'')}</td><td class="mono">${x.dfh}일</td><td class="mono">${x.runup==null?'–':x.runup.toFixed(1)+'배'}</td><td class="mono">${wn(x.peak)}</td><td class="mono">${wn(x.close)}</td><td class="mono">${wp(x.dd_now)}</td><td class="mono">${wp(x.left)}</td></tr>`;
-    html+=`<div class="wh"><h3>-50% 근접</h3><span class="sub">52주 신고가 이후 · 고점대비 ${Math.round((c.dd_near_from??-0.4)*100)}% ~ -50% · 아직 -50% 미도달</span></div>`+
-      wtable(nearHead('-50%'), (d.near50||[]).map(nearRow).join(''), '해당 종목 없음 (다음 스크리닝 실행부터 표시)');
-    html+=`<div class="wh"><h3>-55% 근접</h3><span class="sub">52주 신고가 이후 · 고점대비 -50% ~ -55% · 아직 -55% 미도달</span></div>`+
-      wtable(nearHead('-55%'), (d.near55||[]).map(nearRow).join(''), '해당 종목 없음 (다음 스크리닝 실행부터 표시)');
+      <td class="mono">${esc(x.peak_date||'')}</td><td class="mono">${x.dfh}일</td><td class="mono">${x.runup==null?'–':x.runup.toFixed(1)+'배'}</td><td class="mono">${wn(x.peak)}</td><td class="mono">${wn(x.close)}</td><td class="mono">${wp(x.dd_now)}</td><td class="mono">${wp(x.left)}</td>${p240(x.e240_pos,x.e240_zone)}</tr>`;
+    const nf=Math.round((c.dd_near_from??-0.4)*100);
+    html+=`<div class="sub" style="margin:10px 0 2px"><label><input type="checkbox" id="z240" ${W.z240?'checked':''}> <b>240일선이 분할 구간에 겹친 종목만</b></label>
+      <span class="sub"> — EMA240이 고점대비 1차~3차 가격(실적 -50~-60%, 테마 -55~-60%) ±3%p 안. 과거 주도주 검증: 테마형 2분할 PF 3.66(겹침) vs 0.9~1.1(240선이 한참 아래). 국장 실적형은 겹침 효과 미확인</span></div>`;
+    const n50=d.near50||[], n55=d.near55||[];
+    html+=`<div class="wh"><h3>실적주 · -50% 근접</h3><span class="sub">마지막 52주 신고가 이후 <b>아직 한 번도 -50%에 닿지 않은</b> 종목 · 고점대비 ${nf}% ~ -50% · ${zf(n50).length}/${n50.length}종목</span></div>`+
+      wtable(nearHead('-50%'), zf(n50).map(nearRow).join(''), W.z240?'240선 겹침 종목 없음':'해당 종목 없음');
+    html+=`<div class="wh"><h3>테마주 · -55% 근접</h3><span class="sub">마지막 52주 신고가 이후 <b>아직 한 번도 -55%에 닿지 않은</b> 종목 · 고점대비 ${nf-5}% ~ -55% · ${zf(n55).length}/${n55.length}종목</span></div>`+
+      wtable(nearHead('-55%'), zf(n55).map(nearRow).join(''), W.z240?'240선 겹침 종목 없음':'해당 종목 없음');
     for(const cl of ['실적','테마']){
-      const rows=d.now.filter(x=>x.cls===cl);
-      html+=`<div class="wh"><h3>${cl}주 · 고점대비 ${cl==='실적'?'-50%':'-55%'} 도달</h3><span class="sub">${rows.length}종목 · 고점이 52주 신고가인 동안만 · 이후 신고가가 나면 감시 종료</span></div>`+wtable(ddHead, rows.map(ddRow).join(''), '해당 종목 없음');
+      const all=d.now.filter(x=>x.cls===cl), rows=zf(all);
+      html+=`<div class="wh"><h3>${cl}주 · 고점대비 ${cl==='실적'?'-50%':'-55%'} 첫 도달</h3><span class="sub">마지막 52주 신고가 이후 처음 닿은 종목만 · ${rows.length}/${all.length}종목 · 이후 신고가가 나면 다시 첫 도달로 셈</span></div>`+wtable(ddHead, rows.map(ddRow).join(''), W.z240?'240선 겹침 종목 없음':'해당 종목 없음');
     }
     html+=`<div class="wh"><h3>누적 성과 (분류별)</h3><span class="sub">최근 ${c.log_days??500}거래일 · 평균 = 평단 기준 60일 안 +20% 익절, 못 닿으면 60일째 종가</span></div>`+wstats(d.stats,'dd');
     const bd=Object.entries(d.stats||{}).filter(([k,r])=>r&&r.n).map(([k,r])=>{
@@ -803,7 +830,7 @@ function renderWatch(){
   html+=`<p class="note" style="margin-top:10px">매 스크리닝 실행마다 최근 ${c.log_days??500}거래일 신호와 이후 성과를 다시 계산합니다 (국장 장 마감 후 · 미장 장 마감 후). 감시 대상은 현재 지수 구성 종목 + 과거 주도주라 상장폐지 종목은 빠져 있습니다. 종목명을 누르면 TradingView 차트가 열립니다.</p>`;
   box.innerHTML=html; wbind(); bindSort(box);
 }
-function wbind(){ $('#wWrap').querySelectorAll('button[data-wm]').forEach(b=>b.onclick=()=>{W.m=b.dataset.wm; try{localStorage.setItem('wm',W.m)}catch(e){} renderWatch();}); }
+function wbind(){ $('#wWrap').querySelectorAll('button[data-wm]').forEach(b=>b.onclick=()=>{W.m=b.dataset.wm; try{localStorage.setItem('wm',W.m)}catch(e){} renderWatch();}); const z=$('#z240'); if(z) z.onchange=e=>{W.z240=e.target.checked; try{localStorage.setItem('z240',W.z240?'1':'0')}catch(e){} renderWatch();}; }
 
 // ---------- 과거 주도주 (리서치 2026-12-02 · 연도별 지수 장세 · 테마 장세) ----------
 const PL={data:null,m:'ALL',by:'trough',reg:'',cyc:'',all:false,q:''};

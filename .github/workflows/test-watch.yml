@@ -1,0 +1,39 @@
+name: test-watch
+on:
+  push:
+    branches: [watch-test]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: |
+          python - <<'P' 2>&1 | tee watch_log.txt
+          import json
+          from screener import watch, universe, prices
+          cfg = json.load(open("config.json"))
+          for mkt in ("KR", "US"):
+              mcfg = cfg["markets"][mkt]
+              unis = {n: universe.get_constituents(n) for n in mcfg["indexes"]}
+              print(mkt, watch.run(mkt, cfg, unis, prices.download, prices.kr_freshen))
+          d = json.load(open(watch.OUT, encoding="utf-8"))
+          for mkt in ("KR", "US"):
+              dd = d[mkt]["dd"]
+              for key in ("near50", "near55", "now"):
+                  rows = dd[key]
+                  z = [r for r in rows if r.get("e240_zone") or r.get("e240_zone_now")]
+                  print(mkt, key, len(rows), "240겹침", len(z))
+                  for r in z[:15]:
+                      print("   ", r.get("name"), r.get("cls"), r.get("dd_now"), r.get("e240_pos"), r.get("date"))
+              print(mkt, "stats", {k: (v or {}).get("n") for k, v in dd["stats"].items()})
+          P
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add -f watch_log.txt docs/data/watch.json
+          git commit -m "test watch result" && git push

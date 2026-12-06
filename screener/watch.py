@@ -65,6 +65,7 @@ def indicators(d):
     for n in EMAS:
         d[f"e{n}"] = c.ewm(span=n, adjust=False).mean()
     d["kj"] = (d["High"].rolling(120).max() + d["Low"].rolling(120).min()) / 2
+    d["e240"] = c.ewm(span=240, adjust=False).mean()
     d["h250"] = d["High"].rolling(250, min_periods=120).max()
     d["vol20"] = d["Volume"].rolling(20).mean()
     return d
@@ -135,6 +136,13 @@ def ladder_fill(A, k0, peak, steps, hold=60):
 
 
 # ------------------------------------------------------------------ 종목 1개 스캔
+def e240_zone(pos, steps, pad=0.03):
+    """EMA240이 분할 매수 구간(1차~3차, 위아래 3%p 여유) 안에 있나 — 연구: 테마형 PF 3.4~3.7 vs 240선이 한참 아래면 0.9~1.1"""
+    if pos is None or (isinstance(pos, float) and math.isnan(pos)):
+        return False
+    return bool(steps[-1] - pad <= pos <= steps[0] + pad)
+
+
 def scan(d, us, c, theme_word=False, shares=None):
     """반환: {"ev": [신호...], "st": 현재 상태}"""
     d = indicators(d)
@@ -143,7 +151,7 @@ def scan(d, us, c, theme_word=False, shares=None):
         return None
     A = {"o": d["Open"].to_numpy(float), "h": d["High"].to_numpy(float), "l": d["Low"].to_numpy(float),
          "c": d["Close"].to_numpy(float), "v": d["Volume"].to_numpy(float),
-         "kj": d["kj"].to_numpy(float), "h250": d["h250"].to_numpy(float), "vol20": d["vol20"].to_numpy(float)}
+         "kj": d["kj"].to_numpy(float), "e240": d["e240"].to_numpy(float), "h250": d["h250"].to_numpy(float), "vol20": d["vol20"].to_numpy(float)}
     for m in EMAS:
         A[f"e{m}"] = d[f"e{m}"].to_numpy(float)
     dates = [x.strftime("%Y-%m-%d") for x in d.index]
@@ -205,7 +213,8 @@ def scan(d, us, c, theme_word=False, shares=None):
                     e = {"t": "dd", "line": "DD", "k": k, "date": dates[k], "n": 1, "cls": cls,
                          "entry": _r(entry, 2), "peak": _r(peak, 2), "peak_date": dates[peak_i],
                          "runup": _r(peak_runup, 2), "dfh": k - peak_i, "dd": _r(entry / peak - 1),
-                         "peak_cap": _r(pcap, 0) if pcap else None}
+                         "peak_cap": _r(pcap, 0) if pcap else None,
+                         "e240_pos": _r(A["e240"][k - 1] / peak - 1), "e240_zone": e240_zone(A["e240"][k - 1] / peak - 1, steps)}
                     e.update(outcome(A, k, entry))
                     lf = ladder_fill(A, k, peak, steps)
                     if lf:
@@ -228,6 +237,8 @@ def scan(d, us, c, theme_word=False, shares=None):
     if armed and peak_runup and peak_runup >= runup_min:
         pcap = shares * peak if shares else None
         st["cls"] = "테마" if (theme_word or (pcap is not None and pcap < small)) else "실적"
+        pos = A["e240"][k] / peak - 1
+        st["e240"], st["e240_pos"], st["e240_zone"] = _r(A["e240"][k], 2), _r(pos), e240_zone(pos, LADDER[st["cls"]])
     return {"ev": ev, "st": st}
 
 
@@ -310,7 +321,7 @@ def build_market(mkt, px, names, cfg, theme_map=None, sources=None):
     K_BR = ["sym", "code", "name", "src", "line", "date", "n", "entry", "close_below", "dfh", "dd", "bigdown", "volbear",
             "up1", "up3", "up5", "up10", "up20", "c20", "mae20", "now", "upmax", "days", "ret", "best20", "best60"]
     K_DD = K_BR + ["cls", "peak", "peak_date", "runup", "peak_cap", "fills", "avg", "levels", "fill_dates",
-                   "lad60", "lad_up60", "up60", "c60", "theme", "ret20"]
+                   "lad60", "lad_up60", "up60", "c60", "theme", "ret20", "e240_pos", "e240_zone"]
     br = [e for e in evs if e["t"] == "br"]
     kj = [e for e in evs if e["t"] == "kj"]
     dd = [e for e in evs if e["t"] == "dd"]
@@ -367,17 +378,19 @@ def build_market(mkt, px, names, cfg, theme_map=None, sources=None):
         s = states.get(sym)
         if not s or not s.get("dd_done") or e["date"] < keep_from or s["halt"] or (s["dfh"] or 0) > c["peak_days"]:
             continue      # 이후 신고가로 초기화됐거나 고점이 52주를 넘으면 감시 종료
-        dd_now.append(dict(trim(e, K_DD), close=s["close"], dd_now=s["dd_now"], cap=s.get("cap")))
-    # 근접 감시: 런업 충족 + 52주 신고가 이후, 고점대비 -40~-50% → '-50% 근접', -50~-55% → '-55% 근접'
+        dd_now.append(dict(trim(e, K_DD), close=s["close"], dd_now=s["dd_now"], cap=s.get("cap"),
+                           e240_now=s.get("e240_pos"), e240_zone_now=s.get("e240_zone")))
+    # 근접 감시: 런업 충족 + 마지막 52주 신고가 이후 아직 한 번도 1차가에 닿지 않은 종목만 (처음 도달 직전)
+    #   near50 = 실적주 -50% 근접 (고점대비 dd_near_from ~ -50%), near55 = 테마주 -55% 근접 (dd_near_from-5%p ~ -55%)
     near50, near55 = [], []
-    keys = ["sym", "code", "name", "src", "close", "dfh", "dd_now", "peak", "peak_date", "runup", "cls", "cap"]
+    keys = ["sym", "code", "name", "src", "close", "dfh", "dd_now", "peak", "peak_date", "runup", "cls", "cap", "e240", "e240_pos", "e240_zone"]
     for s in states.values():
-        if not s.get("cls") or s["halt"] or s["dd_now"] is None or (s["dfh"] or 0) > c["peak_days"]:
+        if not s.get("cls") or s["halt"] or s["dd_now"] is None or (s["dfh"] or 0) > c["peak_days"] or s.get("dd_done"):
             continue
         dn = s["dd_now"]
-        if -0.50 < dn <= c["dd_near_from"]:
+        if s["cls"] == "실적" and -0.50 < dn <= c["dd_near_from"]:
             near50.append(dict(trim(s, keys), left=_r(0.50 / (1 + dn) - 1)))
-        elif -0.55 < dn <= -0.50:
+        elif s["cls"] == "테마" and -0.55 < dn <= c["dd_near_from"] - 0.05:
             near55.append(dict(trim(s, keys), left=_r(0.45 / (1 + dn) - 1)))
     near50.sort(key=lambda x: -x["left"])
     near55.sort(key=lambda x: -x["left"])
@@ -392,6 +405,9 @@ def build_market(mkt, px, names, cfg, theme_map=None, sources=None):
             dist[str(hz)] = {str(m): sum(1 for b in bs if b == m) for m in [0] + EMAS}
         st["best"] = dist
         dd_stats[cls] = st
+        z = [e for e in rows if e.get("e240_zone")]
+        if z:
+            dd_stats[f"{cls} · 240선 겹침"] = _stats(z, cost, "lad60")
 
     block = {
         "asof": asof, "universe": len(states), "recent_from": recent_cut, "conf": {k: c[k] for k in (
