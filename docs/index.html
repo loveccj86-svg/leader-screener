@@ -197,7 +197,7 @@ aside.on{transform:none}
   </header>
   <div id="banner"></div>
   <section class="markets" id="markets"></section>
-  <nav class="views" id="views"><button data-v="list" aria-pressed="true">주도주 후보</button><button data-v="sv" aria-pressed="false">생존 보드</button><button data-v="rk" aria-pressed="false">순위 추이</button><button data-v="sw" aria-pressed="false">연속하락 감시</button><button data-v="bo" aria-pressed="false">약세장 신고가</button><button data-v="pl" aria-pressed="false">과거 주도주</button></nav>
+  <nav class="views" id="views"><button data-v="list" aria-pressed="true">주도주 후보</button><button data-v="sv" aria-pressed="false">생존 보드</button><button data-v="rk" aria-pressed="false">순위 추이</button><button data-v="sw" aria-pressed="false">연속하락 감시</button><button data-v="bo" aria-pressed="false">약세장 신고가</button><button data-v="pb" aria-pressed="false">신고가 눌림</button><button data-v="pl" aria-pressed="false">과거 주도주</button></nav>
   <nav class="tabs" id="tabs" role="tablist"></nav>
   <div class="filters" id="filtersBar">
     <input type="search" id="q" placeholder="종목명·코드 검색">
@@ -212,6 +212,7 @@ aside.on{transform:none}
   <div id="rkWrap" hidden></div>
   <div id="swWrap" hidden></div>
   <div id="boWrap" hidden></div>
+  <div id="pbWrap" hidden></div>
   <div id="plWrap" hidden></div>
   <div class="tablewrap" id="listWrap"><table>
     <thead><tr id="thead"></tr></thead>
@@ -275,7 +276,7 @@ async function load(){
     document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected', t.dataset.k===S.idx)); rkHide();
     SV.view==='sv'?renderSurvival():SV.view==='rk'?renderRanks():SV.view==='sw'?renderStreak():render(); };
   let sv0=null; try{sv0=localStorage.getItem('view')}catch(e){}
-  setView(['sv','rk','sw','pl','bo'].includes(sv0)?sv0:'list');
+  setView(['sv','rk','sw','pl','bo','pb'].includes(sv0)?sv0:'list');
   loadRanks();
 }
 
@@ -633,14 +634,15 @@ const rkHide=()=>{$('#rkPop').hidden=true};
 function setView(v){
   SV.view=v; try{localStorage.setItem('view',v)}catch(e){}
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v));
-  const sv=v==='sv', rk=v==='rk', sw=v==='sw', pl=v==='pl', bo=v==='bo';
-  $('#svWrap').hidden=!sv; $('#rkWrap').hidden=!rk; $('#swWrap').hidden=!sw; $('#plWrap').hidden=!pl; $('#boWrap').hidden=!bo;
-  $('#listWrap').hidden=sv||rk||sw||pl||bo;
-  $('#filtersBar').style.display=(sv||rk||sw||pl||bo)?'none':'';
-  $('#tabs').style.display=(pl||bo)?'none':'';
+  const sv=v==='sv', rk=v==='rk', sw=v==='sw', pl=v==='pl', bo=v==='bo', pb=v==='pb';
+  $('#svWrap').hidden=!sv; $('#rkWrap').hidden=!rk; $('#swWrap').hidden=!sw; $('#plWrap').hidden=!pl; $('#boWrap').hidden=!bo; $('#pbWrap').hidden=!pb;
+  $('#listWrap').hidden=sv||rk||sw||pl||bo||pb;
+  $('#filtersBar').style.display=(sv||rk||sw||pl||bo||pb)?'none':'';
+  $('#tabs').style.display=(pl||bo||pb)?'none':'';
   rkHide();
   if(pl) loadPast().then(renderPast);
   else if(bo) loadBo().then(renderBo);
+  else if(pb) loadBo().then(renderPb);
   else if(sv) renderSurvival();
   else if(rk) loadRanks().then(renderRanks);
   else if(sw) loadStreak().then(renderStreak);
@@ -818,6 +820,42 @@ function renderBo(){
   $('#boWeak').onchange=e=>{BO.weak=e.target.checked;renderBo()}; $('#boHot').onchange=e=>{BO.noHot=e.target.checked;renderBo()};
   $('#boOut').onchange=e=>{BO.outOnly=e.target.checked;renderBo()}; $('#boM').onchange=e=>{BO.m=e.target.value;renderBo()};
   $('#boSort').onchange=e=>{BO.sort=e.target.value;renderBo()};
+}
+// ---------- 신고가 눌림 (기준선120·엔벨10 첫 이탈 + 고점대비 분할, 선반등 필터) ----------
+const PB={hideF:true,kind:'',m:''};
+const pbSt=x=>{const t=x.status, c=t==='오늘 첫 이탈'?'s4':t==='첫 터치 대기'?'s3':'';
+  return `<span class="stk ${c}" style="font-weight:500;font-size:12px">${esc(t)}</span>`;};
+function renderPb(){
+  const box=$('#pbWrap'), d=BO.data||{}, q=d.pb_params||{};
+  if(!d.pullback){ box.innerHTML='<div class="tablewrap"><div class="empty">신고가 눌림 데이터가 아직 없습니다. 다음 국장 스크리닝 실행부터 표시됩니다.</div></div>'; return; }
+  const act=x=>x.status==='오늘 첫 이탈'||x.status==='첫 터치 대기';
+  let rows=d.pullback.filter(r=>(!PB.m||r.market===PB.m)
+    &&(!PB.hideF||!(r.kj_filtered&&!act(r.env10)&&!r.dd.on))
+    &&(!PB.kind||(PB.kind==='today'?(r.kj.status==='오늘 첫 이탈'||r.env10.status==='오늘 첫 이탈'):PB.kind==='kj'?act(r.kj)&&!r.kj_filtered:PB.kind==='env'?act(r.env10):r.dd.on)));
+  const ln=(x,filt)=>`<td>${filt&&x.status!=='기간경과'?'<span class="stk" style="font-size:12px;font-weight:500;text-decoration:line-through">'+esc(x.status)+'</span>':pbSt(x)}</td>
+    <td class="mono">${price(x.level)}<span class="sym">${swPct(-x.gap)}</span></td><td class="mono sym">${price(x.sl)}</td>`;
+  const body=rows.map((r,i)=>`<tr><td class="mono">${i+1}</td>
+    <td class="l">${swName(r.symbol,r.name)}<span class="sym">${esc(r.symbol.replace(/\.(KS|KQ)$/,''))} · ${esc(r.type)} · ${boEok(r.cap)}</span></td>
+    <td class="mono">${price(r.close)}<span class="sym">${swPct(r.chg)}</span></td>
+    <td class="mono sym">${esc(r.high_date.slice(2))}<br>${r.days}일 전</td><td class="mono">${swPct(r.dd_now)}<span class="sym">최저 ${swPct(r.dd_low)}</span></td>
+    ${ln(r.kj,r.kj_filtered)}${ln(r.env10,false)}
+    <td class="mono ${r.pre_bounce>=q.bounce_x?'neg':''}">${(r.pre_bounce*100).toFixed(0)}%<span class="sym">+20% ${r.legs20}회</span></td>
+    <td class="mono">${r.dd.on?r.dd.levels.map(price).join(' / ')+`<span class="sym">${r.dd.filled}/3 체결 · 손절 ${price(r.dd.sl)}</span>`:'–'}</td>
+    <td class="l">${r.flags.map(f=>`<span class="stk" style="font-size:12px;font-weight:500">${esc(f)}</span>`).join(' ')}${r.in_universe?'':' <span class="sym">유니버스밖</span>'}</td></tr>`).join('');
+  box.innerHTML=`<div class="sub">국장 전 종목(시총 ${boEok((d.params||{}).min_cap)} 이상) 중 52주 신고가 이후 눌림 타점. 과거 주도주 820구간 백테스트(2026-12) 규칙을 그대로 씁니다.<br>
+   <b>기준선120 · 엔벨10-10</b>: 마지막 신고가 후 ${q.line_days}거래일 안의 <b>첫 이탈</b>만 유효(2회째부터 기대값 급감). 표의 가격 = 내일 지정가(오늘 선 값)와 현재가 대비 거리 ·
+   <b>선반등 제외</b> = 신고가 이후 저점 대비 +${Math.round(q.bounce_x*100)}% 이상 반등 이력 또는 +20% 반등 ${q.legs_x}회 이상 → 기준선 신호 제외(국장 PF 3.4 → 1.0~1.4) ·
+   <b>고점대비 분할</b>: 실적형(시총 ${boEok(q.theme_cap)} 이상) -50/-55/-60%, 테마형 -55/-57.5/-60% · 테마형은 선반등 +${Math.round(q.theme_bounce_x*100)}% 이상이면 비중 절반<br>
+   <b>손절 (기간 청산 없이 %)</b>: 선 이탈 = 진입가 ${Math.round(q.sl_line*100)}% (표의 손절가, 타이트하게는 ${Math.round(q.sl_line_tight*100)}%) · 분할 = 3차 매수가 ${Math.round(q.sl_dd_perf*100)}%(실적형) / ${Math.round(q.sl_dd_theme*100)}%(테마형), 평단 기준 약 -20~-25%</div>
+  <div class="sub" style="margin:8px 0"><label><input type="checkbox" id="pbF" ${PB.hideF?'checked':''}> 선반등 제외 종목 숨기기</label>
+   <select id="pbK" style="margin-left:10px">${[['','전체'],['today','오늘 첫 이탈'],['kj','기준선120 대기·이탈'],['env','엔벨10 대기·이탈'],['dd','고점대비 분할 구간']].map(([k,t])=>`<option value="${k}" ${PB.kind===k?'selected':''}>${t}</option>`).join('')}</select>
+   <select id="pbM" style="margin-left:6px"><option value="">전체 시장</option><option value="KOSPI" ${PB.m==='KOSPI'?'selected':''}>코스피</option><option value="KOSDAQ" ${PB.m==='KOSDAQ'?'selected':''}>코스닥</option></select>
+   <span class="sym" style="margin-left:8px">${rows.length}종목 · 기준일 ${esc(d.asof||'')}</span></div>
+  <div class="tablewrap"><table style="min-width:1250px"><thead><tr><th>#</th><th class="l">종목</th><th>종가</th><th>신고가</th><th>고점대비</th>
+   <th>기준선120</th><th>지정가·거리</th><th>손절가</th><th>엔벨10</th><th>지정가·거리</th><th>손절가</th><th>선반등</th><th>분할 1/2/3차</th><th class="l">표시</th></tr></thead>
+   <tbody>${body||'<tr><td colspan="14" class="l sub">조건에 맞는 종목 없음</td></tr>'}</tbody></table></div>`;
+  $('#pbF').onchange=e=>{PB.hideF=e.target.checked;renderPb()}; $('#pbK').onchange=e=>{PB.kind=e.target.value;renderPb()};
+  $('#pbM').onchange=e=>{PB.m=e.target.value;renderPb()};
 }
 $('#views').onclick=e=>{const b=e.target.closest('button[data-v]'); if(b) setView(b.dataset.v);};
 function ddChart(s, d, ib){

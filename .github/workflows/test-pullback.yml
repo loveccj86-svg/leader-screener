@@ -1,0 +1,33 @@
+name: test-pullback
+on:
+  push:
+    branches: [pullback-test]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: |
+          python - <<'P' 2>&1 | tee pb_log.txt
+          import json, csv
+          from screener import breakout_watch as b
+          from screener.common import DATA
+          cfg = json.load(open("config.json"))
+          uni = []
+          for f in ("KOSPI200", "KOSDAQ150"):
+              uni += [r["symbol"] for r in csv.DictReader(open(DATA / "constituents" / f"{f}.csv", encoding="utf-8-sig"))]
+          print(b.build(universe_syms=uni, params=cfg["breakout_watch"]))
+          d = json.load(open(b.OUT, encoding="utf-8"))
+          for r in d["pullback"][:60]:
+              print(r["name"], r["type"], r["high_date"], r["days"], f"{r['dd_now']:+.1%}", r["kj"]["status"], r["kj"]["gap"], r["env10"]["status"], f"{r['pre_bounce']:.0%}", r["legs20"], r["dd"]["on"], r["flags"])
+          P
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add -f pb_log.txt docs/data/breakout.json data/breakout_hist.json
+          git commit -m "test pullback result" && git push
