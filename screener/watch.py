@@ -39,6 +39,8 @@ DEFAULTS = {
     "near_kj": 0.07,         # 기준선 근접: 종가가 선 위 7% 이내
     "near_ema": 0.05,        # EMA20 첫 이탈 대기: 선 위 5% 이내
     "near_ema60": 0.07,      # EMA60 첫 이탈 대기: 선 위 7% 이내
+    "br_runup": 2.0, "br_lookback": 750,   # 신고가 후 첫 이탈: 신고가 시점에 직전 3년(750거래일) 저점 대비 2배 이상 오른 종목만
+    "kj_break_days": 10,     # 기준선 아래 최근 이탈: 마지막 터치가 최근 10거래일 이내이고 종가가 기준선 아래
     "dd_near_from": -0.40,   # 급락 '-50% 근접' 목록 시작 (고점대비 -40% 이하부터)
     "peak_days": 250,        # 급락 목록: 고점이 아직 52주 신고가(250거래일 안)인 종목만
     "near_days": 120,        # 근접 목록은 마지막 신고가 후 이 일수 안 종목만
@@ -187,7 +189,9 @@ def scan(d, us, c, theme_word=False, shares=None):
     start = max(1, n - int(c["log_days"]) - 1)
 
     ev = []
-    armed, last_hi, peak, peak_i, peak_runup = False, None, None, None, None
+    armed, last_hi, peak, peak_i, peak_runup, run3 = False, None, None, None, None, None
+    BL = int(c.get("br_lookback", 750))
+    last_touch = {x: None for x in lines}
     cnt = {x: 0 for x in lines}
     need = {x: False for x in lines}
     dd_done = False
@@ -197,6 +201,9 @@ def scan(d, us, c, theme_word=False, shares=None):
             armed, last_hi, peak, peak_i = True, k, h[k], k
             lo = l[max(0, k - L):k]
             peak_runup = float(h[k] / lo.min()) if len(lo) and lo.min() > 0 else None
+            lo3 = l[max(0, k - BL):k]
+            run3 = float(h[k] / lo3.min()) if len(lo3) and lo3.min() > 0 else None
+            last_touch = {x: None for x in lines}
             cnt = {x: 0 for x in lines}
             need = {x: False for x in lines}
             dd_done = False
@@ -214,11 +221,13 @@ def scan(d, us, c, theme_word=False, shares=None):
             if l[k] <= lv:
                 cnt[name] += 1
                 need[name] = True
+                last_touch[name] = k
                 if k < start or (name != "KJ120" and cnt[name] > 1):
                     continue
                 entry = float(min(o[k], lv))
                 e = {"t": "kj" if name == "KJ120" else "br", "line": name, "k": k, "date": dates[k],
                      "n": cnt[name], "entry": _r(entry, 2), "close_below": bool(cl[k] < ln[k]),
+                     "runup3": _r(run3, 2) if run3 else None,
                      "dfh": k - last_hi, "dd": _r(entry / peak - 1),
                      "bigdown": bool(cl[k] < l[k - 1]),
                      "volbear": bool(A["vol20"][k - 1] > 0 and v[k] >= 2 * A["vol20"][k - 1] and cl[k] < o[k])}
@@ -260,7 +269,9 @@ def scan(d, us, c, theme_word=False, shares=None):
           "ema20": _r(A["e20"][k], 2), "ema60": _r(A["e60"][k], 2), "kj": _r(A["kj"][k], 2),
           "kj_n": cnt["KJ120"] if armed else None, "kj_need": need["KJ120"] if armed else None,
           "e20_n": cnt["EMA20"] if armed else None, "e60_n": cnt["EMA60"] if armed else None,
-          "dd_done": dd_done}
+          "dd_done": dd_done, "runup3": _r(run3, 2) if (armed and run3) else None,
+          "kj_last": dates[last_touch["KJ120"]] if armed and last_touch["KJ120"] is not None else None,
+          "kj_last_ago": (k - last_touch["KJ120"]) if armed and last_touch["KJ120"] is not None else None}
     if armed and peak_runup and peak_runup >= runup_min:
         pcap = shares * peak if shares else None
         st["cls"] = "테마" if (theme_word or (pcap is not None and pcap < small)) else "실적"
@@ -345,11 +356,12 @@ def build_market(mkt, px, names, cfg, theme_map=None, sources=None):
     def trim(e, keep):
         return {k: e.get(k) for k in keep if k in e}
 
-    K_BR = ["sym", "code", "name", "src", "line", "date", "n", "entry", "close_below", "dfh", "dd", "bigdown", "volbear",
+    K_BR = ["sym", "code", "name", "src", "line", "date", "n", "runup3", "entry", "close_below", "dfh", "dd", "bigdown", "volbear",
             "up1", "up3", "up5", "up10", "up20", "c20", "mae20", "now", "upmax", "days", "ret", "best20", "best60"]
     K_DD = K_BR + ["cls", "peak", "peak_date", "runup", "peak_cap", "fills", "avg", "levels", "fill_dates",
                    "lad60", "lad_up60", "up60", "c60", "theme", "ret20", "e240_pos", "e240_zone", "status", "stop", "avg2"]
-    br = [e for e in evs if e["t"] == "br"]
+    brm = c.get("br_runup", 2.0)
+    br = [e for e in evs if e["t"] == "br" and (e.get("runup3") or 0) >= brm]
     kj = [e for e in evs if e["t"] == "kj"]
     dd = [e for e in evs if e["t"] == "dd"]
     br.sort(key=lambda e: e["date"], reverse=True)
@@ -359,18 +371,20 @@ def build_market(mkt, px, names, cfg, theme_map=None, sources=None):
     # ① 신고가 후 첫 이탈
     br_wait = []
     for s in states.values():
-        if s["armed"] and not s["halt"] and s["dfh"] is not None and s["dfh"] <= c["fresh_days"] and s["e20_n"] == 0 and s["ema20"]:
+        if s["armed"] and not s["halt"] and s["dfh"] is not None and s["dfh"] <= c["fresh_days"] and s["e20_n"] == 0 and s["ema20"] \
+                and (s.get("runup3") or 0) >= brm:
             dist = s["close"] / s["ema20"] - 1
             if 0 <= dist <= c["near_ema"]:
-                br_wait.append(dict(trim(s, ["sym", "code", "name", "src", "close", "dfh", "dd_now", "ema20", "ema60"]),
+                br_wait.append(dict(trim(s, ["sym", "code", "name", "src", "close", "dfh", "dd_now", "ema20", "ema60", "runup3", "cap"]),
                                     dist20=_r(dist), dist60=_r(s["close"] / s["ema60"] - 1) if s["ema60"] else None))
     br_wait.sort(key=lambda x: x["dist20"])
     br_wait60 = []
     for s in states.values():
-        if s["armed"] and not s["halt"] and s["dfh"] is not None and s["dfh"] <= c["fresh_days"] and s["e60_n"] == 0 and s["ema60"]:
+        if s["armed"] and not s["halt"] and s["dfh"] is not None and s["dfh"] <= c["fresh_days"] and s["e60_n"] == 0 and s["ema60"] \
+                and (s.get("runup3") or 0) >= brm:
             dist = s["close"] / s["ema60"] - 1
             if 0 <= dist <= c["near_ema60"]:
-                br_wait60.append(dict(trim(s, ["sym", "code", "name", "src", "close", "dfh", "dd_now", "ema20", "ema60"]),
+                br_wait60.append(dict(trim(s, ["sym", "code", "name", "src", "close", "dfh", "dd_now", "ema20", "ema60", "runup3", "cap"]),
                                       dist60=_r(dist), dist20=_r(s["close"] / s["ema20"] - 1) if s["ema20"] else None))
     br_wait60.sort(key=lambda x: x["dist60"])
     br_stats = {}
@@ -390,6 +404,14 @@ def build_market(mkt, px, names, cfg, theme_map=None, sources=None):
                 kj_near.append(dict(trim(s, ["sym", "code", "name", "src", "close", "dfh", "dd_now", "kj"]),
                                     dist=_r(dist), next_n=(s["kj_n"] or 0) + 1))
     kj_near.sort(key=lambda x: x["dist"])
+    # 기준선 아래 최근 이탈: 마지막 터치가 최근 kj_break_days 이내, 지금 종가가 기준선 아래
+    kj_below = []
+    for s in states.values():
+        if s["armed"] and not s["halt"] and s["kj"] and s.get("kj_last_ago") is not None \
+                and s["kj_last_ago"] <= c.get("kj_break_days", 10) and s["close"] < s["kj"] and s["dfh"] <= c["near_days"]:
+            kj_below.append(dict(trim(s, ["sym", "code", "name", "src", "close", "dfh", "dd_now", "kj", "kj_n", "kj_last", "kj_last_ago", "cap"]),
+                                 dist=_r(s["close"] / s["kj"] - 1)))
+    kj_below.sort(key=lambda x: (x["kj_last_ago"], -x["dist"]))
     kj_stats = {}
     for tag, cond in (("1회째", lambda e: e["n"] == 1), ("2회째", lambda e: e["n"] == 2), ("3회째+", lambda e: e["n"] >= 3)):
         kj_stats[tag] = _stats([e for e in kj if cond(e)], cost)
@@ -438,10 +460,10 @@ def build_market(mkt, px, names, cfg, theme_map=None, sources=None):
 
     block = {
         "asof": asof, "universe": len(states), "recent_from": recent_cut, "conf": {k: c[k] for k in (
-            "near_kj", "near_ema", "near_ema60", "dd_near_from", "peak_days", "near_days", "fresh_days", "runup_kr", "runup_us", "runup_lookback", "small_kr", "small_us", "log_days")},
+            "near_kj", "near_ema", "near_ema60", "dd_near_from", "peak_days", "near_days", "fresh_days", "runup_kr", "runup_us", "runup_lookback", "br_runup", "br_lookback", "kj_break_days", "small_kr", "small_us", "log_days")},
         "br": {"recent": [trim(e, K_BR) for e in br if e["date"] >= recent_cut], "wait": br_wait[:80], "wait60": br_wait60[:80],
                "log": [trim(e, K_BR) for e in br[:400]], "stats": br_stats},
-        "kj": {"near": kj_near[:80], "recent": [trim(e, K_BR) for e in kj if e["date"] >= recent_cut],
+        "kj": {"near": kj_near[:80], "below": kj_below[:80], "recent": [trim(e, K_BR) for e in kj if e["date"] >= recent_cut],
                "log": [trim(e, K_BR) for e in kj[:400]], "stats": kj_stats},
         "dd": {"now": dd_now[:150], "near50": near50[:100], "near55": near55[:100], "log": [trim(e, K_DD) for e in dd[:300]], "stats": dd_stats},
     }

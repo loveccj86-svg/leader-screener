@@ -89,7 +89,7 @@
     "near_high": -0.15
   },
   "watch": {
-    "_comment": "신고가 후 첫 이탈·기준선120·고점대비 급락 감시 (screener/watch.py). near_* = 근접 목록 거리, fresh_days = 신고가 후 유효 일수, runup_* = 급락 대상 런업 배수(직전 runup_lookback 거래일 저점 대비), small_* = 테마 분류 고점 시총 기준",
+    "_comment": "신고가 후 첫 이탈·기준선120·고점대비 급락 감시 (screener/watch.py). near_* = 근접 목록 거리, fresh_days = 신고가 후 유효 일수, runup_* = 급락 대상 런업 배수(직전 runup_lookback 거래일 저점 대비), small_* = 테마 분류 고점 시총 기준 · br_runup/br_lookback = 신고가 후 첫 이탈 편입 조건(직전 3년 저점 대비 배수) · kj_break_days = 기준선 아래 최근 이탈 기간",
     "period": "5y",
     "recent": 20,
     "near_kj": 0.07,
@@ -105,6 +105,9 @@
     "dd_keep_days": 365,
     "near_ema60": 0.07,
     "dd_near_from": -0.4,
-    "peak_days": 250
+    "peak_days": 250,
+    "br_runup": 2.0,
+    "br_lookback": 750,
+    "kj_break_days": 10
   }
 }
