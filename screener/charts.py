@@ -19,6 +19,7 @@ import pandas as pd
 from .common import DOCS_DATA
 
 BARS = 260          # 화면에 줄 최대 봉 수(약 1년)
+SW_RECENT = 60      # 연속하락 타점은 최근 60봉만
 STREAK_IDX = {"KR": ("KOSPI200", "KOSDAQ150"), "US": ("NASDAQ100", "SP500")}
 STOP_DD = {"실적": 0.34, "테마": 0.36}
 
@@ -131,8 +132,11 @@ def series(d, us, secs, extra):
     run = 0
     for k in range(1, n):
         run = run + 1 if c[k] < c[k - 1] else 0
-        if k >= s0 and run >= 3:
-            mk["sw"].append({"t": dates[k], "p": "aboveBar", "s": "arrowDown", "x": f"{run}일 하락", "c": "s4" if run >= 4 else "s3"})
+        # 최근 SW_RECENT 봉 안의 3일째·4일째만 (그 이상 이어지면 마지막 날에 일수 표시)
+        if k >= n - SW_RECENT and run >= 3:
+            last = k == n - 1 or not (c[k + 1] < c[k])
+            if run in (3, 4) or last:
+                mk["sw"].append({"t": dates[k], "p": "aboveBar", "s": "arrowDown", "x": f"{run}일 하락", "c": "s4" if run >= 4 else "s3"})
     for sec in mk:
         mk[sec].sort(key=lambda m: m["t"])
     sl = slice(s0, n)
