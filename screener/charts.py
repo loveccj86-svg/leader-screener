@@ -49,7 +49,7 @@ def collect(mkt):
         is_kr = str(t.get("symbol", "")).endswith((".KS", ".KQ"))
         if is_kr == (not us) and t["symbol"] not in seen:
             seen.add(t["symbol"])
-            out["sw"].append({"sym": t["symbol"], "name": t.get("name"), "tag": "고정 감시", "streak": t.get("streak"),
+            out["sw"].append({"sym": t["symbol"], "name": t.get("name"), "tag": "고정 감시", "src": "고정 감시", "streak": t.get("streak"),
                               "above_ma20": t.get("above_ma20"), "chg": t.get("chg")})
     for ix in STREAK_IDX[mkt]:
         ib = (st.get("indexes") or {}).get(ix) or {}
@@ -58,7 +58,7 @@ def collect(mkt):
                 if t["symbol"] in seen:
                     continue
                 seen.add(t["symbol"])
-                out["sw"].append({"sym": t["symbol"], "name": t.get("name"), "tag": f"{ix} {kind}", "streak": t.get("streak"),
+                out["sw"].append({"sym": t["symbol"], "name": t.get("name"), "tag": f"{ix} {kind}", "src": ix, "streak": t.get("streak"),
                                   "above_ma20": t.get("above_ma20"), "chg": t.get("chg")})
     out["sw"].sort(key=lambda x: (-(x.get("streak") or 0)))
     w = (_read("watch.json") or {}).get(mkt) or {}
@@ -66,25 +66,25 @@ def collect(mkt):
     got = {}
     for line, rows, key in (("EMA20", br.get("wait") or [], "dist20"), ("EMA60", br.get("wait60") or [], "dist60")):
         for r in rows:
-            it = got.setdefault(r["sym"], {"sym": r["sym"], "name": r.get("name"), "lines": [], "runup3": r.get("runup3"), "dfh": r.get("dfh")})
+            it = got.setdefault(r["sym"], {"sym": r["sym"], "name": r.get("name"), "src": r.get("src"), "lines": [], "runup3": r.get("runup3"), "dfh": r.get("dfh")})
             it["lines"].append(line)
             it[key] = r.get(key)
     out["br"] = sorted(got.values(), key=lambda x: min(x.get("dist20") if x.get("dist20") is not None else 9,
                                                         x.get("dist60") if x.get("dist60") is not None else 9))
     for r in (kj.get("near") or []):
         if (r.get("next_n") or 1) == 1:
-            out["kj"].append({"sym": r["sym"], "name": r.get("name"), "tag": "첫 이탈 근접", "dist": r.get("dist"), "runup3": r.get("runup3"), "dfh": r.get("dfh")})
+            out["kj"].append({"sym": r["sym"], "name": r.get("name"), "src": r.get("src"), "tag": "첫 이탈 근접", "dist": r.get("dist"), "runup3": r.get("runup3"), "dfh": r.get("dfh")})
     for r in (kj.get("below") or []):
         if (r.get("kj_n") or 1) == 1:
-            out["kj"].append({"sym": r["sym"], "name": r.get("name"), "tag": "최근 첫 이탈", "dist": r.get("dist"),
+            out["kj"].append({"sym": r["sym"], "name": r.get("name"), "src": r.get("src"), "tag": "최근 첫 이탈", "dist": r.get("dist"),
                               "ago": r.get("kj_last_ago"), "dfh": r.get("dfh")})
     for key, tag in (("near50", "실적 -50% 근접"), ("near55", "테마 -55% 근접")):
         for r in dd.get(key) or []:
-            out["dd"].append({"sym": r["sym"], "name": r.get("name"), "tag": tag, "cls": r.get("cls"), "peak": r.get("peak"),
+            out["dd"].append({"sym": r["sym"], "name": r.get("name"), "src": r.get("src"), "tag": tag, "cls": r.get("cls"), "peak": r.get("peak"),
                               "dd_now": r.get("dd_now"), "left": r.get("left"), "e240_zone": r.get("e240_zone")})
     for r in dd.get("now") or []:
         if r.get("status") in (None, "진행중"):
-            out["dd"].append({"sym": r["sym"], "name": r.get("name"), "tag": f"{r.get('cls')} 첫 도달 진행중", "cls": r.get("cls"),
+            out["dd"].append({"sym": r["sym"], "name": r.get("name"), "src": r.get("src"), "tag": f"{r.get('cls')} 첫 도달 진행중", "cls": r.get("cls"),
                               "peak": r.get("peak"), "dd_now": r.get("dd_now"), "e240_zone": r.get("e240_zone_now") or r.get("e240_zone"),
                               "stop": r.get("stop"), "date": r.get("date")})
     return out
