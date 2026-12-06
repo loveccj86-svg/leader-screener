@@ -180,7 +180,7 @@ def analyze(sym, d, ist, p):
 # 선반등 필터(국장 기준선120): 신고가 이후 저점 대비 +30% 이상 반등 이력 또는 +20% 반등 2회 이상이면 제외 (PF 3.4 → 1.0~1.4)
 # 고점 대비 분할: 시총 5000억 이상 = 실적형 -50/-55/-60%, 미만 = 테마형 -55/-57.5/-60%. 테마형은 선반등 +50% 이상이면 비중 절반.
 # 손절(기간청산 없이 % 손절, 익절 +10%/+20% 기준): 선 이탈 = 진입가 -15% (타이트 -10%), 분할 = 3차 매수가 -10%(실적) / -15%(테마)
-PB = dict(line_days=60, dd_days=250, near_kj=0.10, near_env=0.08, dd_watch=-0.40, theme_cap=5000e8,
+PB = dict(line_days=60, dd_days=250, near_kj=0.10, near_env=0.08, dd_near=0.08, dd_runup=2.0, theme_cap=5000e8,
           bounce_x=0.30, legs_x=2, theme_bounce_x=0.50, sl_line=-0.15, sl_line_tight=-0.10, sl_dd_perf=-0.10, sl_dd_theme=-0.15)
 
 
@@ -256,7 +256,10 @@ def pullback(sym, d, cap, q=PB):
     kst, est = st("kj", q["near_kj"]), st("env10", q["near_env"])
     dd_lv = [round(peak * (1 + s), 2) for s in steps]
     dd_fill = sum(l[lh + 1:].min() <= v for v in dd_lv)
-    dd_on = days <= q["dd_days"] and dd_low <= q["dd_watch"]
+    runup = peak / float(l[max(0, lh - 250):lh + 1].min())
+    dd_sl = dd_lv[-1] * (1 + (q["sl_dd_theme"] if theme else q["sl_dd_perf"]))
+    dd_on = (days <= q["dd_days"] and runup >= q["dd_runup"] and dd_now <= steps[0] + q["dd_near"]
+             and float(l[lh + 1:].min()) > dd_sl)       # 1차가 근처까지 왔고 손절가는 아직 안 깸
     show = kst in ("오늘 첫 이탈", "첫 터치 대기") or est in ("오늘 첫 이탈", "첫 터치 대기") or dd_on
     if not show:
         return None
@@ -273,7 +276,7 @@ def pullback(sym, d, cap, q=PB):
         "env10": {**lines["env10"], "status": est, "sl": round(lines["env10"]["level"] * (1 + q["sl_line"]), 2)},
         "pre_bounce": round(float(pre), 4), "legs20": int(legs), "kj_filtered": bool(kr_filter and kst != "기간경과"),
         "dd": {"levels": dd_lv, "filled": int(dd_fill), "on": bool(dd_on),
-               "sl": round(dd_lv[-1] * (1 + (q["sl_dd_theme"] if theme else q["sl_dd_perf"])), 2)},
+               "sl": round(dd_sl, 2)}, "runup": round(runup, 2),
         "flags": flags,
     }
 

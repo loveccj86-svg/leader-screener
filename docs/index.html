@@ -845,7 +845,7 @@ function renderPb(){
   box.innerHTML=`<div class="sub">국장 전 종목(시총 ${boEok((d.params||{}).min_cap)} 이상) 중 52주 신고가 이후 눌림 타점. 과거 주도주 820구간 백테스트(2026-12) 규칙을 그대로 씁니다.<br>
    <b>기준선120 · 엔벨10-10</b>: 마지막 신고가 후 ${q.line_days}거래일 안의 <b>첫 이탈</b>만 유효(2회째부터 기대값 급감). 표의 가격 = 내일 지정가(오늘 선 값)와 현재가 대비 거리 ·
    <b>선반등 제외</b> = 신고가 이후 저점 대비 +${Math.round(q.bounce_x*100)}% 이상 반등 이력 또는 +20% 반등 ${q.legs_x}회 이상 → 기준선 신호 제외(국장 PF 3.4 → 1.0~1.4) ·
-   <b>고점대비 분할</b>: 실적형(시총 ${boEok(q.theme_cap)} 이상) -50/-55/-60%, 테마형 -55/-57.5/-60% · 테마형은 선반등 +${Math.round(q.theme_bounce_x*100)}% 이상이면 비중 절반<br>
+   <b>고점대비 분할</b>(고점 직전 1년 저점 대비 ${q.dd_runup}배 이상 오른 종목이 1차가 +${Math.round(q.dd_near*100)}% 이내 접근 · 손절가 이탈 종목 제외): 실적형(시총 ${boEok(q.theme_cap)} 이상) -50/-55/-60%, 테마형 -55/-57.5/-60% · 테마형은 선반등 +${Math.round(q.theme_bounce_x*100)}% 이상이면 비중 절반<br>
    <b>손절 (기간 청산 없이 %)</b>: 선 이탈 = 진입가 ${Math.round(q.sl_line*100)}% (표의 손절가, 타이트하게는 ${Math.round(q.sl_line_tight*100)}%) · 분할 = 3차 매수가 ${Math.round(q.sl_dd_perf*100)}%(실적형) / ${Math.round(q.sl_dd_theme*100)}%(테마형), 평단 기준 약 -20~-25%</div>
   <div class="sub" style="margin:8px 0"><label><input type="checkbox" id="pbF" ${PB.hideF?'checked':''}> 선반등 제외 종목 숨기기</label>
    <select id="pbK" style="margin-left:10px">${[['','전체'],['today','오늘 첫 이탈'],['kj','기준선120 대기·이탈'],['env','엔벨10 대기·이탈'],['dd','고점대비 분할 구간']].map(([k,t])=>`<option value="${k}" ${PB.kind===k?'selected':''}>${t}</option>`).join('')}</select>
