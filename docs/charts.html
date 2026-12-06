@@ -162,12 +162,13 @@ function attachMeasure(el,c,cs,bars){
   return api;
 }
 document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return; if(MEAS.size){ MEAS.forEach(m=>m.clear()); return; } if(!$('#modal').hidden) closeModal(); });
+const fmtV=v=>v>=1e8?(v/1e8).toFixed(1)+'억':v>=1e4?Math.round(v/1e4).toLocaleString()+'만':Math.round(v).toLocaleString();
 function mkChart(el,sec,ch,big){
   const n=ch.t.length, from=0;
   const ink2=css('--ink2'), line=css('--line2'), lvl=css('--lvl');
   const c=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{type:'solid',color:'transparent'},textColor:ink2,fontSize:big?11:10},
-    grid:{vertLines:{visible:false},horzLines:{color:line}},rightPriceScale:{borderVisible:false,scaleMargins:{top:.08,bottom:.06}},
-    timeScale:{borderVisible:false,rightOffset:big?10:5,timeVisible:false},crosshair:{mode:1},
+    grid:{vertLines:{visible:false},horzLines:{color:line}},rightPriceScale:{borderVisible:false,scaleMargins:{top:.08,bottom:ch.v?.24:.06}},
+    timeScale:{borderVisible:false,rightOffset:big?10:5,timeVisible:false},crosshair:{mode:0},
     handleScroll:{mouseWheel:false,pressedMouseMove:true,horzTouchDrag:true,vertTouchDrag:false},
     handleScale:{axisPressedMouseMove:{time:true,price:true},axisDoubleClickReset:true,mouseWheel:big||P.wheel,pinch:true},
     localization:{priceFormatter:v=>P.m==='KR'?Math.round(v).toLocaleString():v.toFixed(2)}});
@@ -178,6 +179,12 @@ function mkChart(el,sec,ch,big){
     autoscaleInfoProvider:o=>{const r=o(); if(!r||lo==null) return r; return {...r,priceRange:{minValue:Math.min(r.priceRange.minValue,lo),maxValue:r.priceRange.maxValue}};}});
   const bars=[]; for(let i=from;i<n;i++) bars.push({time:ch.t[i],open:ch.o[i],high:ch.h[i],low:ch.l[i],close:ch.c[i]});
   cs.setData(bars);
+  if(ch.v){   // 거래량: 차트 아래 20% 영역, 양봉/음봉 색 반투명
+    const vs=c.addHistogramSeries({priceScaleId:'vol',priceFormat:{type:'volume'},priceLineVisible:false,lastValueVisible:false});
+    c.priceScale('vol').applyOptions({scaleMargins:{top:.80,bottom:0},visible:false});
+    const vd=[]; for(let i=from;i<n;i++) if(ch.v[i]!=null&&ch.o[i]!=null) vd.push({time:ch.t[i],value:ch.v[i],color:(ch.c[i]>=ch.o[i]?up:dn)+'66'});
+    vs.setData(vd);
+  }
   const L=(arr,color,w,style=0)=>{ if(!arr) return; const s=c.addLineSeries({color,lineWidth:w,lineStyle:style,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
     const d=[]; for(let i=from;i<n;i++) if(arr[i]!=null) d.push({time:ch.t[i],value:arr[i]}); s.setData(d); };
   const lw=P.lw;
@@ -199,7 +206,7 @@ function mkChart(el,sec,ch,big){
   const hov=el.parentElement.querySelector('.hov');
   c.subscribeCrosshairMove(p=>{ const b=p&&p.seriesData&&p.seriesData.get(cs); if(!b){ hov.textContent=''; return; }
     const i=bars.findIndex(x=>x.time===p.time), pv=i>0?bars[i-1].close:null, r=pv?b.close/pv-1:null;
-    hov.innerHTML=`${p.time} 종 ${fmtP(b.close)}${r==null?'':` <span style="color:${r>=0?'var(--up)':'var(--down)'}">${r>=0?'+':''}${(r*100).toFixed(2)}%</span>`}`; });
+    hov.innerHTML=`${p.time} 종 ${fmtP(b.close)}${r==null?'':` <span style="color:${r>=0?'var(--up)':'var(--down)'}">${r>=0?'+':''}${(r*100).toFixed(2)}%</span>`}${ch.v&&ch.v[i]!=null?` · 거래량 ${fmtV(ch.v[i])}`:''}`; });
   el._chart=obj;
   charts.push(c);
 }
@@ -215,7 +222,8 @@ function openModal(sec,sym){
   const el=$('#mChart'); M=mkChart(el,sec,ch,true); M.el=el; M.log=false;
   const bars=M.bars;
   const ohlc=i=>{ const b=bars[Math.max(0,Math.min(bars.length-1,i))], p=bars[Math.max(0,i-1)]; if(!b) return; const ch_=p?b.close/p.close-1:0;
-    $('#mOhlc').innerHTML=`${b.time} 시 ${fmtP(b.open)} 고 ${fmtP(b.high)} 저 ${fmtP(b.low)} 종 ${fmtP(b.close)} <span style="color:${ch_>=0?'var(--up)':'var(--down)'}">${ch_>=0?'+':''}${(ch_*100).toFixed(2)}%</span>`; };
+    const vv=ch.v?ch.v[Math.max(0,Math.min(bars.length-1,i))]:null;
+    $('#mOhlc').innerHTML=`${b.time} 시 ${fmtP(b.open)} 고 ${fmtP(b.high)} 저 ${fmtP(b.low)} 종 ${fmtP(b.close)} <span style="color:${ch_>=0?'var(--up)':'var(--down)'}">${ch_>=0?'+':''}${(ch_*100).toFixed(2)}%</span>${vv!=null?` · 거래량 ${fmtV(vv)}`:''}`; };
   ohlc(bars.length-1);
   M.c.subscribeCrosshairMove(p=>{ if(!p.point){ ohlc(bars.length-1); return; } const L=M.c.timeScale().coordinateToLogical(p.point.x); if(L!=null) ohlc(Math.round(L)); });
 }

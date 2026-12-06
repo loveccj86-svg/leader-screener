@@ -32,7 +32,8 @@ def quotes_kr(syms):
             if d is None or not len(d):
                 return s, None
             r = d.iloc[-1]
-            return s, (d.index[-1].strftime("%Y-%m-%d"), float(r.Open), float(r.High), float(r.Low), float(r.Close))
+            return s, (d.index[-1].strftime("%Y-%m-%d"), float(r.Open), float(r.High), float(r.Low), float(r.Close),
+                       float(r.get("Volume", 0) or 0))
         except Exception:  # noqa: BLE001
             return s, None
     with ThreadPoolExecutor(8) as ex:
@@ -47,25 +48,30 @@ def quotes_us(syms):
         d = d.dropna(subset=["Close"])
         if len(d):
             r = d.iloc[-1]
-            out[s] = (d.index[-1].strftime("%Y-%m-%d"), float(r.Open), float(r.High), float(r.Low), float(r.Close))
+            out[s] = (d.index[-1].strftime("%Y-%m-%d"), float(r.Open), float(r.High), float(r.Low), float(r.Close),
+                      float(r.get("Volume", 0) or 0))
     return out
 
 
 def update_chart(ch, q, us):
     """마지막 봉 교체 또는 새 봉 추가 + 선 마지막 값 갱신. 반환: 바뀌었으면 True"""
-    day, o, h, l, c = q
+    day, o, h, l, c = q[:5]
+    vol = int(q[5]) if len(q) > 5 and q[5] == q[5] else None
     t = ch["t"]
     if day < t[-1]:
         return False
     new = day > t[-1]
-    if not new and [ch["o"][-1], ch["h"][-1], ch["l"][-1], ch["c"][-1]] == [_rd(o, us), _rd(h, us), _rd(l, us), _rd(c, us)]:
+    if not new and [ch["o"][-1], ch["h"][-1], ch["l"][-1], ch["c"][-1]] == [_rd(o, us), _rd(h, us), _rd(l, us), _rd(c, us)] \
+            and (vol is None or "v" not in ch or ch["v"][-1] == vol):
         return False
     if new:
         t.append(day)
-        for k in ("o", "h", "l", "c", "e20", "e60", "e240", "kj"):
+        for k in ("o", "h", "l", "c", "v", "e20", "e60", "e240", "kj"):
             if k in ch:
                 ch[k].append(None)
     ch["o"][-1], ch["h"][-1], ch["l"][-1], ch["c"][-1] = _rd(o, us), _rd(h, us), _rd(l, us), _rd(c, us)
+    if "v" in ch:
+        ch["v"][-1] = vol if vol is not None else (ch["v"][-1] or 0)
     for k, n in SPAN.items():
         if k in ch and len(ch[k]) >= 2 and ch[k][-2] is not None:
             a = 2 / (n + 1)
@@ -75,7 +81,7 @@ def update_chart(ch, q, us):
         ll = [x for x in ch["l"][-120:] if x is not None]
         ch["kj"][-1] = _rd((max(hh) + min(ll)) / 2, us)
     if len(t) > 270:                       # 길이 유지
-        for k in ("t", "o", "h", "l", "c", "e20", "e60", "e240", "kj"):
+        for k in ("t", "o", "h", "l", "c", "v", "e20", "e60", "e240", "kj"):
             if k in ch:
                 del ch[k][0]
     return True

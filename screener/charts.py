@@ -142,6 +142,9 @@ def series(d, us, secs, extra):
     sl = slice(s0, n)
     rd = lambda arr: [_rd(v, us) for v in arr[sl]]  # noqa: E731
     out = {"t": dates[s0:], "o": rd(o), "h": rd(h), "l": rd(l), "c": rd(c), "mk": {k: v for k, v in mk.items() if k in secs}}
+    if "Volume" in d:
+        vol = d["Volume"].fillna(0).to_numpy(float)
+        out["v"] = [int(x) for x in vol[sl]]
     if "sw" in secs or "br" in secs:
         out["e20"], out["e60"] = rd(e20), rd(e60)
     if "kj" in secs:
