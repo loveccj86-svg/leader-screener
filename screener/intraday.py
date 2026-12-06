@@ -41,7 +41,7 @@ def quotes_kr(syms):
 
 def quotes_us(syms):
     from .prices import download
-    px = download(syms, period="5d", chunk=100, pause=1.0)
+    px = download(syms, period="6mo", chunk=100, pause=1.0)   # download()가 60봉 미만은 버림
     out = {}
     for s, d in px.items():
         d = d.dropna(subset=["Close"])
