@@ -135,6 +135,30 @@ def ladder_fill(A, k0, peak, steps, hold=60):
     return res
 
 
+STOP_DD = {"실적": 0.34, "테마": 0.36}   # 매매 메모: 실적형 3차가 -15%(고점 -66%), 테마형 3차가 -10%(고점 -64%)
+
+
+def dd_status(A, k0, peak, steps, cls):
+    """추천 2분할(1차 50% + 3차 50%) 기준 현재 상태: 진행중 / 익절도달(평단 +20%) / 손절이탈"""
+    o, h, l = A["o"], A["h"], A["l"]
+    lv1, lv3, stop = peak * (1 + steps[0]), peak * (1 + steps[-1]), peak * STOP_DD[cls]
+    fills = []
+    for i in range(k0, len(l)):
+        if not fills and l[i] <= lv1:
+            fills.append(min(o[i], lv1))
+        if len(fills) == 1 and l[i] <= lv3:
+            fills.append(min(o[i], lv3))
+        if not fills:
+            continue
+        avg = sum(fills) / len(fills)
+        if l[i] <= stop:
+            return {"status": "손절이탈", "stop": _r(stop, 2), "avg2": _r(avg, 2), "end_k": i}
+        if i > k0 and h[i] >= avg * 1.2:
+            return {"status": "익절도달", "stop": _r(stop, 2), "avg2": _r(avg, 2), "end_k": i}
+    avg = sum(fills) / len(fills) if fills else None
+    return {"status": "진행중", "stop": _r(stop, 2), "avg2": _r(avg, 2), "end_k": None}
+
+
 # ------------------------------------------------------------------ 종목 1개 스캔
 def e240_zone(pos, steps, pad=0.03):
     """EMA240이 분할 매수 구간(1차~3차, 위아래 3%p 여유) 안에 있나 — 연구: 테마형 PF 3.4~3.7 vs 240선이 한참 아래면 0.9~1.1"""
@@ -216,6 +240,9 @@ def scan(d, us, c, theme_word=False, shares=None):
                          "peak_cap": _r(pcap, 0) if pcap else None,
                          "e240_pos": _r(A["e240"][k - 1] / peak - 1), "e240_zone": e240_zone(A["e240"][k - 1] / peak - 1, steps)}
                     e.update(outcome(A, k, entry))
+                    ds = dd_status(A, k, peak, steps, cls)
+                    ds.pop("end_k")
+                    e.update(ds)
                     lf = ladder_fill(A, k, peak, steps)
                     if lf:
                         lf["fill_dates"] = [dates[x] for x in lf["fill_dates"]]
@@ -321,7 +348,7 @@ def build_market(mkt, px, names, cfg, theme_map=None, sources=None):
     K_BR = ["sym", "code", "name", "src", "line", "date", "n", "entry", "close_below", "dfh", "dd", "bigdown", "volbear",
             "up1", "up3", "up5", "up10", "up20", "c20", "mae20", "now", "upmax", "days", "ret", "best20", "best60"]
     K_DD = K_BR + ["cls", "peak", "peak_date", "runup", "peak_cap", "fills", "avg", "levels", "fill_dates",
-                   "lad60", "lad_up60", "up60", "c60", "theme", "ret20", "e240_pos", "e240_zone"]
+                   "lad60", "lad_up60", "up60", "c60", "theme", "ret20", "e240_pos", "e240_zone", "status", "stop", "avg2"]
     br = [e for e in evs if e["t"] == "br"]
     kj = [e for e in evs if e["t"] == "kj"]
     dd = [e for e in evs if e["t"] == "dd"]

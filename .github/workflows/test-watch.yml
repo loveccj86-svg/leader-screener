@@ -28,9 +28,9 @@ jobs:
               for key in ("near50", "near55", "now"):
                   rows = dd[key]
                   z = [r for r in rows if r.get("e240_zone") or r.get("e240_zone_now")]
-                  print(mkt, key, len(rows), "240겹침", len(z))
-                  for r in z[:15]:
-                      print("   ", r.get("name"), r.get("cls"), r.get("dd_now"), r.get("e240_pos"), r.get("date"))
+                  print(mkt, key, len(rows), "240겹침", len(z), "진행중", sum(1 for r in z if r.get("status")=="진행중"))
+                  for r in [r for r in z if r.get("status") in (None, "진행중")][:20]:
+                      print("   ", r.get("name"), r.get("cls"), r.get("dd_now"), r.get("e240_pos"), r.get("date"), r.get("status"))
               print(mkt, "stats", {k: (v or {}).get("n") for k, v in dd["stats"].items()})
           P
       - run: |
