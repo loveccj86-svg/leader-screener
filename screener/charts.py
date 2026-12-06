@@ -156,8 +156,13 @@ def series(d, us, secs, extra):
     for sec in mk:
         mk[sec].sort(key=lambda m: m["t"])
     sl = slice(s0, n)
+    # 역사적 신고가: 최근 250봉 안에 상장 이후 최고 고가를 찍었는지 (데이터 시작 이후 기준)
+    ia = int(np.nanargmax(h))
+    ath = {"d": dates[ia], "p": _rd(float(h[ia]), us), "ago": n - 1 - ia, "since": dates[0]} if n - 1 - ia < 250 else None
     rd = lambda arr: [_rd(v, us) for v in arr[sl]]  # noqa: E731
     out = {"t": dates[s0:], "o": rd(o), "h": rd(h), "l": rd(l), "c": rd(c), "mk": {k: v for k, v in mk.items() if k in secs}}
+    if ath:
+        out["ath"] = ath
     if "Volume" in d:
         vol = d["Volume"].fillna(0).to_numpy(float)
         out["v"] = [int(x) for x in vol[sl]]
@@ -185,7 +190,7 @@ def build(mkt, download, freshen=None):
     syms = list(dict.fromkeys(x["sym"] for v in secs.values() for x in v))
     if not syms:
         return {"symbols": 0}
-    px = download(syms, period="3y")
+    px = download(syms, period="max")   # 역사적 신고가 판정에 상장 이후 전체가 필요 (화면에는 마지막 BARS봉만)
     if mkt == "KR" and freshen:
         try:
             freshen(px, syms)

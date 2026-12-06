@@ -55,6 +55,7 @@ input[type=range]{width:90px;vertical-align:middle}
 .ptable th{font-size:12px;color:var(--ink2);font-weight:600}.ptable td.l,.ptable th.l{text-align:left}
 .ptable input{width:100%;min-width:160px;border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--bg);color:var(--ink);font:inherit;font-size:12px}
 .pwrap{overflow-x:auto;margin-bottom:10px}
+.ath{font-size:10px;font-weight:700;border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap;background:#d4a000;color:#111}
 .ix{font-size:10px;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--ink2);margin-left:4px;white-space:nowrap}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
 .modal[hidden]{display:none}
@@ -96,7 +97,7 @@ kbd{font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--line);border-
     <span><i style="border-color:#1f6fe0"></i>기준선 120</span><span><i style="border-color:var(--lvl)"></i>고점대비 -50 / -55 / -60%</span>
     <span><i style="border-color:#d6271c;border-top-style:dashed"></i>손절선</span><span><i style="border-color:#8d8b84"></i>EMA240</span>
     <span id="asof" class="mono"></span>
-    <span style="flex-basis:100%;color:var(--ink2)">차트 드래그 = 이동 · 가격축/날짜축 끌기 = 늘리기·줄이기(축 더블클릭 = 원래대로) · <kbd>Shift</kbd>+클릭 → 이동 → 클릭 = 기간 수익률 · <kbd>Esc</kbd> 지움 · ↺ 원래 보기 · ⤢ 크게 보기</span>
+    <span style="flex-basis:100%;color:var(--ink2)"><span class="ath" style="margin:0 4px 0 0">역사적 신고가</span>= 최근 1년 안에 상장 이후 최고가 · 차트 드래그 = 이동 · 가격축/날짜축 끌기 = 늘리기·줄이기(축 더블클릭 = 원래대로) · <kbd>Shift</kbd>+클릭 → 이동 → 클릭 = 기간 수익률 · <kbd>Esc</kbd> 지움 · ↺ 원래 보기 · ⤢ 크게 보기</span>
   </div>
   <div id="root"></div>
 </div>
@@ -113,7 +114,7 @@ kbd{font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--line);border-
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SEC=[['ld','주도주 후보'],['sw','연속하락 감시'],['br','신고가 후 첫 이탈'],['kj','기준선 120'],['dd','고점대비 급락']];
-const DESC={sw:'고정 감시 · 순위 감시 · 거래대금 급증 신고가 · 연속하락 많은 순',br:'52주 신고가 후 아직 EMA20/60에 안 닿은 3년 런업 2배+ 종목 · 선에 가까운 순',
+const DESC={ld:'판정 주도주 후보 · 점수 높은 순 · 선: EMA5·10·20·60, 점선: SMA10 -10% · SMA20 -6% · SMA20 -20%',sw:'고정 감시 · 순위 감시 · 거래대금 급증 신고가 · 연속하락 많은 순',br:'52주 신고가 후 아직 EMA20/60에 안 닿은 3년 런업 2배+ 종목 · 선에 가까운 순',
   kj:'52주 신고가 후 기준선 120 첫 이탈 근접 + 최근 첫 이탈',dd:'고점대비 -50%(실적) / -55%(테마) 근접 + 첫 도달 진행중'};
 const def={m:'KR',tab:'all',ix:'',cols:4,per:126,lw:2,ms:1,ht:200,wheel:false};
 let P={...def}; try{ P={...def,...JSON.parse(localStorage.getItem('chartsP')||'{}')}; }catch(e){}
@@ -125,6 +126,9 @@ const pct=v=>v==null?'–':(v>0?'+':'')+(v*100).toFixed(1)+'%';
 const IXS={KR:[['','전체'],['KOSPI','코스피'],['KOSDAQ','코스닥']],US:[['','전체'],['NDX','나스닥100'],['SPX','S&P500'],['ETC','과거 주도주']]};
 function ixOf(r,m){ if(m==='KR') return /\.KQ$/.test(r.sym)?['KOSDAQ']:['KOSPI'];
   const s=String(r.src||r.tag||''), a=[]; if(/NASDAQ100/.test(s)) a.push('NDX'); if(/SP500/.test(s)) a.push('SPX'); if(!a.length) a.push('ETC'); return a; }
+// 역사적 신고가 뱃지: 최근 1년(250봉) 안에 상장 이후 최고 고가를 찍은 종목 (charts.json 의 ath)
+function athB(sym,m){ const ch=((DATA[m]||{}).charts||{})[sym], a=ch&&ch.ath; if(!a) return '';
+  return `<span class="ath" title="역사적 신고가 ${esc(a.d)} (${a.ago===0?'오늘':a.ago+'봉 전'}) · ${a.p} · 데이터 시작 ${esc(a.since||'')}">역사적 신고가</span>`; }
 const IXN={KOSPI:'코스피',KOSDAQ:'코스닥',NDX:'나스닥100',SPX:'S&P500',ETC:'과거 주도주'};
 const tvUrl=(sym,m)=>'https://www.tradingview.com/chart/?symbol='+encodeURIComponent(m==='KR'?'KRX:'+sym.replace(/\.(KS|KQ)$/,''):sym.replace(/-/g,'.'));
 async function load(m){ if(DATA[m]) return DATA[m];
@@ -151,7 +155,7 @@ const PL={ load(){ try{ return JSON.parse(localStorage.getItem('tradePlan')||'[]
       at:new Date(Date.now()+9*3600e3).toISOString().slice(0,16).replace('T',' '),p0:ch?ch.c[ch.c.length-1]:null,note:''});
     this.save(a); } };
 function cardHtml(k,r,m){ const [t,mt]=tagOf(k,r), on=PL.has(m,r.sym);
-  return `<div class="card${on?' planned':''}" data-sec="${k}" data-sym="${esc(r.sym)}"><div class="ch"><span style="display:flex;align-items:baseline;min-width:0;max-width:58%"><a href="${tvUrl(r.sym,m)}" target="_blank" rel="noopener" title="TradingView에서 열기">${esc(r.name||r.sym)}</a>${ixOf(r,m).map(i=>`<span class="ix">${IXN[i]}</span>`).join('')}</span><span style="display:flex;align-items:center;gap:2px">${t}<button class="ibtn${on?' on':''}" data-plan title="${on?'매매 예정에서 빼기':'매매 예정에 등록'}">${on?'★ 예정':'＋ 예정'}</button><button class="ibtn" data-reset title="원래 보기">↺</button><button class="ibtn" data-big title="크게 보기">⤢</button></span></div>
+  return `<div class="card${on?' planned':''}" data-sec="${k}" data-sym="${esc(r.sym)}"><div class="ch"><span style="display:flex;align-items:baseline;min-width:0;max-width:58%"><a href="${tvUrl(r.sym,m)}" target="_blank" rel="noopener" title="TradingView에서 열기">${esc(r.name||r.sym)}</a>${ixOf(r,m).map(i=>`<span class="ix">${IXN[i]}</span>`).join('')}${athB(r.sym,m)}</span><span style="display:flex;align-items:center;gap:2px">${t}<button class="ibtn${on?' on':''}" data-plan title="${on?'매매 예정에서 빼기':'매매 예정에 등록'}">${on?'★ 예정':'＋ 예정'}</button><button class="ibtn" data-reset title="원래 보기">↺</button><button class="ibtn" data-big title="크게 보기">⤢</button></span></div>
     <div class="meta"><span>${mt}</span><span class="hov mono"></span></div><div class="cv" data-sec="${k}" data-sym="${esc(r.sym)}"></div></div>`; }
 function killCharts(){ while(charts.length){ try{charts.pop().remove()}catch(e){} } MEAS.clear(); }
 const fmtP=v=>P.m==='KR'?Math.round(v).toLocaleString():v.toFixed(2);
@@ -245,7 +249,7 @@ function openModal(sec,sym){
   if(!ch) return;
   closeModal(); $('#modal').hidden=false; document.body.style.overflow='hidden';
   $('#mTitle').textContent=(r.name||sym)+' · '+(SEC.find(s=>s[0]===sec)||['',''])[1];
-  const [t,m]=tagOf(sec,r); $('#mTag').innerHTML=t+` <span class="mhelp">${m}</span>`+ixOf(r,P.m).map(i=>`<span class="ix">${IXN[i]}</span>`).join('');
+  const [t,m]=tagOf(sec,r); $('#mTag').innerHTML=t+` <span class="mhelp">${m}</span>`+ixOf(r,P.m).map(i=>`<span class="ix">${IXN[i]}</span>`).join('')+athB(sym,P.m);
   $('#mTv').href=tvUrl(sym,P.m);
   const el=$('#mChart'); M=mkChart(el,sec,ch,true); M.el=el; M.log=false;
   const bars=M.bars;

@@ -78,6 +78,9 @@ def update_chart(ch, q, us):
         if k in ch and len(ch[k]) >= 2 and ch[k][-2] is not None:
             a = 2 / (n + 1)
             ch[k][-1] = _rd(ch[k][-2] * (1 - a) + c * a, us)
+    a = ch.get("ath")
+    if a and a.get("p") is not None and h >= a["p"]:     # 장중에 역사적 신고가를 다시 갱신
+        a.update(p=_rd(h, us), d=day, ago=0)
     for k, n in SMA.items():
         if k in ch and len(ch["c"]) >= n:
             w = [x for x in ch["c"][-n:] if x is not None]
