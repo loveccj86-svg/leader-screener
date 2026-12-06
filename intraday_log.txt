@@ -1,8 +1,6 @@
-KR {'at': '2026-12-06 22:33', 'bar': '2026-12-04', 'updated': 35}
+KR {'at': '2026-12-06 22:35', 'bar': '2026-12-04', 'updated': 35}
    192820.KS ['2026-12-03', '2026-12-04'] [334500, 327000] [302705, 305019] [None]
    br [('롯데렌탈', 0.0048, []), ('케이아이엔엑스', 0.0192, []), ('펌텍코리아', 0.0146, []), ('가비아', 0.019, [])]
-  1차 누락 94종목 재시도: ABNB, NDAQ, TXN, CRWD, CSX, OKTA, ANET, MRNA 외
-  재시도 후에도 없음 94종목: ABNB, NDAQ, TXN, CRWD, CSX, OKTA, ANET, MRNA 외
-US {'at': '2026-12-06 22:34', 'bar': None, 'updated': 0}
-   ABNB ['2026-12-02', '2026-12-03'] [184.32, 182.18] [177.88, 178.29] [None]
-   br [('Apple Inc. Common Stock', None, []), ('Evergy', 0.0171, []), ('Emerson Electric', 0.039, []), ('CSX Corporation Common Stock', 0.0309, [])]
+US {'at': '2026-12-06 22:35', 'bar': '2026-12-04', 'updated': 94}
+   ABNB ['2026-12-03', '2026-12-04'] [182.18, 180.46] [178.29, 178.5] [None]
+   br [('Apple Inc. Common Stock', None, []), ('Evergy', 0.0143, []), ('Emerson Electric', 0.0213, []), ('CSX Corporation Common Stock', 0.0223, [])]
