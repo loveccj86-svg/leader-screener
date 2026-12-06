@@ -1,0 +1,36 @@
+name: test-watch
+on:
+  push:
+    branches: [watch2-test]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: |
+          python - <<'P' 2>&1 | tee watch_log.txt
+          import json
+          from screener import watch, universe, prices
+          cfg = json.load(open("config.json"))
+          for mkt in ("KR", "US"):
+              mcfg = cfg["markets"][mkt]
+              unis = {n: universe.get_constituents(n) for n in mcfg["indexes"]}
+              print(mkt, watch.run(mkt, cfg, unis, prices.download, prices.kr_freshen))
+          d = json.load(open(watch.OUT, encoding="utf-8"))
+          for mkt in ("KR", "US"):
+              br = d[mkt]["br"]; kj = d[mkt]["kj"]
+              print(mkt, "wait20", len(br["wait"]), "wait60", len(br["wait60"]), "recent", len(br["recent"]), "log", len(br["log"]), "kj_near", len(kj["near"]), "kj_below", len(kj["below"]))
+              for r in br["wait"][:10]: print("  W20", r["name"], r.get("runup3"), r["dist20"], r["dfh"])
+              for r in br["wait60"][:10]: print("  W60", r["name"], r.get("runup3"), r["dist60"], r["dfh"])
+              for r in kj["below"][:10]: print("  KJB", r["name"], r["kj_last"], r["kj_n"], r["dist"])
+          P
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add -f watch_log.txt docs/data/watch.json
+          git commit -m "test watch result" && git push
