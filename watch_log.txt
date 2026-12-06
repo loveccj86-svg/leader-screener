@@ -1,0 +1,60 @@
+
+1 Failed download:
+['005940.KS']: OperationalError('database is locked')
+  naver HTTP 410, 3070 bytes
+  naver api KOSPI HTTP 200, 197194 bytes
+  naver api KOSDAQ HTTP 200, 192403 bytes
+감시 유니버스 449종목 (지수 구성 + 과거 주도주)
+  1차 누락 1종목 재시도: 005940.KS
+  국장 기준일 2026-12-04 — 야후 누락/지연 0종목 네이버로 보정
+  네이버 보정 완료 0/0
+KR {'universe': 447, 'br': 12, 'kj_near': 6, 'kj': 172, 'dd_now': 138, 'near50': 2, 'near55': 0, 'events': 10318}
+  nasdaq api HTTP 200
+감시 유니버스 765종목 (지수 구성 + 과거 주도주)
+  1차 누락 5종목 재시도: AES, SITM, TECH, VAL, VYLR
+  재시도 후에도 없음 5종목: AES, SITM, TECH, VAL, VYLR
+US {'universe': 758, 'br': 93, 'kj_near': 80, 'kj': 501, 'dd_now': 82, 'near50': 0, 'near55': 0, 'events': 19154}
+KR wait20 4 wait60 0 recent 12 log 400 kj_near 6 kj_below 8
+  W20 롯데렌탈 2.6 0.0111 3
+  W20 케이아이엔엑스 2.99 0.017 26
+  W20 펌텍코리아 4.08 0.0193 3
+  W20 가비아 4.2 0.0227 27
+  KJB 피에스케이홀딩스 2026-12-04 5 -0.0425
+  KJB 미래에셋생명 2026-12-04 4 -0.052
+  KJB 티에프이 2026-12-04 3 -0.0723
+  KJB 심텍 2026-12-04 7 -0.0782
+  KJB BGF리테일 2026-12-01 6 -0.0023
+  KJB KT&G 2026-11-25 4 -0.0609
+  KJB 샘씨엔에스 2026-11-20 5 -0.1395
+  KJB 코리아써키트 2026-11-20 2 -0.2308
+US wait20 16 wait60 18 recent 93 log 400 kj_near 80 kj_below 37
+  W20 Evergy 2.09 0.0143 0
+  W20 Emerson Electric 2.07 0.0213 1
+  W20 CSX Corporation Common Stock 2.08 0.0223 0
+  W20 Gilead Sciences, Inc. Common Stock 3.12 0.0226 7
+  W20 Crocs 2.29 0.0246 0
+  W20 Nordson Corporation 2.11 0.0295 1
+  W20 Nasdaq, Inc. 2.2 0.033 0
+  W20 Labcorp 2.06 0.0351 0
+  W20 Quest Diagnostics 2.32 0.0356 0
+  W20 Welltower 3.15 0.0372 0
+  W60 Apple Inc. Common Stock 2.22 0.0125 14
+  W60 AbbVie 2.43 0.0339 6
+  W60 Emerson Electric 2.07 0.0416 1
+  W60 Evergy 2.09 0.0425 0
+  W60 Nordson Corporation 2.11 0.0434 1
+  W60 Cincinnati Financial 2.13 0.0441 20
+  W60 CSX Corporation Common Stock 2.08 0.0449 0
+  W60 Range Resources 2.13 0.0456 26
+  W60 Allstate 2.34 0.0468 20
+  W60 Cardinal Health 3.16 0.0491 20
+  KJB Terex 2026-12-04 8 -0.0008
+  KJB VSE Corporation 2026-12-04 4 -0.0014
+  KJB Johnson Controls 2026-12-04 6 -0.0017
+  KJB Marriott Vacations Worldwide 2026-12-04 5 -0.0051
+  KJB Microsoft Corporation Common Stock 2026-12-04 1 -0.0066
+  KJB Invesco 2026-12-04 3 -0.0078
+  KJB Etsy 2026-12-04 2 -0.0152
+  KJB Texas Instruments Incorporated Common Stock 2026-12-04 15 -0.0194
+  KJB Generac 2026-12-04 2 -0.0217
+  KJB Viasat, Inc. 2026-12-04 6 -0.0389
