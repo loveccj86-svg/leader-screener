@@ -401,9 +401,9 @@ def build_market(mkt, px, names, cfg, theme_map=None, sources=None):
         if s["armed"] and not s["halt"] and s["kj"] and not s["kj_need"] and (s["kj_n"] or 0) == 0 and s["dfh"] <= c["near_days"]:   # 신고가 후 아직 한 번도 안 닿음
             dist = s["close"] / s["kj"] - 1
             if 0 <= dist <= c["near_kj"]:
-                kj_near.append(dict(trim(s, ["sym", "code", "name", "src", "close", "dfh", "dd_now", "kj"]),
+                kj_near.append(dict(trim(s, ["sym", "code", "name", "src", "close", "dfh", "dd_now", "kj", "cap", "runup3"]),
                                     dist=_r(dist), next_n=(s["kj_n"] or 0) + 1))
-    kj_near.sort(key=lambda x: x["dist"])
+    kj_near.sort(key=lambda x: -(x.get("runup3") or 0))   # 많이 오른 순 (신고가 시점 직전 3년 저점 대비)
     # 기준선 아래 최근 이탈: 마지막 터치가 최근 kj_break_days 이내, 지금 종가가 기준선 아래
     kj_below = []
     for s in states.values():
