@@ -1,0 +1,46 @@
+name: 장중 차트 갱신
+
+on:
+  schedule:
+    - cron: "*/20 0-6 * * 1-5"     # 국장 09:00~15:59 KST (UTC 00~06시)
+    - cron: "*/20 13-21 * * 1-5"   # 미장 22:00~06:59 KST (UTC 13~21시, 서머타임 포함 범위)
+  workflow_dispatch:
+    inputs:
+      market:
+        description: "KR 또는 US"
+        default: "KR"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screener          # 정기 스크리닝과 겹치지 않게 같은 그룹
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 시장 결정
+        id: m
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then m="${{ inputs.market }}";
+          elif [ "${{ github.event.schedule }}" = "*/20 0-6 * * 1-5" ]; then m=KR; else m=US; fi
+          echo "market=$m" >> "$GITHUB_OUTPUT"
+      - name: 갱신
+        run: python -m screener.intraday ${{ steps.m.outputs.market }}
+      - name: 커밋
+        run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add docs/data/charts_*.json
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "장중 갱신 ${{ steps.m.outputs.market }} $(TZ=Asia/Seoul date +%H:%M)"
+          for i in 1 2 3; do git pull --rebase -X ours && git push && break; sleep 5; done
