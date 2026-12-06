@@ -448,16 +448,16 @@ async function openDetail(sym){
 function closeDetail(){ $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); }
 $('#dClose').onclick=closeDetail; $('#scrim').onclick=closeDetail; document.addEventListener('keydown',e=>{if(e.key==='Escape') closeDetail();});
 $('#memoBtn').onclick=()=>{ $('#dTitle').textContent='매매 메모'; $('#dSub').textContent='과거 주도주 첫 이탈 백테스트(2026-12) · 기간청산 없이 익절% / 손절% · 국장 기준';
-  const T=(head,rows)=>`<table class="fin"><thead><tr>${head.map((h,i)=>`<th${i?'':' class="l"'}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?'mono':'l'}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const T=(head,rows)=>`<div style="overflow-x:auto"><table class="fin" style="font-size:12px;white-space:normal"><thead><tr>${head.map((h,i)=>`<th${i?'':' class="l"'}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?'mono':'l'}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   $('#dBody').innerHTML=`<div class="sec"><h4>공통 규칙</h4><p>· 52주 신고가가 나면 모든 횟수를 0으로 → 그 뒤 <b>첫 이탈 / 첫 도달</b>만 매매. 2회째부터 기대값 급감<br>
    · 손절가는 매수와 동시에 주문으로 걸기. 본전 이동 금지(승률 78%→52%)<br>· 비중 = 계좌 손실 한도 ÷ 손절 시 평균 손실. 갭하락으로 손실이 1.5배까지 커질 수 있음</p></div>
-  <div class="sec"><h4>매수 · 손절 · 익절</h4>${T(['매매','매수','손절','익절','승률 / PF'],[
-   ['EMA20 첫 이탈','이탈일 종가','매수가 -15%','+10%','73% / 1.72'],
-   ['EMA60 첫 이탈','이탈일 종가','매수가 -10%','+10%','64% / 1.68'],
-   ['기준선120 첫 이탈','선 50% + 선 -5% 50%','선 가격 -15% (평단 약 -13%)','+10%','77% / 1.91'],
-   ['실적형 고점 -50% 첫 도달','-50% 50% + -60% 50%','3차가 -15% (고점 -66%)','평단 +20%','76% / 1.69'],
-   ['테마형 고점 -55% 첫 도달','-55% 50% + -60% 50%','3차가 -10% (고점 -64%)','평단 +20%','69% / 1.81'],
-   ['테마형 + 240선 겹침','위와 같음 · 정상 비중','3차가 -10% (고점 -64%)','평단 +20%','86% / 4.59 (21건)']])}</div>
+  <div class="sec"><h4>매수 · 손절 · 익절</h4>${T(['매매','매수','손절','익절'],[
+   ['EMA20 첫 이탈<br><span class="note">승률·PF 73% / 1.72</span>','이탈일 종가','매수가 -15%','+10%'],
+   ['EMA60 첫 이탈<br><span class="note">승률·PF 64% / 1.68</span>','이탈일 종가','매수가 -10%','+10%'],
+   ['기준선120 첫 이탈<br><span class="note">승률·PF 77% / 1.91</span>','선 50% + 선 -5% 50%','선 가격 -15% (평단 약 -13%)','+10%'],
+   ['실적형 고점 -50% 첫 도달<br><span class="note">승률·PF 76% / 1.69</span>','-50% 50% + -60% 50%','3차가 -15% (고점 -66%)','평단 +20%'],
+   ['테마형 고점 -55% 첫 도달<br><span class="note">승률·PF 69% / 1.81</span>','-55% 50% + -60% 50%','3차가 -10% (고점 -64%)','평단 +20%'],
+   ['테마형 + 240선 겹침<br><span class="note">승률·PF 86% / 4.59 (21건)</span>','위와 같음 · 정상 비중','3차가 -10% (고점 -64%)','평단 +20%']])}</div>
   <div class="sec"><h4>필수 필터</h4><p>· 기준선120: 신고가 후 <b>60일 안</b> 첫 이탈만(61일+ PF 0.83). 신고가 이후 저점 대비 <b>+30% 이상 반등</b> 또는 <b>+20% 반등 2회 이상</b> 있었으면 제외(PF 3.4 → 1.0~1.4)<br>
    · 고점대비 분할: <b>1차 가격은 반드시 매수</b>(2·3차만 기다리면 미체결·승률 급감)<br>
    · 테마형: 240일선이 구간보다 <b>한참 아래</b>면 매수 안 함(PF 0.9~1.1). 240선은 매수가가 아니라 비중 판단용(240선 지정가 PF 1.53 vs 고정 % 3.66)<br>
