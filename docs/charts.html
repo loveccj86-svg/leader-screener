@@ -35,7 +35,7 @@ input[type=range]{width:90px;vertical-align:middle}
 .grid{display:grid;gap:8px;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px 4px;min-width:0}
 .ch{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12px;color:var(--ink2);min-height:20px}
-.ch a{color:var(--ink);font-weight:600;font-size:13px;text-decoration:none;border-bottom:1px dotted var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.ch a{color:var(--ink);font-weight:600;font-size:13px;text-decoration:none;border-bottom:1px dotted var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .ch a:hover{color:var(--accent)}
 .tag{font-size:11px;border-radius:4px;padding:1px 6px;background:var(--line2);color:var(--ink2);white-space:nowrap}
 .tag.hot{background:#d6271c;color:#fff}.tag.warm{background:#f08c00;color:#fff}.tag.ok{background:#12a150;color:#fff}
@@ -43,6 +43,23 @@ input[type=range]{width:90px;vertical-align:middle}
 .cv{width:100%;height:var(--h,200px)}
 .empty{padding:20px;color:var(--ink2);background:var(--panel);border:1px dashed var(--line);border-radius:10px;font-size:13px}
 .hov{font-size:11px;color:var(--ink2)}
+.card{cursor:zoom-in}.card:hover{border-color:var(--ink3)}
+.ix{font-size:10px;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--ink2);margin-left:4px;white-space:nowrap}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.modal[hidden]{display:none}
+.mbox{background:var(--panel);border-radius:12px;width:min(96vw,1700px);height:90vh;display:flex;flex-direction:column;padding:10px 12px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.mhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+.mhead h3{margin:0;font-size:17px}
+.mhead .sp{margin-left:auto}
+.mhelp{font-size:12px;color:var(--ink2)}
+kbd{font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--panel)}
+.mchart{flex:1;position:relative;min-height:0;margin-top:6px}
+.ohlc{position:absolute;left:8px;top:4px;z-index:3;font-size:12px;color:var(--ink);background:color-mix(in srgb,var(--panel) 85%,transparent);padding:2px 8px;border-radius:6px;pointer-events:none}
+.meas{position:absolute;z-index:4;pointer-events:none;border:1px solid}
+.meas.up{background:rgba(214,39,28,.12);border-color:rgba(214,39,28,.7)}.meas.dn{background:rgba(28,111,209,.12);border-color:rgba(28,111,209,.7)}
+.mlab{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff;font:600 13px/1.35 "IBM Plex Sans KR",sans-serif;padding:4px 8px;border-radius:6px;text-align:center}
+.meas.up .mlab{background:#d6271c;bottom:calc(100% + 6px)}.meas.dn .mlab{background:#1c6fd1;top:calc(100% + 6px)}
+.mlab span{font-weight:400;font-size:12px}
 </style>
 </head>
 <body>
@@ -51,6 +68,7 @@ input[type=range]{width:90px;vertical-align:middle}
     <h1>차트 모아보기</h1>
     <div class="grp" id="mkt"></div>
     <div class="grp" id="tabs"></div>
+    <div class="grp" id="ixs"></div>
     <div class="grp">열 <span id="cols"></span></div>
     <div class="grp">기간 <span id="per"></span></div>
     <div class="grp">선 굵기 <input type="range" id="lw" min="1" max="4" step="1"> <span id="lwv" class="mono"></span></div>
@@ -66,6 +84,14 @@ input[type=range]{width:90px;vertical-align:middle}
   </div>
   <div id="root"></div>
 </div>
+<div class="modal" id="modal" hidden><div class="mbox">
+  <div class="mhead"><h3 id="mTitle"></h3><span id="mTag"></span>
+    <span class="mhelp">드래그 = 이동 · 휠 = 확대/축소 · 가격축·날짜축 끌기 = 늘리기/줄이기 · <kbd>Shift</kbd>+클릭 = 기간 수익률 측정(다시 클릭 고정, <kbd>Esc</kbd> 지움)</span>
+    <span class="sp"></span>
+    <button class="chip" id="mLog" aria-pressed="false">로그</button><button class="chip" id="mReset">초기화</button>
+    <a class="chip" id="mTv" target="_blank" rel="noopener" style="text-decoration:none">TradingView ↗</a><button class="chip" id="mClose">닫기 ✕</button></div>
+  <div class="mchart" id="mChart"><div class="ohlc mono" id="mOhlc"></div><div class="meas" id="mMeas" hidden><div class="mlab" id="mLab"></div></div></div>
+</div></div>
 <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -73,13 +99,17 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const SEC=[['sw','연속하락 감시'],['br','신고가 후 첫 이탈'],['kj','기준선 120'],['dd','고점대비 급락']];
 const DESC={sw:'고정 감시 · 순위 감시 · 거래대금 급증 신고가 · 연속하락 많은 순',br:'52주 신고가 후 아직 EMA20/60에 안 닿은 3년 런업 2배+ 종목 · 선에 가까운 순',
   kj:'52주 신고가 후 기준선 120 첫 이탈 근접 + 최근 첫 이탈',dd:'고점대비 -50%(실적) / -55%(테마) 근접 + 첫 도달 진행중'};
-const def={m:'KR',tab:'all',cols:4,per:126,lw:2,ms:1,ht:200};
+const def={m:'KR',tab:'all',ix:'',cols:4,per:126,lw:2,ms:1,ht:200};
 let P={...def}; try{ P={...def,...JSON.parse(localStorage.getItem('chartsP')||'{}')}; }catch(e){}
 const q=new URLSearchParams(location.search); if(q.get('tab')) P.tab=q.get('tab'); if(q.get('m')) P.m=q.get('m');
 const save=()=>{ try{localStorage.setItem('chartsP',JSON.stringify(P))}catch(e){} };
 const DATA={};
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const pct=v=>v==null?'–':(v>0?'+':'')+(v*100).toFixed(1)+'%';
+const IXS={KR:[['','전체'],['KOSPI','코스피'],['KOSDAQ','코스닥']],US:[['','전체'],['NDX','나스닥100'],['SPX','S&P500'],['ETC','과거 주도주']]};
+function ixOf(r,m){ if(m==='KR') return /\.KQ$/.test(r.sym)?['KOSDAQ']:['KOSPI'];
+  const s=String(r.src||r.tag||''), a=[]; if(/NASDAQ100/.test(s)) a.push('NDX'); if(/SP500/.test(s)) a.push('SPX'); if(!a.length) a.push('ETC'); return a; }
+const IXN={KOSPI:'코스피',KOSDAQ:'코스닥',NDX:'나스닥100',SPX:'S&P500',ETC:'과거 주도주'};
 const tvUrl=(sym,m)=>'https://www.tradingview.com/chart/?symbol='+encodeURIComponent(m==='KR'?'KRX:'+sym.replace(/\.(KS|KQ)$/,''):sym.replace(/-/g,'.'));
 async function load(m){ if(DATA[m]) return DATA[m];
   try{ const r=await fetch(`data/charts_${m}.json`,{cache:'no-store'}); if(!r.ok) throw 0; DATA[m]=await r.json(); }catch(e){ DATA[m]={sections:{},charts:{}}; }
@@ -95,12 +125,14 @@ function tagOf(sec,r){
 }
 const charts=[];
 function killCharts(){ while(charts.length){ try{charts.pop().remove()}catch(e){} } }
-function mkChart(el,sec,ch){
-  const n=ch.t.length, from=Math.max(0,n-P.per);
+function mkChart(el,sec,ch,big){
+  const n=ch.t.length, from=big?0:Math.max(0,n-P.per);
   const ink2=css('--ink2'), line=css('--line2'), lvl=css('--lvl');
   const c=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{type:'solid',color:'transparent'},textColor:ink2,fontSize:10},
     grid:{vertLines:{visible:false},horzLines:{color:line}},rightPriceScale:{borderVisible:false,scaleMargins:{top:.08,bottom:.06}},
-    timeScale:{borderVisible:false,fixLeftEdge:true,rightOffset:5},crosshair:{mode:0},handleScroll:false,handleScale:false,
+    timeScale:{borderVisible:false,fixLeftEdge:true,rightOffset:big?10:5,timeVisible:false},crosshair:{mode:big?1:0},
+    handleScroll:big?{mouseWheel:false,pressedMouseMove:true,horzTouchDrag:true,vertTouchDrag:false}:false,
+    handleScale:big?{axisPressedMouseMove:{time:true,price:true},axisDoubleClickReset:true,mouseWheel:true,pinch:true}:false,
     localization:{priceFormatter:v=>P.m==='KR'?Math.round(v).toLocaleString():v.toFixed(2)}});
   const up=css('--up'), dn=css('--down');
   const lo=sec==='dd'&&ch.dd?Math.min(ch.dd.stop,...ch.dd.lv)*0.97:null;
@@ -123,18 +155,63 @@ function mkChart(el,sec,ch){
   const t0=ch.t[from];
   const mk=((ch.mk||{})[sec]||[]).filter(m=>m.t>=t0).map(m=>({time:m.t,position:m.p,shape:m.s,color:col[m.c]||ink2,text:m.x,size:P.ms===0?0.6:P.ms}));
   cs.setMarkers(P.ms===0?mk.map(m=>({...m,text:''})):mk);
+  if(big){ c.timeScale().setVisibleLogicalRange({from:Math.max(0,n-P.per),to:n+8}); return {c,cs,bars}; }
   c.timeScale().fitContent();
   const hov=el.parentElement.querySelector('.hov');
   c.subscribeCrosshairMove(p=>{ const b=p&&p.seriesData&&p.seriesData.get(cs); hov.textContent=b?`${p.time} 종가 ${b.close.toLocaleString()}`:''; });
   charts.push(c);
 }
+// ---------- 큰 차트 (카드 클릭) ----------
+let M=null;
+const fmtP=v=>P.m==='KR'?Math.round(v).toLocaleString():v.toFixed(2);
+function openModal(sec,sym){
+  const d=DATA[P.m], ch=d.charts[sym], r=(d.sections[sec]||[]).find(x=>x.sym===sym)||{sym};
+  if(!ch) return;
+  closeModal(); $('#modal').hidden=false; document.body.style.overflow='hidden';
+  $('#mTitle').textContent=(r.name||sym)+' · '+(SEC.find(s=>s[0]===sec)||['',''])[1];
+  const [t,m]=tagOf(sec,r); $('#mTag').innerHTML=t+` <span class="mhelp">${m}</span>`+ixOf(r,P.m).map(i=>`<span class="ix">${IXN[i]}</span>`).join('');
+  $('#mTv').href=tvUrl(sym,P.m);
+  const el=$('#mChart'); const {c,cs,bars}=mkChart(el,sec,ch,true);
+  M={c,cs,bars,a:null,b:null,done:true,log:false,el};
+  const ohlc=i=>{ const b=bars[Math.max(0,Math.min(bars.length-1,i))], p=bars[Math.max(0,i-1)]; if(!b) return; const ch_=p?b.close/p.close-1:0;
+    $('#mOhlc').innerHTML=`${b.time} 시 ${fmtP(b.open)} 고 ${fmtP(b.high)} 저 ${fmtP(b.low)} 종 ${fmtP(b.close)} <span style="color:${ch_>=0?'var(--up)':'var(--down)'}">${ch_>=0?'+':''}${(ch_*100).toFixed(2)}%</span>`; };
+  ohlc(bars.length-1);
+  const pt=(x,y)=>{ const L=c.timeScale().coordinateToLogical(x), Pz=cs.coordinateToPrice(y); return L==null||Pz==null?null:{L,P:Pz}; };
+  c.subscribeCrosshairMove(p=>{ if(!p.point){ ohlc(bars.length-1); return; } const L=c.timeScale().coordinateToLogical(p.point.x); if(L!=null) ohlc(Math.round(L));
+    if(M&&M.a&&!M.done){ const q=pt(p.point.x,p.point.y); if(q){M.b=q; drawMeas();} } });
+  c.timeScale().subscribeVisibleLogicalRangeChange(()=>drawMeas());
+  M.click=e=>{ if(e.target.closest('.mlab')) return; const rc=el.getBoundingClientRect(), q=pt(e.clientX-rc.left,e.clientY-rc.top);
+    if(M.a&&!M.done){ if(q){M.b=q;} M.done=true; drawMeas(); return; }
+    if(e.shiftKey&&q){ M.a=q; M.b=q; M.done=false; drawMeas(); return; }
+    if(M.a&&M.done){ M.a=null; drawMeas(); } };
+  el.addEventListener('click',M.click);
+}
+function drawMeas(){ const box=$('#mMeas'); if(!M||!M.a||!M.b){ box.hidden=true; return; }
+  const ts=M.c.timeScale(), x1=ts.logicalToCoordinate(M.a.L), x2=ts.logicalToCoordinate(M.b.L), y1=M.cs.priceToCoordinate(M.a.P), y2=M.cs.priceToCoordinate(M.b.P);
+  if([x1,x2,y1,y2].some(v=>v==null)){ box.hidden=true; return; }
+  const up=M.b.P>=M.a.P, r=M.b.P/M.a.P-1, n=Math.round(M.b.L-M.a.L);
+  const i1=Math.max(0,Math.min(M.bars.length-1,Math.round(M.a.L))), i2=Math.max(0,Math.min(M.bars.length-1,Math.round(M.b.L)));
+  const days=Math.round((new Date(M.bars[i2].time)-new Date(M.bars[i1].time))/864e5);
+  Object.assign(box.style,{left:Math.min(x1,x2)+'px',top:Math.min(y1,y2)+'px',width:Math.max(1,Math.abs(x2-x1))+'px',height:Math.max(1,Math.abs(y2-y1))+'px'});
+  box.className='meas '+(up?'up':'dn'); box.hidden=false;
+  $('#mLab').innerHTML=`${up?'+':''}${(r*100).toFixed(2)}% <span>(${up?'+':''}${fmtP(M.b.P-M.a.P)})</span><br><span>${n}봉 · ${days}일 · ${fmtP(M.a.P)} → ${fmtP(M.b.P)}</span>`; }
+function closeModal(){ if(M){ try{ M.el.removeEventListener('click',M.click); M.c.remove(); }catch(e){} M=null; }
+  $('#mMeas').hidden=true; $('#modal').hidden=true; document.body.style.overflow=''; }
+$('#mClose').onclick=closeModal;
+$('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key!=='Escape'||$('#modal').hidden) return; if(M&&M.a){ M.a=null; drawMeas(); } else closeModal(); });
+$('#mReset').onclick=()=>{ if(!M) return; M.cs.priceScale().applyOptions({autoScale:true}); const n=M.bars.length; M.c.timeScale().setVisibleLogicalRange({from:Math.max(0,n-P.per),to:n+8}); };
+$('#mLog').onclick=e=>{ if(!M) return; M.log=!M.log; e.currentTarget.setAttribute('aria-pressed',String(M.log)); M.cs.priceScale().applyOptions({mode:M.log?1:0}); };
+$('#root').addEventListener('click',e=>{ if(e.target.closest('a')) return; const cd=e.target.closest('.card'); if(cd) openModal(cd.dataset.sec,cd.dataset.sym); });
 let io=null;
 async function render(){
   save();
   const d=await load(P.m);
-  const secs=d.sections||{};
+  if(!IXS[P.m].some(([v])=>v===P.ix)) P.ix='';
+  const secs={}; for(const [k,v] of Object.entries(d.sections||{})) secs[k]=(v||[]).filter(r=>!P.ix||ixOf(r,P.m).includes(P.ix));
   chips($('#mkt'),[['KR','국장'],['US','미장']],P.m,v=>{P.m=v;render();});
   chips($('#tabs'),[['all','전체',SEC.reduce((a,[k])=>a+((secs[k]||[]).length),0)],...SEC.map(([k,l])=>[k,l,(secs[k]||[]).length])],P.tab,v=>{P.tab=v;render();});
+  chips($('#ixs'),IXS[P.m].map(([v,l])=>[v,l,v?Object.values(d.sections||{}).flat().filter(r=>ixOf(r,P.m).includes(v)).length:null]),P.ix,v=>{P.ix=v;render();});
   chips($('#cols'),[[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']],P.cols,v=>{P.cols=+v;render();});
   chips($('#per'),[[63,'3개월'],[126,'6개월'],[252,'1년']],P.per,v=>{P.per=+v;render();});
   $('#lw').value=P.lw; $('#lwv').textContent=P.lw; $('#ms').value=P.ms; $('#msv').textContent=['작게','보통','크게','아주 크게'][P.ms]; $('#ht').value=P.ht;
@@ -148,7 +225,7 @@ async function render(){
     html+=`<div class="sec"><h2>${l}</h2><span>${rows.length}종목 · ${DESC[k]}</span></div>`;
     if(!rows.length){ html+=`<div class="empty">지금 조건에 맞는 종목이 없습니다.</div>`; continue; }
     html+=`<div class="grid">`+rows.map(r=>{const [t,m]=tagOf(k,r);
-      return `<div class="card"><div class="ch"><a href="${tvUrl(r.sym,P.m)}" target="_blank" rel="noopener" title="TradingView에서 열기">${esc(r.name||r.sym)}</a>${t}</div>
+      return `<div class="card" data-sec="${k}" data-sym="${esc(r.sym)}"><div class="ch"><span style="display:flex;align-items:baseline;min-width:0;max-width:62%"><a href="${tvUrl(r.sym,P.m)}" target="_blank" rel="noopener" title="TradingView에서 열기">${esc(r.name||r.sym)}</a>${ixOf(r,P.m).map(i=>`<span class="ix">${IXN[i]}</span>`).join('')}</span>${t}</div>
         <div class="meta"><span>${m}</span><span class="hov mono"></span></div><div class="cv" data-sec="${k}" data-sym="${esc(r.sym)}"></div></div>`;}).join('')+`</div>`;
   }
   if(!d.charts||!Object.keys(d.charts).length) html=`<div class="empty" style="margin-top:16px">차트 데이터가 아직 없습니다. 다음 스크리닝 실행부터 표시됩니다.</div>`;
