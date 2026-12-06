@@ -48,6 +48,13 @@ input[type=range]{width:90px;vertical-align:middle}
 .ibtn{border:1px solid var(--line);background:var(--panel);color:var(--ink2);border-radius:5px;font-size:12px;line-height:1;padding:3px 5px;cursor:pointer;margin-left:4px}
 .ibtn:hover{color:var(--ink);border-color:var(--ink3)}
 .meas .mlab{font-size:12px;padding:3px 6px}
+.ibtn.on{background:#f08c00;color:#fff;border-color:#f08c00}
+.card.planned{border-color:#f08c00;box-shadow:inset 3px 0 0 #f08c00}
+.ptable{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px}
+.ptable th,.ptable td{padding:7px 9px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap}
+.ptable th{font-size:12px;color:var(--ink2);font-weight:600}.ptable td.l,.ptable th.l{text-align:left}
+.ptable input{width:100%;min-width:160px;border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--bg);color:var(--ink);font:inherit;font-size:12px}
+.pwrap{overflow-x:auto;margin-bottom:10px}
 .ix{font-size:10px;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--ink2);margin-left:4px;white-space:nowrap}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
 .modal[hidden]{display:none}
@@ -130,6 +137,18 @@ function tagOf(sec,r){
   return [`${r.hit?'<span class="tag hot">오늘 첫 도달</span> ':''}<span class="tag ${r.tag.includes('진행중')?'hot':'warm'}">${esc(r.tag)}</span>${r.e240_zone?' <span class="tag ok">240 겹침</span>':''}${r.stop_hit?' <span class="tag" style="background:#1c6fd1;color:#fff">손절가 이탈</span>':''}`, `고점대비 ${pct(r.dd_now)}${r.left!=null?` · 1차까지 ${pct(r.left)}`:''}`];
 }
 const charts=[];
+// ---------- 매매 예정 (이 브라우저에 저장 · 나중에 주문 서버로 옮김) ----------
+const PL={ load(){ try{ return JSON.parse(localStorage.getItem('tradePlan')||'[]'); }catch(e){ return []; } },
+  save(a){ try{ localStorage.setItem('tradePlan',JSON.stringify(a)); }catch(e){} },
+  has(m,sym){ return this.load().some(p=>p.m===m&&p.sym===sym); },
+  toggle(m,sec,r,ch){ let a=this.load(); const i=a.findIndex(p=>p.m===m&&p.sym===r.sym);
+    if(i>=0) a.splice(i,1);
+    else a.unshift({m,sym:r.sym,name:r.name||r.sym,sec,src:r.src||r.tag||'',tag:(tagOf(sec,r)[1]||'').replace(/<[^>]+>/g,''),
+      at:new Date(Date.now()+9*3600e3).toISOString().slice(0,16).replace('T',' '),p0:ch?ch.c[ch.c.length-1]:null,note:''});
+    this.save(a); } };
+function cardHtml(k,r,m){ const [t,mt]=tagOf(k,r), on=PL.has(m,r.sym);
+  return `<div class="card${on?' planned':''}" data-sec="${k}" data-sym="${esc(r.sym)}"><div class="ch"><span style="display:flex;align-items:baseline;min-width:0;max-width:58%"><a href="${tvUrl(r.sym,m)}" target="_blank" rel="noopener" title="TradingView에서 열기">${esc(r.name||r.sym)}</a>${ixOf(r,m).map(i=>`<span class="ix">${IXN[i]}</span>`).join('')}</span><span style="display:flex;align-items:center;gap:2px">${t}<button class="ibtn${on?' on':''}" data-plan title="${on?'매매 예정에서 빼기':'매매 예정에 등록'}">${on?'★ 예정':'＋ 예정'}</button><button class="ibtn" data-reset title="원래 보기">↺</button><button class="ibtn" data-big title="크게 보기">⤢</button></span></div>
+    <div class="meta"><span>${mt}</span><span class="hov mono"></span></div><div class="cv" data-sec="${k}" data-sym="${esc(r.sym)}"></div></div>`; }
 function killCharts(){ while(charts.length){ try{charts.pop().remove()}catch(e){} } MEAS.clear(); }
 const fmtP=v=>P.m==='KR'?Math.round(v).toLocaleString():v.toFixed(2);
 // ---------- 기간 수익률 측정 (Shift+클릭 → 이동 → 클릭 고정 · 다시 클릭/Esc 지움) ----------
@@ -233,7 +252,12 @@ $('#mClose').onclick=closeModal;
 $('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
 $('#mReset').onclick=()=>{ if(M) M.reset(); };
 $('#mLog').onclick=e=>{ if(!M) return; M.log=!M.log; e.currentTarget.setAttribute('aria-pressed',String(M.log)); M.cs.priceScale().applyOptions({mode:M.log?1:0}); };
-$('#root').addEventListener('click',e=>{ const bb=e.target.closest('[data-big]'); if(bb){ const cd=bb.closest('.card'); openModal(cd.dataset.sec,cd.dataset.sym); return; }
+$('#root').addEventListener('click',e=>{
+  const pb=e.target.closest('[data-plan]'); if(pb){ const cd=pb.closest('.card'), d=DATA[P.m], r=(d.sections[cd.dataset.sec]||[]).find(x=>x.sym===cd.dataset.sym)||{sym:cd.dataset.sym};
+    PL.toggle(P.m,cd.dataset.sec,r,d.charts[cd.dataset.sym]); const y=scrollY; render().then(()=>scrollTo(0,y)); return; }
+  const del=e.target.closest('[data-del]'); if(del){ const sym=del.closest('tr').dataset.sym; PL.save(PL.load().filter(p=>!(p.m===P.m&&p.sym===sym))); render(); return; }
+  if(e.target.id==='plExp'){ const blob=new Blob([JSON.stringify(PL.load(),null,1)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='trade_plan.json'; a.click(); return; }
+  const bb=e.target.closest('[data-big]'); if(bb){ const cd=bb.closest('.card'); openModal(cd.dataset.sec,cd.dataset.sym); return; }
   const rs=e.target.closest('[data-reset]'); if(rs){ const cv=rs.closest('.card').querySelector('.cv'); if(cv._chart) cv._chart.reset(); } });
 let io=null;
 async function render(){
@@ -242,7 +266,8 @@ async function render(){
   if(!IXS[P.m].some(([v])=>v===P.ix)) P.ix='';
   const secs={}; for(const [k,v] of Object.entries(d.sections||{})) secs[k]=(v||[]).filter(r=>!P.ix||ixOf(r,P.m).includes(P.ix));
   chips($('#mkt'),[['KR','국장'],['US','미장']],P.m,v=>{P.m=v;render();});
-  chips($('#tabs'),[['all','전체',SEC.reduce((a,[k])=>a+((secs[k]||[]).length),0)],...SEC.map(([k,l])=>[k,l,(secs[k]||[]).length])],P.tab,v=>{P.tab=v;render();});
+  const plan=PL.load().filter(p=>p.m===P.m);
+  chips($('#tabs'),[['all','전체',SEC.reduce((a,[k])=>a+((secs[k]||[]).length),0)],...SEC.map(([k,l])=>[k,l,(secs[k]||[]).length]),['plan','★ 매매 예정',plan.length]],P.tab,v=>{P.tab=v;render();});
   chips($('#ixs'),IXS[P.m].map(([v,l])=>[v,l,v?Object.values(d.sections||{}).flat().filter(r=>ixOf(r,P.m).includes(v)).length:null]),P.ix,v=>{P.ix=v;render();});
   chips($('#cols'),[[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']],P.cols,v=>{P.cols=+v;render();});
   chips($('#per'),[[63,'3개월'],[126,'6개월'],[252,'1년']],P.per,v=>{P.per=+v;render();});
@@ -250,15 +275,31 @@ async function render(){
   $('#asof').innerHTML=d.asof?`기준일 ${esc(d.asof)}${d.live?` · <b style="color:var(--up)">장중 갱신 ${esc(d.live.at)} KST</b> (오늘 봉 ${esc(d.live.bar||'')})`:''} · 목록 생성 ${esc(String(d.generated||'').replace('T',' ').replace('Z',' UTC'))}`:'';
   document.documentElement.style.setProperty('--cols',P.cols); document.documentElement.style.setProperty('--h',P.ht+'px');
   killCharts(); if(io) io.disconnect();
-  const show=P.tab==='all'?SEC:SEC.filter(([k])=>k===P.tab);
+  const show=P.tab==='all'?SEC:P.tab==='plan'?[]:SEC.filter(([k])=>k===P.tab);
   let html='';
+  if(P.tab==='plan'){
+    const pr=v=>v==null?'–':fmtP(v);
+    html+=`<div class="sec"><h2>★ 매매 예정</h2><span>${plan.length}종목 · 카드의 ＋ 예정으로 등록 · 이 브라우저에 저장돼요(주문 서버 연결 후 서버로 옮김)</span>
+      <span style="margin-left:auto;display:flex;gap:6px"><button class="chip" id="plExp">내보내기</button><label class="chip" style="cursor:pointer">가져오기<input type="file" id="plImp" accept=".json" hidden></label></span></div>`;
+    if(!plan.length) html+=`<div class="empty">아직 등록한 종목이 없어요. 다른 탭의 카드에서 ＋ 예정을 누르면 여기에 모여요.</div>`;
+    else{
+      html+=`<div class="pwrap"><table class="ptable"><thead><tr><th class="l">종목</th><th class="l">감시 항목</th><th class="l">지수</th><th>등록</th><th>등록가</th><th>현재가</th><th>등록 후</th><th class="l">메모 (매수 계획)</th><th></th></tr></thead><tbody>`+
+        plan.map(p=>{ const ch=d.charts[p.sym], now=ch?ch.c[ch.c.length-1]:null, r=p.p0&&now?now/p.p0-1:null;
+          return `<tr data-sym="${esc(p.sym)}"><td class="l"><a href="${tvUrl(p.sym,P.m)}" target="_blank" rel="noopener">${esc(p.name)}</a></td>
+          <td class="l">${esc((SEC.find(s=>s[0]===p.sec)||['',''])[1])}${ch?'':' <span class="tag">감시 목록에서 빠짐</span>'}</td><td class="l">${ixOf(p,P.m).map(i=>IXN[i]).join('·')}</td>
+          <td class="mono">${esc(p.at)}</td><td class="mono">${pr(p.p0)}</td><td class="mono">${pr(now)}</td>
+          <td class="mono" style="color:${r==null?'':r>=0?'var(--up)':'var(--down)'}">${r==null?'–':(r>=0?'+':'')+(r*100).toFixed(1)+'%'}</td>
+          <td class="l"><input data-note value="${esc(p.note)}" placeholder="예: EMA20 닿으면 계좌 3%, 5분할 피라미드"></td>
+          <td><button class="ibtn" data-del title="빼기">✕</button></td></tr>`; }).join('')+`</tbody></table></div>`;
+      const live=plan.filter(p=>d.charts[p.sym]);
+      if(live.length) html+=`<div class="grid">`+live.map(p=>{ const r=(d.sections[p.sec]||[]).find(x=>x.sym===p.sym)||{sym:p.sym,name:p.name,src:p.src,tag:p.src}; return cardHtml(p.sec,r,P.m); }).join('')+`</div>`;
+    }
+  }
   for(const [k,l] of show){
     const rows=secs[k]||[];
     html+=`<div class="sec"><h2>${l}</h2><span>${rows.length}종목 · ${DESC[k]}</span></div>`;
     if(!rows.length){ html+=`<div class="empty">지금 조건에 맞는 종목이 없습니다.</div>`; continue; }
-    html+=`<div class="grid">`+rows.map(r=>{const [t,m]=tagOf(k,r);
-      return `<div class="card" data-sec="${k}" data-sym="${esc(r.sym)}"><div class="ch"><span style="display:flex;align-items:baseline;min-width:0;max-width:62%"><a href="${tvUrl(r.sym,P.m)}" target="_blank" rel="noopener" title="TradingView에서 열기">${esc(r.name||r.sym)}</a>${ixOf(r,P.m).map(i=>`<span class="ix">${IXN[i]}</span>`).join('')}</span><span style="display:flex;align-items:center;gap:2px">${t}<button class="ibtn" data-reset title="원래 보기">↺</button><button class="ibtn" data-big title="크게 보기">⤢</button></span></div>
-        <div class="meta"><span>${m}</span><span class="hov mono"></span></div><div class="cv" data-sec="${k}" data-sym="${esc(r.sym)}"></div></div>`;}).join('')+`</div>`;
+    html+=`<div class="grid">`+rows.map(r=>cardHtml(k,r,P.m)).join('')+`</div>`;
   }
   if(!d.charts||!Object.keys(d.charts).length) html=`<div class="empty" style="margin-top:16px">차트 데이터가 아직 없습니다. 다음 스크리닝 실행부터 표시됩니다.</div>`;
   $('#root').innerHTML=html;
@@ -270,6 +311,11 @@ $('#lw').oninput=e=>{P.lw=+e.target.value;render();};
 $('#ms').oninput=e=>{P.ms=+e.target.value;render();};
 $('#ht').onchange=e=>{P.ht=+e.target.value;render();};
 $('#wheel').onchange=e=>{P.wheel=e.target.checked;render();};
+$('#root').addEventListener('change',e=>{
+  if(e.target.matches('[data-note]')){ const sym=e.target.closest('tr').dataset.sym, a=PL.load(), p=a.find(q=>q.m===P.m&&q.sym===sym); if(p){ p.note=e.target.value; PL.save(a); } }
+  if(e.target.id==='plImp'&&e.target.files[0]){ e.target.files[0].text().then(t=>{ try{ const inc=JSON.parse(t); if(!Array.isArray(inc)) throw 0;
+    const a=PL.load(); inc.forEach(q=>{ if(q&&q.sym&&q.m&&!a.some(p=>p.m===q.m&&p.sym===q.sym)) a.push(q); }); PL.save(a); render(); }catch(err){ alert('trade_plan.json 형식이 아니에요.'); } }); }
+});
 render();
 // 5분마다 새 데이터 확인 (장중 갱신이 20분 간격으로 올라옴)
 setInterval(async()=>{ if(document.hidden||MEAS.size||!$('#modal').hidden) return; const m=P.m;
