@@ -14,7 +14,9 @@ import numpy as np
 from .common import DOCS_DATA
 
 KST = timezone(timedelta(hours=9))
-SPAN = {"e20": 20, "e60": 60, "e240": 240}
+SPAN = {"e5": 5, "e10": 10, "e20": 20, "e60": 60, "e240": 240}
+SMA = {"s10": 10, "s20": 20}
+KEYS = ("o", "h", "l", "c", "v", "e5", "e10", "e20", "e60", "e240", "kj", "s10", "s20")
 
 
 def _rd(v, us):
@@ -66,7 +68,7 @@ def update_chart(ch, q, us):
         return False
     if new:
         t.append(day)
-        for k in ("o", "h", "l", "c", "v", "e20", "e60", "e240", "kj"):
+        for k in KEYS:
             if k in ch:
                 ch[k].append(None)
     ch["o"][-1], ch["h"][-1], ch["l"][-1], ch["c"][-1] = _rd(o, us), _rd(h, us), _rd(l, us), _rd(c, us)
@@ -76,12 +78,17 @@ def update_chart(ch, q, us):
         if k in ch and len(ch[k]) >= 2 and ch[k][-2] is not None:
             a = 2 / (n + 1)
             ch[k][-1] = _rd(ch[k][-2] * (1 - a) + c * a, us)
+    for k, n in SMA.items():
+        if k in ch and len(ch["c"]) >= n:
+            w = [x for x in ch["c"][-n:] if x is not None]
+            if len(w) == n:
+                ch[k][-1] = _rd(sum(w) / n, us)
     if "kj" in ch and len(ch["h"]) >= 120:
         hh = [x for x in ch["h"][-120:] if x is not None]
         ll = [x for x in ch["l"][-120:] if x is not None]
         ch["kj"][-1] = _rd((max(hh) + min(ll)) / 2, us)
     if len(t) > 270:                       # 길이 유지
-        for k in ("t", "o", "h", "l", "c", "v", "e20", "e60", "e240", "kj"):
+        for k in ("t",) + KEYS:
             if k in ch:
                 del ch[k][0]
     return True

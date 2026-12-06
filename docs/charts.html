@@ -89,6 +89,9 @@ kbd{font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--line);border-
     <a class="back" href="./">← 스크리너로</a>
   </div>
   <div class="legend">
+    <span style="color:var(--ink)">주도주 후보:</span><span><i style="border-color:#f06595"></i>EMA5</span><span><i style="border-color:#1f6fe0"></i>EMA10</span>
+    <span><i style="border-color:#1f6fe0;border-top-style:dotted"></i>SMA10 -10%</span><span><i style="border-color:#12a150;border-top-style:dotted"></i>SMA20 -6%</span><span><i style="border-color:#d6271c;border-top-style:dotted"></i>SMA20 -20%</span>
+    <span style="flex-basis:100%;height:0"></span>
     <span><i style="border-color:#D4A000"></i>EMA20</span><span><i style="border-color:#12a150"></i>EMA60</span>
     <span><i style="border-color:#1f6fe0"></i>기준선 120</span><span><i style="border-color:var(--lvl)"></i>고점대비 -50 / -55 / -60%</span>
     <span><i style="border-color:#d6271c;border-top-style:dashed"></i>손절선</span><span><i style="border-color:#8d8b84"></i>EMA240</span>
@@ -109,7 +112,7 @@ kbd{font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--line);border-
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SEC=[['sw','연속하락 감시'],['br','신고가 후 첫 이탈'],['kj','기준선 120'],['dd','고점대비 급락']];
+const SEC=[['ld','주도주 후보'],['sw','연속하락 감시'],['br','신고가 후 첫 이탈'],['kj','기준선 120'],['dd','고점대비 급락']];
 const DESC={sw:'고정 감시 · 순위 감시 · 거래대금 급증 신고가 · 연속하락 많은 순',br:'52주 신고가 후 아직 EMA20/60에 안 닿은 3년 런업 2배+ 종목 · 선에 가까운 순',
   kj:'52주 신고가 후 기준선 120 첫 이탈 근접 + 최근 첫 이탈',dd:'고점대비 -50%(실적) / -55%(테마) 근접 + 첫 도달 진행중'};
 const def={m:'KR',tab:'all',ix:'',cols:4,per:126,lw:2,ms:1,ht:200,wheel:false};
@@ -130,6 +133,7 @@ async function load(m){ if(DATA[m]) return DATA[m];
 function chips(el,items,cur,on){ el.innerHTML=items.map(([v,l,n])=>`<button class="chip" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${l}${n!=null?`<span class="n">${n}</span>`:''}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('button'); if(b) on(b.dataset.v);}; }
 function tagOf(sec,r){
+  if(sec==='ld') return [`<span class="tag ok">점수 ${r.score!=null?Math.round(r.score):'–'}</span>`, `${esc(r.tag)}${r.rs!=null?` · RS ${Math.round(r.rs)}`:''} · 52주 고점대비 ${pct(r.from_hi52)} · 오늘 ${pct(r.chg)}`];
   if(sec==='sw'){ const k=r.streak||0; return [`<span class="tag ${k>=4?'hot':k>=3?'warm':''}">${k}일 연속하락</span>`, `${esc(r.tag)} · 20일선 ${r.above_ma20?'위':'아래'} · ${pct(r.chg)}`]; }
   if(sec==='br'){ const a=[]; if(r.dist20!=null) a.push(`EMA20까지 ${pct(-r.dist20)}`); if(r.dist60!=null) a.push(`EMA60까지 ${pct(-r.dist60)}`);
     return [(r.hit&&r.hit.length?`<span class="tag hot">오늘 ${r.hit.join('·')} 첫 이탈</span>`:`<span class="tag warm">${(r.lines||[]).join('·')} 대기</span>`), `${a.join(' · ')} · 3년 ${r.runup3?r.runup3.toFixed(1)+'배':'–'} · 신고가 후 ${r.dfh}일`]; }
@@ -209,6 +213,11 @@ function mkChart(el,sec,ch,big){
   const lw=P.lw;
   if(sec==='sw'||sec==='br'){ L(ch.e20,'#D4A000',lw); L(ch.e60,'#12a150',lw); }
   if(sec==='kj') L(ch.kj,'#1f6fe0',lw+0.5);
+  if(sec==='ld'){   // EMA5 분홍 · EMA10 파랑 · EMA20 황금 · EMA60 초록 + 엔벨로프 점선 (SMA 기준)
+    L(ch.e5,'#f06595',lw); L(ch.e10,'#1f6fe0',lw); L(ch.e20,'#D4A000',lw); L(ch.e60,'#12a150',lw);
+    const env=(a,f)=>a?a.map(v=>v==null?null:v*f):null;
+    L(env(ch.s10,0.90),'#1f6fe0',lw,1); L(env(ch.s20,0.94),'#12a150',lw,1); L(env(ch.s20,0.80),'#d6271c',lw,1);
+  }
   if(sec==='dd'){
     L(ch.e240,'#8d8b84',Math.max(1,lw-1));
     if(ch.dd){ ch.dd.lv.forEach((v,j)=>cs.createPriceLine({price:v,color:lvl,lineWidth:j===0?lw+1:lw,lineStyle:j===1?2:0,axisLabelVisible:true,title:['-50%','-55%','-60%'][j]}));

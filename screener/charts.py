@@ -5,6 +5,7 @@
   br  신고가 후 첫 이탈: EMA20·EMA60 첫 이탈 대기 (watch.json br.wait / wait60)       선: EMA20·EMA60   타점: 신고가, 첫 이탈
   kj  기준선 120      : 첫 이탈 근접 + 최근 첫 이탈 (watch.json kj.near / below)       선: 기준선120      타점: 신고가, 첫 이탈
   dd  고점대비 급락   : -50%/-55% 근접 + 첫 도달 진행중 (watch.json dd)               선: -50/-55/-60%·손절·EMA240  타점: 첫 도달
+  ld  주도주 후보     : 판정 '주도주 후보' (latest.json, 지수별)                       선: EMA5·10·20·60 + 엔벨로프(SMA10 -10%, SMA20 -6%, SMA20 -20%)
 타점 규칙은 스크리너와 같다: 52주 신고가(고가가 직전 250봉 최고가 이상)가 나면 다시 '첫'으로 센다.
 
 출력: docs/data/charts_KR.json, docs/data/charts_US.json
@@ -41,7 +42,22 @@ def _read(name):
 
 def collect(mkt):
     """섹션별 종목 목록 [(sec, item)]"""
-    out = {"sw": [], "br": [], "kj": [], "dd": []}
+    out = {"ld": [], "sw": [], "br": [], "kj": [], "dd": []}
+    # 주도주 후보 (판정 결과, 지수별 · 두 지수에 다 있으면 출처를 합침)
+    lat = _read("latest.json")
+    cand = {}
+    for ix in STREAK_IDX[mkt]:
+        for t in ((lat.get("indexes") or {}).get(ix) or {}).get("stocks") or []:
+            if t.get("grade") != "주도주 후보":
+                continue
+            r = cand.get(t["symbol"])
+            if r:
+                r["src"] += "·" + ix
+                continue
+            cand[t["symbol"]] = {"sym": t["symbol"], "name": t.get("name"), "src": ix, "tag": f"{ix} {t.get('rank')}위",
+                                 "score": t.get("score"), "rank": t.get("rank"), "rs": t.get("rs"),
+                                 "from_hi52": t.get("from_hi52"), "chg": t.get("chg1d")}
+    out["ld"] = sorted(cand.values(), key=lambda x: -(x.get("score") or 0))
     st = _read("streak.json")
     seen = set()
     us = mkt == "US"
@@ -105,7 +121,7 @@ def series(d, us, secs, extra):
     n = len(c)
     s0 = max(0, n - BARS)
     dates = [x.strftime("%Y-%m-%d") for x in d.index]
-    mk = {"sw": [], "br": [], "kj": [], "dd": []}
+    mk = {"ld": [], "sw": [], "br": [], "kj": [], "dd": []}
     # 신고가 재무장 루프 (첫 이탈 / 첫 도달)
     armed, peak = False, None
     first = {}
@@ -126,7 +142,7 @@ def series(d, us, secs, extra):
             mk["dd"].append({"t": dates[k], "p": "belowBar", "s": "circle", "x": "MDD -50%", "c": "dd"})
     # 신고가 표시: 화면 안의 마지막 52주 신고가
     if last_hi is not None and last_hi >= s0:
-        for sec in ("br", "kj"):
+        for sec in ("br", "kj", "ld"):
             mk[sec].append({"t": dates[last_hi], "p": "aboveBar", "s": "arrowDown", "x": "신고가", "c": "hi"})
     # 연속하락 3·4일+
     run = 0
@@ -149,6 +165,12 @@ def series(d, us, secs, extra):
         out["e20"], out["e60"] = rd(e20), rd(e60)
     if "kj" in secs:
         out["kj"] = rd(kj)
+    if "ld" in secs:      # 주도주 후보: EMA5·10·20·60 + 엔벨로프 기준 SMA10·SMA20 (화면에서 -10%/-6%/-20%)
+        out["e5"] = rd(cs.ewm(span=5, adjust=False).mean().to_numpy())
+        out["e10"] = rd(cs.ewm(span=10, adjust=False).mean().to_numpy())
+        out["e20"], out["e60"] = rd(e20), rd(e60)
+        out["s10"] = rd(cs.rolling(10).mean().to_numpy())
+        out["s20"] = rd(cs.rolling(20).mean().to_numpy())
     if "dd" in secs:
         out["e240"] = rd(e240)
         pk = extra.get("peak") or (float(h[last_hi]) if last_hi is not None else None)
