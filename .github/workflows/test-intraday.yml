@@ -1,0 +1,36 @@
+name: test-intraday
+on:
+  push:
+    branches: [intraday-test]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: |
+          python - <<'P' 2>&1 | grep -v "delisted\|possibly\|Failed download" | tee intraday_log.txt
+          import json
+          from screener import intraday
+          from screener.common import DOCS_DATA
+          for m in ("KR","US"):
+              p = DOCS_DATA / f"charts_{m}.json"; d = json.loads(p.read_text(encoding="utf-8"))
+              # 테스트: 마지막 봉을 하루 빼서 '새 봉 추가' 경로를 태운다
+              for ch in d["charts"].values():
+                  for k in ("t","o","h","l","c","e20","e60","e240","kj"):
+                      if k in ch: ch[k].pop()
+              p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+              print(m, intraday.refresh(m))
+              d2 = json.loads(p.read_text(encoding="utf-8"))
+              s = next(iter(d2["charts"])); ch = d2["charts"][s]
+              print("  ", s, ch["t"][-2:], ch["c"][-2:], ch.get("e20", [None])[-2:], ch.get("kj", [None])[-2:])
+              print("   br", [(r["name"], r.get("dist20"), r.get("hit")) for r in d2["sections"].get("br", [])[:4]])
+          P
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add -f intraday_log.txt && git commit -m "test intraday result" && git push

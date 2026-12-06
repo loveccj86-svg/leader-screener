@@ -89,9 +89,9 @@ function chips(el,items,cur,on){ el.innerHTML=items.map(([v,l,n])=>`<button clas
 function tagOf(sec,r){
   if(sec==='sw'){ const k=r.streak||0; return [`<span class="tag ${k>=4?'hot':k>=3?'warm':''}">${k}일 연속하락</span>`, `${esc(r.tag)} · 20일선 ${r.above_ma20?'위':'아래'} · ${pct(r.chg)}`]; }
   if(sec==='br'){ const a=[]; if(r.dist20!=null) a.push(`EMA20까지 ${pct(-r.dist20)}`); if(r.dist60!=null) a.push(`EMA60까지 ${pct(-r.dist60)}`);
-    return [`<span class="tag warm">${(r.lines||[]).join('·')} 대기</span>`, `${a.join(' · ')} · 3년 ${r.runup3?r.runup3.toFixed(1)+'배':'–'} · 신고가 후 ${r.dfh}일`]; }
-  if(sec==='kj') return [`<span class="tag ${r.tag==='최근 첫 이탈'?'hot':'warm'}">${esc(r.tag)}</span>`, r.tag==='최근 첫 이탈'?`기준선 대비 ${pct(r.dist)} · 이탈 ${r.ago}일 전`:`기준선까지 ${pct(-r.dist)} · 신고가 후 ${r.dfh}일`];
-  return [`<span class="tag ${r.tag.includes('진행중')?'hot':'warm'}">${esc(r.tag)}</span>${r.e240_zone?' <span class="tag ok">240 겹침</span>':''}`, `고점대비 ${pct(r.dd_now)}${r.left!=null?` · 1차까지 ${pct(r.left)}`:''}`];
+    return [(r.hit&&r.hit.length?`<span class="tag hot">오늘 ${r.hit.join('·')} 첫 이탈</span>`:`<span class="tag warm">${(r.lines||[]).join('·')} 대기</span>`), `${a.join(' · ')} · 3년 ${r.runup3?r.runup3.toFixed(1)+'배':'–'} · 신고가 후 ${r.dfh}일`]; }
+  if(sec==='kj') return [r.hit?`<span class="tag hot">오늘 첫 이탈</span>`:`<span class="tag ${r.tag==='최근 첫 이탈'?'hot':'warm'}">${esc(r.tag)}</span>`, r.tag==='최근 첫 이탈'?`기준선 대비 ${pct(r.dist)} · 이탈 ${r.ago}일 전`:`기준선까지 ${pct(-r.dist)} · 신고가 후 ${r.dfh}일`];
+  return [`${r.hit?'<span class="tag hot">오늘 첫 도달</span> ':''}<span class="tag ${r.tag.includes('진행중')?'hot':'warm'}">${esc(r.tag)}</span>${r.e240_zone?' <span class="tag ok">240 겹침</span>':''}${r.stop_hit?' <span class="tag" style="background:#1c6fd1;color:#fff">손절가 이탈</span>':''}`, `고점대비 ${pct(r.dd_now)}${r.left!=null?` · 1차까지 ${pct(r.left)}`:''}`];
 }
 const charts=[];
 function killCharts(){ while(charts.length){ try{charts.pop().remove()}catch(e){} } }
@@ -138,7 +138,7 @@ async function render(){
   chips($('#cols'),[[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']],P.cols,v=>{P.cols=+v;render();});
   chips($('#per'),[[63,'3개월'],[126,'6개월'],[252,'1년']],P.per,v=>{P.per=+v;render();});
   $('#lw').value=P.lw; $('#lwv').textContent=P.lw; $('#ms').value=P.ms; $('#msv').textContent=['작게','보통','크게','아주 크게'][P.ms]; $('#ht').value=P.ht;
-  $('#asof').textContent=d.asof?`기준일 ${d.asof} · 생성 ${String(d.generated||'').replace('T',' ').replace('Z',' UTC')}`:'';
+  $('#asof').innerHTML=d.asof?`기준일 ${esc(d.asof)}${d.live?` · <b style="color:var(--up)">장중 갱신 ${esc(d.live.at)} KST</b> (오늘 봉 ${esc(d.live.bar||'')})`:''} · 목록 생성 ${esc(String(d.generated||'').replace('T',' ').replace('Z',' UTC'))}`:'';
   document.documentElement.style.setProperty('--cols',P.cols); document.documentElement.style.setProperty('--h',P.ht+'px');
   killCharts(); if(io) io.disconnect();
   const show=P.tab==='all'?SEC:SEC.filter(([k])=>k===P.tab);
@@ -161,6 +161,10 @@ $('#lw').oninput=e=>{P.lw=+e.target.value;render();};
 $('#ms').oninput=e=>{P.ms=+e.target.value;render();};
 $('#ht').onchange=e=>{P.ht=+e.target.value;render();};
 render();
+// 5분마다 새 데이터 확인 (장중 갱신이 20분 간격으로 올라옴)
+setInterval(async()=>{ if(document.hidden) return; const m=P.m;
+  try{ const r=await fetch(`data/charts_${m}.json`,{cache:'no-store'}); if(!r.ok) return; const nd=await r.json();
+    const old=DATA[m]; if(!old||JSON.stringify(old.live)!==JSON.stringify(nd.live)||old.generated!==nd.generated){ DATA[m]=nd; const y=scrollY; await render(); scrollTo(0,y); } }catch(e){} },300000);
 </script>
 </body>
 </html>

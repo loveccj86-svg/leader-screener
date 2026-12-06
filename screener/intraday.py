@@ -1,0 +1,162 @@
+"""장중 갱신 — 차트 모아보기(charts_{KR,US}.json)의 감시 종목만 현재가로 마지막 봉을 바꾸고
+근접 거리·연속하락·오늘 이탈 타점을 다시 계산한다. 감시 목록 자체(어떤 종목이 들어가는지)는 장 마감 후 정기 스크리닝에서만 바뀐다.
+
+국장: 네이버 일봉(장중 오늘 봉 포함) · 미장: yfinance 일봉(약 15분 지연)
+실행: python -m screener.intraday KR   (또는 US)
+"""
+import json
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+
+import numpy as np
+
+from .common import DOCS_DATA
+
+KST = timezone(timedelta(hours=9))
+SPAN = {"e20": 20, "e60": 60, "e240": 240}
+
+
+def _rd(v, us):
+    if v is None or not np.isfinite(v):
+        return None
+    return round(float(v), 2) if (us or abs(v) < 100) else round(float(v))
+
+
+def quotes_kr(syms):
+    from .prices import naver_daily
+
+    def one(s):
+        try:
+            d = naver_daily(s.split(".")[0], count=5)
+            if d is None or not len(d):
+                return s, None
+            r = d.iloc[-1]
+            return s, (d.index[-1].strftime("%Y-%m-%d"), float(r.Open), float(r.High), float(r.Low), float(r.Close))
+        except Exception:  # noqa: BLE001
+            return s, None
+    with ThreadPoolExecutor(8) as ex:
+        return {s: q for s, q in ex.map(one, syms) if q}
+
+
+def quotes_us(syms):
+    from .prices import download
+    px = download(syms, period="5d", chunk=100, pause=1.0)
+    out = {}
+    for s, d in px.items():
+        d = d.dropna(subset=["Close"])
+        if len(d):
+            r = d.iloc[-1]
+            out[s] = (d.index[-1].strftime("%Y-%m-%d"), float(r.Open), float(r.High), float(r.Low), float(r.Close))
+    return out
+
+
+def update_chart(ch, q, us):
+    """마지막 봉 교체 또는 새 봉 추가 + 선 마지막 값 갱신. 반환: 바뀌었으면 True"""
+    day, o, h, l, c = q
+    t = ch["t"]
+    if day < t[-1]:
+        return False
+    new = day > t[-1]
+    if not new and [ch["o"][-1], ch["h"][-1], ch["l"][-1], ch["c"][-1]] == [_rd(o, us), _rd(h, us), _rd(l, us), _rd(c, us)]:
+        return False
+    if new:
+        t.append(day)
+        for k in ("o", "h", "l", "c", "e20", "e60", "e240", "kj"):
+            if k in ch:
+                ch[k].append(None)
+    ch["o"][-1], ch["h"][-1], ch["l"][-1], ch["c"][-1] = _rd(o, us), _rd(h, us), _rd(l, us), _rd(c, us)
+    for k, n in SPAN.items():
+        if k in ch and len(ch[k]) >= 2 and ch[k][-2] is not None:
+            a = 2 / (n + 1)
+            ch[k][-1] = _rd(ch[k][-2] * (1 - a) + c * a, us)
+    if "kj" in ch and len(ch["h"]) >= 120:
+        hh = [x for x in ch["h"][-120:] if x is not None]
+        ll = [x for x in ch["l"][-120:] if x is not None]
+        ch["kj"][-1] = _rd((max(hh) + min(ll)) / 2, us)
+    if len(t) > 270:                       # 길이 유지
+        for k in ("t", "o", "h", "l", "c", "e20", "e60", "e240", "kj"):
+            if k in ch:
+                del ch[k][0]
+    return True
+
+
+def add_mark(ch, sec, mk):
+    lst = ch.setdefault("mk", {}).setdefault(sec, [])
+    lst[:] = [m for m in lst if not (m["t"] == mk["t"] and m["x"] == mk["x"])]
+    lst.append(mk)
+
+
+def refresh(mkt):
+    p = DOCS_DATA / f"charts_{mkt}.json"
+    data = json.loads(p.read_text(encoding="utf-8"))
+    us = mkt == "US"
+    charts, secs = data.get("charts") or {}, data.get("sections") or {}
+    syms = list(charts)
+    if not syms:
+        return {"updated": 0}
+    qs = quotes_us(syms) if us else quotes_kr(syms)
+    changed = [s for s in syms if s in qs and update_chart(charts[s], qs[s], us)]
+    today = max((q[0] for q in qs.values()), default=None)
+    # 섹션 정보 다시 계산
+    for r in secs.get("sw", []):
+        ch = charts.get(r["sym"])
+        if not ch:
+            continue
+        c = [x for x in ch["c"] if x is not None]
+        run = 0
+        for i in range(len(c) - 1, 0, -1):
+            if c[i] < c[i - 1]:
+                run += 1
+            else:
+                break
+        r["streak"], r["chg"] = run, round(c[-1] / c[-2] - 1, 4) if len(c) > 1 else None
+        if ch.get("e20") and ch["e20"][-1]:
+            r["above_ma20"] = c[-1] >= ch["e20"][-1]
+        if run >= 3:
+            add_mark(ch, "sw", {"t": ch["t"][-1], "p": "aboveBar", "s": "arrowDown", "x": f"{run}일 하락", "c": "s4" if run >= 4 else "s3"})
+    for r in secs.get("br", []):
+        ch = charts.get(r["sym"])
+        if not ch:
+            continue
+        r["hit"] = []
+        for line, key, dk in (("EMA20", "e20", "dist20"), ("EMA60", "e60", "dist60")):
+            if line not in (r.get("lines") or []) or key not in ch:
+                continue
+            prev = ch[key][-2] if len(ch[key]) > 1 else None
+            if ch[key][-1]:
+                r[dk] = round(ch["c"][-1] / ch[key][-1] - 1, 4)
+            if prev and ch["l"][-1] is not None and ch["l"][-1] <= prev and ch["t"][-1] == today:
+                r["hit"].append(line)
+                add_mark(ch, "br", {"t": ch["t"][-1], "p": "belowBar", "s": "arrowUp", "x": f"{'E20' if key == 'e20' else 'E60'} 첫", "c": key})
+    for r in secs.get("kj", []):
+        ch = charts.get(r["sym"])
+        if not ch or "kj" not in ch or not ch["kj"][-1]:
+            continue
+        r["dist"] = round(ch["c"][-1] / ch["kj"][-1] - 1, 4)
+        prev = ch["kj"][-2] if len(ch["kj"]) > 1 else None
+        if r.get("tag") == "첫 이탈 근접" and prev and ch["l"][-1] <= prev and ch["t"][-1] == today:
+            r["hit"] = True
+            add_mark(ch, "kj", {"t": ch["t"][-1], "p": "belowBar", "s": "arrowUp", "x": "기준 첫", "c": "kj"})
+    for r in secs.get("dd", []):
+        ch = charts.get(r["sym"])
+        if not ch or not ch.get("dd"):
+            continue
+        pk = ch["dd"]["peak"]
+        r["dd_now"] = round(ch["c"][-1] / pk - 1, 4)
+        lv1 = ch["dd"]["lv"][0] if r.get("cls") != "테마" else ch["dd"]["lv"][1]
+        if "근접" in (r.get("tag") or ""):
+            r["left"] = round(lv1 / ch["c"][-1] - 1, 4)
+            if ch["l"][-1] <= lv1 and ch["t"][-1] == today:
+                r["hit"] = True
+                add_mark(ch, "dd", {"t": ch["t"][-1], "p": "belowBar", "s": "circle", "x": "MDD -50%" if r.get("cls") != "테마" else "MDD -55%", "c": "dd"})
+        if ch["l"][-1] <= ch["dd"]["stop"]:
+            r["stop_hit"] = True
+    data["live"] = {"at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "bar": today, "updated": len(changed)}
+    p.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return data["live"]
+
+
+if __name__ == "__main__":
+    for m in (sys.argv[1:] or ["KR"]):
+        print(m, refresh(m.upper()))
