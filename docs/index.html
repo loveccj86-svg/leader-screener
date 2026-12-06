@@ -219,7 +219,7 @@ aside.on{transform:none}
     </div>
     <div style="display:flex;gap:8px">
       <button class="btn hv" data-v="pl" aria-pressed="false">과거 주도주</button>
-      <button class="btn" id="memoBtn">매매 메모</button><button class="btn" id="rulesBtn">판정 기준</button>
+      <a class="btn" href="charts.html" style="text-decoration:none">차트 모아보기 ↗</a><button class="btn" id="memoBtn">매매 메모</button><button class="btn" id="rulesBtn">판정 기준</button>
       <button class="btn" id="themeBtn" aria-label="테마 전환">테마</button>
     </div>
   </header>
@@ -227,7 +227,7 @@ aside.on{transform:none}
   <section class="markets" id="markets"></section>
   <div class="vrow">
     <nav class="views" id="views"><button data-v="list" aria-pressed="true">주도주 후보</button><button data-v="sv" aria-pressed="false">생존 보드</button><button data-v="rk" aria-pressed="false">순위 추이</button></nav>
-    <nav class="views" id="views2"><button data-v="sw" aria-pressed="false">연속하락 감시</button><button data-v="br" aria-pressed="false">신고가 후 첫 이탈</button><button data-v="kj" aria-pressed="false">기준선 120</button><button data-v="dd" aria-pressed="false">고점대비 급락</button></nav>
+    <nav class="views" id="views2"><button data-v="sw" aria-pressed="false">연속하락 감시</button><button data-v="br" aria-pressed="false">신고가 후 첫 이탈</button><button data-v="kj" aria-pressed="false">기준선 120</button><button data-v="dd" aria-pressed="false">고점대비 급락</button></nav><a class="btn" id="toCharts" href="charts.html" style="text-decoration:none;margin-left:8px">차트로 보기 ↗</a>
   </div>
   <nav class="tabs" id="tabs" role="tablist"></nav>
   <div class="filters" id="filtersBar">
@@ -988,6 +988,7 @@ function renderStreak(){
 }
 $('#views').onclick=e=>{const b=e.target.closest('button[data-v]'); if(b) setView(b.dataset.v);};
 $('#views2').onclick=e=>{const b=e.target.closest('button[data-v]'); if(b) setView(b.dataset.v);};
+$('#toCharts').onclick=e=>{const v=SV.view; const t=['sw','br','kj','dd'].includes(v)?v:'all'; e.currentTarget.href='charts.html?tab='+t+(typeof W!=='undefined'&&W.m?'&m='+W.m:'');};
 document.querySelectorAll('header button[data-v]').forEach(b=>b.onclick=()=>setView(b.dataset.v));
 function ddChart(s, d, ib){
   if(!ib||!d.dd||!ib.series) return '';

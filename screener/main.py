@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
-from . import ai_notes, fundamentals, prices, ranks, streak_watch, survival, universe, watch
+from . import ai_notes, charts, fundamentals, prices, ranks, streak_watch, survival, universe, watch
 from .common import DATA, DOCS_DATA, load_config, read_json, write_json
 from .scoring import fundamental_metrics, score
 
@@ -202,6 +202,13 @@ def main():
         print("연속하락 감시:", info)
     except Exception as e:  # noqa: BLE001  감시 생성 실패가 스크리닝을 막지 않게
         print(f"!!! 연속하락 감시 생성 실패: {e}")
+    for mkt in [m.strip().upper() for m in args.markets.split(",") if m.strip()]:
+        if mkt in failed:
+            continue
+        try:
+            print(f"차트 모아보기 {mkt}:", charts.build(mkt, prices.download, prices.kr_freshen))
+        except Exception as e:  # noqa: BLE001  차트 데이터 실패가 스크리닝을 막지 않게
+            print(f"!!! 차트 모아보기 {mkt} 생성 실패: {e}")
     print("\n저장 완료:", LATEST)
     if failed:
         raise SystemExit(f"실패한 시장: {', '.join(failed)} (위 로그 참고)")

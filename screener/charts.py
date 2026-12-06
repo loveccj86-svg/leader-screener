@@ -1,0 +1,198 @@
+"""차트 모아보기용 데이터 — 감시 탭에 걸린 종목의 일봉 + 선 + 타점을 시장별 JSON으로.
+
+섹션
+  sw  연속하락 감시   : 고정 감시 + 순위 감시 + 거래대금 급증·신고가 (streak.json)   선: EMA20·EMA60   타점: 3·4일+ 연속하락
+  br  신고가 후 첫 이탈: EMA20·EMA60 첫 이탈 대기 (watch.json br.wait / wait60)       선: EMA20·EMA60   타점: 신고가, 첫 이탈
+  kj  기준선 120      : 첫 이탈 근접 + 최근 첫 이탈 (watch.json kj.near / below)       선: 기준선120      타점: 신고가, 첫 이탈
+  dd  고점대비 급락   : -50%/-55% 근접 + 첫 도달 진행중 (watch.json dd)               선: -50/-55/-60%·손절·EMA240  타점: 첫 도달
+타점 규칙은 스크리너와 같다: 52주 신고가(고가가 직전 250봉 최고가 이상)가 나면 다시 '첫'으로 센다.
+
+출력: docs/data/charts_KR.json, docs/data/charts_US.json
+"""
+import json
+import math
+from datetime import datetime, timezone
+
+import numpy as np
+import pandas as pd
+
+from .common import DOCS_DATA
+
+BARS = 260          # 화면에 줄 최대 봉 수(약 1년)
+STREAK_IDX = {"KR": ("KOSPI200", "KOSDAQ150"), "US": ("NASDAQ100", "SP500")}
+STOP_DD = {"실적": 0.34, "테마": 0.36}
+
+
+def _rd(v, us):
+    if v is None or (isinstance(v, float) and (math.isnan(v) or math.isinf(v))):
+        return None
+    if us or abs(v) < 100:
+        return round(float(v), 2)
+    return round(float(v))
+
+
+def _read(name):
+    try:
+        return json.loads((DOCS_DATA / name).read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def collect(mkt):
+    """섹션별 종목 목록 [(sec, item)]"""
+    out = {"sw": [], "br": [], "kj": [], "dd": []}
+    st = _read("streak.json")
+    seen = set()
+    us = mkt == "US"
+    for t in st.get("always") or []:
+        is_kr = str(t.get("symbol", "")).endswith((".KS", ".KQ"))
+        if is_kr == (not us) and t["symbol"] not in seen:
+            seen.add(t["symbol"])
+            out["sw"].append({"sym": t["symbol"], "name": t.get("name"), "tag": "고정 감시", "streak": t.get("streak"),
+                              "above_ma20": t.get("above_ma20"), "chg": t.get("chg")})
+    for ix in STREAK_IDX[mkt]:
+        ib = (st.get("indexes") or {}).get(ix) or {}
+        for kind, rows in (("순위", ib.get("top") or []), ("급증·신고가", ib.get("surge") or [])):
+            for t in rows:
+                if t["symbol"] in seen:
+                    continue
+                seen.add(t["symbol"])
+                out["sw"].append({"sym": t["symbol"], "name": t.get("name"), "tag": f"{ix} {kind}", "streak": t.get("streak"),
+                                  "above_ma20": t.get("above_ma20"), "chg": t.get("chg")})
+    out["sw"].sort(key=lambda x: (-(x.get("streak") or 0)))
+    w = (_read("watch.json") or {}).get(mkt) or {}
+    br, kj, dd = w.get("br") or {}, w.get("kj") or {}, w.get("dd") or {}
+    got = {}
+    for line, rows, key in (("EMA20", br.get("wait") or [], "dist20"), ("EMA60", br.get("wait60") or [], "dist60")):
+        for r in rows:
+            it = got.setdefault(r["sym"], {"sym": r["sym"], "name": r.get("name"), "lines": [], "runup3": r.get("runup3"), "dfh": r.get("dfh")})
+            it["lines"].append(line)
+            it[key] = r.get(key)
+    out["br"] = sorted(got.values(), key=lambda x: min(x.get("dist20") if x.get("dist20") is not None else 9,
+                                                        x.get("dist60") if x.get("dist60") is not None else 9))
+    for r in (kj.get("near") or []):
+        if (r.get("next_n") or 1) == 1:
+            out["kj"].append({"sym": r["sym"], "name": r.get("name"), "tag": "첫 이탈 근접", "dist": r.get("dist"), "runup3": r.get("runup3"), "dfh": r.get("dfh")})
+    for r in (kj.get("below") or []):
+        if (r.get("kj_n") or 1) == 1:
+            out["kj"].append({"sym": r["sym"], "name": r.get("name"), "tag": "최근 첫 이탈", "dist": r.get("dist"),
+                              "ago": r.get("kj_last_ago"), "dfh": r.get("dfh")})
+    for key, tag in (("near50", "실적 -50% 근접"), ("near55", "테마 -55% 근접")):
+        for r in dd.get(key) or []:
+            out["dd"].append({"sym": r["sym"], "name": r.get("name"), "tag": tag, "cls": r.get("cls"), "peak": r.get("peak"),
+                              "dd_now": r.get("dd_now"), "left": r.get("left"), "e240_zone": r.get("e240_zone")})
+    for r in dd.get("now") or []:
+        if r.get("status") in (None, "진행중"):
+            out["dd"].append({"sym": r["sym"], "name": r.get("name"), "tag": f"{r.get('cls')} 첫 도달 진행중", "cls": r.get("cls"),
+                              "peak": r.get("peak"), "dd_now": r.get("dd_now"), "e240_zone": r.get("e240_zone_now") or r.get("e240_zone"),
+                              "stop": r.get("stop"), "date": r.get("date")})
+    return out
+
+
+def series(d, us, secs, extra):
+    """한 종목 차트 데이터 + 섹션별 타점"""
+    d = d.dropna(subset=["Open", "High", "Low", "Close"])
+    if len(d) < 60:
+        return None
+    o, h, l, c = (d[k].to_numpy(float) for k in ("Open", "High", "Low", "Close"))
+    cs = d["Close"]
+    e20 = cs.ewm(span=20, adjust=False).mean().to_numpy()
+    e60 = cs.ewm(span=60, adjust=False).mean().to_numpy()
+    e240 = cs.ewm(span=240, adjust=False).mean().to_numpy()
+    kj = ((d["High"].rolling(120).max() + d["Low"].rolling(120).min()) / 2).to_numpy()
+    h250 = pd.Series(h).rolling(250, min_periods=120).max().shift(1).to_numpy()
+    n = len(c)
+    s0 = max(0, n - BARS)
+    dates = [x.strftime("%Y-%m-%d") for x in d.index]
+    mk = {"sw": [], "br": [], "kj": [], "dd": []}
+    # 신고가 재무장 루프 (첫 이탈 / 첫 도달)
+    armed, peak = False, None
+    first = {}
+    last_hi = None
+    for k in range(1, n):
+        if not np.isnan(h250[k]) and h[k] >= h250[k]:
+            armed, peak, last_hi = True, h[k], k
+            first = {"e20": False, "e60": False, "kj": False, "dd": False}
+            continue
+        if not armed or k < s0:
+            continue
+        for key, ln, lab in (("e20", e20, "E20 첫"), ("e60", e60, "E60 첫"), ("kj", kj, "기준 첫")):
+            if not first[key] and not np.isnan(ln[k - 1]) and l[k] <= ln[k - 1]:
+                first[key] = True
+                mk["kj" if key == "kj" else "br"].append({"t": dates[k], "p": "belowBar", "s": "arrowUp", "x": lab, "c": key})
+        if not first["dd"] and peak and l[k] <= peak * 0.5:
+            first["dd"] = True
+            mk["dd"].append({"t": dates[k], "p": "belowBar", "s": "circle", "x": "MDD -50%", "c": "dd"})
+    # 신고가 표시: 화면 안의 마지막 52주 신고가
+    if last_hi is not None and last_hi >= s0:
+        for sec in ("br", "kj"):
+            mk[sec].append({"t": dates[last_hi], "p": "aboveBar", "s": "arrowDown", "x": "신고가", "c": "hi"})
+    # 연속하락 3·4일+
+    run = 0
+    for k in range(1, n):
+        run = run + 1 if c[k] < c[k - 1] else 0
+        if k >= s0 and run >= 3:
+            mk["sw"].append({"t": dates[k], "p": "aboveBar", "s": "arrowDown", "x": f"{run}일 하락", "c": "s4" if run >= 4 else "s3"})
+    for sec in mk:
+        mk[sec].sort(key=lambda m: m["t"])
+    sl = slice(s0, n)
+    rd = lambda arr: [_rd(v, us) for v in arr[sl]]  # noqa: E731
+    out = {"t": dates[s0:], "o": rd(o), "h": rd(h), "l": rd(l), "c": rd(c), "mk": {k: v for k, v in mk.items() if k in secs}}
+    if "sw" in secs or "br" in secs:
+        out["e20"], out["e60"] = rd(e20), rd(e60)
+    if "kj" in secs:
+        out["kj"] = rd(kj)
+    if "dd" in secs:
+        out["e240"] = rd(e240)
+        pk = extra.get("peak") or (float(h[last_hi]) if last_hi is not None else None)
+        if pk:
+            cls = extra.get("cls") or "실적"
+            out["dd"] = {"peak": _rd(pk, us), "lv": [_rd(pk * f, us) for f in (0.5, 0.45, 0.4)], "stop": _rd(pk * STOP_DD.get(cls, 0.34), us), "cls": cls}
+    return out
+
+
+def build(mkt, download, freshen=None):
+    secs = collect(mkt)
+    syms = list(dict.fromkeys(x["sym"] for v in secs.values() for x in v))
+    if not syms:
+        return {"symbols": 0}
+    px = download(syms, period="3y")
+    if mkt == "KR" and freshen:
+        try:
+            freshen(px, syms)
+        except Exception as e:  # noqa: BLE001
+            print(f"  차트 네이버 보정 실패: {e}")
+    us = mkt == "US"
+    member = {}
+    extra = {}
+    for sec, rows in secs.items():
+        for r in rows:
+            member.setdefault(r["sym"], set()).add(sec)
+            if sec == "dd":
+                extra.setdefault(r["sym"], r)
+    charts = {}
+    for s in syms:
+        if s not in px:
+            continue
+        try:
+            ch = series(px[s], us, member[s], extra.get(s, {}))
+        except Exception as e:  # noqa: BLE001
+            print(f"  차트 {s} 실패: {e}")
+            continue
+        if ch:
+            charts[s] = ch
+    for sec in secs:
+        secs[sec] = [r for r in secs[sec] if r["sym"] in charts]
+    asof = max((ch["t"][-1] for ch in charts.values()), default=None)
+    out = {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "market": mkt, "asof": asof,
+           "sections": secs, "charts": charts}
+    p = DOCS_DATA / f"charts_{mkt}.json"
+    p.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return {"symbols": len(charts), **{k: len(v) for k, v in secs.items()}, "kb": round(p.stat().st_size / 1024)}
+
+
+if __name__ == "__main__":
+    import sys
+    from . import prices
+    for m in (sys.argv[1:] or ["KR", "US"]):
+        print(m, build(m, prices.download, prices.kr_freshen))

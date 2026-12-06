@@ -1,0 +1,20 @@
+name: test-charts
+on:
+  push:
+    branches: [charts-test]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: python -m screener.charts KR US 2>&1 | grep -v "delisted\|possibly\|Failed download\|^\[" | tee charts_log.txt
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add -f charts_log.txt docs/data/charts_KR.json docs/data/charts_US.json
+          git commit -m "test charts result" && git push
