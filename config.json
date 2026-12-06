@@ -96,6 +96,23 @@
     "near": -0.1,
     "idx_dd": -0.1,
     "hot_amt": 200000000000,
-    "surge_mult": 3.0
+    "surge_mult": 3.0,
+    "pullback": {
+      "_comment": "신고가 눌림: 기준선120/엔벨10 첫 이탈(신고가 후 line_days일 안) + 고점대비 분할(dd_days일 안, 고점 직전 1년 저점 대비 dd_runup배 이상 오른 종목이 1차가 +dd_near 이내로 접근, 손절가 미이탈). 선반등 필터 bounce_x/legs_x. 손절 sl_*",
+      "line_days": 60,
+      "dd_days": 250,
+      "near_kj": 0.1,
+      "near_env": 0.08,
+      "dd_near": 0.08,
+      "dd_runup": 2.0,
+      "theme_cap": 500000000000,
+      "bounce_x": 0.3,
+      "legs_x": 2,
+      "theme_bounce_x": 0.5,
+      "sl_line": -0.15,
+      "sl_line_tight": -0.1,
+      "sl_dd_perf": -0.1,
+      "sl_dd_theme": -0.15
+    }
   }
 }
