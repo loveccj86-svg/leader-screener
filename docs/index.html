@@ -55,6 +55,20 @@ th{font-size:12px;color:var(--ink2);font-weight:600;position:sticky;top:0;backgr
 th.l,td.l{text-align:left}
 tbody tr{cursor:pointer}
 tbody tr:hover{background:var(--line2)}
+/* 넓은 표: 높이 제한(아래 스크롤바 항상 보임) · 머리글/종목 열 고정 · 위쪽 스크롤바 · 클릭 하이라이트 */
+.tablewrap{max-height:74vh}
+.topscroll{overflow-x:auto;overflow-y:hidden;height:14px;margin:0 2px 4px;border-radius:6px}
+.topscroll>div{height:1px}
+.topscroll::-webkit-scrollbar,.tablewrap::-webkit-scrollbar{height:12px;width:12px}
+.topscroll::-webkit-scrollbar-thumb,.tablewrap::-webkit-scrollbar-thumb{background:var(--ink3);border-radius:6px;border:3px solid var(--bg)}
+.topscroll::-webkit-scrollbar-track,.tablewrap::-webkit-scrollbar-track{background:var(--line2);border-radius:6px}
+.topscroll[hidden]{display:none}
+td.stk-col,th.stk-col{position:sticky;background:var(--panel);z-index:1}
+th.stk-col{z-index:3}
+td.stk-col.stk-last,th.stk-col.stk-last{box-shadow:6px 0 6px -6px rgba(0,0,0,.28)}
+tbody tr:hover td.stk-col{background:var(--line2)}
+tbody tr.rowsel td{background:var(--accent-soft)!important}
+tbody tr.rowsel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .nm{font-weight:600;max-width:220px;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:bottom}
 .sym{color:var(--ink3);font-size:12px;margin-left:6px}
 .new{font-size:10px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 5px;margin-left:6px}
@@ -982,6 +996,45 @@ function ddChart(s, d, ib){
     <text x="${W-8}" y="11" text-anchor="end" font-size="11" fill="var(--ink2)">— 종목 · ┄ ${esc(ib.name)} · 빨간 띠 = 충격일</text></svg>`;
 }
 load();
+
+// ---------- 넓은 표 공통 보정: 종목 열 고정 · 위쪽 스크롤바 · 행 클릭 하이라이트 ----------
+function enhanceTable(w){
+  const t=w.querySelector('table'); if(!t) return;
+  // 1) '종목' 머리글까지 왼쪽 열 고정
+  const hs=[...t.querySelectorAll('thead tr:first-child th')];
+  const ki=hs.findIndex(th=>th.textContent.trim().startsWith('종목'));
+  t.querySelectorAll('.stk-col').forEach(c=>c.classList.remove('stk-col','stk-last'));
+  if(ki>=0){
+    let left=0; const lefts=[];
+    for(let i=0;i<=ki;i++){ lefts.push(left); left+=hs[i].getBoundingClientRect().width; }
+    t.querySelectorAll('tr').forEach(tr=>{
+      const cells=tr.children; if(cells.length<=ki || (cells[0]&&cells[0].colSpan>1)) return;
+      for(let i=0;i<=ki;i++){ const c=cells[i]; c.classList.add('stk-col'); c.style.left=lefts[i]+'px'; if(i===ki) c.classList.add('stk-last'); }
+    });
+  }
+  // 2) 위쪽 스크롤바 (표 폭과 동기화)
+  let top=w.previousElementSibling;
+  if(!top||!top.classList.contains('topscroll')){
+    top=document.createElement('div'); top.className='topscroll'; top.innerHTML='<div></div>'; w.before(top);
+    let lock=false;
+    top.addEventListener('scroll',()=>{ if(lock){lock=false;return} lock=true; w.scrollLeft=top.scrollLeft; });
+    w.addEventListener('scroll',()=>{ if(lock){lock=false;return} lock=true; top.scrollLeft=w.scrollLeft; });
+  }
+  top.firstElementChild.style.width=t.scrollWidth+'px';
+  top.hidden=t.scrollWidth<=w.clientWidth+2;
+}
+let _enhT=0;
+function enhanceAll(){ clearTimeout(_enhT); _enhT=setTimeout(()=>document.querySelectorAll('.tablewrap').forEach(w=>{ if(w.offsetParent) enhanceTable(w); }),30); }
+new MutationObserver(muts=>{ if(muts.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches?.('.tablewrap,table,tr')||n.querySelector?.('.tablewrap'))))) enhanceAll(); })
+  .observe(document.body,{childList:true,subtree:true});
+window.addEventListener('resize',enhanceAll);
+// 3) 행 클릭 → 음영 유지, 표 밖(드로어 제외)을 클릭하면 해제
+document.addEventListener('click',e=>{
+  const tr=e.target.closest('.tablewrap tbody tr');
+  if(tr){ document.querySelectorAll('tr.rowsel').forEach(r=>{ if(r!==tr) r.classList.remove('rowsel'); }); tr.classList.add('rowsel'); return; }
+  if(e.target.closest('#drawer,.topscroll,select,input,button,label')) return;
+  document.querySelectorAll('tr.rowsel').forEach(r=>r.classList.remove('rowsel'));
+});
 </script>
 </body>
 </html>
