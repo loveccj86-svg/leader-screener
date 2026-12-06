@@ -398,7 +398,7 @@ def build_market(mkt, px, names, cfg, theme_map=None, sources=None):
     # ② 기준선 120
     kj_near = []
     for s in states.values():
-        if s["armed"] and not s["halt"] and s["kj"] and not s["kj_need"] and s["dfh"] <= c["near_days"]:
+        if s["armed"] and not s["halt"] and s["kj"] and not s["kj_need"] and (s["kj_n"] or 0) == 0 and s["dfh"] <= c["near_days"]:   # 신고가 후 아직 한 번도 안 닿음
             dist = s["close"] / s["kj"] - 1
             if 0 <= dist <= c["near_kj"]:
                 kj_near.append(dict(trim(s, ["sym", "code", "name", "src", "close", "dfh", "dd_now", "kj"]),
@@ -408,7 +408,8 @@ def build_market(mkt, px, names, cfg, theme_map=None, sources=None):
     kj_below = []
     for s in states.values():
         if s["armed"] and not s["halt"] and s["kj"] and s.get("kj_last_ago") is not None \
-                and s["kj_last_ago"] <= c.get("kj_break_days", 10) and s["close"] < s["kj"] and s["dfh"] <= c["near_days"]:
+                and s["kj_last_ago"] <= c.get("kj_break_days", 10) and s["close"] < s["kj"] and s["dfh"] <= c["near_days"] \
+                and s.get("kj_n") == 1:                                                    # 신고가 후 첫 이탈만
             kj_below.append(dict(trim(s, ["sym", "code", "name", "src", "close", "dfh", "dd_now", "kj", "kj_n", "kj_last", "kj_last_ago", "cap"]),
                                  dist=_r(s["close"] / s["kj"] - 1)))
     kj_below.sort(key=lambda x: (x["kj_last_ago"], -x["dist"]))
