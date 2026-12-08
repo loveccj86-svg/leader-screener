@@ -1,0 +1,74 @@
+['Code', 'ISU_CD', 'Name', 'Market', 'Dept', 'Close', 'ChangeCode', 'Changes', 'ChangesRatio', 'Open', 'High', 'Low', 'Volume', 'Amount', 'Marcap', 'Stocks', 'MarketId', 'lateInfoMsgCd']
+listing 2672
+100 2672 miss 0
+200 2672 miss 0
+300 2672 miss 0
+400 2672 miss 0
+500 2672 miss 0
+600 2672 miss 0
+700 2672 miss 0
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: 121800.KQ"}}}
+$121800.KQ: possibly delisted; no timezone found
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: 377460.KQ"}}}
+$377460.KQ: possibly delisted; no timezone found
+
+2 Failed downloads:
+['121800.KQ', '377460.KQ']: possibly delisted; no timezone found
+$121800.KQ: possibly delisted; no timezone found
+$377460.KQ: possibly delisted; no timezone found
+
+2 Failed downloads:
+['121800.KQ', '377460.KQ']: possibly delisted; no timezone found
+800 2672 miss 2
+900 2672 miss 2
+$066410.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['066410.KQ']: possibly delisted; no timezone found
+$066410.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['066410.KQ']: possibly delisted; no timezone found
+1000 2672 miss 2
+1100 2672 miss 0
+1200 2672 miss 0
+1300 2672 miss 0
+1400 2672 miss 0
+1500 2672 miss 0
+1600 2672 miss 0
+1700 2672 miss 0
+$217480.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['217480.KQ']: possibly delisted; no timezone found
+$217480.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['217480.KQ']: possibly delisted; no timezone found
+1800 2672 miss 1
+1900 2672 miss 0
+2000 2672 miss 0
+$068940.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['068940.KQ']: possibly delisted; no timezone found
+$068940.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['068940.KQ']: possibly delisted; no timezone found
+2100 2672 miss 1
+2200 2672 miss 0
+$043220.KQ: possibly delisted; no price data found  (1d 1928-01-03 -> 2026-12-09)
+
+1 Failed download:
+['043220.KQ']: possibly delisted; no price data found  (1d 1928-01-03 -> 2026-12-09)
+$043220.KQ: possibly delisted; no price data found  (1d 1928-01-03 -> 2026-12-09)
+
+1 Failed download:
+['043220.KQ']: possibly delisted; no price data found  (1d 1928-01-03 -> 2026-12-09)
+2300 2672 miss 1
+2400 2672 miss 0
+2500 2672 miss 0
+2600 2672 miss 0
+2672 2672 miss 0
+saved 2663 5287988 2017-01-02 00:00:00 2026-12-08 00:00:00
