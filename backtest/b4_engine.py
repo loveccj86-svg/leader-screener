@@ -31,7 +31,7 @@ def find_streak(c, s0, end):
 
 
 def simulate(o, h, l, c, s, entries=(3, 4, 5), sl=None, tp2=None, maxh=MAXH, half=0.5,
-             sl_close=False, lvl=None, max_streak=None):
+             sl_close=False, lvl=None, max_streak=None, be=None):
     """s = 연속하락 1일째 인덱스. 반환 dict 또는 None(진입 안 됨).
 
     events: [(idx, kind, price)] kind: B1/B2/B3, HALF, STOP(%손절), LOWBRK(멈춘날저가 이탈), TP, TIME
@@ -52,6 +52,7 @@ def simulate(o, h, l, c, s, entries=(3, 4, 5), sl=None, tp2=None, maxh=MAXH, hal
     stop_px = None
     halt = None
     mfe_hi = -np.inf
+    be_on = False
     bought = 0
     while i < n:
         day = i - s + 1  # 연속하락 몇 일째 (진입 구간에서만 의미)
@@ -71,7 +72,11 @@ def simulate(o, h, l, c, s, entries=(3, 4, 5), sl=None, tp2=None, maxh=MAXH, hal
                 lv = -np.inf
             if halt is not None:
                 lv = max(lv, l[halt])
+                if be is not None and be_on:
+                    lv = max(lv, avg)
                 brk_kind = "LOWBRK" if l[halt] >= (avg * (1 - sl) if sl else -np.inf) else "STOP"
+                if be is not None and be_on and avg > l[halt]:
+                    brk_kind = "BE"
             else:
                 brk_kind = "STOP"
             # 손절 체크 (불리한 방향 먼저)
@@ -85,6 +90,8 @@ def simulate(o, h, l, c, s, entries=(3, 4, 5), sl=None, tp2=None, maxh=MAXH, hal
                 break
             if halt is not None:
                 mfe_hi = max(mfe_hi, h[i])
+                if be is not None and h[i] >= avg * (1 + be):
+                    be_on = True  # 다음날부터 평단 청산선 적용
                 if tp2 and h[i] >= avg * (1 + tp2):
                     px = max(o[i], avg * (1 + tp2))
                     realized += qty * px
@@ -117,6 +124,8 @@ def simulate(o, h, l, c, s, entries=(3, 4, 5), sl=None, tp2=None, maxh=MAXH, hal
             elif not down and qty > 0:
                 halt = i
                 mfe_hi = h[i]
+                if be is not None and h[i] >= (cost / bq) * (1 + be):
+                    be_on = True
                 if half > 0:
                     q = qty * half
                     realized += q * c[i]
