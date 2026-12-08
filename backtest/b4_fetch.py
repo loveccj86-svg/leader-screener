@@ -1,7 +1,7 @@
 """봇4 장기 백테스트용: 국장 전종목 상장 이후 일봉(yfinance, 수정주가) + 이전 역사적 고가.
 
 출력 (backtest/results_b4/):
-  px_0..3.parquet  code,date,o,h,l,c,v,athp(전일까지 상장 이후 최고가), 2017-01-01 이후만
+  px_0..3.parquet  code,date,o,h,l,c,v,athp(전일까지 상장 이후 최고가), 2009-01-01 이후 (pxL_0..9)
   meta.csv         code,name,market,first_date(데이터 시작일)
   idx.parquet      KOSPI/KOSDAQ 지수
 """
@@ -13,6 +13,8 @@ import FinanceDataReader as fdr
 
 OUT = Path(__file__).parent / "results_b4"
 OUT.mkdir(exist_ok=True)
+START = "2009-01-01"  # 2010년 이후 기준봉 + EMA·52주 워밍업
+NF = 10
 
 k = fdr.StockListing("KRX")
 print(k.columns.tolist())
@@ -45,7 +47,7 @@ def grab(chunk):
         x = x.sort_values("date")
         x["athp"] = x.High.cummax().shift(1)
         first[t[:6]] = str(x.date.iloc[0].date())
-        x = x[x.date >= "2017-01-01"]
+        x = x[x.date >= START]
         out = pd.DataFrame({"code": t[:6], "date": x.date, "o": x.Open, "h": x.High, "l": x.Low,
                             "c": x.Close, "v": x.Volume, "athp": x.athp})
         frames.append(out)
@@ -68,9 +70,9 @@ px = pd.concat(frames, ignore_index=True)
 for c in ["o", "h", "l", "c", "v", "athp"]:
     px[c] = px[c].astype("float32")
 codes = sorted(px.code.unique())
-for j in range(4):
-    sub = set(codes[j::4])
-    px[px.code.isin(sub)].to_parquet(OUT / f"px_{j}.parquet", index=False)
+for j in range(NF):
+    sub = set(codes[j::NF])
+    px[px.code.isin(sub)].to_parquet(OUT / f"pxL_{j}.parquet", index=False)
 k["first_date"] = k.code.map(first)
 k[["code", "Name", "Market", "first_date"]].rename(columns={"Name": "name", "Market": "market"}).to_csv(
     OUT / "meta.csv", index=False)
