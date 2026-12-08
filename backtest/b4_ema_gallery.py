@@ -9,8 +9,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from b4_alt import load, ema, COST  # noqa: E402
 
 R = Path(__file__).parent / "results_b4"
-FROM = "2026-06-01"
-PRE, POST = 130, 20
+FROM = "2010-01-01"
+PRE, POST = 80, 15
 
 
 def run_ev(o, h, l, c, e, b, tp):
@@ -55,7 +55,8 @@ def run_ev(o, h, l, c, e, b, tp):
 
 
 def main():
-    px, meta = load()
+    px = pd.concat([pd.read_parquet(R / f"pxL_{j}.parquet") for j in range(10)]).sort_values(["code", "date"])
+    meta = pd.read_csv(R / "meta.csv", dtype={"code": str})
     names = dict(zip(meta.code, meta.name))
     mkt = dict(zip(meta.code, meta.market))
     first = dict(zip(meta.code, pd.to_datetime(meta.first_date)))
@@ -101,21 +102,34 @@ def main():
                               "st": st, "ret": None if ret is None else round(float(ret), 4), "nb": nb, "tp": tp,
                               "hold": (ev[-1][0] - next((i for i, k_, _ in ev if k_ == "B1"), ev[-1][0])) if nb else None,
                               "stop": round(float(sl)) if sl else None})
-    for k in secs:
-        secs[k].sort(key=lambda r: r["base"], reverse=True)
-    # 장기 통계 (2017~2026, 같은 규칙)
-    T = pd.read_csv(R / "ema_ladder.csv.gz")
-    T = T[(T["mode"] == "intraday") & (T.buf == 0)]
-    stat = {}
-    for typ, nm, tp in [("ath", "역사적 신고가", 0.10), ("nh", "52주 신고가", 0.05), ("no", "신고가 아님", 0.05)]:
-        y = T[(T.typ == nm) & (T.tp == tp)].ret
-        stat[typ] = {"n": int(len(y)), "win": round(float((y > 0).mean()), 3), "avg": round(float(y.mean()), 4),
-                     "pf": round(float(y[y > 0].sum() / -y[y <= 0].sum()), 2)}
-    out = {"asof": str(px.date.max().date()), "from": FROM, "sections": secs, "charts": charts, "stat": stat}
-    Path("/home/claude/emapage").mkdir(exist_ok=True)
-    s = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
-    Path("/home/claude/emapage/charts_KR.json").write_text(s)
-    print({k: len(v) for k, v in secs.items()}, len(s) / 1e6, stat)
+    import collections
+    rows = []
+    for k, a in secs.items():
+        for r in a:
+            r["typ"] = k
+            rows.append(r)
+    Y = collections.defaultdict(lambda: {"sections": {"ath": [], "nh": [], "no": []}, "charts": {}})
+    for r in rows:
+        y = r["base"][:4]
+        Y[y]["sections"][r["typ"]].append(r)
+        Y[y]["charts"][r["sym"]] = charts[r["sym"]]
+    out = Path("/home/claude/emapage")
+    out.mkdir(exist_ok=True)
+    idx = {}
+    for y, dd in sorted(Y.items()):
+        for k in dd["sections"]:
+            dd["sections"][k].sort(key=lambda r: r["base"], reverse=True)
+        st = {}
+        for k, a in dd["sections"].items():
+            r_ = np.array([x["ret"] for x in a if x["ret"] is not None and x["st"] not in ("진행중",)])
+            st[k] = {"n": len(a), "c": int(len(r_)), "win": round(float((r_ > 0).mean()), 3) if len(r_) else None,
+                     "avg": round(float(r_.mean()), 4) if len(r_) else None,
+                     "pf": round(float(r_[r_ > 0].sum() / -r_[r_ <= 0].sum()), 2) if len(r_) and r_[r_ <= 0].sum() < 0 else None}
+        idx[y] = st
+        dd["asof"] = str(px.date.max().date())
+        (out / f"charts_{y}.json").write_text(json.dumps(dd, ensure_ascii=False, separators=(",", ":")))
+    (out / "years.json").write_text(json.dumps(idx, ensure_ascii=False))
+    print({y: sum(v["n"] for v in s_.values()) for y, s_ in idx.items()})
 
 
 if __name__ == "__main__":
