@@ -219,8 +219,10 @@ def build(mkt, download, freshen=None):
     for sec in secs:
         secs[sec] = [r for r in secs[sec] if r["sym"] in charts]
     asof = max((ch["t"][-1] for ch in charts.values()), default=None)
+    lat = _read("latest.json")   # 스크리너 분석 화면(상세 패널)이 있는 종목 = 판정 결과에 있는 종목
+    has = {t.get("symbol") for b in (lat.get("indexes") or {}).values() for t in (b.get("stocks") or [])}
     out = {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "market": mkt, "asof": asof,
-           "sections": secs, "charts": charts}
+           "an": sorted(s for s in charts if s in has), "sections": secs, "charts": charts}
     p = DOCS_DATA / f"charts_{mkt}.json"
     p.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return {"symbols": len(charts), **{k: len(v) for k, v in secs.items()}, "kb": round(p.stat().st_size / 1024)}

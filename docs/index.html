@@ -91,6 +91,10 @@ tbody tr.rowsel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .scrim.on{opacity:1;pointer-events:auto}
 aside{position:fixed;top:0;right:0;height:100%;width:min(640px,100%);background:var(--panel);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .2s;overflow-y:auto;z-index:10}
 aside.on{transform:none}
+/* 차트 모아보기 안의 분석 패널(iframe)로 열 때: 상세 패널만 꽉 채워 보여 줌 */
+html.embed body>*:not(#drawer){display:none!important}
+html.embed body{background:var(--panel)}
+html.embed aside{width:100%;transform:none;transition:none;border-left:0}
 .dh{position:sticky;top:0;background:var(--panel);padding:16px 20px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .dh h2{margin:0;font-size:18px}
 .db{padding:16px 20px 40px}
@@ -259,6 +263,7 @@ aside.on{transform:none}
 </aside>
 
 <script>
+const EMBED=new URLSearchParams(location.search).get('embed');
 function aiVerdict(ai){
   if (!ai.C) return `<p><span class="lbl">판정</span>${esc(ai.verdict||'')}</p>`;
   const row = (k, lb) => { const t = ai[k] || ''; if (!t) return '';
@@ -459,7 +464,7 @@ async function openDetail(sym){
   ${d.website?`<p class="note"><a href="${esc(d.website)}" target="_blank" rel="noopener">${esc(d.website)}</a></p>`:''}`;
   $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false');
 }
-function closeDetail(){ $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); }
+function closeDetail(){ if(EMBED){ try{parent.postMessage({t:'closeDetail'},'*')}catch(e){} return; } $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); }
 $('#dClose').onclick=closeDetail; $('#scrim').onclick=closeDetail; document.addEventListener('keydown',e=>{if(e.key==='Escape') closeDetail();});
 $('#memoBtn').onclick=()=>{ $('#dTitle').textContent='매매 메모'; $('#dSub').textContent='과거 주도주 첫 이탈 백테스트(2026-12) · 기간청산 없이 익절% / 손절% · 국장 기준';
   const T=(head,rows)=>`<div style="overflow-x:auto"><table class="fin" style="font-size:12px;white-space:normal"><thead><tr>${head.map((h,i)=>`<th${i?'':' class="l"'}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?'mono':'l'}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -1004,7 +1009,20 @@ function ddChart(s, d, ib){
     <text x="${P}" y="${H-6}" font-size="11" fill="var(--ink2)">${esc(ib.dates[0])}</text><text x="${W-8}" y="${H-6}" text-anchor="end" font-size="11" fill="var(--ink2)">${esc(ib.dates[n-1])}</text>
     <text x="${W-8}" y="11" text-anchor="end" font-size="11" fill="var(--ink2)">— 종목 · ┄ ${esc(ib.name)} · 빨간 띠 = 충격일</text></svg>`;
 }
-load();
+/* ── 차트 모아보기에서 분석 패널로 열기: index.html?embed=종목코드 ── */
+async function embedOpen(sym){
+  if(!S.data){ try{ S.data=await (await fetch('data/latest.json',{cache:'no-store'})).json(); }catch(e){ S.data={indexes:{}}; } }
+  const ix=Object.keys(S.data.indexes||{}).find(k=>(S.data.indexes[k].stocks||[]).some(x=>x.symbol===sym));
+  if(!ix){ $('#dTitle').textContent=sym; $('#dSub').textContent=''; $('#dTv').removeAttribute('href');
+    $('#dBody').innerHTML='<p class="note">스크리너 판정 대상(코스피200·코스닥150·나스닥100·S&P500)에 없는 종목이라 분석 화면이 없습니다.</p>';
+    $('#drawer').classList.add('on'); return; }
+  S.idx=ix; await openDetail(sym); $('#drawer').scrollTop=0;
+}
+if(EMBED){
+  document.documentElement.classList.add('embed');
+  embedOpen(EMBED);
+  addEventListener('message',e=>{ const d=e.data; if(d&&d.t==='openDetail'&&d.sym) embedOpen(d.sym); });
+} else load();
 
 // ---------- 넓은 표 공통 보정: 종목 열 고정 · 위쪽 스크롤바 · 행 클릭 하이라이트 ----------
 function enhanceTable(w){

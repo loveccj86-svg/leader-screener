@@ -74,6 +74,14 @@ kbd{font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--line);border-
 .mlab{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff;font:600 13px/1.35 "IBM Plex Sans KR",sans-serif;padding:4px 8px;border-radius:6px;text-align:center}
 .meas.up .mlab{background:#d6271c;bottom:calc(100% + 6px)}.meas.dn .mlab{background:#1c6fd1;top:calc(100% + 6px)}
 .mlab span{font-weight:400;font-size:12px}
+.anb{font:600 10px/1.5 "IBM Plex Sans KR",sans-serif;border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:0 5px;margin-left:4px;cursor:pointer;white-space:nowrap}
+.anb:hover,.anb.on{background:var(--accent);color:#fff}
+/* 분석 패널: 스크리너 상세 화면을 그대로 오른쪽에서 밀어 넣음 (폭 = 스크리너와 같은 640px) */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .15s}
+.scrim.on{opacity:1;pointer-events:auto}
+#anDrawer{position:fixed;top:0;right:0;height:100%;width:min(640px,100%);z-index:41;background:var(--panel);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .2s;box-shadow:-8px 0 30px rgba(0,0,0,.18)}
+#anDrawer.on{transform:none}
+#anDrawer iframe{border:0;width:100%;height:100%;display:block;background:var(--panel)}
 </style>
 </head>
 <body>
@@ -105,6 +113,8 @@ kbd{font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--line);border-
   </div>
   <div id="root"></div>
 </div>
+<div class="scrim" id="anScrim"></div>
+<aside id="anDrawer" aria-hidden="true"><iframe id="anFrame" title="종목 분석"></iframe></aside>
 <div class="modal" id="modal" hidden><div class="mbox">
   <div class="mhead"><h3 id="mTitle"></h3><span id="mTag"></span>
     <span class="mhelp">드래그 = 이동 · 휠 = 확대/축소 · 가격축·날짜축 끌기 = 늘리기/줄이기 · <kbd>Shift</kbd>+클릭 = 기간 수익률 측정(다시 클릭 고정, <kbd>Esc</kbd> 지움)</span>
@@ -134,6 +144,18 @@ function ixOf(r,m){ if(m==='KR') return /\.KQ$/.test(r.sym)?['KOSDAQ']:['KOSPI']
 // 역사적 신고가 뱃지: 최근 1년(250봉) 안에 상장 이후 최고 고가를 찍은 종목 (charts.json 의 ath)
 function athB(sym,m){ const ch=((DATA[m]||{}).charts||{})[sym], a=ch&&ch.ath; if(!a) return '';
   return `<span class="ath" title="역사적 신고가 ${esc(a.d)} (${a.ago===0?'오늘':a.ago+'봉 전'}) · ${a.p} · 데이터 시작 ${esc(a.since||'')}">역사적 신고가</span>`; }
+// 분석 뱃지: 스크리너 상세 화면(회사 소개·규칙 체크·주가·낙폭 추이·재무)이 있는 종목만
+function anB(sym,m){ const a=(DATA[m]||{}).an; if(a&&!(DATA[m]._an||(DATA[m]._an=new Set(a))).has(sym)) return '';
+  return `<button class="anb${AN===sym?' on':''}" data-an="${esc(sym)}" title="스크리너 분석 화면 열기">분석</button>`; }
+let AN=null;
+function openAn(sym){ const f=$('#anFrame');
+  if(!f._ready){ f.onload=()=>{ f._ready=true; }; f.src='./?embed='+encodeURIComponent(sym); }   // 처음 한 번만 불러오고 이후엔 종목만 바꿈
+  else f.contentWindow.postMessage({t:'openDetail',sym},'*');
+  AN=sym; document.querySelectorAll('.anb').forEach(b=>b.classList.toggle('on',b.dataset.an===sym));
+  $('#anDrawer').classList.add('on'); $('#anScrim').classList.add('on'); $('#anDrawer').setAttribute('aria-hidden','false'); }
+function closeAn(){ AN=null; document.querySelectorAll('.anb.on').forEach(b=>b.classList.remove('on'));
+  $('#anDrawer').classList.remove('on'); $('#anScrim').classList.remove('on'); $('#anDrawer').setAttribute('aria-hidden','true'); }
+addEventListener('message',e=>{ if(e.data&&e.data.t==='closeDetail') closeAn(); });
 const IXN={KOSPI:'코스피',KOSDAQ:'코스닥',NDX:'나스닥100',SPX:'S&P500',ETC:'과거 주도주'};
 const tvUrl=(sym,m)=>'https://www.tradingview.com/chart/?symbol='+encodeURIComponent(m==='KR'?'KRX:'+sym.replace(/\.(KS|KQ)$/,''):sym.replace(/-/g,'.'));
 async function load(m){ if(DATA[m]) return DATA[m];
@@ -160,7 +182,7 @@ const PL={ load(){ try{ return JSON.parse(localStorage.getItem('tradePlan')||'[]
       at:new Date(Date.now()+9*3600e3).toISOString().slice(0,16).replace('T',' '),p0:ch?ch.c[ch.c.length-1]:null,note:''});
     this.save(a); } };
 function cardHtml(k,r,m){ const [t,mt]=tagOf(k,r), on=PL.has(m,r.sym);
-  return `<div class="card${on?' planned':''}" data-sec="${k}" data-sym="${esc(r.sym)}"><div class="ch"><span style="display:flex;align-items:baseline;min-width:0;max-width:58%"><a href="${tvUrl(r.sym,m)}" target="_blank" rel="noopener" title="TradingView에서 열기">${esc(r.name||r.sym)}</a>${ixOf(r,m).map(i=>`<span class="ix">${IXN[i]}</span>`).join('')}${athB(r.sym,m)}</span><span style="display:flex;align-items:center;gap:2px">${t}<button class="ibtn${on?' on':''}" data-plan title="${on?'매매 예정에서 빼기':'매매 예정에 등록'}">${on?'★ 예정':'＋ 예정'}</button><button class="ibtn" data-reset title="원래 보기">↺</button><button class="ibtn" data-big title="크게 보기">⤢</button></span></div>
+  return `<div class="card${on?' planned':''}" data-sec="${k}" data-sym="${esc(r.sym)}"><div class="ch"><span style="display:flex;align-items:baseline;min-width:0;max-width:58%"><a href="${tvUrl(r.sym,m)}" target="_blank" rel="noopener" title="TradingView에서 열기">${esc(r.name||r.sym)}</a>${anB(r.sym,m)}${ixOf(r,m).map(i=>`<span class="ix">${IXN[i]}</span>`).join('')}${athB(r.sym,m)}</span><span style="display:flex;align-items:center;gap:2px">${t}<button class="ibtn${on?' on':''}" data-plan title="${on?'매매 예정에서 빼기':'매매 예정에 등록'}">${on?'★ 예정':'＋ 예정'}</button><button class="ibtn" data-reset title="원래 보기">↺</button><button class="ibtn" data-big title="크게 보기">⤢</button></span></div>
     <div class="meta"><span>${mt}</span><span class="hov mono"></span></div><div class="cv" data-sec="${k}" data-sym="${esc(r.sym)}"></div></div>`; }
 function killCharts(){ ACT=null; while(charts.length){ try{charts.pop().remove()}catch(e){} } MEAS.clear(); }
 const fmtP=v=>P.m==='KR'?Math.round(v).toLocaleString():v.toFixed(2);
@@ -193,7 +215,7 @@ function attachMeasure(el,c,cs,bars){
   const api={clear,draw};
   return api;
 }
-document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return; if(MEAS.size){ MEAS.forEach(m=>m.clear()); return; } if(ACT&&$('#modal').hidden){ chartDeact(); return; } if(!$('#modal').hidden) closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return; if(AN){ closeAn(); return; } if(MEAS.size){ MEAS.forEach(m=>m.clear()); return; } if(ACT&&$('#modal').hidden){ chartDeact(); return; } if(!$('#modal').hidden) closeModal(); });
 // 막대 값: 거래대금(종가×거래량, 근사) 또는 거래량
 const barV=(ch,i)=>ch.v[i]==null?null:(P.amt&&ch.c[i]!=null?ch.v[i]*ch.c[i]:ch.v[i]);
 const barL=()=>P.amt?'거래대금':'거래량';
@@ -298,7 +320,9 @@ $('#mClose').onclick=closeModal;
 $('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
 $('#mReset').onclick=()=>{ if(M) M.reset(); };
 $('#mLog').onclick=e=>{ if(!M) return; M.log=!M.log; e.currentTarget.setAttribute('aria-pressed',String(M.log)); M.cs.priceScale().applyOptions({mode:M.log?1:0}); };
+$('#anScrim').onclick=closeAn;
 $('#root').addEventListener('click',e=>{
+  const ab=e.target.closest('[data-an]'); if(ab){ e.stopPropagation(); AN===ab.dataset.an?closeAn():openAn(ab.dataset.an); return; }
   const gb=e.target.closest('[data-grade],[data-gsel]');
   if(gb){ e.stopPropagation(); const g=gb.dataset.gsel!=null?gb.dataset.gsel:gb.dataset.grade; P.grade=(gb.dataset.gsel!=null||P.grade!==g)?g:''; if(P.tab!=='all'&&P.tab!=='ld') P.tab='ld'; render(); return; }
   const pb=e.target.closest('[data-plan]'); if(pb){ const cd=pb.closest('.card'), d=DATA[P.m], r=(d.sections[cd.dataset.sec]||[]).find(x=>x.sym===cd.dataset.sym)||{sym:cd.dataset.sym};
