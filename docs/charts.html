@@ -120,6 +120,7 @@ const DESC={ld:'판정 주도주 후보·관찰 · 후보 먼저, 점수 높은 
   kj:'52주 신고가 후 기준선 120 첫 이탈 근접 + 최근 첫 이탈',dd:'고점대비 -50%(실적) / -55%(테마) 근접 + 첫 도달 진행중'};
 const def={m:'KR',tab:'all',ix:'',grade:'',cols:4,per:126,lw:2,ms:1,ht:200,wheel:false};
 let P={...def}; try{ P={...def,...JSON.parse(localStorage.getItem('chartsP')||'{}')}; }catch(e){}
+P.grade='';   // 등급 필터는 저장하지 않음 — 열 때마다 후보·관찰 전체부터
 const q=new URLSearchParams(location.search); if(q.get('tab')) P.tab=q.get('tab'); if(q.get('m')) P.m=q.get('m');
 const save=()=>{ try{localStorage.setItem('chartsP',JSON.stringify(P))}catch(e){} };
 const DATA={};
