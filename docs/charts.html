@@ -89,6 +89,7 @@ kbd{font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--line);border-
     <div class="grp">타점 크기 <input type="range" id="ms" min="0" max="3" step="1"> <span id="msv" class="mono"></span></div>
     <div class="grp">차트 높이 <input type="range" id="ht" min="140" max="520" step="20"></div>
     <label class="grp"><input type="checkbox" id="wheel"> 차트 위 휠 = 확대/축소</label>
+    <label class="grp" title="거래대금 = 종가 × 거래량 (근사)"><input type="checkbox" id="amt"> 거래대금으로 보기</label>
     <a class="back" href="./">← 스크리너로</a>
   </div>
   <div class="legend">
@@ -118,7 +119,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const SEC=[['ld','주도주 후보·관찰'],['sw','연속하락 감시'],['br','신고가 후 첫 이탈'],['kj','기준선 120'],['dd','고점대비 급락']];
 const DESC={ld:'판정 주도주 후보·관찰 · 점수 높은 순 · 등급 뱃지를 누르면 그 등급만 · 선: EMA5·10·20·60, 점선: SMA10 -10% · SMA20 -6% · SMA20 -20%',sw:'고정 감시 · 순위 감시 · 거래대금 급증 신고가 · 연속하락 많은 순',br:'52주 신고가 후 아직 EMA20/60에 안 닿은 3년 런업 2배+ 종목 · 선에 가까운 순',
   kj:'52주 신고가 후 기준선 120 첫 이탈 근접 + 최근 첫 이탈',dd:'고점대비 -50%(실적) / -55%(테마) 근접 + 첫 도달 진행중'};
-const def={m:'KR',tab:'all',ix:'',grade:'',cols:4,per:126,lw:2,ms:1,ht:200,wheel:false};
+const def={m:'KR',tab:'all',ix:'',grade:'',amt:true,cols:4,per:126,lw:2,ms:1,ht:200,wheel:false};
 let P={...def}; try{ P={...def,...JSON.parse(localStorage.getItem('chartsP')||'{}')}; }catch(e){}
 P.grade='';   // 등급 필터는 저장하지 않음 — 열 때마다 후보·관찰 전체부터
 const q=new URLSearchParams(location.search); if(q.get('tab')) P.tab=q.get('tab'); if(q.get('m')) P.m=q.get('m');
@@ -192,6 +193,11 @@ function attachMeasure(el,c,cs,bars){
   return api;
 }
 document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return; if(MEAS.size){ MEAS.forEach(m=>m.clear()); return; } if(ACT&&$('#modal').hidden){ chartDeact(); return; } if(!$('#modal').hidden) closeModal(); });
+// 막대 값: 거래대금(종가×거래량, 근사) 또는 거래량
+const barV=(ch,i)=>ch.v[i]==null?null:(P.amt&&ch.c[i]!=null?ch.v[i]*ch.c[i]:ch.v[i]);
+const barL=()=>P.amt?'거래대금':'거래량';
+const fmtA=v=>P.m==='US'?(v>=1e9?'$'+(v/1e9).toFixed(2)+'B':'$'+(v/1e6).toFixed(1)+'M'):(v>=1e12?(v/1e12).toFixed(2)+'조':Math.round(v/1e8).toLocaleString()+'억');
+const fmtBar=v=>v==null?'–':P.amt?fmtA(v):fmtV(v);
 const fmtV=v=>v>=1e8?(v/1e8).toFixed(1)+'억':v>=1e4?Math.round(v/1e4).toLocaleString()+'만':Math.round(v).toLocaleString();
 // 작은 차트는 눌러야 조작(드래그·휠·축 끌기·십자선)이 켜진다. 바깥을 누르거나 Esc 로 끔
 const chartOn=big=>({crosshair:{mode:0,vertLine:{visible:true,labelVisible:true},horzLine:{visible:true,labelVisible:true}},
@@ -223,10 +229,10 @@ function mkChart(el,sec,ch,big){
     autoscaleInfoProvider:o=>{const r=o(); if(!r||lo==null) return r; return {...r,priceRange:{minValue:Math.min(r.priceRange.minValue,lo),maxValue:r.priceRange.maxValue}};}});
   const bars=[]; for(let i=from;i<n;i++) bars.push({time:ch.t[i],open:ch.o[i],high:ch.h[i],low:ch.l[i],close:ch.c[i]});
   cs.setData(bars);
-  if(ch.v){   // 거래량: 차트 아래 20% 영역, 양봉/음봉 색 반투명
+  if(ch.v){   // 거래대금(기본) 또는 거래량: 차트 아래 20% 영역, 양봉/음봉 색 반투명
     const vs=c.addHistogramSeries({priceScaleId:'vol',priceFormat:{type:'volume'},priceLineVisible:false,lastValueVisible:false});
     c.priceScale('vol').applyOptions({scaleMargins:{top:.80,bottom:0},visible:false});
-    const vd=[]; for(let i=from;i<n;i++) if(ch.v[i]!=null&&ch.o[i]!=null) vd.push({time:ch.t[i],value:ch.v[i],color:(ch.c[i]>=ch.o[i]?up:dn)+'66'});
+    const vd=[]; for(let i=from;i<n;i++) if(ch.v[i]!=null&&ch.o[i]!=null) vd.push({time:ch.t[i],value:barV(ch,i),color:(ch.c[i]>=ch.o[i]?up:dn)+'66'});
     vs.setData(vd);
   }
   const L=(arr,color,w,style=0)=>{ if(!arr) return; const s=c.addLineSeries({color,lineWidth:w,lineStyle:style,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
@@ -255,7 +261,7 @@ function mkChart(el,sec,ch,big){
   const hov=el.parentElement.querySelector('.hov');
   c.subscribeCrosshairMove(p=>{ const b=p&&p.seriesData&&p.seriesData.get(cs); if(!b||ACT!==el){ hov.textContent=''; return; }
     const i=bars.findIndex(x=>x.time===p.time), pv=i>0?bars[i-1].close:null, r=pv?b.close/pv-1:null;
-    hov.innerHTML=`${p.time} 종 ${fmtP(b.close)}${r==null?'':` <span style="color:${r>=0?'var(--up)':'var(--down)'}">${r>=0?'+':''}${(r*100).toFixed(2)}%</span>`}${ch.v&&ch.v[i]!=null?` · 거래량 ${fmtV(ch.v[i])}`:''}`; });
+    hov.innerHTML=`${p.time} 종 ${fmtP(b.close)}${r==null?'':` <span style="color:${r>=0?'var(--up)':'var(--down)'}">${r>=0?'+':''}${(r*100).toFixed(2)}%</span>`}${ch.v&&ch.v[i]!=null?` · ${barL()} ${fmtBar(barV(ch,i))}`:''}`; });
   el._chart=obj;
   charts.push(c);
 }
@@ -271,8 +277,8 @@ function openModal(sec,sym){
   const el=$('#mChart'); M=mkChart(el,sec,ch,true); M.el=el; M.log=false;
   const bars=M.bars;
   const ohlc=i=>{ const b=bars[Math.max(0,Math.min(bars.length-1,i))], p=bars[Math.max(0,i-1)]; if(!b) return; const ch_=p?b.close/p.close-1:0;
-    const vv=ch.v?ch.v[Math.max(0,Math.min(bars.length-1,i))]:null;
-    $('#mOhlc').innerHTML=`${b.time} 시 ${fmtP(b.open)} 고 ${fmtP(b.high)} 저 ${fmtP(b.low)} 종 ${fmtP(b.close)} <span style="color:${ch_>=0?'var(--up)':'var(--down)'}">${ch_>=0?'+':''}${(ch_*100).toFixed(2)}%</span>${vv!=null?` · 거래량 ${fmtV(vv)}`:''}`; };
+    const vv=ch.v?barV(ch,Math.max(0,Math.min(bars.length-1,i))):null;
+    $('#mOhlc').innerHTML=`${b.time} 시 ${fmtP(b.open)} 고 ${fmtP(b.high)} 저 ${fmtP(b.low)} 종 ${fmtP(b.close)} <span style="color:${ch_>=0?'var(--up)':'var(--down)'}">${ch_>=0?'+':''}${(ch_*100).toFixed(2)}%</span>${vv!=null?` · ${barL()} ${fmtBar(vv)}`:''}`; };
   ohlc(bars.length-1);
   M.c.subscribeCrosshairMove(p=>{ if(!p.point){ ohlc(bars.length-1); return; } const L=M.c.timeScale().coordinateToLogical(p.point.x); if(L!=null) ohlc(Math.round(L)); });
 }
@@ -305,7 +311,7 @@ async function render(){
   chips($('#ixs'),IXS[P.m].map(([v,l])=>[v,l,v?Object.values(d.sections||{}).flat().filter(r=>ixOf(r,P.m).includes(v)).length:null]),P.ix,v=>{P.ix=v;render();});
   chips($('#cols'),[[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']],P.cols,v=>{P.cols=+v;render();});
   chips($('#per'),[[63,'3개월'],[126,'6개월'],[252,'1년']],P.per,v=>{P.per=+v;render();});
-  $('#lw').value=P.lw; $('#lwv').textContent=P.lw; $('#ms').value=P.ms; $('#msv').textContent=['작게','보통','크게','아주 크게'][P.ms]; $('#ht').value=P.ht; $('#wheel').checked=!!P.wheel;
+  $('#lw').value=P.lw; $('#lwv').textContent=P.lw; $('#ms').value=P.ms; $('#msv').textContent=['작게','보통','크게','아주 크게'][P.ms]; $('#ht').value=P.ht; $('#wheel').checked=!!P.wheel; $('#amt').checked=!!P.amt;
   $('#asof').innerHTML=d.asof?`기준일 ${esc(d.asof)}${d.live?` · <b style="color:var(--up)">장중 갱신 ${esc(d.live.at)} KST</b> (오늘 봉 ${esc(d.live.bar||'')})`:''} · 목록 생성 ${esc(String(d.generated||'').replace('T',' ').replace('Z',' UTC'))}`:'';
   document.documentElement.style.setProperty('--cols',P.cols); document.documentElement.style.setProperty('--h',P.ht+'px');
   killCharts(); if(io) io.disconnect();
@@ -346,6 +352,7 @@ $('#lw').oninput=e=>{P.lw=+e.target.value;render();};
 $('#ms').oninput=e=>{P.ms=+e.target.value;render();};
 $('#ht').onchange=e=>{P.ht=+e.target.value;render();};
 $('#wheel').onchange=e=>{P.wheel=e.target.checked;render();};
+$('#amt').onchange=e=>{P.amt=e.target.checked;render();};
 $('#root').addEventListener('change',e=>{
   if(e.target.matches('[data-note]')){ const sym=e.target.closest('tr').dataset.sym, a=PL.load(), p=a.find(q=>q.m===P.m&&q.sym===sym); if(p){ p.note=e.target.value; PL.save(a); } }
   if(e.target.id==='plImp'&&e.target.files[0]){ e.target.files[0].text().then(t=>{ try{ const inc=JSON.parse(t); if(!Array.isArray(inc)) throw 0;
