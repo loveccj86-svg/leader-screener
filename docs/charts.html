@@ -90,7 +90,7 @@ kbd{font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--line);border-
     <div class="grp">차트 높이 <input type="range" id="ht" min="140" max="520" step="20"></div>
     <label class="grp"><input type="checkbox" id="wheel"> 차트 위 휠 = 확대/축소</label>
     <label class="grp" title="거래대금 = 종가 × 거래량 (근사)"><input type="checkbox" id="amt"> 거래대금으로 보기</label>
-    <label class="grp" title="국장: 직전 20거래일 동안 1,000억 미만이던 거래대금(종가 × 거래량)이 1,000억 이상 터진 날 캔들 아래에 표시"><input type="checkbox" id="bigv"> 거래대금 천억↑ 표시</label>
+    <label class="grp" title="직전 20거래일 동안 기준 미만이던 거래대금(종가 × 거래량)이 기준 이상 터진 날, 거래대금 막대 위에 표시 — 국장 1,000억 · 미장 $1B(국장 천억과 같은 상위 약 15% 자리)"><input type="checkbox" id="bigv"> <span id="bigvL">거래대금 천억↑ 표시</span></label>
     <a class="back" href="./">← 스크리너로</a>
   </div>
   <div class="legend">
@@ -220,7 +220,7 @@ function mkChart(el,sec,ch,big){
   const n=ch.t.length, from=0;
   const ink2=css('--ink2'), line=css('--line2'), lvl=css('--lvl');
   const c=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{type:'solid',color:'transparent'},textColor:ink2,fontSize:big?11:10},
-    grid:{vertLines:{visible:false},horzLines:{color:line}},rightPriceScale:{borderVisible:false,scaleMargins:{top:.08,bottom:ch.v?.24:.06}},
+    grid:{vertLines:{visible:false},horzLines:{color:line}},rightPriceScale:{borderVisible:false,scaleMargins:{top:.08,bottom:ch.v?.26:.06}},
     timeScale:{borderVisible:false,rightOffset:big?10:5,timeVisible:false},...(big?chartOn(true):CH_OFF),
     localization:{priceFormatter:v=>P.m==='KR'?Math.round(v).toLocaleString():v.toFixed(2)}});
   const up=css('--up'), dn=css('--down');
@@ -230,11 +230,20 @@ function mkChart(el,sec,ch,big){
     autoscaleInfoProvider:o=>{const r=o(); if(!r||lo==null) return r; return {...r,priceRange:{minValue:Math.min(r.priceRange.minValue,lo),maxValue:r.priceRange.maxValue}};}});
   const bars=[]; for(let i=from;i<n;i++) bars.push({time:ch.t[i],open:ch.o[i],high:ch.h[i],low:ch.l[i],close:ch.c[i]});
   cs.setData(bars);
-  if(ch.v){   // 거래대금(기본) 또는 거래량: 차트 아래 20% 영역, 양봉/음봉 색 반투명
-    const vs=c.addHistogramSeries({priceScaleId:'vol',priceFormat:{type:'volume'},priceLineVisible:false,lastValueVisible:false});
-    c.priceScale('vol').applyOptions({scaleMargins:{top:.80,bottom:0},visible:false});
+  if(ch.v){   // 거래대금(기본) 또는 거래량: 차트 아래 22% 영역, 양봉/음봉 색 반투명
+    const vs=c.addHistogramSeries({priceScaleId:'vol',priceFormat:{type:'volume'},priceLineVisible:false,lastValueVisible:false,
+      autoscaleInfoProvider:o=>{ const r=o(); if(r) r.margins={above:0,below:0}; return r; }});   // 표시 글자가 막대를 눌러 납작하게 만들지 않게
+    c.priceScale('vol').applyOptions({scaleMargins:{top:.78,bottom:0},visible:false});
     const vd=[]; for(let i=from;i<n;i++) if(ch.v[i]!=null&&ch.o[i]!=null) vd.push({time:ch.t[i],value:barV(ch,i),color:(ch.c[i]>=ch.o[i]?up:dn)+'66'});
     vs.setData(vd);
+    if(P.big){   // 직전 20거래일 동안 기준 미만이다가 기준 이상 터진 날 → 그날 거래대금 막대 맨 위에 표시
+      const TH=P.m==='KR'?1e11:1e9, amt=i=>ch.v[i]!=null&&ch.c[i]!=null?ch.v[i]*ch.c[i]:0, vm=[];
+      for(let i=Math.max(20,from);i<n;i++){ const a=amt(i); if(a<TH) continue;
+        let quiet=true; for(let j=i-20;j<i;j++) if(amt(j)>=TH){ quiet=false; break; }
+        if(quiet) vm.push({time:ch.t[i],position:'aboveBar',shape:'circle',color:'#7048e8',size:0.3,
+          text:P.m==='KR'?(a>=1e12?(a/1e12).toFixed(1)+'조':'천억↑'):(a>=1e10?'$'+Math.round(a/1e9)+'B':a>=2e9?'$'+(a/1e9).toFixed(1)+'B':'$1B↑')}); }
+      vs.setMarkers(vm);
+    }
   }
   const L=(arr,color,w,style=0)=>{ if(!arr) return; const s=c.addLineSeries({color,lineWidth:w,lineStyle:style,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
     const d=[]; for(let i=from;i<n;i++) if(arr[i]!=null) d.push({time:ch.t[i],value:arr[i]}); s.setData(d); };
@@ -253,14 +262,6 @@ function mkChart(el,sec,ch,big){
   }
   const col={s3:'#f08c00',s4:'#d6271c',e20:'#D4A000',e60:'#12a150',kj:'#1f6fe0',dd:'#e64980',hi:ink2};
   const mk=((ch.mk||{})[sec]||[]).map(m=>({time:m.t,position:m.p,shape:m.s,color:col[m.c]||ink2,text:m.x,size:P.ms===0?0.6:P.ms}));
-  if(P.big&&P.m==='KR'&&ch.v){   // 거래대금 1,000억 이상 터진 날: 캔들 아래 표시
-    // 직전 20거래일 동안 천억을 한 번도 안 넘다가 천억 이상 터진 날만 (매일 천억이 넘는 대형주는 찍히지 않음)
-    const amt=i=>ch.v[i]!=null&&ch.c[i]!=null?ch.v[i]*ch.c[i]:0;
-    for(let i=Math.max(20,from);i<n;i++){ const a=amt(i); if(a<1e11) continue;
-      let quiet=true; for(let j=i-20;j<i;j++) if(amt(j)>=1e11){ quiet=false; break; }
-      if(quiet) mk.push({time:ch.t[i],position:'belowBar',shape:'circle',color:'#7048e8',text:a>=1e12?(a/1e12).toFixed(1)+'조':'천억↑',size:P.ms===0?0.4:0.6}); }
-    mk.sort((a,b)=>a.time<b.time?-1:a.time>b.time?1:0);
-  }
   cs.setMarkers(P.ms===0?mk.map(m=>({...m,text:''})):mk);
   const reset=()=>{ cs.priceScale().applyOptions({autoScale:true}); c.timeScale().setVisibleLogicalRange({from:Math.max(0,n-P.per),to:n-1+(big?10:5)}); };
   reset();
@@ -320,7 +321,7 @@ async function render(){
   chips($('#ixs'),IXS[P.m].map(([v,l])=>[v,l,v?Object.values(d.sections||{}).flat().filter(r=>ixOf(r,P.m).includes(v)).length:null]),P.ix,v=>{P.ix=v;render();});
   chips($('#cols'),[[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']],P.cols,v=>{P.cols=+v;render();});
   chips($('#per'),[[63,'3개월'],[126,'6개월'],[252,'1년']],P.per,v=>{P.per=+v;render();});
-  $('#lw').value=P.lw; $('#lwv').textContent=P.lw; $('#ms').value=P.ms; $('#msv').textContent=['작게','보통','크게','아주 크게'][P.ms]; $('#ht').value=P.ht; $('#wheel').checked=!!P.wheel; $('#amt').checked=!!P.amt; $('#bigv').checked=!!P.big; $('#bigv').parentElement.style.display=P.m==='KR'?'':'none';
+  $('#lw').value=P.lw; $('#lwv').textContent=P.lw; $('#ms').value=P.ms; $('#msv').textContent=['작게','보통','크게','아주 크게'][P.ms]; $('#ht').value=P.ht; $('#wheel').checked=!!P.wheel; $('#amt').checked=!!P.amt; $('#bigv').checked=!!P.big; $('#bigvL').textContent=P.m==='KR'?'거래대금 천억↑ 표시':'거래대금 $1B↑ 표시';
   $('#asof').innerHTML=d.asof?`기준일 ${esc(d.asof)}${d.live?` · <b style="color:var(--up)">장중 갱신 ${esc(d.live.at)} KST</b> (오늘 봉 ${esc(d.live.bar||'')})`:''} · 목록 생성 ${esc(String(d.generated||'').replace('T',' ').replace('Z',' UTC'))}`:'';
   document.documentElement.style.setProperty('--cols',P.cols); document.documentElement.style.setProperty('--h',P.ht+'px');
   killCharts(); if(io) io.disconnect();
