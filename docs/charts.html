@@ -384,12 +384,12 @@ async function render(){
   if(P.tab==='plan'){
     const pr=v=>v==null?'–':fmtP(v);
     html+=`<div class="sec"><h2>★ 매매 예정</h2><span>${plan.length}종목 · 카드의 ＋ 예정으로 등록 · 이 브라우저에 저장돼요(주문 서버 연결 후 서버로 옮김)</span>
-      <span style="margin-left:auto;display:flex;gap:6px"><button class="chip" id="plExp">내보내기</button><label class="chip" style="cursor:pointer">가져오기<input type="file" id="plImp" accept=".json" hidden></label></span></div>`;
+      <span style="margin-left:auto;display:flex;gap:6px">${P.m==='KR'?'<button class="chip" id="plSend" style="background:#7048e8;color:#fff;border-color:#7048e8">☑ 고른 종목 서버로 보내기</button>':''}<button class="chip" id="plExp">내보내기</button><label class="chip" style="cursor:pointer">가져오기<input type="file" id="plImp" accept=".json" hidden></label></span></div>`;
     if(!plan.length) html+=`<div class="empty">아직 등록한 종목이 없어요. 다른 탭의 카드에서 ＋ 예정을 누르면 여기에 모여요.</div>`;
     else{
-      html+=`<div class="pwrap"><table class="ptable"><thead><tr><th class="l">종목</th><th class="l">감시 항목</th><th class="l">지수</th><th>등록</th><th>등록가</th><th>현재가</th><th>등록 후</th><th class="l">메모 (매수 계획)</th><th></th></tr></thead><tbody>`+
+      html+=`<div class="pwrap"><table class="ptable"><thead><tr>${P.m==='KR'?'<th><input type="checkbox" id="plAll" title="전체 선택"></th>':''}<th class="l">종목</th><th class="l">감시 항목</th><th class="l">지수</th><th>등록</th><th>등록가</th><th>현재가</th><th>등록 후</th><th class="l">메모 (매수 계획)</th><th></th></tr></thead><tbody>`+
         plan.map(p=>{ const ch=d.charts[p.sym], now=ch?ch.c[ch.c.length-1]:null, r=p.p0&&now?now/p.p0-1:null;
-          return `<tr data-sym="${esc(p.sym)}"><td class="l"><a href="${tvUrl(p.sym,P.m)}" target="_blank" rel="noopener">${esc(p.name)}</a></td>
+          return `<tr data-sym="${esc(p.sym)}">${P.m==='KR'?`<td><input type="checkbox" data-pick="${esc(p.sym)}"></td>`:''}<td class="l"><a href="${tvUrl(p.sym,P.m)}" target="_blank" rel="noopener">${esc(p.name)}</a></td>
           <td class="l">${esc((SEC.find(s=>s[0]===p.sec)||['',''])[1])}${ch?'':' <span class="tag">감시 목록에서 빠짐</span>'}</td><td class="l">${ixOf(p,P.m).map(i=>IXN[i]).join('·')}</td>
           <td class="mono">${esc(p.at)}</td><td class="mono">${pr(p.p0)}</td><td class="mono">${pr(now)}</td>
           <td class="mono" style="color:${r==null?'':r>=0?'var(--up)':'var(--down)'}">${r==null?'–':(r>=0?'+':'')+(r*100).toFixed(1)+'%'}</td>
@@ -495,9 +495,9 @@ function rbTable(){ const s=RB.st; if(!s||!s.rules.length) return '<div class="e
     <td class="mono" style="color:${x.next&&x.next.gap>-2&&x.next.gap<2?'var(--up)':''}">${x.next?(x.next.gap>=0?'+':'')+x.next.gap.toFixed(1)+'%':'–'}</td>
     <td class="mono">${won(x.spent)}</td><td class="l rbsrc">${esc(x.text)}</td></tr>`).join('')+`</tbody></table></div>`; }
 function rbSetup(){ const c=RB.cfg||{};
-  return `<div class="rbbox"><b>주문 서버 연결</b> <span style="color:var(--ink2)">— 주소와 토큰은 이 브라우저에만 저장돼요 (공개 페이지 코드에는 안 들어감)</span>
+  return `<div class="rbbox"><b>주문 서버 연결</b> <span style="color:var(--ink2)">— 주소와 로그인은 이 브라우저에만 저장돼요 (30일 유지 · 공개 페이지 코드에는 안 들어감)</span>
    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center">
-    <input id="rbUrl" size="38" placeholder="https://도메인/rbapi" value="${esc(c.url||'')}"> <input id="rbTok" type="password" size="28" placeholder="RB_API_TOKEN" value="${esc(c.tok||'')}">
+    <input id="rbUrl" size="38" placeholder="https://1-201-120-166.sslip.io/rbapi" value="${esc(c.url||'')}"> <input id="rbPin" type="password" inputmode="numeric" maxlength="4" size="8" placeholder="비밀번호 4자리">
     <button class="chip" id="rbSave">저장·연결</button>${RB.cfg?'<button class="chip" id="rbForget">연결 지우기</button>':''}<button class="chip" id="rbDemo">미리보기 (가짜 데이터)</button></div>
    ${RB.err?`<div style="color:var(--up);margin-top:6px">연결 실패: ${esc(RB.err)}</div>`:''}</div>`; }
 function rbHtml(){
@@ -553,8 +553,10 @@ $('#root').addEventListener('click',async e=>{
   if(t.id==='rbRef'){ RB.charts={}; RB.tried=new Set(); return RB.demo?rbDemo():rbLoad(true); }
   if(t.id==='rbDemo') return rbDemo();
   if(t.id==='rbForget'){ RB.cfg=null; RB.st=null; try{localStorage.removeItem('rbSrv')}catch(_){} return rbRender(); }
-  if(t.id==='rbSave'){ const url=$('#rbUrl').value.trim(), tok=$('#rbTok').value.trim();
-    if(!/^https:\/\//.test(url)) { RB.err='주소는 https:// 로 시작해야 해요 (GitHub 페이지는 http 서버를 부를 수 없음)'; return rbRender(); }
+  if(t.id==='rbSave'){ const url=$('#rbUrl').value.trim().replace(/\/+$/,''), pin=$('#rbPin').value.trim();
+    if(!/^https:\/\//.test(url)&&!/^http:\/\/(localhost|127\.)/.test(url)) { RB.err='주소는 https:// 로 시작해야 해요 (GitHub 페이지는 http 서버를 부를 수 없음)'; return rbRender(); }
+    let tok=''; try{ const r=await fetch(url+'/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin,dev:'차트 모아보기 · '+navigator.userAgent.slice(13,60)})});
+      const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||('HTTP '+r.status)); tok=j.token; }catch(err){ RB.err=err.message; return rbRender(); }
     RB.cfg={url,tok}; RB.demo=false; RB.set=false; RB.charts={}; try{localStorage.setItem('rbSrv',JSON.stringify(RB.cfg))}catch(_){}
     await rbRender(); return rbLoad(true); }
   if(t.id==='rbFind'){ const q=$('#rbQ').value.trim(); if(!q) return;
@@ -568,6 +570,19 @@ const kst=()=>{ const d=new Date(Date.now()+9*3600e3); return {wd:d.getUTCDay(),
 let rbTick=0;
 setInterval(()=>{ if(document.hidden||!RB.cfg||RB.demo) return; const k=kst(), open=k.wd>0&&k.wd<6&&k.hm>=850&&k.hm<=1540;
   rbTick++; if(open||rbTick%10===0) rbLoad(false); },30000);
+
+// ★ 매매 예정 → 고른 종목만 서버(가비아 주문 화면의 '예정')로 보냄
+$('#root').addEventListener('click',async e=>{
+  if(e.target.id==='plAll'){ document.querySelectorAll('[data-pick]').forEach(c=>c.checked=e.target.checked); return; }
+  if(e.target.id!=='plSend') return;
+  const picked=[...document.querySelectorAll('[data-pick]:checked')].map(c=>c.dataset.pick);
+  if(!picked.length) return alert('보낼 종목을 체크하세요');
+  if(!RB.cfg) { P.tab='od'; RB.set=true; await render(); return alert('먼저 🟣 주문 현황 → ⚙ 서버 설정에서 연결하세요'); }
+  const items=PL.load().filter(p=>p.m==='KR'&&picked.includes(p.sym)).map(p=>({sym:p.sym,name:p.name,src:(SEC.find(s=>s[0]===p.sec)||['','차트 모아보기'])[1],note:p.note||''}));
+  try{ const j=await rbGet('/plans',{method:'POST',body:JSON.stringify({items})});
+    alert(`서버로 보냈어요: ${j.added.length}종목${items.length>j.added.length?` (이미 있던 ${items.length-j.added.length}종목 제외)`:''}\n주문 화면의 '예정'에서 주문하세요`); }
+  catch(err){ alert('보내기 실패: '+err.message); }
+});
 render().then(()=>rbLoad(P.tab==='od'));
 // 5분마다 새 데이터 확인 (장중 갱신이 20분 간격으로 올라옴)
 setInterval(async()=>{ if(document.hidden||MEAS.size||!$('#modal').hidden) return; const m=P.m;
