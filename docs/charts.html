@@ -90,6 +90,7 @@ kbd{font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--line);border-
     <div class="grp">차트 높이 <input type="range" id="ht" min="140" max="520" step="20"></div>
     <label class="grp"><input type="checkbox" id="wheel"> 차트 위 휠 = 확대/축소</label>
     <label class="grp" title="거래대금 = 종가 × 거래량 (근사)"><input type="checkbox" id="amt"> 거래대금으로 보기</label>
+    <label class="grp" title="국장: 직전 20거래일 동안 1,000억 미만이던 거래대금(종가 × 거래량)이 1,000억 이상 터진 날 캔들 아래에 표시"><input type="checkbox" id="bigv"> 거래대금 천억↑ 표시</label>
     <a class="back" href="./">← 스크리너로</a>
   </div>
   <div class="legend">
@@ -119,7 +120,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const SEC=[['ld','주도주 후보·관찰'],['sw','연속하락 감시'],['br','신고가 후 첫 이탈'],['kj','기준선 120'],['dd','고점대비 급락']];
 const DESC={ld:'판정 주도주 후보·관찰 · 점수 높은 순 · 등급 뱃지를 누르면 그 등급만 · 선: EMA5·10·20·60, 점선: SMA10 -10% · SMA20 -6% · SMA20 -20%',sw:'고정 감시 · 순위 감시 · 거래대금 급증 신고가 · 연속하락 많은 순',br:'52주 신고가 후 아직 EMA20/60에 안 닿은 3년 런업 2배+ 종목 · 선에 가까운 순',
   kj:'52주 신고가 후 기준선 120 첫 이탈 근접 + 최근 첫 이탈',dd:'고점대비 -50%(실적) / -55%(테마) 근접 + 첫 도달 진행중'};
-const def={m:'KR',tab:'all',ix:'',grade:'',amt:true,cols:4,per:126,lw:2,ms:1,ht:200,wheel:false};
+const def={m:'KR',tab:'all',ix:'',grade:'',amt:true,big:true,cols:4,per:126,lw:2,ms:1,ht:200,wheel:false};
 let P={...def}; try{ P={...def,...JSON.parse(localStorage.getItem('chartsP')||'{}')}; }catch(e){}
 P.grade='';   // 등급 필터는 저장하지 않음 — 열 때마다 후보·관찰 전체부터
 const q=new URLSearchParams(location.search); if(q.get('tab')) P.tab=q.get('tab'); if(q.get('m')) P.m=q.get('m');
@@ -252,6 +253,14 @@ function mkChart(el,sec,ch,big){
   }
   const col={s3:'#f08c00',s4:'#d6271c',e20:'#D4A000',e60:'#12a150',kj:'#1f6fe0',dd:'#e64980',hi:ink2};
   const mk=((ch.mk||{})[sec]||[]).map(m=>({time:m.t,position:m.p,shape:m.s,color:col[m.c]||ink2,text:m.x,size:P.ms===0?0.6:P.ms}));
+  if(P.big&&P.m==='KR'&&ch.v){   // 거래대금 1,000억 이상 터진 날: 캔들 아래 표시
+    // 직전 20거래일 동안 천억을 한 번도 안 넘다가 천억 이상 터진 날만 (매일 천억이 넘는 대형주는 찍히지 않음)
+    const amt=i=>ch.v[i]!=null&&ch.c[i]!=null?ch.v[i]*ch.c[i]:0;
+    for(let i=Math.max(20,from);i<n;i++){ const a=amt(i); if(a<1e11) continue;
+      let quiet=true; for(let j=i-20;j<i;j++) if(amt(j)>=1e11){ quiet=false; break; }
+      if(quiet) mk.push({time:ch.t[i],position:'belowBar',shape:'circle',color:'#7048e8',text:a>=1e12?(a/1e12).toFixed(1)+'조':'천억↑',size:P.ms===0?0.4:0.6}); }
+    mk.sort((a,b)=>a.time<b.time?-1:a.time>b.time?1:0);
+  }
   cs.setMarkers(P.ms===0?mk.map(m=>({...m,text:''})):mk);
   const reset=()=>{ cs.priceScale().applyOptions({autoScale:true}); c.timeScale().setVisibleLogicalRange({from:Math.max(0,n-P.per),to:n-1+(big?10:5)}); };
   reset();
@@ -311,7 +320,7 @@ async function render(){
   chips($('#ixs'),IXS[P.m].map(([v,l])=>[v,l,v?Object.values(d.sections||{}).flat().filter(r=>ixOf(r,P.m).includes(v)).length:null]),P.ix,v=>{P.ix=v;render();});
   chips($('#cols'),[[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']],P.cols,v=>{P.cols=+v;render();});
   chips($('#per'),[[63,'3개월'],[126,'6개월'],[252,'1년']],P.per,v=>{P.per=+v;render();});
-  $('#lw').value=P.lw; $('#lwv').textContent=P.lw; $('#ms').value=P.ms; $('#msv').textContent=['작게','보통','크게','아주 크게'][P.ms]; $('#ht').value=P.ht; $('#wheel').checked=!!P.wheel; $('#amt').checked=!!P.amt;
+  $('#lw').value=P.lw; $('#lwv').textContent=P.lw; $('#ms').value=P.ms; $('#msv').textContent=['작게','보통','크게','아주 크게'][P.ms]; $('#ht').value=P.ht; $('#wheel').checked=!!P.wheel; $('#amt').checked=!!P.amt; $('#bigv').checked=!!P.big; $('#bigv').parentElement.style.display=P.m==='KR'?'':'none';
   $('#asof').innerHTML=d.asof?`기준일 ${esc(d.asof)}${d.live?` · <b style="color:var(--up)">장중 갱신 ${esc(d.live.at)} KST</b> (오늘 봉 ${esc(d.live.bar||'')})`:''} · 목록 생성 ${esc(String(d.generated||'').replace('T',' ').replace('Z',' UTC'))}`:'';
   document.documentElement.style.setProperty('--cols',P.cols); document.documentElement.style.setProperty('--h',P.ht+'px');
   killCharts(); if(io) io.disconnect();
@@ -353,6 +362,7 @@ $('#ms').oninput=e=>{P.ms=+e.target.value;render();};
 $('#ht').onchange=e=>{P.ht=+e.target.value;render();};
 $('#wheel').onchange=e=>{P.wheel=e.target.checked;render();};
 $('#amt').onchange=e=>{P.amt=e.target.checked;render();};
+$('#bigv').onchange=e=>{P.big=e.target.checked;render();};
 $('#root').addEventListener('change',e=>{
   if(e.target.matches('[data-note]')){ const sym=e.target.closest('tr').dataset.sym, a=PL.load(), p=a.find(q=>q.m===P.m&&q.sym===sym); if(p){ p.note=e.target.value; PL.save(a); } }
   if(e.target.id==='plImp'&&e.target.files[0]){ e.target.files[0].text().then(t=>{ try{ const inc=JSON.parse(t); if(!Array.isArray(inc)) throw 0;
