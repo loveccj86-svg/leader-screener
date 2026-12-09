@@ -89,6 +89,25 @@ kbd{font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--line);border-
 #anDrawer{position:fixed;top:0;right:0;height:100%;width:min(640px,100%);z-index:41;background:var(--panel);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .2s;box-shadow:-8px 0 30px rgba(0,0,0,.18)}
 #anDrawer.on{transform:none}
 #anDrawer iframe{border:0;width:100%;height:100%;display:block;background:var(--panel)}
+
+/* 폰 화면: 탭은 가로로 밀어서 보기, 차트는 한 줄에 하나 */
+@media (max-width:700px){
+  .wrap{padding:0 8px 40px}
+  .bar{position:static;gap:6px 10px}
+  .chip{white-space:nowrap}
+  #mkt,#tabs,#ixs,#cols,#per{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+  #tabs{order:5;flex-basis:100%}
+  .grp{flex-wrap:wrap}
+  label.grp:has(#wheel),.grp:has(#cols){display:none}
+  .legend{font-size:11px;gap:2px 10px}
+  .grid{grid-template-columns:1fr!important}
+  .ch{flex-wrap:wrap;row-gap:4px}.ch>span:first-child{max-width:100%!important}
+  .sec{flex-wrap:wrap;gap:6px 10px}.sec span{white-space:normal}
+  .sec>span:last-child:has(button){margin-left:0!important}
+  .rbbox input{width:100%;min-width:0}
+  .mbox{width:100vw;height:100vh;border-radius:0;padding:8px}
+  .mhelp{display:none}
+}
 </style>
 </head>
 <body>
