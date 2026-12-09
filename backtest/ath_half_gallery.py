@@ -23,7 +23,7 @@ LV = (0.50, 0.60, 0.70)
 
 def main():
     E = pd.read_csv(R / "ath_half_events.csv", dtype={"code": str})
-    E = E[E.amt_dur > 0]
+    E = E[(E.amt_dur > 0) & (~E.bad)]
     px = pd.concat([pd.read_parquet(R / f"pxL_{j}.parquet") for j in range(10)])
     px = px[px.code.isin(set(E.code))].sort_values(["code", "date"])
     G = {c: x.reset_index(drop=True) for c, x in px.groupby("code")}
