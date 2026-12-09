@@ -5,7 +5,7 @@
   br  신고가 후 첫 이탈: EMA20·EMA60 첫 이탈 대기 (watch.json br.wait / wait60)       선: EMA20·EMA60   타점: 신고가, 첫 이탈
   kj  기준선 120      : 첫 이탈 근접 + 최근 첫 이탈 (watch.json kj.near / below)       선: 기준선120      타점: 신고가, 첫 이탈
   dd  고점대비 급락   : -50%/-55% 근접 + 첫 도달 진행중 (watch.json dd)               선: -50/-55/-60%·손절·EMA240  타점: 첫 도달
-  ld  주도주 후보·관찰 : 판정 '주도주 후보'·'관찰' (latest.json, 지수별, 후보 먼저)                       선: EMA5·10·20·60 + 엔벨로프(SMA10 -10%, SMA20 -6%, SMA20 -20%)
+  ld  주도주 후보·관찰 : 판정 '주도주 후보'·'관찰' (latest.json, 지수별, 점수 높은 순)                       선: EMA5·10·20·60 + 엔벨로프(SMA10 -10%, SMA20 -6%, SMA20 -20%)
 타점 규칙은 스크리너와 같다: 52주 신고가(고가가 직전 250봉 최고가 이상)가 나면 다시 '첫'으로 센다.
 
 출력: docs/data/charts_KR.json, docs/data/charts_US.json
@@ -58,7 +58,7 @@ def collect(mkt):
                                  "grade": t.get("grade"),
                                  "score": t.get("score"), "rank": t.get("rank"), "rs": t.get("rs"),
                                  "from_hi52": t.get("from_hi52"), "chg": t.get("chg1d")}
-    out["ld"] = sorted(cand.values(), key=lambda x: (x.get("grade") != "주도주 후보", -(x.get("score") or 0)))
+    out["ld"] = sorted(cand.values(), key=lambda x: -(x.get("score") or 0))     # 등급과 무관하게 점수 높은 순
     st = _read("streak.json")
     seen = set()
     us = mkt == "US"

@@ -116,7 +116,7 @@ kbd{font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--line);border-
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SEC=[['ld','주도주 후보·관찰'],['sw','연속하락 감시'],['br','신고가 후 첫 이탈'],['kj','기준선 120'],['dd','고점대비 급락']];
-const DESC={ld:'판정 주도주 후보·관찰 · 후보 먼저, 점수 높은 순 · 등급 뱃지를 누르면 그 등급만 · 선: EMA5·10·20·60, 점선: SMA10 -10% · SMA20 -6% · SMA20 -20%',sw:'고정 감시 · 순위 감시 · 거래대금 급증 신고가 · 연속하락 많은 순',br:'52주 신고가 후 아직 EMA20/60에 안 닿은 3년 런업 2배+ 종목 · 선에 가까운 순',
+const DESC={ld:'판정 주도주 후보·관찰 · 점수 높은 순 · 등급 뱃지를 누르면 그 등급만 · 선: EMA5·10·20·60, 점선: SMA10 -10% · SMA20 -6% · SMA20 -20%',sw:'고정 감시 · 순위 감시 · 거래대금 급증 신고가 · 연속하락 많은 순',br:'52주 신고가 후 아직 EMA20/60에 안 닿은 3년 런업 2배+ 종목 · 선에 가까운 순',
   kj:'52주 신고가 후 기준선 120 첫 이탈 근접 + 최근 첫 이탈',dd:'고점대비 -50%(실적) / -55%(테마) 근접 + 첫 도달 진행중'};
 const def={m:'KR',tab:'all',ix:'',grade:'',cols:4,per:126,lw:2,ms:1,ht:200,wheel:false};
 let P={...def}; try{ P={...def,...JSON.parse(localStorage.getItem('chartsP')||'{}')}; }catch(e){}
@@ -297,7 +297,8 @@ async function render(){
   const d=await load(P.m);
   if(!IXS[P.m].some(([v])=>v===P.ix)) P.ix='';
   const secs={}; for(const [k,v] of Object.entries(d.sections||{})) secs[k]=(v||[]).filter(r=>!P.ix||ixOf(r,P.m).includes(P.ix));
-  const ldAll=secs.ld||[]; if(P.grade) secs.ld=ldAll.filter(r=>r.grade===P.grade);
+  const ldAll=(secs.ld||[]).slice().sort((a,b)=>(b.score??-1)-(a.score??-1));   // 항상 점수 높은 순 (국장·미장)
+  secs.ld=P.grade?ldAll.filter(r=>r.grade===P.grade):ldAll;
   chips($('#mkt'),[['KR','국장'],['US','미장']],P.m,v=>{P.m=v;render();});
   const plan=PL.load().filter(p=>p.m===P.m);
   chips($('#tabs'),[['all','전체',SEC.reduce((a,[k])=>a+((secs[k]||[]).length),0)],...SEC.map(([k,l])=>[k,l,(secs[k]||[]).length]),['plan','★ 매매 예정',plan.length]],P.tab,v=>{P.tab=v;render();});
