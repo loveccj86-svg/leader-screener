@@ -310,7 +310,7 @@ function mkChart(el,sec,ch,big,sym){
     if(ch.dd){ ch.dd.lv.forEach((v,j)=>cs.createPriceLine({price:v,color:lvl,lineWidth:j===0?lw+1:lw,lineStyle:j===1?2:0,axisLabelVisible:true,title:['-50%','-55%','-60%'][j]}));
       cs.createPriceLine({price:ch.dd.stop,color:'#d6271c',lineWidth:Math.max(1,lw-1),lineStyle:2,axisLabelVisible:true,title:'손절'}); }
   }
-  const col={rb:'#7048e8',s3:'#f08c00',s4:'#d6271c',e20:'#D4A000',e60:'#12a150',kj:'#1f6fe0',dd:'#e64980',hi:ink2};
+  const col={rb:'#7048e8',rbs:'#e03131',s3:'#f08c00',s4:'#d6271c',e20:'#D4A000',e60:'#12a150',kj:'#1f6fe0',dd:'#e64980',hi:ink2};
   const mk=((ch.mk||{})[sec]||[]).map(m=>({time:m.t,position:m.p,shape:m.s,color:col[m.c]||ink2,text:m.x,size:P.ms===0?0.6:P.ms}));
   cs.setMarkers(P.ms===0?mk.map(m=>({...m,text:''})):mk);
   const reset=()=>{ cs.priceScale().applyOptions({autoScale:true}); c.timeScale().setVisibleLogicalRange({from:Math.max(0,n-P.per),to:n-1+(big?10:5)}); };
@@ -441,8 +441,8 @@ async function rbGet(path,opt={}){
 function emaArr(c,n){ const k=2/(n+1), o=[]; let e=null; c.forEach((v,i)=>{ if(v==null){ o.push(e); return; } e=e==null?v:e+k*(v-e); o.push(i>=n-1?e:null); }); return o; }
 function rbChart(j){ const ch={t:j.t,o:j.o,h:j.h,l:j.l,c:j.c,v:j.v,mk:{od:[]}};
   ch.e5=emaArr(j.c,5); ch.e10=emaArr(j.c,10); ch.e20=emaArr(j.c,20); ch.e60=emaArr(j.c,60); return ch; }
-const ST={wait:['감시중','rb'],partial:['진행','rbw'],done:['완료','rbd'],off:['중지','rbd']};
-function stTxt(x){ const [t,c]=ST[x.state]||['?','']; return `<span class="tag ${c}">${esc(x.id)} ${t}${x.state==='partial'?` ${x.done}/${x.steps}`:''}</span>`; }
+const ST={wait:['감시중','rb'],partial:['진행','rbw'],done:['완료','rbd'],off:['중지','rbd'],dormant:['매수 체결 대기','rbd']};
+function stTxt(x){ const [t,c]=ST[x.state]||['?',''], sd=x.side==='sell'?(x.role==='tp'?'익절 ':x.role==='sl'?'손절 ':'매도 '):''; return `<span class="tag ${c}">${sd}${esc(x.id)} ${t}${x.state==='partial'?` ${x.done}/${x.steps}`:''}</span>`; }
 function rbTag(r){
   const rs=r.rules||[];
   const t=rs.map(stTxt).join(' ')+(r.w?` <span class="tag">직접 추가</span><button class="ibtn" data-rbdel="${esc(r.sym)}" title="목록에서 빼기">✕</button>`:'');
@@ -456,11 +456,13 @@ function rbApply(o){
   if(!RB.st) return; const code=rbCode(o.sym);
   // lab: 0 = 선만, 1 = 가격축 숫자만, 2 = 숫자 + 이름표 (다음 단계만 이름표를 달아 차트를 덜 가림)
   const add=(price,color,w,style,title,lab)=>{ if(price==null||!isFinite(price)) return; o.rbl.push(o.cs.createPriceLine({price,color,lineWidth:w,lineStyle:style,axisLabelVisible:lab>0,title:lab>1?title:''})); };
-  for(const x of RB.st.rules){ if(x.error) continue; const off=x.state==='off';
+  for(const x of RB.st.rules){ if(x.error) continue; const off=x.state==='off', sell=x.side==='sell';
+    const base=sell?(x.role==='tp'?['#2f9e44','#69db7c']:x.role==='sl'?['#e03131','#ff8787']:['#e8590c','#ffa94d']):['#7048e8','#9775fa'];
+    const nm=sell?(x.role==='tp'?' 익절':x.role==='sl'?' 손절':' 매도'):' 다음';
     if(x.watch.sym===code){ const nx=x.next?x.next.i:-1, n=x.levels.length;
       const lastF=x.levels.reduce((a,l)=>l.fired?l.i:a,-1);
-      x.levels.forEach(l=>{ const f=!!l.fired, col=off?'#adb5bd':f?'#7048e8':l.hit?'#e8590c':'#9775fa';
-        add(l.price,col,f?2:1,f?0:2,`${x.id} 다음 ${l.i+1}/${n}`, l.i===nx?2:(l.i===lastF||l.i===n-1||n<=3)?1:0); }); }
+      x.levels.forEach(l=>{ const f=!!l.fired, col=off?'#adb5bd':f?base[0]:l.hit?'#e8590c':base[1];
+        add(l.price,col,f?2:1,f?0:2,`${x.id}${nm} ${l.i+1}/${n}`, l.i===nx?2:(l.i===lastF||l.i===n-1||n<=3)?1:0); }); }
     if(x.ladder&&x.ladder.anchor&&x.ladder.sym===code){
       add(x.ladder.anchor,'#1098ad',2,0,`${x.id} 기준가`,1);
       const ln=x.ladder.levels.findIndex(q=>!q.fired);
@@ -475,8 +477,8 @@ function rbRows(){
   return Object.values(by).sort((a,b)=>(b.rules.length-a.rules.length)); }
 function rbMarks(sym,ch){ const ts=new Set(ch.t), out=[];
   for(const x of RB.st.rules){ if(x.error) continue;
-    const pick=(fd,lab)=>{ if(!fd) return; const t=String(fd.at||'').slice(0,10); if(ts.has(t)) out.push({t,p:'belowBar',s:'arrowUp',c:'rb',x:lab}); };
-    if(x.buy.sym===sym||x.watch.sym===sym) x.levels.forEach(l=>pick(l.fired,`${x.id} ${l.i+1}차`));
+    const pick=(fd,lab,sell)=>{ if(!fd) return; const t=String(fd.at||'').slice(0,10); if(ts.has(t)) out.push(sell?{t,p:'aboveBar',s:'arrowDown',c:'rbs',x:lab}:{t,p:'belowBar',s:'arrowUp',c:'rb',x:lab}); };
+    if(x.buy.sym===sym||x.watch.sym===sym) x.levels.forEach(l=>pick(l.fired,x.side==='sell'?`${x.id} 매도`:`${x.id} ${l.i+1}차`,x.side==='sell'));
     if(x.ladder&&x.ladder.sym===sym) x.ladder.levels.forEach(l=>pick(l.fired,`${x.id} 추가${l.i+1}`)); }
   out.sort((a,b)=>a.t<b.t?-1:1); return out; }
 function rbSum(){ const s=RB.st; if(!s) return '';
@@ -526,7 +528,7 @@ async function rbLoad(rerender){
 async function rbRender(){ const y=scrollY; await render(); scrollTo(0,y); }
 function rbSoft(){   // 차트는 그대로 두고 선·표·요약만 바꿈
   document.querySelectorAll('.cv').forEach(el=>{ const o=el._chart; if(o){ rbApply(o);
-    if(el.dataset.sec==='od'){ const ch=RB.charts[o.sym]; if(ch&&ch.t.length){ const i=ch.t.length-1; try{ o.cs.update({time:ch.t[i],open:ch.o[i],high:ch.h[i],low:ch.l[i],close:ch.c[i]}); o.cs.setMarkers((ch.mk.od||[]).map(m=>({time:m.t,position:m.p,shape:m.s,color:'#7048e8',text:m.x,size:1}))); }catch(e){} } } } });
+    if(el.dataset.sec==='od'){ const ch=RB.charts[o.sym]; if(ch&&ch.t.length){ const i=ch.t.length-1; try{ o.cs.update({time:ch.t[i],open:ch.o[i],high:ch.h[i],low:ch.l[i],close:ch.c[i]}); o.cs.setMarkers((ch.mk.od||[]).map(m=>({time:m.t,position:m.p,shape:m.s,color:m.c==='rbs'?'#e03131':'#7048e8',text:m.x,size:1}))); }catch(e){} } } } });
   if(M) rbApply(M);
   const t=$('#rbTbl'); if(t&&RB.st) t.outerHTML=rbTable();
   const s=document.querySelector('.rbsum'); if(s&&RB.st) s.outerHTML=rbSum(); }
