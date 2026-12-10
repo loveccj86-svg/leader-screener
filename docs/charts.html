@@ -79,7 +79,7 @@ kbd{font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--line);border-
 .rbbox input{border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
 .rbsum{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;margin-bottom:8px}
 .rbsum b{font-weight:600}.rbres button{margin:4px 6px 0 0}
-#rbTbl tr[data-go]{cursor:pointer}#rbTbl tr[data-go]:hover td{background:var(--line2)}
+#rbTbl tr[data-go]{cursor:pointer}#rbTbl tr.rbg td{background:var(--line2);padding-top:6px;padding-bottom:6px}#rbTbl tr[data-go]:hover td{background:var(--line2)}
 .rbsrc{white-space:normal!important;min-width:220px;max-width:420px;color:var(--ink2);font-size:12px}
 .anb{font:600 10px/1.5 "IBM Plex Sans KR",sans-serif;border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:0 5px;margin-left:4px;cursor:pointer;white-space:nowrap}
 .anb:hover,.anb.on{background:var(--accent);color:#fff}
@@ -488,14 +488,14 @@ function rbSum(){ const s=RB.st; if(!s) return '';
    ${pos.length?`<span>보유 ${pos.map(p=>`${esc(p.name)} <span class="mono">${won(p.qty)}주 @${won(p.avg)}</span>`).join(' · ')}</span>`:'<span>보유 없음</span>'}
    <span class="mono" style="color:var(--ink3)">${RB.demo?'미리보기(가짜 데이터)':'갱신 '+esc(s.at)}</span></div>`; }
 function rbTable(){ const s=RB.st; if(!s||!s.rules.length) return '<div class="empty">등록된 규칙이 없어요. 텔레그램으로 주문하면 여기에 나타나요.</div>';
-  return `<div class="pwrap"><table class="ptable" id="rbTbl"><thead><tr><th class="l">규칙</th><th class="l">감시 → 매수</th><th class="l">조건</th><th>현재</th><th>다음 단계</th><th>거리</th><th>사용</th><th class="l">📝 원문</th></tr></thead><tbody>`+
-   s.rules.map(x=>x.error?`<tr><td class="l">${esc(x.id)}</td><td class="l" colspan="7">계산 실패: ${esc(x.error)}</td></tr>`:
+  return `<div class="pwrap"><table class="ptable" id="rbTbl"><thead><tr><th class="l">규칙</th><th class="l">감시 → 매수</th><th class="l">조건</th><th>현재</th><th>다음 단계</th><th>거리</th><th>사용</th><th class="l">관리</th><th class="l">📝 원문</th></tr></thead><tbody>`+
+   rbSorted(s.rules).map(x=>x._g?`<tr class="rbg"><td class="l" colspan="9"><b>${esc(x.name)}</b> <span class="mono" style="color:var(--ink3)">${esc(x.sym)}</span> · 현재 <span class="mono">${pxf(x.now,x.sym)}</span> · 규칙 ${x.n}개</td></tr>`:x.error?`<tr><td class="l">${esc(x.id)}</td><td class="l" colspan="8">계산 실패: ${esc(x.error)}</td></tr>`:
    `<tr data-go="${esc(x.watch.sym)}"><td class="l">${stTxt(x)}</td><td class="l">${esc(x.watch.name)} → ${esc(x.buy.name)}<br><span style="color:var(--ink3);font-size:12px">${esc(x.buy.total)} · ${x.order==='limit'?'지정가':'시장가'} · ${x.basis==='close'?'종가 무렵':'장중'}</span></td>
     <td class="l">${esc(x.cond)}${x.ladder?`<br><span style="color:var(--ink3);font-size:12px">추가 ${esc(x.ladder.text)}</span>`:''}</td>
     <td class="mono">${pxf(x.now&&x.now.price,x.watch.sym)}<br><span style="color:var(--ink3);font-size:12px">${esc(x.now&&x.now.text||'')}</span></td>
     <td class="mono">${x.next?`${x.next.i+1}/${x.steps}단 ${pxf(x.next.price,x.watch.sym)}`:x.state==='done'?'완료':'–'}</td>
     <td class="mono" style="color:${x.next&&x.next.gap>-2&&x.next.gap<2?'var(--up)':''}">${x.next?(x.next.gap>=0?'+':'')+x.next.gap.toFixed(1)+'%':'–'}</td>
-    <td class="mono">${won(x.spent)}</td><td class="l rbsrc">${esc(x.text)}${RB.demo?'':rbActs(x)}</td></tr>`).join('')+`</tbody></table></div>`; }
+    <td class="mono">${won(x.spent)}</td><td class="l" style="min-width:150px">${RB.demo?'':rbActs(x)}</td><td class="l rbsrc">${x._same?'<span style="color:var(--ink3)">〃 위와 같은 주문</span>':esc(x.text)}</td></tr>`).join('')+`</tbody></table></div>`; }
 const orderUrl=q=>RB.cfg?RB.cfg.url.replace(/\/rbapi\/?$/,'')+'/order/'+(q||''):'#';
 function rbActs(x){ const off=x.state==='off', b='class="ibtn" style="margin:4px 4px 0 0"';
   if(x.state==='done') return `<div><button ${b} data-rbop="delete" data-id="${esc(x.id)}">🗑 기록 지우기</button></div>`;
@@ -503,6 +503,10 @@ function rbActs(x){ const off=x.state==='off', b='class="ibtn" style="margin:4px
    `<button ${b} data-rbop="order" data-v="${x.order==='limit'?'market':'limit'}" data-id="${esc(x.id)}">${x.order==='limit'?'지정가→시장가':'시장가→지정가'}</button>`+
    (x.side==='sell'&&x.parent?'':`<a ${b} href="${orderUrl('?edit='+encodeURIComponent(x.id))}" target="_blank" rel="noopener">✏️ 고치기</a>`)+
    `<button ${b} data-rbop="delete" data-id="${esc(x.id)}" style="margin:4px 4px 0 0;color:var(--up)">🗑 삭제</button></div>`; }
+// 주문 현황 표: 같은 종목 규칙끼리 묶고 종목 줄을 위에 하나
+function rbSorted(rules){ const g=new Map(); rules.forEach(x=>{ const k=x.error?'_':x.watch.sym; if(!g.has(k)) g.set(k,[]); g.get(k).push(x); });
+  const out=[]; for(const [k,xs] of g){ if(k!=='_') out.push({_g:1,sym:k,name:xs[0].watch.name,now:xs[0].now&&xs[0].now.price,n:xs.length});
+    xs.forEach((x,i)=>out.push(i&&x.text&&x.text===xs[i-1].text?{...x,_same:1}:x)); } return out; }
 function rbSetup(){ const c=RB.cfg||{};
   return `<div class="rbbox"><b>주문 서버 연결</b> <span style="color:var(--ink2)">— 주소와 로그인은 이 브라우저에만 저장돼요 (30일 유지 · 공개 페이지 코드에는 안 들어감)</span>
    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center">
