@@ -445,7 +445,7 @@ const ST={wait:['감시중','rb'],partial:['진행','rbw'],done:['완료','rbd']
 function stTxt(x){ const [t,c]=ST[x.state]||['?',''], sd=x.side==='sell'?(x.role==='tp'?'익절 ':x.role==='sl'?'손절 ':'매도 '):''; return `<span class="tag ${c}">${sd}${esc(x.id)} ${t}${x.state==='partial'?` ${x.done}/${x.steps}`:''}</span>`; }
 function rbTag(r){
   const rs=r.rules||[];
-  const t=rs.map(stTxt).join(' ')+(r.w?` <span class="tag">직접 추가</span><button class="ibtn" data-rbdel="${esc(r.sym)}" title="목록에서 빼기">✕</button>`:'');
+  const t=rs.map(stTxt).join(' ')+(RB.cfg&&!RB.demo?` <a class="ibtn" href="${orderUrl('?sym='+encodeURIComponent(r.sym))}" target="_blank" rel="noopener" title="주문 화면에서 이 종목 주문하기">주문 →</a>`:'')+(r.w?` <span class="tag">직접 추가</span><button class="ibtn" data-rbdel="${esc(r.sym)}" title="목록에서 빼기">✕</button>`:'');
   const x=rs.find(q=>q.next&&q.state!=='off'&&q.state!=='done'&&q.watch.sym===r.sym);
   const m=x?`다음 ${x.next.i+1}/${x.steps}단 ${pxf(x.next.price,r.sym)} (${x.next.gap>=0?'+':''}${x.next.gap.toFixed(1)}%) → ${esc(x.buy.name)} ${esc(x.levels[x.next.i].amt)}`
     :rs.length?rs.map(q=>`${esc(q.id)} ${esc(q.cond)}`).join(' · '):'주문 없음 · 차트만';
@@ -495,7 +495,14 @@ function rbTable(){ const s=RB.st; if(!s||!s.rules.length) return '<div class="e
     <td class="mono">${pxf(x.now&&x.now.price,x.watch.sym)}<br><span style="color:var(--ink3);font-size:12px">${esc(x.now&&x.now.text||'')}</span></td>
     <td class="mono">${x.next?`${x.next.i+1}/${x.steps}단 ${pxf(x.next.price,x.watch.sym)}`:x.state==='done'?'완료':'–'}</td>
     <td class="mono" style="color:${x.next&&x.next.gap>-2&&x.next.gap<2?'var(--up)':''}">${x.next?(x.next.gap>=0?'+':'')+x.next.gap.toFixed(1)+'%':'–'}</td>
-    <td class="mono">${won(x.spent)}</td><td class="l rbsrc">${esc(x.text)}</td></tr>`).join('')+`</tbody></table></div>`; }
+    <td class="mono">${won(x.spent)}</td><td class="l rbsrc">${esc(x.text)}${RB.demo?'':rbActs(x)}</td></tr>`).join('')+`</tbody></table></div>`; }
+const orderUrl=q=>RB.cfg?RB.cfg.url.replace(/\/rbapi\/?$/,'')+'/order/'+(q||''):'#';
+function rbActs(x){ const off=x.state==='off', b='class="ibtn" style="margin:4px 4px 0 0"';
+  if(x.state==='done') return `<div><button ${b} data-rbop="delete" data-id="${esc(x.id)}">🗑 기록 지우기</button></div>`;
+  return `<div><button ${b} data-rbop="${off?'resume':'pause'}" data-id="${esc(x.id)}">${off?'▶ 재개':'⏸ 중지'}</button>`+
+   `<button ${b} data-rbop="order" data-v="${x.order==='limit'?'market':'limit'}" data-id="${esc(x.id)}">${x.order==='limit'?'지정가→시장가':'시장가→지정가'}</button>`+
+   (x.side==='sell'&&x.parent?'':`<a ${b} href="${orderUrl('?edit='+encodeURIComponent(x.id))}" target="_blank" rel="noopener">✏️ 고치기</a>`)+
+   `<button ${b} data-rbop="delete" data-id="${esc(x.id)}" style="margin:4px 4px 0 0;color:var(--up)">🗑 삭제</button></div>`; }
 function rbSetup(){ const c=RB.cfg||{};
   return `<div class="rbbox"><b>주문 서버 연결</b> <span style="color:var(--ink2)">— 주소와 로그인은 이 브라우저에만 저장돼요 (30일 유지 · 공개 페이지 코드에는 안 들어감)</span>
    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center">
@@ -549,8 +556,11 @@ function rbDemo(){   // 서버 없이 화면 미리보기: 국장 후보 차트 
   RB.rows=rbRows(); for(const r of RB.rows){ const ch=RB.charts[r.sym]; if(ch) ch.mk={od:rbMarks(r.sym,ch)}; }
   RB.set=false; rbRender(); }
 $('#root').addEventListener('click',async e=>{
-  const t=e.target, go=t.closest('#rbTbl tr[data-go]');
+  const t=e.target, go=t.closest('[data-rbop],a')?null:t.closest('#rbTbl tr[data-go]');
   if(go){ const c=document.querySelector(`.card[data-sec="od"][data-sym="${CSS.escape(go.dataset.go)}"]`); if(c) c.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  const ro=t.closest('[data-rbop]'); if(ro){ e.stopPropagation(); const id=ro.dataset.id, op=ro.dataset.rbop;
+    const ask={pause:id+' (+연결된 익절·손절) 을 멈출까요?',resume:id+' 를 다시 켤까요?',delete:id+' (+연결된 익절·손절) 을 삭제할까요? 되돌릴 수 없어요.',order:id+' 주문 방식을 '+(ro.dataset.v==='limit'?'지정가':'시장가')+'로 바꿀까요?'}[op];
+    if(!confirm(ask)) return; try{ await rbGet('/rule',{method:'POST',body:JSON.stringify({id,op,value:ro.dataset.v})}); await rbLoad(true); }catch(err){ alert('실패: '+err.message); } return; }
   if(t.id==='rbSet'){ RB.set=!RB.set; return rbRender(); }
   if(t.id==='rbRef'){ RB.charts={}; RB.tried=new Set(); return RB.demo?rbDemo():rbLoad(true); }
   if(t.id==='rbDemo') return rbDemo();
