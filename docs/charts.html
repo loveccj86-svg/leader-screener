@@ -77,6 +77,9 @@ kbd{font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--line);border-
 .tag.rb{background:#7048e8;color:#fff}.tag.rbw{background:#e8590c;color:#fff}.tag.rbd{background:var(--line2);color:var(--ink3)}
 .rbbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:13px}
 .rbbox input{border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
+.rbsec{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:16px 0 8px;padding:8px 12px;border-radius:10px;border-left:5px solid var(--line);font-size:13px}
+.rbsec b{font-size:15px}.rbsec span{color:var(--ink2)}.rbsec .cnt{font-weight:700;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--panel);color:var(--ink)}.rbsec .chip{margin-left:auto}
+.rbsec.s-hold{background:rgba(214,39,28,.08);border-color:var(--up)}.rbsec.s-watch{background:rgba(112,72,232,.09);border-color:#7048e8}.rbsec.s-idle{background:rgba(128,128,128,.10);border-color:var(--ink3)}
 .rbsum{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;margin-bottom:8px}
 .rbsum b{font-weight:600}.rbres button{margin:4px 6px 0 0}
 .rblink{border:2px solid var(--lc);border-radius:12px;padding:4px 6px 6px;background:color-mix(in srgb,var(--lc) 6%,transparent);min-width:0}
@@ -473,7 +476,8 @@ function rbTag(r){
   const m=xb?`${esc(xb.id)} ${esc(xb.watch.name)} ${pxf(xb.next.price,xb.watch.sym)} (${xb.next.gap>=0?'+':''}${xb.next.gap.toFixed(1)}%) 닿으면 매수 ${esc(xb.levels[xb.next.i].amt)} · 그때 이 종목 예상 ≈ ${pp?`<b>${won(pp)}</b> (${pp>=pj.now?'+':''}${((pp/pj.now-1)*100).toFixed(1)}%) <span title="최근 120일 일간 수익률 기준 추정치 — 실제 체결가는 다를 수 있음">β ${pj.beta.toFixed(1)} 추정</span>`:'계산 중'}`
     :x?`다음 ${x.next.i+1}/${x.steps}단 ${pxf(x.next.price,r.sym)} (${x.next.gap>=0?'+':''}${x.next.gap.toFixed(1)}%) → ${esc(x.buy.name)} ${esc(x.levels[x.next.i].amt)}`
     :rs.length?rs.map(q=>`${esc(q.id)} ${esc(q.cond)}`).join(' · '):'주문 없음 · 차트만';
-  return [t,m]; }
+  const ps=r.pos?`<b>보유 ${won(r.pos.qty)}주 @${won(r.pos.avg)} <span style="color:${r.pos.pnl>=0?'var(--up)':'var(--down)'}">${r.pos.pnl>=0?'+':''}${(+r.pos.pnl).toFixed(1)}%</span></b> · `:'';
+  return [t,ps+m]; }
 // 차트 위에 규칙 가격선 (감시 종목 = 발동 가격 / 매수 종목 = 체결가 기준 추가매수)
 function rbApply(o){
   if(!o||!o.cs) return; (o.rbl||[]).forEach(l=>{ try{o.cs.removePriceLine(l)}catch(e){} }); o.rbl=[];
@@ -505,6 +509,7 @@ function rbRows(){
     if(x.buy.sym!==x.watch.sym){ put(x.buy.sym,x.buy.name).rules.push(x);
       if(isX(x)){ par[x.watch.sym]??=x.watch.sym; par[x.buy.sym]??=x.buy.sym; const a=f(x.watch.sym), b=f(x.buy.sym); if(a!==b) par[b]=a; } } }
   for(const w of RB.st.watch||[]){ put(w.sym,w.name).w=true; }
+  for(const q of (RB.st.acct&&RB.st.acct.positions)||[]){ put(q.sym,q.name).pos=q; }
   const rows=Object.values(by);
   rows.forEach(r=>{ if(par[r.sym]==null) return; r.lk=f(r.sym); r.role=RB.st.rules.some(x=>isX(x)&&x.watch.sym===r.sym)?'watch':'buy'; });
   return rows.sort((a,b)=>(b.rules.length-a.rules.length)); }
@@ -563,8 +568,16 @@ function rbHtml(){
    <div class="rbres" id="rbRes">${RB.res==null?'':RB.res.length?RB.res.map(x=>`<button class="chip" data-rbadd="${esc(x.sym)}">＋ ${esc(x.name)} <span class="n">${esc(x.sym)}${x.mkt?' · '+esc(x.mkt):''}</span></button>`).join(''):'<span style="color:var(--ink2)">검색 결과가 없어요</span>'}</div></div>`;
   RB.rows=rbRows();
   const gs=new Map(), solo=[]; RB.rows.forEach(r=>{ if(r.lk){ if(!gs.has(r.lk)) gs.set(r.lk,[]); gs.get(r.lk).push(r); } else solo.push(r); });
-  h+=RB.rows.length?`<div class="grid">`+[...gs.values()].map((rs,i)=>rbLinkHtml(rs,RBC[i%RBC.length])).join('')+solo.map(r=>cardHtml('od',r,'KR')).join('')+`</div>`:'';
+  const units=[...[...gs.values()].map((rs,i)=>({rs,html:()=>rbLinkHtml(rs,RBC[i%RBC.length])})),...solo.map(r=>({rs:[r],html:()=>cardHtml('od',r,'KR')}))];
+  const act=x=>x.state==='wait'||x.state==='partial';
+  units.forEach(u=>{ u.sec=u.rs.some(r=>r.pos)?'hold':u.rs.some(r=>r.rules.some(act))?'watch':'idle';
+    const g=u.rs.flatMap(r=>r.rules.filter(x=>act(x)&&x.next).map(x=>Math.abs(x.next.gap))); u.gap=g.length?Math.min(...g):1e9; });
+  h+=RBSEC.map(([id,lab,desc])=>{ const us=units.filter(u=>u.sec===id).sort((a,b)=>a.gap-b.gap); if(!us.length) return '';
+    const tvs=[...new Set(us.flatMap(u=>u.rs.map(r=>'KRX:'+r.sym)))].join(',');
+    return `<div class="rbsec s-${id}"><b>${lab}</b><span class="cnt">${us.length}</span><span>${desc}</span><button class="chip" data-tvcopy="${esc(tvs)}" title="트레이딩뷰 관심목록에 붙여넣기 (종목 이름을 누르면 트레이딩뷰 차트가 열려요)">📋 TV 목록 복사</button></div>
+      <div class="grid">${us.map(u=>u.html()).join('')}</div>`; }).join('');
   return h; }
+const RBSEC=[['hold','💰 보유 중','매수가 체결돼 계좌에 있는 종목'],['watch','👀 감시 중','조건에 닿으면 매수·매도가 나가는 종목'],['idle','⏸ 대기','중지·매수 체결 대기·규칙 없이 직접 추가한 종목']];
 async function rbLoadCharts(){
   const need=RB.rows.map(r=>r.sym).filter(s=>RB.demo?false:!RB.charts[s]||RB.charts[s]._at<Date.now()-55e3);
   await Promise.all(need.map(async s=>{ try{ const ch=rbChart(await rbGet('/chart?sym='+encodeURIComponent(s))); ch._at=Date.now(); RB.charts[s]=ch; }catch(e){} }));
@@ -605,6 +618,7 @@ $('#root').addEventListener('click',async e=>{
   const ro=t.closest('[data-rbop]'); if(ro){ e.stopPropagation(); const id=ro.dataset.id, op=ro.dataset.rbop;
     const ask={pause:id+' (+연결된 익절·손절) 을 멈출까요?',resume:id+' 를 다시 켤까요?',delete:id+' (+연결된 익절·손절) 을 삭제할까요? 되돌릴 수 없어요.',order:id+' 주문 방식을 '+(ro.dataset.v==='limit'?'지정가':'시장가')+'로 바꿀까요?'}[op];
     if(!confirm(ask)) return; try{ await rbGet('/rule',{method:'POST',body:JSON.stringify({id,op,value:ro.dataset.v})}); await rbLoad(true); }catch(err){ alert('실패: '+err.message); } return; }
+  const tc=t.closest('[data-tvcopy]'); if(tc){ const v=tc.dataset.tvcopy; try{ await navigator.clipboard.writeText(v); tc.textContent='✔ 복사됨'; setTimeout(()=>{ tc.textContent='📋 TV 목록 복사'; },1500); }catch(_){ prompt('복사해서 트레이딩뷰 관심목록에 붙여넣으세요',v); } return; }
   if(t.id==='rbSet'){ RB.set=!RB.set; return rbRender(); }
   if(t.id==='rbRef'){ RB.charts={}; RB.tried=new Set(); return RB.demo?rbDemo():rbLoad(true); }
   if(t.id==='rbDemo') return rbDemo();
