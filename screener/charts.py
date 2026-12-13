@@ -86,8 +86,16 @@ def collect(mkt):
             it = got.setdefault(r["sym"], {"sym": r["sym"], "name": r.get("name"), "src": r.get("src"), "lines": [], "runup3": r.get("runup3"), "dfh": r.get("dfh")})
             it["lines"].append(line)
             it[key] = r.get(key)
-    out["br"] = sorted(got.values(), key=lambda x: min(x.get("dist20") if x.get("dist20") is not None else 9,
-                                                        x.get("dist60") if x.get("dist60") is not None else 9))
+    for r in br.get("recent") or []:                # 이미 첫 이탈한 종목 (최근 신호) — 대기 종목 뒤에, 최근 이탈 순
+        it = got.setdefault(r["sym"], {"sym": r["sym"], "name": r.get("name"), "src": r.get("src"), "lines": [], "runup3": r.get("runup3"), "dfh": r.get("dfh")})
+        it.setdefault("broke", []).append({"line": r.get("line"), "date": r.get("date"), "entry": r.get("entry"),
+                                           "now": r.get("now"), "cb": r.get("close_below")})
+    for it in got.values():
+        if it.get("broke"):
+            it["broke"].sort(key=lambda b: b.get("date") or "", reverse=True)
+    out["br"] = sorted(got.values(), key=lambda x: (0, min(x.get("dist20") if x.get("dist20") is not None else 9,
+                                                            x.get("dist60") if x.get("dist60") is not None else 9), "")
+                       if x["lines"] else (1, 0, "".join(chr(255 - ord(ch)) for ch in (x["broke"][0].get("date") or ""))))
     for r in (kj.get("near") or []):
         if (r.get("next_n") or 1) == 1:
             out["kj"].append({"sym": r["sym"], "name": r.get("name"), "src": r.get("src"), "tag": "첫 이탈 근접", "dist": r.get("dist"), "runup3": r.get("runup3"), "dfh": r.get("dfh")})
