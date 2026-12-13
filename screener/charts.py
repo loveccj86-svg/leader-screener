@@ -186,6 +186,64 @@ def series(d, us, secs, extra):
     return out
 
 
+SHARES_DAYS = 7     # 상장주식수는 자주 안 바뀜 → 7일마다 다시 조회
+
+
+def _kr_num(t):
+    """'1,049조 4,070억' → 원"""
+    import re
+    t = str(t).replace(",", "")
+    jo = re.search(r"([\d.]+)\s*조", t)
+    ek = re.search(r"([\d.]+)\s*억", t)
+    v = (float(jo.group(1)) * 1e12 if jo else 0) + (float(ek.group(1)) * 1e8 if ek else 0)
+    return v or None
+
+
+def _shares_one(sym, us):
+    if us:
+        import yfinance as yf
+        return int(yf.Ticker(sym).fast_info["shares"] or 0) or None
+    import requests
+    code = sym.split(".")[0]
+    h = {"User-Agent": "Mozilla/5.0"}
+    j = requests.get(f"https://m.stock.naver.com/api/stock/{code}/integration", headers=h, timeout=10).json()
+    mv = next((_kr_num(x.get("value")) for x in j.get("totalInfos") or [] if x.get("code") == "marketValue"), None)
+    b = requests.get(f"https://m.stock.naver.com/api/stock/{code}/basic", headers=h, timeout=10).json()
+    px = float(str(b.get("closePrice") or "0").replace(",", "") or 0)
+    return int(mv / px) if mv and px else None
+
+
+def shares(mkt, syms):
+    """상장주식수 {sym: 주식수}. 화면에서 시가총액 = 주식수 × 최근 종가(장중이면 현재가).
+    국장은 네이버 시총 ÷ 현재가(보통주 기준), 미장은 yfinance. docs/data/shares.json 캐시."""
+    from concurrent.futures import ThreadPoolExecutor
+    p = DOCS_DATA / "shares.json"
+    try:
+        cache = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        cache = {}
+    today = datetime.now(timezone.utc).date()
+    old = lambda s: (s not in cache or (today - datetime.strptime(cache[s][1], "%Y-%m-%d").date()).days >= SHARES_DAYS)
+    todo = [s for s in syms if not s.startswith("^") and old(s)]
+    us = mkt == "US"
+
+    def one(s):
+        try:
+            return s, _shares_one(s, us)
+        except Exception:  # noqa: BLE001
+            return s, None
+    ok = 0
+    with ThreadPoolExecutor(6) as ex:
+        for s, n in ex.map(one, todo):
+            if n:
+                cache[s] = [n, today.isoformat()]
+                ok += 1
+    if todo:
+        print(f"  상장주식수 {mkt}: {ok}/{len(todo)} 새로 조회")
+        p.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return {s: cache[s][0] for s in syms if s in cache}
+
+
 def build(mkt, download, freshen=None):
     secs = collect(mkt)
     syms = list(dict.fromkeys(x["sym"] for v in secs.values() for x in v))
@@ -216,6 +274,11 @@ def build(mkt, download, freshen=None):
             continue
         if ch:
             charts[s] = ch
+    try:
+        for s, n in shares(mkt, list(charts)).items():
+            charts[s]["sh"] = n
+    except Exception as e:  # noqa: BLE001
+        print(f"  상장주식수 실패: {e}")
     for sec in secs:
         secs[sec] = [r for r in secs[sec] if r["sym"] in charts]
     asof = max((ch["t"][-1] for ch in charts.values()), default=None)

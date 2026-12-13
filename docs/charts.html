@@ -45,6 +45,7 @@ input[type=range]{width:90px;vertical-align:middle}
 .cv{width:100%;height:var(--h,200px)}
 .empty{padding:20px;color:var(--ink2);background:var(--panel);border:1px dashed var(--line);border-radius:10px;font-size:13px}
 .hov{font-size:11px;color:var(--ink2)}
+.kv{font-weight:700;font-size:12px;color:var(--ink);font-family:inherit}
 .card:hover{border-color:var(--ink3)}
 .cv{position:relative}
 .ibtn{border:1px solid var(--line);background:var(--panel);color:var(--ink2);border-radius:5px;font-size:12px;line-height:1;padding:3px 5px;cursor:pointer;margin-left:4px}
@@ -218,9 +219,12 @@ const PL={ load(){ try{ return JSON.parse(localStorage.getItem('tradePlan')||'[]
     else a.unshift({m,sym:r.sym,name:r.name||r.sym,sec,src:r.src||r.tag||'',tag:(tagOf(sec,r)[1]||'').replace(/<[^>]+>/g,''),
       at:new Date(Date.now()+9*3600e3).toISOString().slice(0,16).replace('T',' '),p0:ch?ch.c[ch.c.length-1]:null,note:''});
     this.save(a); } };
+// 시가총액 = 상장주식수(sh) × 최근 종가 (장중 갱신이면 현재가)
+function capB(sym){ const ch=chOf(sym); if(!ch||!ch.sh) return ''; const v=ch.sh*ch.c[ch.c.length-1]; const t=P.m==='US'?(v>=1e12?'$'+(v/1e12).toFixed(2)+'T':v>=1e9?'$'+(v/1e9).toFixed(1)+'B':'$'+Math.round(v/1e6)+'M'):(v>=1e12?(v/1e12).toLocaleString(undefined,{maximumFractionDigits:1})+'조':Math.round(v/1e8).toLocaleString()+'억');
+  return `<b class="kv" title="시가총액 (상장주식수 × 최근 종가)">시총 ${t}</b>`; }
 function cardHtml(k,r,m){ const [t,mt]=tagOf(k,r), on=PL.has(m,r.sym);
   return `<div class="card${on?' planned':''}" data-sec="${k}" data-sym="${esc(r.sym)}"><div class="ch"><span style="display:flex;align-items:baseline;min-width:0;max-width:58%"><a href="${tvUrl(r.sym,m)}" target="_blank" rel="noopener" title="TradingView에서 열기">${esc(r.name||r.sym)}</a>${anB(r.sym,m)}${ixOf(r,m).map(i=>`<span class="ix">${IXN[i]}</span>`).join('')}${athB(r.sym,m)}</span><span style="display:flex;align-items:center;gap:2px">${t}${k==='od'?'':`<button class="ibtn${on?' on':''}" data-plan title="${on?'매매 예정에서 빼기':'매매 예정에 등록'}">${on?'★ 예정':'＋ 예정'}</button>`}<button class="ibtn" data-reset title="원래 보기">↺</button><button class="ibtn" data-big title="크게 보기">⤢</button></span></div>
-    <div class="meta"><span>${mt}</span><span class="hov mono"></span></div><div class="cv" data-sec="${k}" data-sym="${esc(r.sym)}"></div></div>`; }
+    <div class="meta">${capB(r.sym)}<span>${mt}</span><span class="hov mono"></span></div><div class="cv" data-sec="${k}" data-sym="${esc(r.sym)}"></div></div>`; }
 function killCharts(){ ACT=null; while(charts.length){ try{charts.pop().remove()}catch(e){} } MEAS.clear(); }
 const fmtP=v=>P.m==='KR'?Math.round(v).toLocaleString():v.toFixed(2);
 // ---------- 기간 수익률 측정 (Shift+클릭 → 이동 → 클릭 고정 · 다시 클릭/Esc 지움) ----------
@@ -334,7 +338,7 @@ function mkChart(el,sec,ch,big,sym){
   const hov=el.parentElement.querySelector('.hov');
   c.subscribeCrosshairMove(p=>{ const b=p&&p.seriesData&&p.seriesData.get(cs); if(!b||ACT!==el){ hov.textContent=''; return; }
     const i=bars.findIndex(x=>x.time===p.time), pv=i>0?bars[i-1].close:null, r=pv?b.close/pv-1:null;
-    hov.innerHTML=`${p.time} 종 ${fmtP(b.close)}${r==null?'':` <span style="color:${r>=0?'var(--up)':'var(--down)'}">${r>=0?'+':''}${(r*100).toFixed(2)}%</span>`}${ch.v&&ch.v[i]!=null?` · ${barL()} ${fmtBar(barV(ch,i))}`:''}`; });
+    hov.innerHTML=`${p.time} 종 ${fmtP(b.close)}${r==null?'':` <span style="color:${r>=0?'var(--up)':'var(--down)'}">${r>=0?'+':''}${(r*100).toFixed(2)}%</span>`}${ch.v&&ch.v[i]!=null?` · <b class="kv">${barL()} ${fmtBar(barV(ch,i))}</b>`:''}`; });
   el._chart=obj;
   charts.push(c);
 }
@@ -351,7 +355,7 @@ function openModal(sec,sym){
   const bars=M.bars;
   const ohlc=i=>{ const b=bars[Math.max(0,Math.min(bars.length-1,i))], p=bars[Math.max(0,i-1)]; if(!b) return; const ch_=p?b.close/p.close-1:0;
     const vv=ch.v?barV(ch,Math.max(0,Math.min(bars.length-1,i))):null;
-    $('#mOhlc').innerHTML=`${b.time} 시 ${fmtP(b.open)} 고 ${fmtP(b.high)} 저 ${fmtP(b.low)} 종 ${fmtP(b.close)} <span style="color:${ch_>=0?'var(--up)':'var(--down)'}">${ch_>=0?'+':''}${(ch_*100).toFixed(2)}%</span>${vv!=null?` · ${barL()} ${fmtBar(vv)}`:''}`; };
+    $('#mOhlc').innerHTML=`${b.time} 시 ${fmtP(b.open)} 고 ${fmtP(b.high)} 저 ${fmtP(b.low)} 종 ${fmtP(b.close)} <span style="color:${ch_>=0?'var(--up)':'var(--down)'}">${ch_>=0?'+':''}${(ch_*100).toFixed(2)}%</span>${vv!=null?` · <b class="kv">${barL()} ${fmtBar(vv)}</b>`:''}`; };
   ohlc(bars.length-1);
   M.c.subscribeCrosshairMove(p=>{ if(!p.point){ ohlc(bars.length-1); return; } const L=M.c.timeScale().coordinateToLogical(p.point.x); if(L!=null) ohlc(Math.round(L)); });
 }
@@ -384,7 +388,7 @@ async function render(){
   const plan=PL.load().filter(p=>p.m===P.m);
   chips($('#tabs'),[['all','전체',SEC.reduce((a,[k])=>a+((secs[k]||[]).length),0)],...SEC.map(([k,l])=>[k,l,(secs[k]||[]).length]),['plan','★ 매매 예정',plan.length],...(P.m==='KR'?[['od','🟣 주문 현황',RB.st?RB.st.rules.filter(r=>r.state!=='done').length:null]]:[])],P.tab,v=>{P.tab=v;render();});
   chips($('#ixs'),IXS[P.m].map(([v,l])=>[v,l,v?Object.values(d.sections||{}).flat().filter(r=>ixOf(r,P.m).includes(v)).length:null]),P.ix,v=>{P.ix=v;render();});
-  chips($('#cols'),[[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']],P.cols,v=>{P.cols=+v;render();});
+  chips($('#cols'),[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']],P.cols,v=>{P.cols=+v;render();});
   chips($('#per'),[[63,'3개월'],[126,'6개월'],[252,'1년']],P.per,v=>{P.per=+v;render();});
   $('#lw').value=P.lw; $('#lwv').textContent=P.lw; $('#ms').value=P.ms; $('#msv').textContent=['작게','보통','크게','아주 크게'][P.ms]; $('#ht').value=P.ht; $('#wheel').checked=!!P.wheel; $('#amt').checked=!!P.amt; $('#bigv').checked=!!P.big; $('#bigvL').textContent=P.m==='KR'?'거래대금 천억↑ 표시':'거래대금 $1B↑ 표시';
   $('#asof').innerHTML=d.asof?`기준일 ${esc(d.asof)}${d.live?` · <b style="color:var(--up)">장중 갱신 ${esc(d.live.at)} KST</b> (오늘 봉 ${esc(d.live.bar||'')})`:''} · 목록 생성 ${esc(String(d.generated||'').replace('T',' ').replace('Z',' UTC'))}`:'';
