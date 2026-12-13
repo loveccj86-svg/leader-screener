@@ -45,6 +45,7 @@ input[type=range]{width:90px;vertical-align:middle}
 .cv{width:100%;height:var(--h,200px)}
 .empty{padding:20px;color:var(--ink2);background:var(--panel);border:1px dashed var(--line);border-radius:10px;font-size:13px}
 .hov{font-size:11px;color:var(--ink2)}
+.subh{display:flex;align-items:baseline;gap:8px;margin:14px 2px 6px;padding-top:8px;border-top:1px dashed var(--line)}.subh b{font-size:14px}.subh span{font-size:12px;color:var(--ink2)}
 .kv{font-weight:700;font-size:12px;color:var(--ink);font-family:inherit}
 .card:hover{border-color:var(--ink3)}
 .cv{position:relative}
@@ -225,6 +226,14 @@ const PL={ load(){ try{ return JSON.parse(localStorage.getItem('tradePlan')||'[]
 // 시가총액 = 상장주식수(sh) × 최근 종가 (장중 갱신이면 현재가)
 function capB(sym){ const ch=chOf(sym); if(!ch||!ch.sh) return ''; const v=ch.sh*ch.c[ch.c.length-1]; const t=P.m==='US'?(v>=1e12?'$'+(v/1e12).toFixed(2)+'T':v>=1e9?'$'+(v/1e9).toFixed(1)+'B':'$'+Math.round(v/1e6)+'M'):(v>=1e12?(v/1e12).toLocaleString(undefined,{maximumFractionDigits:1})+'조':Math.round(v/1e8).toLocaleString()+'억');
   return `<b class="kv" title="시가총액 (상장주식수 × 최근 종가)">시총 ${t}</b>`; }
+// 신고가 후 첫 이탈: 대기 / EMA20 이탈 / EMA60 이탈 칸 나누기 (새 신고가 뒤 다시 대기 중이면 대기로)
+const BRG=[['wait','⏳ 이탈 대기','신고가 후 아직 EMA20에 안 닿음 · 선에 가까운 순'],
+  ['b20','🟠 EMA20 이탈','EMA20은 첫 이탈함 · EMA60은 아직 · 최근 이탈 순'],
+  ['b60','🔴 EMA60 이탈','EMA60까지 첫 이탈함 · 최근 이탈 순']];
+function brGroup(r){ const L=r.lines||[], B=(r.broke||[]).map(b=>b.line);
+  if(L.includes('EMA20')) return 'wait';
+  if(L.includes('EMA60')) return 'b20';
+  return B.includes('EMA60')?'b60':'b20'; }
 function cardHtml(k,r,m){ const [t,mt]=tagOf(k,r), on=PL.has(m,r.sym);
   return `<div class="card${on?' planned':''}" data-sec="${k}" data-sym="${esc(r.sym)}"><div class="ch"><span style="display:flex;align-items:baseline;min-width:0;max-width:58%"><a href="${tvUrl(r.sym,m)}" target="_blank" rel="noopener" title="TradingView에서 열기">${esc(r.name||r.sym)}</a>${anB(r.sym,m)}${ixOf(r,m).map(i=>`<span class="ix">${IXN[i]}</span>`).join('')}${athB(r.sym,m)}</span><span style="display:flex;align-items:center;gap:2px">${t}${k==='od'?'':`<button class="ibtn${on?' on':''}" data-plan title="${on?'매매 예정에서 빼기':'매매 예정에 등록'}">${on?'★ 예정':'＋ 예정'}</button>`}<button class="ibtn" data-reset title="원래 보기">↺</button><button class="ibtn" data-big title="크게 보기">⤢</button></span></div>
     <div class="meta">${capB(r.sym)}<span>${mt}</span><span class="hov mono"></span></div><div class="cv" data-sec="${k}" data-sym="${esc(r.sym)}"></div></div>`; }
@@ -424,6 +433,9 @@ async function render(){
     const gchips=k==='ld'?`<span style="margin-left:auto;display:flex;gap:6px">${[['','전체',ldAll.length],['주도주 후보','주도주 후보',ldAll.filter(r=>r.grade==='주도주 후보').length],['관찰','관찰',ldAll.filter(r=>r.grade==='관찰').length]].map(([v,t,n])=>`<button class="chip" data-gsel="${v}" aria-pressed="${P.grade===v}">${t}<span class="n">${n}</span></button>`).join('')}</span>`:'';
     html+=`<div class="sec"><h2>${l}</h2><span>${rows.length}종목 · ${DESC[k]}</span>${gchips}</div>`;
     if(!rows.length){ html+=`<div class="empty">지금 조건에 맞는 종목이 없습니다.</div>`; continue; }
+    if(k==='br'){ for(const [g,t,dsc] of BRG){ const gs=rows.filter(r=>brGroup(r)===g); if(!gs.length) continue;
+        html+=`<div class="subh"><b>${t}</b> <span>${gs.length}종목 · ${dsc}</span></div><div class="grid">`+gs.map(r=>cardHtml(k,r,P.m)).join('')+`</div>`; }
+      continue; }
     html+=`<div class="grid">`+rows.map(r=>cardHtml(k,r,P.m)).join('')+`</div>`;
   }
   if(P.tab!=='od'&&(!d.charts||!Object.keys(d.charts).length)) html=`<div class="empty" style="margin-top:16px">차트 데이터가 아직 없습니다. 다음 스크리닝 실행부터 표시됩니다.</div>`;
