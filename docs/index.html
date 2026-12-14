@@ -231,7 +231,7 @@ html.embed aside{width:100%;transform:none;transition:none;border-left:0}
   <section class="markets" id="markets"></section>
   <div class="vrow">
     <nav class="views" id="views"><button data-v="list" aria-pressed="true">주도주 후보</button><button data-v="sv" aria-pressed="false">생존 보드</button><button data-v="rk" aria-pressed="false">순위 추이</button></nav>
-    <nav class="views" id="views2"><button data-v="sw" aria-pressed="false">연속하락 감시</button><button data-v="br" aria-pressed="false">신고가 후 첫 이탈</button><button data-v="kj" aria-pressed="false">기준선 120</button><button data-v="dd" aria-pressed="false">고점대비 급락</button></nav><a class="btn" id="toCharts" href="charts.html" style="text-decoration:none;margin-left:8px">차트로 보기 ↗</a>
+    <nav class="views" id="views2"><button data-v="sw" aria-pressed="false">연속하락 감시</button><button data-v="br" aria-pressed="false">신고가 후 첫 이탈</button><button data-v="kj" aria-pressed="false">기준선 120</button><button data-v="dd" aria-pressed="false">고점대비 급락</button><button data-v="ip" aria-pressed="false">신규 상장 급등</button></nav><a class="btn" id="toCharts" href="charts.html" style="text-decoration:none;margin-left:8px">차트로 보기 ↗</a>
   </div>
   <nav class="tabs" id="tabs" role="tablist"></nav>
   <div class="filters" id="filtersBar">
@@ -248,6 +248,7 @@ html.embed aside{width:100%;transform:none;transition:none;border-left:0}
   <div id="swWrap" hidden></div>
   <div id="plWrap" hidden></div>
   <div id="wWrap" hidden></div>
+  <div id="ipWrap" hidden></div>
   <div class="tablewrap" id="listWrap"><table>
     <thead><tr id="thead"></tr></thead>
     <tbody id="tbody"></tbody>
@@ -311,7 +312,7 @@ async function load(){
     document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected', t.dataset.k===S.idx)); rkHide();
     SV.view==='sv'?renderSurvival():SV.view==='rk'?renderRanks():SV.view==='sw'?renderStreak():render(); };
   let sv0=null; try{sv0=localStorage.getItem('view')}catch(e){}
-  setView(['sv','rk','sw','pl','br','kj','dd'].includes(sv0)?sv0:'list');
+  setView(['sv','rk','sw','pl','br','kj','dd','ip'].includes(sv0)?sv0:'list');
   loadRanks();
 }
 
@@ -688,19 +689,38 @@ const rkHide=()=>{$('#rkPop').hidden=true};
 function setView(v){
   SV.view=v; try{localStorage.setItem('view',v)}catch(e){}
   document.querySelectorAll('button[data-v]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v));
-  const sv=v==='sv', rk=v==='rk', sw=v==='sw', pl=v==='pl', wv=['br','kj','dd'].includes(v);
-  $('#svWrap').hidden=!sv; $('#rkWrap').hidden=!rk; $('#swWrap').hidden=!sw; $('#plWrap').hidden=!pl; $('#wWrap').hidden=!wv;
-  $('#listWrap').hidden=sv||rk||sw||pl||wv;
-  $('#filtersBar').style.display=(sv||rk||sw||pl||wv)?'none':'';
-  $('#tabs').style.display=(pl||wv)?'none':'';
+  const sv=v==='sv', rk=v==='rk', sw=v==='sw', pl=v==='pl', wv=['br','kj','dd'].includes(v), ip=v==='ip';
+  $('#svWrap').hidden=!sv; $('#rkWrap').hidden=!rk; $('#swWrap').hidden=!sw; $('#plWrap').hidden=!pl; $('#wWrap').hidden=!wv; $('#ipWrap').hidden=!ip;
+  $('#listWrap').hidden=sv||rk||sw||pl||wv||ip;
+  $('#filtersBar').style.display=(sv||rk||sw||pl||wv||ip)?'none':'';
+  $('#tabs').style.display=(pl||wv||ip)?'none':'';
   rkHide();
-  if(wv) loadWatch().then(renderWatch);
+  if(ip) loadIpo().then(renderIpo);
+  else if(wv) loadWatch().then(renderWatch);
   else if(pl) loadPast().then(renderPast);
   else if(sv) renderSurvival();
   else if(rk) loadRanks().then(renderRanks);
   else if(sw) loadStreak().then(renderStreak);
   else render();
 }
+// ---------- 신규 상장 급등 → 반토막 감시 (screener/ipo_watch.py → data/ipo_watch.json · 주문 연결 없음) ----------
+const IP={data:null};
+async function loadIpo(){ if(IP.data) return IP.data;
+  try{ const r=await fetch('data/ipo_watch.json',{cache:'no-store'}); if(!r.ok) throw 0; IP.data=await r.json(); }catch(e){ IP.data={err:true}; }
+  return IP.data; }
+function renderIpo(){ const d=IP.data||{}, box=$('#ipWrap'), P_=v=>v==null?'–':(v>0?'+':'')+(v*100).toFixed(1)+'%', W_=v=>v==null?'–':Math.round(v).toLocaleString();
+  if(d.err){ box.innerHTML='<div class="tablewrap"><div class="empty">신규 상장 감시 데이터가 아직 없습니다. 다음 스크리닝 실행부터 표시됩니다.</div></div>'; return; }
+  const rows=(d.rows||[]).slice().sort((a,b)=>(/^터치/.test(b.state)-/^터치/.test(a.state))||((a.dist??9)-(b.dist??9)));
+  const st=d.stats||{}, sl=['-50','-55','-60'].map(k=>{ const x=st[k]||{}; return `${k}% ${x.n||0}건${x.n20?` (20일 +10%↑ ${Math.round(x.hit10*100)}%)`:''}`; }).join(' · ');
+  const cls=s=>/^터치|근접/.test(s)?'color:var(--up);font-weight:700':s==='접근'?'color:#f08c00;font-weight:700':'';
+  box.innerHTML=`<div class="tablewrap" style="padding:10px 14px;font-size:13px"><b>신규 상장 급등 → 반토막 감시</b> <span class="sub">상장 직후 3일+ 연속 급등(+30%↑) 종목을 고점 대비 -50/-55/-60% 선까지 감시 · 주문 연결 없음 ·
+    <a href="charts.html?tab=ip&m=KR">차트로 보기 ↗</a></span><div class="sub" style="margin-top:4px">근거: ${esc(d.note||'')} · 2023-06-26 이후 상장(신제도)은 바닥 중앙 -72%로 더 깊음</div>
+    <div class="sub">실전 기록: ${sl}${d.asof?` · 기준일 ${esc(d.asof)}`:''}${d.live?` · 장중 갱신 ${esc(d.live.at)}`:''}</div></div>
+  <div class="tablewrap" style="margin-top:8px"><table><thead><tr><th>#</th><th class="l">종목</th><th>상장일</th><th>상태</th><th>다음 선</th><th>남은 거리</th><th>현재가</th><th>고점</th><th>고점대비</th><th>연속 급등</th><th>급등폭</th><th class="l">터치</th></tr></thead><tbody>${
+    rows.map((r,i)=>`<tr><td>${i+1}</td><td class="l"><a href="charts.html?tab=ip&m=KR">${esc(r.name)}</a>${r.new_rule?' <span class="sub">신제도</span>':''}</td><td class="mono">${esc(r.list_date)}</td><td style="${cls(r.state)}">${esc(r.state)}</td>
+      <td>${r.next_lv?esc(r.next_lv)+'% '+W_(r.levels[r.next_lv]):'–'}</td><td class="mono">${r.dist==null?'–':P_(-r.dist)}</td><td class="mono">${W_(r.close)}</td><td class="mono">${W_(r.peak)}</td><td class="mono">${P_(r.dd)}</td>
+      <td>${r.run}일</td><td class="mono">${P_(r.surge)}</td><td class="l">${(r.touched||[]).map(x=>`${esc(x.lv)}% ${esc(x.date)}`).join(' · ')||'–'}</td></tr>`).join('')
+    ||'<tr><td colspan="12" class="l sub" style="padding:18px">지금 감시 중인 신규 상장주가 없어요. 최근 1년 상장주 중 조건에 맞는 종목이 없거나 감시 기간이 끝났어요.</td></tr>'}</tbody></table></div>`; }
 // ---------- 신고가 후 첫 이탈 · 기준선 120 · 고점대비 급락 (screener/watch.py → data/watch.json) ----------
 const W={data:null,m:'KR',z240:true,live:false};
 async function loadWatch(){
@@ -993,7 +1013,7 @@ function renderStreak(){
 }
 $('#views').onclick=e=>{const b=e.target.closest('button[data-v]'); if(b) setView(b.dataset.v);};
 $('#views2').onclick=e=>{const b=e.target.closest('button[data-v]'); if(b) setView(b.dataset.v);};
-$('#toCharts').onclick=e=>{const v=SV.view; const t=['sw','br','kj','dd'].includes(v)?v:'all'; e.currentTarget.href='charts.html?tab='+t+(typeof W!=='undefined'&&W.m?'&m='+W.m:'');};
+$('#toCharts').onclick=e=>{const v=SV.view; const t=['sw','br','kj','dd','ip'].includes(v)?v:'all'; e.currentTarget.href='charts.html?tab='+t+(typeof W!=='undefined'&&W.m?'&m='+W.m:'');};
 document.querySelectorAll('header button[data-v]').forEach(b=>b.onclick=()=>setView(b.dataset.v));
 function ddChart(s, d, ib){
   if(!ib||!d.dd||!ib.series) return '';

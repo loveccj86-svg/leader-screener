@@ -5,7 +5,7 @@ import random
 import numpy as np
 import pandas as pd
 
-from screener import fundamentals, main, prices, universe
+from screener import fundamentals, ipo_watch, main, prices, universe
 
 rng = np.random.default_rng(7)
 random.seed(7)
@@ -72,7 +72,35 @@ def fake_fund(symbol):
     }
 
 
+def fake_ipo_list():
+    """신규 상장 3종목: 급등 후 반토막(-50·-55 터치) / 급등 중 / 조건 미달(급등 안 함)"""
+    d = DAYS[-120:]
+    return pd.DataFrame([
+        {"code": "990001", "name": "샘플상장A", "market": "KOSDAQ", "list_date": d[0].strftime("%Y-%m-%d")},
+        {"code": "990002", "name": "샘플상장B", "market": "KOSPI", "list_date": DAYS[-6].strftime("%Y-%m-%d")},
+        {"code": "990003", "name": "샘플상장C", "market": "KOSDAQ", "list_date": d[0].strftime("%Y-%m-%d")},
+    ])
+
+
+def fake_naver(code, count=800):
+    if not str(code).startswith("9900"):   # 그 밖의 네이버 조회(기준일 보정 등)는 네트워크 없이 '없음'
+        return None
+    if code == "990001":     # 4일 연속 상승 +150% → 고점 대비 -60% 근처까지 하락
+        c = np.r_[[12, 15, 19, 25], np.linspace(24, 11.2, 116)] * 1000
+    elif code == "990002":   # 상장 6일째, 5일 연속 상승 중
+        c = np.array([11, 13, 15, 17, 19, 18.5]) * 1000
+    else:                    # 상장일 음봉 → 조건 미달
+        c = np.linspace(9, 12, 120) * 1000
+    idx = DAYS[-len(c):]
+    o = np.r_[c[0] * 0.9, c[:-1]]
+    return pd.DataFrame({"Open": o, "High": np.maximum(o, c) * 1.01, "Low": np.minimum(o, c) * 0.99, "Close": c,
+                         "Volume": np.full(len(c), 1e6)}, index=idx) if code != "990003" else \
+        pd.DataFrame({"Open": c * 1.02, "High": c * 1.03, "Low": c * 0.98, "Close": c, "Volume": np.full(len(c), 1e6)}, index=idx)
+
+
 universe.get_constituents = fake_constituents
+ipo_watch.fetch_kind = fake_ipo_list
+prices.naver_daily = fake_naver
 prices.download = fake_download
 fundamentals.fetch_yf = fake_fund
 fundamentals.time.sleep = lambda *_: None

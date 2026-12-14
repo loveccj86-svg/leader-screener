@@ -109,5 +109,15 @@
     "br_runup": 2.0,
     "br_lookback": 750,
     "kj_break_days": 10
+  },
+  "ipo_watch": {
+    "_comment": "신규 상장 급등 → 반토막 감시 (주문 없음). 사양: backtest-ema60 브랜치 backtest/HANDOFF_ipo_watch.md. exclude = 분할 재상장·이전상장 등 신규 상장이 아닌 종목 이름 또는 코드",
+    "run_min": 3,
+    "surge_min": 0.3,
+    "levels": [0.5, 0.45, 0.4],
+    "near": 0.03,
+    "approach": 0.10,
+    "max_days": 250,
+    "exclude": ["효성화학", "두산퓨얼셀", "솔루스첨단소재", "SK이터닉스", "이지바이오"]
   }
 }
