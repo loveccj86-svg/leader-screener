@@ -17,24 +17,41 @@ import pandas as pd
 
 BT = Path(__file__).parent
 R = BT / "results_b4"
-OUT = BT / "results_ipo"
+import sys
+MKT = sys.argv[1] if len(sys.argv) > 1 else "KR"
+START = "2015-06-15"  # 가격제한폭 ±30% 시행일 (미국은 같은 기간으로 비교)
+if MKT == "US":
+    OUT = BT / "results_us_ipo"
+    px = pd.read_parquet(OUT / "px.parquet").sort_values(["code", "date"])
+    sy = pd.read_csv(OUT / "symbols.csv", dtype=str).drop_duplicates("symbol").set_index("symbol")
+    cal = pd.read_csv(OUT / "ipo_calendar.csv", dtype=str) if (OUT / "ipo_calendar.csv").stat().st_size > 5 else pd.DataFrame(columns=["symbol", "ipo_price", "priced_date"])
+    cal = cal.dropna(subset=["symbol"]).drop_duplicates("symbol", keep="last").set_index("symbol")
+    first = px.groupby("code").date.min().dt.strftime("%Y-%m-%d")
+    meta = pd.DataFrame({"code": first.index, "first_date": first.values})
+    meta["name"] = meta.code.map(sy["name"]).fillna(meta.code)
+    meta["market"] = meta.code.map(sy["exchange"]).fillna("US")
+    meta["is_ipo"] = meta.code.isin(cal.index)
+    meta["ipo_price"] = pd.to_numeric(meta.code.map(cal["ipo_price"].str.replace("$", "", regex=False) if "ipo_price" in cal else None), errors="coerce")
+    meta = meta[(meta.first_date >= START) & ~meta.name.str.contains(r"Acquisition|SPAC|Capital Corp|Merger", case=False, regex=True)]
+else:
+    OUT = BT / "results_ipo"
+    meta = pd.read_csv(R / "meta.csv", dtype={"code": str})
+    meta = meta[(meta.first_date >= START) & ~meta.name.str.contains("스팩")]
+    # 신규 상장이 아닌 것: 분할 재상장 / 데이터 시작일
+    EXCL = {"효성화학", "두산퓨얼셀", "솔루스첨단소재", "SK이터닉스", "이지바이오"}
+    meta = meta[~meta.name.isin(EXCL)]
+    px = pd.concat([pd.read_parquet(f, columns=["code", "date", "o", "h", "l", "c", "v"]) for f in sorted(glob.glob(str(R / "pxL_*.parquet")))])
+    meta["is_ipo"], meta["ipo_price"] = True, np.nan
 OUT.mkdir(exist_ok=True)
-
-meta = pd.read_csv(R / "meta.csv", dtype={"code": str})
-START = "2015-06-15"  # 가격제한폭 ±30% 시행일
-meta = meta[(meta.first_date >= START) & ~meta.name.str.contains("스팩")]
-# 신규 상장이 아닌 것: 분할 재상장 / 데이터 시작일
-EXCL = {"효성화학", "두산퓨얼셀", "솔루스첨단소재", "SK이터닉스", "이지바이오"}
-meta = meta[~meta.name.isin(EXCL)]
 codes = set(meta.code)
-px = pd.concat([pd.read_parquet(f, columns=["code", "date", "o", "h", "l", "c", "v"]) for f in sorted(glob.glob(str(R / "pxL_*.parquet")))])
 px = px[px.code.isin(codes)].sort_values(["code", "date"])
 px["date"] = px.date.dt.strftime("%Y-%m-%d")
+META = meta.set_index("code")
 
 rows = []
 LV = {"-50": 0.5, "-55": 0.45, "-60": 0.4}
 for code, x in px.groupby("code", sort=False):
-    mrow = meta[meta.code == code].iloc[0]
+    mrow = META.loc[code]
     x = x[(x.o > 0) & (x.v > 0)].reset_index(drop=True)
     if len(x) < 10 or x.date.iloc[0] > mrow.first_date[:10] if False else len(x) < 10:
         continue
@@ -60,7 +77,9 @@ for code, x in px.groupby("code", sort=False):
         if h[i] > pk:
             pk, pki = h[i], i
     base = dict(code=code, name=mrow["name"], market=mrow.market, list_date=d[0], open0=open0, run=run, surge=surge,
-                peak_date=d[pki], peak=pk, peak_vs_open=pk / open0 - 1, peak_in_run=pki < run)
+                peak_date=d[pki], peak=pk, peak_vs_open=pk / open0 - 1, peak_in_run=pki < run,
+                is_ipo=bool(mrow.is_ipo), ipo_price=mrow.ipo_price, open_vs_ipo=open0 / mrow.ipo_price - 1 if mrow.ipo_price and mrow.ipo_price > 0 else np.nan,
+                amt20=float(np.median((x.v.to_numpy(float) * c)[:20])))
     if hit is None:
         rows.append({**base, "hit": False, "now_dd": l[: min(n, 250)].min() / pk - 1})
         continue
