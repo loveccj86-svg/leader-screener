@@ -350,7 +350,7 @@ function mkChart(el,sec,ch,big,sym){
   const hov=el.parentElement.querySelector('.hov');
   c.subscribeCrosshairMove(p=>{ const b=p&&p.seriesData&&p.seriesData.get(cs); if(!b||ACT!==el){ hov.textContent=''; return; }
     const i=bars.findIndex(x=>x.time===p.time), pv=i>0?bars[i-1].close:null, r=pv?b.close/pv-1:null;
-    hov.innerHTML=`${p.time} 종 ${fmtP(b.close)}${r==null?'':` <span style="color:${r>=0?'var(--up)':'var(--down)'}">${r>=0?'+':''}${(r*100).toFixed(2)}%</span>`}${ch.v&&ch.v[i]!=null?` · <b class="kv">${barL()} ${fmtBar(barV(ch,i))}</b>`:''}`; });
+    hov.innerHTML=`${p.time} 시 ${fmtP(b.open)} 고 ${fmtP(b.high)} 저 ${fmtP(b.low)} 종 <b>${fmtP(b.close)}</b>${r==null?'':` <span style="color:${r>=0?'var(--up)':'var(--down)'}">${r>=0?'+':''}${(r*100).toFixed(2)}%</span>`}${ch.v&&ch.v[i]!=null?` · <b class="kv">${barL()} ${fmtBar(barV(ch,i))}</b>`:''}`; });
   el._chart=obj;
   charts.push(c);
 }
