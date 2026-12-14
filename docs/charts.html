@@ -389,6 +389,28 @@ $('#root').addEventListener('click',e=>{
   const bb=e.target.closest('[data-big]'); if(bb){ const cd=bb.closest('.card'); openModal(cd.dataset.sec,cd.dataset.sym); return; }
   const rs=e.target.closest('[data-reset]'); if(rs){ const cv=rs.closest('.card').querySelector('.cv'); if(cv._chart) cv._chart.reset(); } });
 let io=null;
+// ---------- 매수 계획 메모 ↔ 규칙봇 서버 메모 동기화 (국장만 · 서버 설정이 있을 때) ----------
+// 서버 rb_notes.json 이 기준. 여기서 고친 메모는 바로 서버로, 서버(주문 화면 차트 옆 메모)에서 고친 건 이 표로.
+// 시각 비교는 서버 시각끼리만 (p.nat = 서버가 저장한 시각). 서버에 못 보낸 메모는 p.dirty 로 남겨 다음에 다시 보냄
+const NS={busy:false,last:0,msg:''};
+const nCode=sym=>String(sym||'').replace(/\.(KS|KQ)$/,'');
+async function memoPush(){ if(!RB.cfg) return false; const a=PL.load(); let n=0;
+  for(const p of a.filter(q=>q.m==='KR'&&(q.dirty||(q.note&&!q.nat)))){
+    try{ const j=await rbGet('/note',{method:'POST',body:JSON.stringify({sym:nCode(p.sym),note:p.note||''})}); p.nat=j.at; p.dirty=false; n++; }
+    catch(e){ NS.msg='메모 서버 저장 실패: '+e.message; } }
+  if(n){ PL.save(a); NS.msg=`메모 ${n}건 서버에 저장`; } memoMsg(); return n>0; }
+async function memoPull(){ if(!RB.cfg) return false; const j=await rbGet('/notes'), sv=j.notes||{}, a=PL.load(); let ch=false;
+  for(const p of a.filter(q=>q.m==='KR'&&!q.dirty)){ const x=sv[nCode(p.sym)];
+    if(x&&(!p.nat||x.at>p.nat)&&x.note!==p.note){ p.note=x.note; p.nat=x.at; ch=true; }
+    else if(!x&&p.nat&&p.note){ p.note=''; p.nat=''; ch=true; } }   // 서버에서 지운 메모
+  if(ch) PL.save(a); return ch; }
+async function memoSync(force){ if(!RB.cfg||NS.busy||(!force&&Date.now()-NS.last<15000)) return; NS.busy=true; NS.last=Date.now();
+  try{ await memoPush(); const ch=await memoPull(); NS.msg=NS.msg||'메모 서버와 맞춤 '+new Date().toTimeString().slice(0,5);
+    const typing=document.activeElement&&document.activeElement.matches&&document.activeElement.matches('[data-note]');
+    if(ch&&!typing&&P.tab==='plan'){ const y=scrollY; await render(); scrollTo(0,y); } }
+  catch(e){ NS.msg='메모 동기화 실패: '+e.message; } finally{ NS.busy=false; memoMsg(); } }
+function memoMsg(){ const el=$('#memoSt'); if(el) el.textContent=NS.msg; }
+setInterval(()=>{ if(P.tab==='plan'&&P.m==='KR'&&!document.hidden) memoSync(); },30000);
 async function render(){
   save();
   const d=await load(P.m);
@@ -415,7 +437,7 @@ async function render(){
       <span style="margin-left:auto;display:flex;gap:6px">${P.m==='KR'?'<button class="chip" id="plSend" style="background:#7048e8;color:#fff;border-color:#7048e8">☑ 고른 종목 서버로 보내기</button>':''}<button class="chip" id="plExp">내보내기</button><label class="chip" style="cursor:pointer">가져오기<input type="file" id="plImp" accept=".json" hidden></label></span></div>`;
     if(!plan.length) html+=`<div class="empty">아직 등록한 종목이 없어요. 다른 탭의 카드에서 ＋ 예정을 누르면 여기에 모여요.</div>`;
     else{
-      html+=`<div class="pwrap"><table class="ptable"><thead><tr>${P.m==='KR'?'<th><input type="checkbox" id="plAll" title="전체 선택"></th>':''}<th class="l">종목</th><th class="l">감시 항목</th><th class="l">지수</th><th>등록</th><th>등록가</th><th>현재가</th><th>등록 후</th><th class="l">메모 (매수 계획)</th><th></th></tr></thead><tbody>`+
+      html+=`<div class="pwrap"><table class="ptable"><thead><tr>${P.m==='KR'?'<th><input type="checkbox" id="plAll" title="전체 선택"></th>':''}<th class="l">종목</th><th class="l">감시 항목</th><th class="l">지수</th><th>등록</th><th>등록가</th><th>현재가</th><th>등록 후</th><th class="l">메모 (매수 계획)${P.m==='KR'?(RB.cfg?' <span class="sub" style="font-weight:400">· 규칙봇 차트 메모와 동기화 <span id="memoSt" class="mono"></span></span>':' <span class="sub" style="font-weight:400">· 🟣 주문 현황에서 서버를 설정하면 규칙봇 메모와 동기화</span>'):''}</th><th></th></tr></thead><tbody>`+
         plan.map(p=>{ const ch=d.charts[p.sym], now=ch?ch.c[ch.c.length-1]:null, r=p.p0&&now?now/p.p0-1:null;
           return `<tr data-sym="${esc(p.sym)}">${P.m==='KR'?`<td><input type="checkbox" data-pick="${esc(p.sym)}"></td>`:''}<td class="l"><a href="${tvUrl(p.sym,P.m)}" target="_blank" rel="noopener">${esc(p.name)}</a></td>
           <td class="l">${esc((SEC.find(s=>s[0]===p.sec)||['',''])[1])}${ch?'':' <span class="tag">감시 목록에서 빠짐</span>'}</td><td class="l">${ixOf(p,P.m).map(i=>IXN[i]).join('·')}</td>
@@ -428,6 +450,7 @@ async function render(){
     }
   }
   if(P.tab==='od') html+=rbHtml();
+  if(P.tab==='plan'&&P.m==='KR'&&RB.cfg) setTimeout(()=>{ memoMsg(); memoSync(); },0);
   for(const [k,l] of show){
     const rows=secs[k]||[];
     const gchips=k==='ld'?`<span style="margin-left:auto;display:flex;gap:6px">${[['','전체',ldAll.length],['주도주 후보','주도주 후보',ldAll.filter(r=>r.grade==='주도주 후보').length],['관찰','관찰',ldAll.filter(r=>r.grade==='관찰').length]].map(([v,t,n])=>`<button class="chip" data-gsel="${v}" aria-pressed="${P.grade===v}">${t}<span class="n">${n}</span></button>`).join('')}</span>`:'';
@@ -453,7 +476,7 @@ $('#wheel').onchange=e=>{P.wheel=e.target.checked;render();};
 $('#amt').onchange=e=>{P.amt=e.target.checked;render();};
 $('#bigv').onchange=e=>{P.big=e.target.checked;render();};
 $('#root').addEventListener('change',e=>{
-  if(e.target.matches('[data-note]')){ const sym=e.target.closest('tr').dataset.sym, a=PL.load(), p=a.find(q=>q.m===P.m&&q.sym===sym); if(p){ p.note=e.target.value; PL.save(a); } }
+  if(e.target.matches('[data-note]')){ const sym=e.target.closest('tr').dataset.sym, a=PL.load(), p=a.find(q=>q.m===P.m&&q.sym===sym); if(p){ p.note=e.target.value; p.dirty=true; PL.save(a); if(P.m==='KR') memoPush(); } }
   if(e.target.id==='plImp'&&e.target.files[0]){ e.target.files[0].text().then(t=>{ try{ const inc=JSON.parse(t); if(!Array.isArray(inc)) throw 0;
     const a=PL.load(); inc.forEach(q=>{ if(q&&q.sym&&q.m&&!a.some(p=>p.m===q.m&&p.sym===q.sym)) a.push(q); }); PL.save(a); render(); }catch(err){ alert('trade_plan.json 형식이 아니에요.'); } }); }
 });
