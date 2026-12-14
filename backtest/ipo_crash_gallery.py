@@ -11,12 +11,13 @@ import pandas as pd
 
 BT = Path(__file__).parent
 OUT = Path("/home/claude/ipopage")
+CHK = {"선바이오", "에스와이", "지노믹트리", "상신전자", "씨티알모빌리티", "타임X AI", "비트맥스", "아리바이오홀딩스"}
 LV = (("-50", 0.5), ("-55", 0.45), ("-60", 0.4))
 
 
 def main():
     E = pd.read_csv(BT / "results_ipo/ipo_crash_events.csv", dtype={"code": str})
-    E = E[(E.surge >= 0.3) & E.hit & (E.name != "이지바이오")]
+    E = E[(E.surge >= 0.3) & E.hit]
     px = pd.concat([pd.read_parquet(BT / f"results_b4/pxL_{j}.parquet", columns=["code", "date", "o", "h", "l", "c", "v"]) for j in range(10)])
     px = px[px.code.isin(set(E.code))].sort_values(["code", "date"])
     G = {c: x[(x.o > 0) & (x.v > 0)].reset_index(drop=True) for c, x in px.groupby("code")}
@@ -58,7 +59,7 @@ def main():
             "sym": key, "code": e.code, "name": e["name"], "ix": e.market, "list": e.list_date, "run": int(e.run),
             "surge": round(float(e.surge), 3), "peak": e.peak_date, "pkr": round(float(e.peak_vs_open), 3), "hit": e.hit_date,
             "trough": round(float(e.trough_dd), 3), "tdate": e.trough_date, "treb": None if pd.isna(e.trough_reb20) else round(float(e.trough_reb20), 3),
-            "st": st, "ret": None if pd.isna(main_r) else round(float(main_r), 4), "rets": rets})
+            "chk": e["name"] in CHK, "st": st, "ret": None if pd.isna(main_r) else round(float(main_r), 4), "rets": rets})
     OUT.mkdir(exist_ok=True)
     asof = str(px.date.max().date())
     idx = {}

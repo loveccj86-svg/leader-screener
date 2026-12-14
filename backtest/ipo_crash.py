@@ -1,6 +1,6 @@
 """신규 상장주: 상장 직후 3거래일 이상 연속 급등 → 최고점 대비 -50~-60% 폭락 시 반등 폭.
 
-대상: 2020-01-01 이후 상장 (meta.first_date), 스팩 제외. yfinance 수정주가 일봉(results_b4/pxL_*).
+대상: 2015-06-15(가격제한 ±30%) 이후 상장 (meta.first_date), 스팩 제외. yfinance 수정주가 일봉(results_b4/pxL_*).
 급등 조건 (상장일부터 연속):
   상장일 종가 > 시초가, 이후 매일 종가 > 전일 종가 → 연속 일수 run ≥ 3
   연속 구간 최고가 / 상장일 시초가 - 1 = 급등폭 (≥ +30% / +50% / +100% 로 나눠 봄)
@@ -21,7 +21,11 @@ OUT = BT / "results_ipo"
 OUT.mkdir(exist_ok=True)
 
 meta = pd.read_csv(R / "meta.csv", dtype={"code": str})
-meta = meta[(meta.first_date >= "2020-01-01") & ~meta.name.str.contains("스팩")]
+START = "2015-06-15"  # 가격제한폭 ±30% 시행일
+meta = meta[(meta.first_date >= START) & ~meta.name.str.contains("스팩")]
+# 신규 상장이 아닌 것: 분할 재상장 / 데이터 시작일
+EXCL = {"효성화학", "두산퓨얼셀", "솔루스첨단소재", "SK이터닉스", "이지바이오"}
+meta = meta[~meta.name.isin(EXCL)]
 codes = set(meta.code)
 px = pd.concat([pd.read_parquet(f, columns=["code", "date", "o", "h", "l", "c", "v"]) for f in sorted(glob.glob(str(R / "pxL_*.parquet")))])
 px = px[px.code.isin(codes)].sort_values(["code", "date"])
