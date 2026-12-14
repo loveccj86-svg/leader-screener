@@ -176,3 +176,9 @@ def refresh(mkt):
 if __name__ == "__main__":
     for m in (sys.argv[1:] or ["KR"]):
         print(m, refresh(m.upper()))
+        if m.upper() == "KR":
+            from . import ipo_watch
+            try:   # 신규 상장 반토막 감시도 현재가로 상태·터치 다시 계산
+                print("신규 상장 감시", ipo_watch.refresh_live(quotes_kr, update_chart))
+            except Exception as e:  # noqa: BLE001
+                print(f"!!! 신규 상장 감시 장중 갱신 실패: {e}")
