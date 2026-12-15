@@ -200,7 +200,14 @@ function closeAn(){ AN=null; document.querySelectorAll('.anb.on').forEach(b=>b.c
 addEventListener('message',e=>{ if(e.data&&e.data.t==='closeDetail') closeAn(); });
 const IXN={KOSPI:'코스피',KOSDAQ:'코스닥',NDX:'나스닥100',SPX:'S&P500',ETC:'과거 주도주'};
 const tvUrl=(sym,m)=>'https://www.tradingview.com/chart/?symbol='+encodeURIComponent(m==='KR'?'KRX:'+sym.replace(/\.(KS|KQ)$/,''):sym.replace(/-/g,'.'));
-async function load(m){ if(DATA[m]) return DATA[m];
+// 2년 보기: 1년 이전 봉을 따로 받아 앞에 붙임 (겹치는 날의 종가가 다르면 = 수정주가가 바뀐 것 → 붙이지 않음)
+async function loadOld(m,d){ d._old=true; let j; try{ const r=await fetch(`data/charts_${m}_old.json`,{cache:'no-store'}); if(!r.ok) return; j=await r.json(); }catch(e){ d._old=false; return; }
+  for(const [s,od] of Object.entries(j.charts||{})){ const ch=d.charts[s]; if(!ch||!ch.t||!ch.t.length) continue; const n=ch.t.length, cut=od.t.indexOf(ch.t[0]); if(cut<1) continue;
+    if(Math.abs(od.c[cut]/ch.c[0]-1)>0.005) continue;
+    for(const k of Object.keys(ch)) if(k!=='t'&&Array.isArray(ch[k])&&ch[k].length===n) ch[k]=(od[k]?od[k].slice(0,cut):Array(cut).fill(null)).concat(ch[k]);
+    ch.t=od.t.slice(0,cut).concat(ch.t); } }
+async function load(m){ const d=await load1(m); if(P.per>252&&!d._old) await loadOld(m,d); return d; }
+async function load1(m){ if(DATA[m]) return DATA[m];
   try{ const r=await fetch(`data/charts_${m}.json`,{cache:'no-store'}); if(!r.ok) throw 0; DATA[m]=await r.json(); }catch(e){ DATA[m]={sections:{},charts:{}}; }
   const d=DATA[m]; d.sections=d.sections||{}; d.charts=d.charts||{};
   if(m==='KR'){ try{ const r=await fetch('data/ipo_watch.json',{cache:'no-store'}); if(!r.ok) throw 0; const j=await r.json(); d.ipo=j;
@@ -488,7 +495,7 @@ async function render(){
   chips($('#tabs'),[['all','전체',SEC.reduce((a,[k])=>a+((secs[k]||[]).length),0)],...SEC.map(([k,l])=>[k,l,(secs[k]||[]).length]),['plan','★ 매매 예정',plan.length],...(P.m==='KR'?[['od','🟣 주문 현황',RB.st?RB.st.rules.filter(r=>r.state!=='done').length:null]]:[])],P.tab,v=>{P.tab=v;render();});
   chips($('#ixs'),IXS[P.m].map(([v,l])=>[v,l,v?Object.values(d.sections||{}).flat().filter(r=>ixOf(r,P.m).includes(v)).length:null]),P.ix,v=>{P.ix=v;render();});
   chips($('#cols'),[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']],P.cols,v=>{P.cols=+v;render();});
-  chips($('#per'),[[63,'3개월'],[126,'6개월'],[252,'1년']],P.per,v=>{P.per=+v;render();});
+  chips($('#per'),[[63,'3개월'],[126,'6개월'],[252,'1년'],[504,'2년']],P.per,v=>{P.per=+v;render();});
   $('#lw').value=P.lw; $('#lwv').textContent=P.lw; $('#ms').value=P.ms; $('#msv').textContent=['작게','보통','크게','아주 크게'][P.ms]; $('#ht').value=P.ht; $('#wheel').checked=!!P.wheel; $('#amt').checked=!!P.amt; $('#bigv').checked=!!P.big; $('#bigvL').textContent=P.m==='KR'?'거래대금 천억↑ 표시':'거래대금 $1B↑ 표시';
   $('#asof').innerHTML=d.asof?`기준일 ${esc(d.asof)}${d.live?` · <b style="color:var(--up)">장중 갱신 ${esc(d.live.at)} KST</b> (오늘 봉 ${esc(d.live.bar||'')})`:''} · 목록 생성 ${esc(String(d.generated||'').replace('T',' ').replace('Z',' UTC'))}`:'';
   document.documentElement.style.setProperty('--cols',P.cols); document.documentElement.style.setProperty('--h',P.ht+'px');

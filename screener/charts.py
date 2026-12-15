@@ -19,6 +19,8 @@ import pandas as pd
 
 from .common import DOCS_DATA
 
+BARS2 = 520         # 2년 보기용. BARS 이전 봉은 charts_{시장}_old.json 에 따로 (화면에서 2년을 눌렀을 때만 받음)
+OLD_LAP = 20        # 두 파일이 겹치는 봉 수 (장중 갱신으로 앞 봉이 빠져도 이어지게)
 BARS = 260          # 화면에 줄 최대 봉 수(약 1년)
 SW_RECENT = 60      # 연속하락 타점은 최근 60봉만
 STREAK_IDX = {"KR": ("KOSPI200", "KOSDAQ150"), "US": ("NASDAQ100", "SP500")}
@@ -168,29 +170,39 @@ def series(d, us, secs, extra):
     # 역사적 신고가: 최근 250봉 안에 상장 이후 최고 고가를 찍었는지 (데이터 시작 이후 기준)
     ia = int(np.nanargmax(h))
     ath = {"d": dates[ia], "p": _rd(float(h[ia]), us), "ago": n - 1 - ia, "since": dates[0]} if n - 1 - ia < 250 else None
-    rd = lambda arr: [_rd(v, us) for v in arr[sl]]  # noqa: E731
-    out = {"t": dates[s0:], "o": rd(o), "h": rd(h), "l": rd(l), "c": rd(c), "mk": {k: v for k, v in mk.items() if k in secs}}
+    old = {"t": dates[max(0, n - BARS2):min(n, s0 + OLD_LAP)]} if s0 > 0 else None
+    so = slice(max(0, n - BARS2), min(n, s0 + OLD_LAP))
+
+    def ln(key, arr):
+        if old is not None:
+            old[key] = [_rd(v, us) for v in arr[so]]
+        return [_rd(v, us) for v in arr[sl]]
+    out = {"t": dates[s0:], "o": ln("o", o), "h": ln("h", h), "l": ln("l", l), "c": ln("c", c), "mk": {k: v for k, v in mk.items() if k in secs}}
     if ath:
         out["ath"] = ath
     if "Volume" in d:
         vol = d["Volume"].fillna(0).to_numpy(float)
         out["v"] = [int(x) for x in vol[sl]]
+        if old is not None:
+            old["v"] = [int(x) for x in vol[so]]
     if "sw" in secs or "br" in secs:
-        out["e20"], out["e60"] = rd(e20), rd(e60)
+        out["e20"], out["e60"] = ln("e20", e20), ln("e60", e60)
     if "kj" in secs:
-        out["kj"] = rd(kj)
+        out["kj"] = ln("kj", kj)
     if "ld" in secs:      # 주도주 후보: EMA5·10·20·60 + 엔벨로프 기준 SMA10·SMA20 (화면에서 -10%/-6%/-20%)
-        out["e5"] = rd(cs.ewm(span=5, adjust=False).mean().to_numpy())
-        out["e10"] = rd(cs.ewm(span=10, adjust=False).mean().to_numpy())
-        out["e20"], out["e60"] = rd(e20), rd(e60)
-        out["s10"] = rd(cs.rolling(10).mean().to_numpy())
-        out["s20"] = rd(cs.rolling(20).mean().to_numpy())
+        out["e5"] = ln("e5", cs.ewm(span=5, adjust=False).mean().to_numpy())
+        out["e10"] = ln("e10", cs.ewm(span=10, adjust=False).mean().to_numpy())
+        out["e20"], out["e60"] = ln("e20", e20), ln("e60", e60)
+        out["s10"] = ln("s10", cs.rolling(10).mean().to_numpy())
+        out["s20"] = ln("s20", cs.rolling(20).mean().to_numpy())
     if "dd" in secs:
-        out["e240"] = rd(e240)
+        out["e240"] = ln("e240", e240)
         pk = extra.get("peak") or (float(h[last_hi]) if last_hi is not None else None)
         if pk:
             cls = extra.get("cls") or "실적"
             out["dd"] = {"peak": _rd(pk, us), "lv": [_rd(pk * f, us) for f in (0.5, 0.45, 0.4)], "stop": _rd(pk * STOP_DD.get(cls, 0.34), us), "cls": cls}
+    if old is not None:
+        out["_old"] = old         # build() 가 따로 떼어 저장
     return out
 
 
@@ -271,7 +283,7 @@ def build(mkt, download, freshen=None):
             member.setdefault(r["sym"], set()).add(sec)
             if sec == "dd":
                 extra.setdefault(r["sym"], r)
-    charts = {}
+    charts, olds = {}, {}
     for s in syms:
         if s not in px:
             continue
@@ -281,6 +293,9 @@ def build(mkt, download, freshen=None):
             print(f"  차트 {s} 실패: {e}")
             continue
         if ch:
+            od = ch.pop("_old", None)
+            if od:
+                olds[s] = od
             charts[s] = ch
     try:
         for s, n in shares(mkt, list(charts)).items():
@@ -296,6 +311,8 @@ def build(mkt, download, freshen=None):
            "an": sorted(s for s in charts if s in has), "sections": secs, "charts": charts}
     p = DOCS_DATA / f"charts_{mkt}.json"
     p.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    po = DOCS_DATA / f"charts_{mkt}_old.json"
+    po.write_text(json.dumps({"generated": out["generated"], "charts": olds}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return {"symbols": len(charts), **{k: len(v) for k, v in secs.items()}, "kb": round(p.stat().st_size / 1024)}
 
 
