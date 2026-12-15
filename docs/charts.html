@@ -49,6 +49,9 @@ input[type=range]{width:90px;vertical-align:middle}
 .kv{font-weight:700;font-size:12px;color:var(--ink);font-family:inherit}
 .card:hover{border-color:var(--ink3)}
 .cv{position:relative}
+.cmemo{margin:4px 0 4px}.cmemo .nlab{font-size:11px;color:var(--ink2);display:flex;justify-content:space-between;gap:6px;margin-bottom:3px}
+.cmemo textarea{display:block;width:100%;box-sizing:border-box;min-height:52px;resize:vertical;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--bg);color:var(--ink);font:inherit;font-size:12px;line-height:1.45}
+.cmemo textarea:focus{outline:2px solid #7048e8;outline-offset:-1px}.cmemo .ms.ok{color:#7048e8}.cmemo .ms.err{color:var(--up)}
 .ibtn{border:1px solid var(--line);background:var(--panel);color:var(--ink2);border-radius:5px;font-size:12px;line-height:1;padding:3px 5px;cursor:pointer;margin-left:4px}
 .ibtn:hover{color:var(--ink);border-color:var(--ink3)}
 .meas .mlab{font-size:12px;padding:3px 6px}
@@ -247,7 +250,7 @@ function brGroup(r){ const L=r.lines||[], B=(r.broke||[]).map(b=>b.line);
   return B.includes('EMA60')?'b60':'b20'; }
 function cardHtml(k,r,m){ const [t,mt]=tagOf(k,r), on=PL.has(m,r.sym);
   return `<div class="card${on?' planned':''}" data-sec="${k}" data-sym="${esc(r.sym)}"><div class="ch"><span style="display:flex;align-items:baseline;min-width:0;max-width:58%"><a href="${tvUrl(r.sym,m)}" target="_blank" rel="noopener" title="TradingView에서 열기">${esc(r.name||r.sym)}</a>${anB(r.sym,m)}${ixOf(r,m).map(i=>`<span class="ix">${IXN[i]}</span>`).join('')}${athB(r.sym,m)}</span><span style="display:flex;align-items:center;gap:2px">${t}${k==='od'?'':`<button class="ibtn${on?' on':''}" data-plan title="${on?'매매 예정에서 빼기':'매매 예정에 등록'}">${on?'★ 예정':'＋ 예정'}</button>`}<button class="ibtn" data-reset title="원래 보기">↺</button><button class="ibtn" data-big title="크게 보기">⤢</button></span></div>
-    <div class="meta">${capB(r.sym)}<span>${mt}</span><span class="hov mono"></span></div><div class="cv" data-sec="${k}" data-sym="${esc(r.sym)}"></div></div>`; }
+    <div class="meta">${capB(r.sym)}<span>${mt}</span><span class="hov mono"></span></div><div class="cv" data-sec="${k}" data-sym="${esc(r.sym)}"></div>${cmemoHtml(r.sym)}</div>`; }
 function killCharts(){ ACT=null; while(charts.length){ try{charts.pop().remove()}catch(e){} } MEAS.clear(); }
 const fmtP=v=>P.m==='KR'?Math.round(v).toLocaleString():v.toFixed(2);
 // ---------- 기간 수익률 측정 (Shift+클릭 → 이동 → 클릭 고정 · 다시 클릭/Esc 지움) ----------
@@ -426,25 +429,53 @@ let io=null;
 // ---------- 매수 계획 메모 ↔ 규칙봇 서버 메모 동기화 (국장만 · 서버 설정이 있을 때) ----------
 // 서버 rb_notes.json 이 기준. 여기서 고친 메모는 바로 서버로, 서버(주문 화면 차트 옆 메모)에서 고친 건 이 표로.
 // 시각 비교는 서버 시각끼리만 (p.nat = 서버가 저장한 시각). 서버에 못 보낸 메모는 p.dirty 로 남겨 다음에 다시 보냄
-const NS={busy:false,last:0,msg:''};
+const NS={busy:false,last:0,msg:'',notes:{},draft:{},seq:0,q:Promise.resolve(),t:{}};   // notes = 서버 메모 전체, draft = 예정에 없는 종목의 아직 못 보낸 메모
 const nCode=sym=>String(sym||'').replace(/\.(KS|KQ)$/,'');
-async function memoPush(){ if(!RB.cfg) return false; const a=PL.load(); let n=0;
-  for(const p of a.filter(q=>q.m==='KR'&&(q.dirty||(q.note&&!q.nat)))){
-    try{ const j=await rbGet('/note',{method:'POST',body:JSON.stringify({sym:nCode(p.sym),note:p.note||''})}); p.nat=j.at; p.dirty=false; n++; }
-    catch(e){ NS.msg='메모 서버 저장 실패: '+e.message; } }
-  if(n){ PL.save(a); NS.msg=`메모 ${n}건 서버에 저장`; } memoMsg(); return n>0; }
-async function memoPull(){ if(!RB.cfg) return false; const j=await rbGet('/notes'), sv=j.notes||{}, a=PL.load(); let ch=false;
+const planOf=(a,code)=>a.find(p=>p.m===P.m&&nCode(p.sym)===code);
+function noteOf(code){ if(P.m==='KR'&&code in NS.draft) return NS.draft[code]; const p=planOf(PL.load(),code);
+  if(p&&(P.m!=='KR'||p.note||p.nat||p.dirty)) return p.note||''; return P.m==='KR'?((NS.notes[code]||{}).note||''):''; }
+// 메모칸을 보이는 카드: 매매 예정 종목 + 주문 현황 + 서버에 메모가 있는 종목 (미장은 예정 종목만, 이 브라우저 저장)
+function cmemoOn(code){ if(planOf(PL.load(),code)) return true; return P.m==='KR'&&!!RB.cfg&&!RB.demo&&(P.tab==='od'||code in NS.notes||code in NS.draft); }
+function cmemoHtml(sym){ const code=nCode(sym); if(!cmemoOn(code)) return ''; const sv=P.m==='KR'&&RB.cfg, at=sv&&(NS.notes[code]||{}).at;
+  return `<div class="cmemo"><div class="nlab"><span>📝 메모 · ${sv?'규칙봇과 같이 바뀜':'이 브라우저에만 저장'}</span><span class="ms mono" data-cms="${esc(code)}">${at?esc(at.slice(5,16)):''}</span></div><textarea data-cnote="${esc(code)}" aria-label="메모" placeholder="매수 계획·생각을 적어 두세요 (자동 저장)">${esc(noteOf(code))}</textarea></div>`; }
+function cms(code,txt,cls){ document.querySelectorAll(`[data-cms="${CSS.escape(code)}"]`).forEach(e=>{ e.textContent=txt; e.className='ms mono '+(cls||''); }); }
+// 같은 종목의 다른 메모칸(카드·표)에도 같은 내용. 지금 입력 중인 칸은 건드리지 않음
+const oneLine=v=>String(v||'').replace(/\s*\n\s*/g,' ');   // 표의 메모는 한 줄짜리 칸
+function noteSpread(code){ const v=noteOf(code), f=document.activeElement;
+  document.querySelectorAll(`[data-cnote="${CSS.escape(code)}"]`).forEach(e=>{ if(e!==f&&e.value!==v) e.value=v; });
+  document.querySelectorAll('tr[data-sym] [data-note]').forEach(e=>{ if(e!==f&&nCode(e.closest('tr').dataset.sym)===code) e.value=oneLine(v); }); }
+function noteEdit(code,v){ const a=PL.load(), p=planOf(a,code); if(p){ p.note=v; p.dirty=true; PL.save(a); } else if(P.m==='KR') NS.draft[code]=v; noteSpread(code); }
+function noteFlush(code){ clearTimeout(NS.t[code]); delete NS.t[code]; if(P.m!=='KR'||!RB.cfg) return cms(code,'저장됨','ok'); memoPush(); }
+const memoPush=()=>NS.q=NS.q.then(memoPush1,memoPush1);   // 한 번에 하나씩: 먼저 쓴 글이 나중에 도착해 덮는 일을 막음
+async function memoPush1(){ if(!RB.cfg) return false; let n=0;
+  const jobs=PL.load().filter(q=>q.m==='KR'&&(q.dirty||(q.note&&!q.nat))).map(q=>[nCode(q.sym),q.note||'']).concat(Object.entries(NS.draft));
+  for(const [code,note] of jobs){
+    try{ const j=await rbGet('/note',{method:'POST',body:JSON.stringify({sym:code,note})}); NS.seq++; n++;
+      if(j.note) NS.notes[code]={note:j.note,at:j.at}; else delete NS.notes[code];
+      const a=PL.load(), p=a.find(q=>q.m==='KR'&&nCode(q.sym)===code);   // 보내는 동안 바뀐 예정 목록을 덮지 않게 다시 읽음
+      if(p){ p.nat=j.at; if((p.note||'')===note) p.dirty=false; PL.save(a); }
+      if(NS.draft[code]===note) delete NS.draft[code];
+      if(!(code in NS.t)) cms(code,'저장됨 '+String(j.at||'').slice(11,16),'ok'); }
+    catch(e){ NS.msg='메모 서버 저장 실패: '+e.message; cms(code,'저장 실패 · 다시 시도해요','err'); } }
+  if(n) NS.msg=`메모 ${n}건 서버에 저장`; memoMsg(); return n>0; }
+async function memoPull(){ if(!RB.cfg) return; const q0=NS.seq, j=await rbGet('/notes'); if(q0!==NS.seq) return;   // 받는 사이 새로 저장했으면 옛 내용이라 버림
+  const sv=j.notes||{}, a=PL.load(); let ch=false; NS.notes=sv;
   for(const p of a.filter(q=>q.m==='KR'&&!q.dirty)){ const x=sv[nCode(p.sym)];
     if(x&&(!p.nat||x.at>p.nat)&&x.note!==p.note){ p.note=x.note; p.nat=x.at; ch=true; }
     else if(!x&&p.nat&&p.note){ p.note=''; p.nat=''; ch=true; } }   // 서버에서 지운 메모
-  if(ch) PL.save(a); return ch; }
-async function memoSync(force){ if(!RB.cfg||NS.busy||(!force&&Date.now()-NS.last<15000)) return; NS.busy=true; NS.last=Date.now();
-  try{ await memoPush(); const ch=await memoPull(); NS.msg=NS.msg||'메모 서버와 맞춤 '+new Date().toTimeString().slice(0,5);
-    const typing=document.activeElement&&document.activeElement.matches&&document.activeElement.matches('[data-note]');
-    if(ch&&!typing&&P.tab==='plan'){ const y=scrollY; await render(); scrollTo(0,y); } }
+  if(ch) PL.save(a); if(P.m==='KR') memoFill(); }
+function memoFill(){   // 차트는 그대로 두고 메모칸만 채움
+  document.querySelectorAll('.card[data-sym]').forEach(c=>{ if(!c.querySelector('.cmemo')) c.insertAdjacentHTML('beforeend',cmemoHtml(c.dataset.sym)); });
+  new Set([...document.querySelectorAll('[data-cnote]')].map(e=>e.dataset.cnote).concat([...document.querySelectorAll('tr[data-sym] [data-note]')].map(e=>nCode(e.closest('tr').dataset.sym)))).forEach(noteSpread); }
+async function memoSync(force){ if(!RB.cfg||NS.busy||(!force&&Date.now()-NS.last<15000)) return; NS.busy=true; NS.last=Date.now(); NS.msg='';
+  try{ await memoPush(); await memoPull(); NS.msg=NS.msg||'메모 서버와 맞춤 '+new Date().toTimeString().slice(0,5); }
   catch(e){ NS.msg='메모 동기화 실패: '+e.message; } finally{ NS.busy=false; memoMsg(); } }
 function memoMsg(){ const el=$('#memoSt'); if(el) el.textContent=NS.msg; }
-setInterval(()=>{ if(P.tab==='plan'&&P.m==='KR'&&!document.hidden) memoSync(); },30000);
+const memoTyping=()=>!!(document.activeElement&&document.activeElement.matches&&document.activeElement.matches('[data-note],[data-cnote]'));
+document.addEventListener('input',e=>{ const el=e.target.closest&&e.target.closest('[data-cnote]'); if(!el) return; const code=el.dataset.cnote;
+  noteEdit(code,el.value); cms(code,'입력 중…'); clearTimeout(NS.t[code]); NS.t[code]=setTimeout(()=>noteFlush(code),800); });
+document.addEventListener('focusout',e=>{ const el=e.target.closest&&e.target.closest('[data-cnote]'); if(el&&el.dataset.cnote in NS.t) noteFlush(el.dataset.cnote); });
+setInterval(()=>{ if(P.m==='KR'&&!document.hidden) memoSync(); },30000);
 async function render(){
   save();
   const d=await load(P.m);
@@ -477,14 +508,14 @@ async function render(){
           <td class="l">${esc((SEC.find(s=>s[0]===p.sec)||['',''])[1])}${ch?'':' <span class="tag">감시 목록에서 빠짐</span>'}</td><td class="l">${ixOf(p,P.m).map(i=>IXN[i]).join('·')}</td>
           <td class="mono">${esc(p.at)}</td><td class="mono">${pr(p.p0)}</td><td class="mono">${pr(now)}</td>
           <td class="mono" style="color:${r==null?'':r>=0?'var(--up)':'var(--down)'}">${r==null?'–':(r>=0?'+':'')+(r*100).toFixed(1)+'%'}</td>
-          <td class="l"><input data-note value="${esc(p.note)}" placeholder="예: EMA20 닿으면 계좌 3%, 5분할 피라미드"></td>
+          <td class="l"><input data-note value="${esc(oneLine(p.note))}" placeholder="예: EMA20 닿으면 계좌 3%, 5분할 피라미드"></td>
           <td><button class="ibtn" data-del title="빼기">✕</button></td></tr>`; }).join('')+`</tbody></table></div>`;
       const live=plan.filter(p=>d.charts[p.sym]);
       if(live.length) html+=`<div class="grid">`+live.map(p=>{ const r=(d.sections[p.sec]||[]).find(x=>x.sym===p.sym)||{sym:p.sym,name:p.name,src:p.src,tag:p.src}; return cardHtml(p.sec,r,P.m); }).join('')+`</div>`;
     }
   }
   if(P.tab==='od') html+=rbHtml();
-  if(P.tab==='plan'&&P.m==='KR'&&RB.cfg) setTimeout(()=>{ memoMsg(); memoSync(); },0);
+  if(P.m==='KR'&&RB.cfg) setTimeout(()=>{ memoMsg(); memoSync(); },0);
   for(const [k,l] of show){
     const rows=secs[k]||[];
     const gchips=k==='ld'?`<span style="margin-left:auto;display:flex;gap:6px">${[['','전체',ldAll.length],['주도주 후보','주도주 후보',ldAll.filter(r=>r.grade==='주도주 후보').length],['관찰','관찰',ldAll.filter(r=>r.grade==='관찰').length]].map(([v,t,n])=>`<button class="chip" data-gsel="${v}" aria-pressed="${P.grade===v}">${t}<span class="n">${n}</span></button>`).join('')}</span>`:'';
@@ -497,7 +528,9 @@ async function render(){
     html+=`<div class="grid">`+rows.map(r=>cardHtml(k,r,P.m)).join('')+`</div>`;
   }
   if(P.tab!=='od'&&(!d.charts||!Object.keys(d.charts).length)) html=`<div class="empty" style="margin-top:16px">차트 데이터가 아직 없습니다. 다음 스크리닝 실행부터 표시됩니다.</div>`;
+  const fa=document.activeElement, fk=fa&&fa.dataset&&fa.dataset.cnote, fs=fk?[fa.selectionStart,fa.selectionEnd]:null;
   $('#root').innerHTML=html;
+  if(fk){ const t=document.querySelector(`[data-cnote="${CSS.escape(fk)}"]`); if(t){ t.focus({preventScroll:true}); t.setSelectionRange(...fs); } }
   io=new IntersectionObserver(ents=>ents.forEach(e=>{ if(!e.isIntersecting) return; const el=e.target; io.unobserve(el);
     const ch=chOf(el.dataset.sym); if(ch) mkChart(el,el.dataset.sec,ch,false,el.dataset.sym); }),{rootMargin:'400px'});
   document.querySelectorAll('.cv').forEach(el=>io.observe(el));
@@ -511,7 +544,7 @@ $('#wheel').onchange=e=>{P.wheel=e.target.checked;render();};
 $('#amt').onchange=e=>{P.amt=e.target.checked;render();};
 $('#bigv').onchange=e=>{P.big=e.target.checked;render();};
 $('#root').addEventListener('change',e=>{
-  if(e.target.matches('[data-note]')){ const sym=e.target.closest('tr').dataset.sym, a=PL.load(), p=a.find(q=>q.m===P.m&&q.sym===sym); if(p){ p.note=e.target.value; p.dirty=true; PL.save(a); if(P.m==='KR') memoPush(); } }
+  if(e.target.matches('[data-note]')){ const sym=e.target.closest('tr').dataset.sym, a=PL.load(), p=a.find(q=>q.m===P.m&&q.sym===sym); if(p){ p.note=e.target.value; p.dirty=true; PL.save(a); noteSpread(nCode(sym)); if(P.m==='KR') memoPush(); } }
   if(e.target.id==='plImp'&&e.target.files[0]){ e.target.files[0].text().then(t=>{ try{ const inc=JSON.parse(t); if(!Array.isArray(inc)) throw 0;
     const a=PL.load(); inc.forEach(q=>{ if(q&&q.sym&&q.m&&!a.some(p=>p.m===q.m&&p.sym===q.sym)) a.push(q); }); PL.save(a); render(); }catch(err){ alert('trade_plan.json 형식이 아니에요.'); } }); }
 });
@@ -734,7 +767,7 @@ $('#root').addEventListener('click',async e=>{
 });
 render().then(()=>rbLoad(P.tab==='od'));
 // 5분마다 새 데이터 확인 (장중 갱신이 20분 간격으로 올라옴)
-setInterval(async()=>{ if(document.hidden||MEAS.size||!$('#modal').hidden) return; const m=P.m;
+setInterval(async()=>{ if(document.hidden||MEAS.size||!$('#modal').hidden||memoTyping()) return; const m=P.m;
   try{ const r=await fetch(`data/charts_${m}.json`,{cache:'no-store'}); if(!r.ok) return; const nd=await r.json();
     const old=DATA[m]; if(!old||JSON.stringify(old.live)!==JSON.stringify(nd.live)||old.generated!==nd.generated){ DATA[m]=nd; const y=scrollY; await render(); scrollTo(0,y); } }catch(e){} },300000);
 </script>
