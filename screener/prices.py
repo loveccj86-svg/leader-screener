@@ -67,8 +67,94 @@ def download(symbols, period="3y", chunk=80, pause=2.0):
 _NAVER_IDX = {"^KS11": "KOSPI", "^KQ11": "KOSDAQ"}
 
 
-def naver_daily(code, count=800):
-    """네이버 fchart 일봉 (수정주가 아님). code: 005930 / KOSPI / KOSDAQ"""
+NXT_START = pd.Timestamp("2025-03-04")   # NXT 개장. 이후 네이버 종가는 NXT 시간외(20시)까지 포함한 마지막 가격
+
+
+def naver_prev_close(code, rows):
+    """네이버 일별시세(모바일 API, 한 쪽 60줄) → {날짜: 전 거래일 KRX 정규장 종가}.
+    종가 − 전일대비 = 그날의 기준가 = 전 거래일 KRX 정규장 종가 (규칙봇 rb_data.krx_close_fix 와 같은 방식)."""
+    import requests
+
+    out = {}
+    for page in range(1, max(1, -(-rows // 60)) + 1):
+        r = requests.get(f"https://m.stock.naver.com/api/stock/{code}/price",
+                         params={"pageSize": 60, "page": page},
+                         headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
+        r.raise_for_status()
+        js = r.json()
+        if not isinstance(js, list) or not js:
+            break
+        for it in js:
+            try:
+                c = float(str(it["closePrice"]).replace(",", ""))
+                pre = float(str(it["compareToPreviousClosePrice"]).replace(",", ""))
+            except (KeyError, TypeError, ValueError):
+                continue
+            if c > 0:
+                out[pd.Timestamp(it["localTradedAt"]).normalize()] = c - pre
+        if len(js) < 60:
+            break
+    return out
+
+
+def naver_regular_close(code, day):
+    """네이버 분봉에서 그날 15:30 까지의 마지막 종가 = KRX 정규장 종가. 없으면 None.
+    (일봉의 마지막 봉은 다음 날 행이 없어 전일대비로 못 되돌리므로 분봉으로 메운다)"""
+    import re
+    import requests
+
+    r = requests.get("https://fchart.stock.naver.com/sise.nhn",
+                     params={"symbol": code, "timeframe": "minute", "count": 400, "requestType": 0},
+                     headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
+    r.raise_for_status()
+    key = pd.Timestamp(day).strftime("%Y%m%d")
+    last = None
+    for item in re.findall(r'data="([^"]+)"', r.text):
+        f = item.split("|")
+        if len(f) >= 5 and f[0].startswith(key) and f[0][8:12] <= "1530" and f[4] not in ("null", ""):
+            last = float(f[4])
+    return last if last and last > 0 else None
+
+
+def krx_close_fix(d, code):
+    """네이버 fchart 종가를 KRX 정규장 종가로 되돌린다 (NXT 개장 이후 봉만, 마지막 봉 = 오늘·장중은 그대로).
+    일별시세 조회가 실패하면 보정 없이 원본을 돌려준다 — 실행이 멈추지 않게."""
+    if d is None or len(d) < 2 or not str(code).isdigit():
+        return d
+    idx = d.index
+    need = int((idx >= NXT_START).sum())
+    if need < 1:
+        return d
+    try:
+        pc = naver_prev_close(code, need + 2)
+    except Exception as e:  # noqa: BLE001
+        print(f"  {code} 네이버 일별시세 실패 — 종가 보정 생략: {e}")
+        return d
+    d = d.copy()
+    ic, ih, il = (d.columns.get_loc(k) for k in ("Close", "High", "Low"))
+    rows = list(range(len(d) - 1))
+    fixed = {}
+    for i in rows:
+        k = pc.get(idx[i + 1])
+        if k and k > 0:
+            fixed[i] = k
+    if idx[-1] >= NXT_START:                       # 마지막 봉(오늘 또는 어제): 분봉 15:30 종가로
+        try:
+            k = naver_regular_close(code, idx[-1])
+            if k:
+                fixed[len(d) - 1] = k
+        except Exception as e:  # noqa: BLE001
+            print(f"  {code} 네이버 분봉 실패 — 마지막 봉 보정 생략: {e}")
+    for i, k in fixed.items():
+        d.iat[i, ic] = k
+        d.iat[i, ih] = max(d.iat[i, ih], k)
+        d.iat[i, il] = min(d.iat[i, il], k)
+    return d
+
+
+def naver_daily(code, count=800, krx=True):
+    """네이버 fchart 일봉 (수정주가 아님). code: 005930 / KOSPI / KOSDAQ
+    krx=True 면 종목의 종가를 KRX 정규장 종가로 보정 (krx_close_fix). 지수는 그대로."""
     import re
     import requests
 
@@ -90,7 +176,8 @@ def naver_daily(code, count=800):
     if not rows:
         return None
     d = pd.DataFrame(rows, columns=["Date", "Open", "High", "Low", "Close", "Volume"]).set_index("Date")
-    return _norm(d)
+    d = _norm(d)
+    return krx_close_fix(d, code) if krx else d
 
 
 def _naver_code(sym):
