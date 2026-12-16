@@ -1,0 +1,58 @@
+$AABA: possibly delisted; no timezone found
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: AOL"}}}
+$AOL: possibly delisted; no timezone found
+$ABK: possibly delisted; no timezone found
+
+4 Failed downloads:
+['AXON']: OperationalError('database is locked')
+['AABA', 'AOL', 'ABK']: possibly delisted; no timezone found
+tickers 592 sp 503 ndx 0
+80 592
+$BSC: possibly delisted; no timezone found
+$CHK: possibly delisted; no timezone found
+$CTL: possibly delisted; no timezone found
+$CFC: possibly delisted; no timezone found
+$CELG: possibly delisted; no timezone found
+
+5 Failed downloads:
+['BSC', 'CHK', 'CTL', 'CFC', 'CELG']: possibly delisted; no timezone found
+160 592
+$EXAS: possibly delisted; no price data found  (1d 1985-01-01 -> 2026-12-16)
+$FI: possibly delisted; no price data found  (1d 1985-01-01 -> 2026-12-16)
+
+2 Failed downloads:
+['EXAS', 'FI']: possibly delisted; no price data found  (1d 1985-01-01 -> 2026-12-16)
+240 592
+$GPS: possibly delisted; no timezone found
+$JNPR: possibly delisted; no timezone found
+$JCP: possibly delisted; no timezone found
+$LEH: possibly delisted; no timezone found
+
+4 Failed downloads:
+['GPS', 'JNPR', 'JCP', 'LEH']: possibly delisted; no timezone found
+320 592
+$MRO: possibly delisted; no timezone found
+
+1 Failed download:
+['MRO']: possibly delisted; no timezone found
+400 592
+$RIMM: possibly delisted; no timezone found
+$PALM: possibly delisted; no timezone found
+
+2 Failed downloads:
+['RIMM', 'PALM']: possibly delisted; no timezone found
+480 592
+$TWX: possibly delisted; no timezone found
+$SQ: possibly delisted; no timezone found
+$TIVO: possibly delisted; no timezone found
+
+3 Failed downloads:
+['TWX', 'SQ', 'TIVO']: possibly delisted; no timezone found
+560 592
+$X: possibly delisted; no timezone found
+$YHOO: possibly delisted; no timezone found
+
+2 Failed downloads:
+['X', 'YHOO']: possibly delisted; no timezone found
+592 592
+saved tickers 569 rows 4257749
