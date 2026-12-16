@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시장보다 강한 미국 AI 관련주</title>
+<meta name="claude:search" content="미국 AI 연관 종목 약 120개를 나스닥100 고점 이후 상대강도, 20·60일 지수이동평균 위치, 52주 고점 대비 낙폭으로 줄 세운 표와 차트입니다. 테마별 중앙값 막대, 고점=100 기준 주가 선 차트, 테마 필터가 있는 순위표로 구성됩니다. 주도주 스크리너, 상대강도 순위표에 해당합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0e2f52;--ink:#fff;--mut:#a9c4dc;--sky:#8fd3ff;--pk:#ff5c8a;--ln:#24496f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk","Noto Sans KR",sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding:0 18px}
+header{padding:36px 0 18px}
+h1{font-weight:300;font-size:clamp(30px,5vw,50px);line-height:1.1;margin:0 0 14px}
+h2{font-weight:400;font-size:24px;margin:0 0 6px}
+p{margin:0 0 10px;max-width:70ch}.m{color:var(--mut);font-size:14px}
+.k{display:flex;flex-wrap:wrap;gap:10px 34px;margin:18px 0 4px}.k div{font-size:14px;color:var(--mut)}.k b{display:block;font:300 34px/1.1 "Hanken Grotesk";color:var(--ink)}.k .pos{color:var(--sky)}.k .neg{color:var(--pk)}
+section{padding:26px 0;border-top:1px solid var(--ln)}
+.bars div.r{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:5px 0;font-size:14px}
+.tr{position:relative;height:20px;background:var(--bg2)}.tr i{position:absolute;top:0;bottom:0}.tr .z{left:50%;width:1px;background:var(--mut)}
+#chart{width:100%;height:360px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg2);border:1px solid var(--ln);padding:8px 12px;min-height:40px;cursor:pointer;border-radius:3px}
+button.on{background:var(--sky);color:#0a2540;border-color:var(--sky)}button:focus-visible{outline:2px solid var(--pk)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:right;vertical-align:top;white-space:nowrap}
+th{color:var(--mut);font-weight:400;cursor:pointer;position:sticky;top:0;background:var(--bg)}
+td.l,th.l{text-align:left;white-space:normal}td.l small{display:block;color:var(--mut);font-size:13px;min-width:18em;max-width:34em}
+.p{color:var(--sky)}.n{color:var(--pk)}tr.sel td{background:#123a63}
+ul{margin:0;padding-left:20px}li{margin:4px 0;max-width:80ch}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+</style></head><body>
+<header class="w">
+<h1>나스닥100이 빠지는 동안 버틴 AI 연관주는 보안 쪽에 몰려 있습니다</h1>
+<p id="lead" class="m"></p>
+<div class="k" id="kp"></div>
+</header>
+<section class="w"><h2>테마별 상대강도 (고점 이후, 나스닥100 대비 중앙값)</h2><p class="m">막대 오른쪽 = 나스닥100보다 덜 빠지거나 더 오름. 괄호는 종목 수 중 고점 이후 플러스인 종목 수.</p><div class="bars" id="bars"></div></section>
+<section class="w"><h2>나스닥100 고점일 = 100 기준 주가</h2><p class="m">표에서 종목 행을 누르면 차트에 넣고 뺍니다. 흰 점선 = 나스닥100.</p><svg id="chart"></svg><div class="chips" id="leg"></div></section>
+<section class="w"><h2>종목 순위</h2><p class="m">점수 = 고점 이후 상대강도 35 + 최근 20일 상대강도 20 + 52주 고점 근접 20 + 20·60일선 위 15 + 60일선 상승 10. 머리글을 누르면 정렬.</p>
+<div class="chips" id="th"></div><div class="scroll"><table id="tb"></table></div></section>
+<section class="w"><div class="three">
+<div><h2>조건 명세</h2><ul id="cond"></ul></div>
+<div><h2>읽는 법</h2><ul>
+<li>보안 15종목 중 13종목이 60일선 위, 9종목은 나스닥100 고점 이후에도 플러스입니다. 다른 테마는 60일선 위 비율이 0~25%입니다.</li>
+<li>보안 밖에서 강한 종목: MOD(데이터센터 냉각, 최근 20일 +94%), CSCO(네트워크+보안), IBM(AI 소프트웨어·양자), TLN(원전 발전), APP(AI 광고), SYNA(엣지 AI칩).</li>
+<li>AI칩·메모리·광통신·네오클라우드·소형원전은 대부분 60일선 아래, 60일선도 내려가는 중입니다.</li></ul></div>
+<div><h2>한계·반증</h2><ul>
+<li>유니버스는 손으로 고른 AI 연관주 약 140개(데이터 있는 123개)입니다. 빠진 강한 종목이 있을 수 있습니다. CYBR·PSTG는 데이터가 없어 빠졌습니다.</li>
+<li>기간이 약 2개월(고점 후 49거래일)이라 짧습니다. 하락장 방어주가 다음 상승장 주도주가 된다는 보장은 없습니다. 2022년 하락장에서도 방어적이던 종목이 반등장에서는 뒤처진 경우가 많았습니다.</li>
+<li>보안주 상승은 최근 20일에 몰려 있습니다(S·LSCC +45%, MOD +94%). 짧은 급등 뒤 되돌림 위험이 큽니다. 고점 이후 최저 하락폭 열을 같이 보세요.</li>
+<li>테마 분류는 주력 사업 기준 하나만 붙였습니다(CSCO는 네트워크, LSCC는 보안 등). 시가총액·사업 설명은 야후 회사 정보 기준입니다.</li>
+<li>매수 추천이 아니라 차트 강도 정리입니다.</li></ul></div>
+</div></section>
+<footer class="w m" style="padding:18px 18px 40px">데이터: 야후 일봉 수정주가(yfinance), GitHub Actions 수집. 스크립트: github.com/loveccj86-svg/leader-screener 브랜치 backtest-ema60, backtest/aiuni_*.py</footer>
+<script>
+{
+const D=/*DATA*/null;
+const M=D.meta,R=D.rows,S=D.ser;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pc=(v,d=1)=>(v>0?'+':'')+Number(v).toFixed(d)+'%';
+const cls=v=>v>0?'p':v<0?'n':'';
+const kd=s=>{const [y,m,d]=s.split('-');return `${+m}월 ${+d}일`};
+document.getElementById('lead').textContent=`기준: 나스닥100 최근 1년 최고 종가일 ${M.ndx_peak.slice(0,4)}년 ${kd(M.ndx_peak)} → ${kd(M.last)} 종가. AI와 엮인 미국 종목 ${M.n}개를 같은 구간에서 비교했습니다.`;
+const top=R.filter(r=>r.th==='보안·PQC'&&r.a60).length;
+document.getElementById('kp').innerHTML=[['나스닥100',M.ndx_r*100],['S&P500',M.spx_r*100],['필라델피아 반도체',M.sox_r*100]].map(([n,v])=>`<div><b class="neg">${pc(v)}</b>${esc(n)} 고점 이후</div>`).join('')
+ +`<div><b class="pos">${R.filter(r=>r.rs>0).length} / ${R.length}</b>나스닥100보다 강한 종목</div><div><b class="pos">${R.filter(r=>r.r>0).length}</b>고점 이후 플러스 종목</div>`;
+const mx=Math.max(...D.themes.map(t=>Math.abs(t.rs)))*100;
+document.getElementById('bars').innerHTML=D.themes.map(t=>{const v=t.rs*100,w=Math.abs(v)/mx*50;
+ return `<div class="r"><span>${esc(t.theme)} <span class="m">(${t.up}/${t.n})</span></span><div class="tr"><i class="z"></i><i style="${v>=0?'left:50%':'right:50%'};width:${w}%;background:${v>=0?'var(--sky)':'var(--pk)'}"></i></div><span class="${cls(v)}">${pc(v)}</span></div>`}).join('');
+// chart
+const pal=['#8fd3ff','#ff5c8a','#ffd166','#7ae582','#c3a6ff','#ff9f5a','#5ee0d6','#f78fb3'];
+let sel=R.slice(0,6).map(r=>r.tk);
+const svg=document.getElementById('chart');
+function draw(){const W=svg.clientWidth,H=svg.clientHeight,pl=40,pr=56,pt=10,pb=26;
+ const ks=[...sel,'^NDX'],n=S.dates.length;let lo=1e9,hi=-1e9;
+ ks.forEach(k=>S[k].forEach(v=>{if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v)}}));lo=Math.floor(lo/10)*10;hi=Math.ceil(hi/10)*10;
+ const x=i=>pl+i/(n-1)*(W-pl-pr),y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+ let o='';for(let v=lo;v<=hi;v+=(hi-lo>150?50:20))o+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="${v==100?'#a9c4dc':'#24496f'}"/><text x="${pl-6}" y="${y(v)+4}" fill="#a9c4dc" font-size="12" text-anchor="end">${v}</text>`;
+ const pi=S.dates.indexOf(M.ndx_peak);o+=`<line x1="${x(pi)}" x2="${x(pi)}" y1="${pt}" y2="${H-pb}" stroke="#ff5c8a" stroke-dasharray="3 3"/><text x="${x(pi)+4}" y="${H-8}" fill="#ff5c8a" font-size="12">나스닥100 고점</text>`;
+ [0,Math.floor(n/2)].forEach(i=>o+=`<text x="${x(i)}" y="${H-8}" fill="#a9c4dc" font-size="12">${kd(S.dates[i])}</text>`);
+ ks.forEach((k,j)=>{const c=k=='^NDX'?'#fff':pal[j%pal.length];let d='';S[k].forEach((v,i)=>{if(v!=null)d+=(d?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)});
+  const lv=S[k][n-1];o+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${k=='^NDX'?2:1.8}" ${k=='^NDX'?'stroke-dasharray="5 4"':''}/>`+(lv!=null?`<text x="${W-pr+4}" y="${y(lv)+4}" fill="${c}" font-size="12">${esc(k=='^NDX'?'NDX':k)}</text>`:'')});
+ svg.innerHTML=o;
+ document.getElementById('leg').innerHTML=sel.map((k,j)=>`<button data-k="${esc(k)}" style="border-color:${pal[j%pal.length]}">${esc(k)} ✕</button>`).join('');
+ document.querySelectorAll('#tb tr[data-k]').forEach(t=>t.classList.toggle('sel',sel.includes(t.dataset.k)));}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+document.getElementById('leg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=sel.filter(k=>k!=b.dataset.k);draw()}});
+// table
+const C=[['tk','종목','l'],['sc','점수'],['r','고점 이후'],['rs','지수 대비'],['r20','최근 20일'],['rs20','20일 지수 대비'],['dd','52주 고점 대비'],['lo','고점 후 최저'],['e','20·60일선'],['sl','60일선 기울기(20일)'],['cap','시총 $B'],['dv','거래대금 $M']];
+let th='전체',sk='sc',sd=-1;
+const ths=['전체',...D.themes.map(t=>t.theme)];
+function chips(){document.getElementById('th').innerHTML=ths.map(t=>`<button class="${t==th?'on':''}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}
+function tab(){const rs=R.filter(r=>th=='전체'||r.th==th).sort((a,b)=>sk=='tk'?sd*a.tk.localeCompare(b.tk):sd*((a[sk]??0)-(b[sk]??0)));
+ document.getElementById('tb').innerHTML='<tr>'+C.map(c=>`<th class="${c[2]||''}" data-s="${c[0]}">${c[1]}${sk==c[0]?(sd<0?' ↓':' ↑'):''}</th>`).join('')+'</tr>'+
+ rs.map(r=>`<tr data-k="${esc(r.tk)}" style="cursor:pointer"><td class="l"><b>${esc(r.tk)}</b> <span class="m">${esc(r.th)}</span><small>${esc(r.ds)}</small></td><td>${r.sc}</td>`+
+ ['r','rs','r20','rs20','dd','lo'].map(k=>`<td class="${cls(r[k])}">${pc(r[k])}</td>`).join('')+
+ `<td>${r.a20?'<span class="p">20위</span>':'<span class="n">20아래</span>'} · ${r.a60?'<span class="p">60위</span>':'<span class="n">60아래</span>'}</td><td class="${cls(r.sl)}">${pc(r.sl)}</td><td>${r.cap}</td><td>${Math.round(r.dv).toLocaleString()}</td></tr>`).join('');draw()}
+document.getElementById('th').addEventListener('click',e=>{const b=e.target.closest('button');if(b){th=b.dataset.t;chips();tab()}});
+document.getElementById('tb').addEventListener('click',e=>{const h=e.target.closest('th');if(h){const s=h.dataset.s;if(s=='e')return;sd=sk==s?-sd:-1;sk=s;tab();return}
+ const t=e.target.closest('tr[data-k]');if(t){const k=t.dataset.k;sel=sel.includes(k)?sel.filter(x=>x!=k):[...sel,k].slice(-8);draw()}});
+document.getElementById('cond').innerHTML=[`구간: 나스닥100 최근 1년 최고 종가일(${M.ndx_peak}) 종가 → ${M.last} 종가, 수정주가`,
+ `유니버스: AI 연관 미국 상장 종목 10개 테마 약 140개 중 데이터가 있는 ${M.n}개`,
+ '지수 대비 = (1+종목 수익률)/(1+나스닥100 수익률)−1. 최근 20일도 같은 방식',
+ '20·60일선 = 종가 기준 지수이동평균(EMA). 기울기 = 60일선의 20거래일 전 대비 변화',
+ '52주 고점 대비 = 최근 250거래일 최고 고가 대비 현재 종가','고점 후 최저 = 나스닥100 고점일 이후 가장 낮은 종가의 하락폭',
+ '거래대금 = 최근 20일 일별 거래대금 중위수'].map(s=>`<li>${esc(s)}</li>`).join('');
+chips();tab();
+}
+</script></body></html>
