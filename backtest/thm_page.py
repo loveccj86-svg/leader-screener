@@ -72,7 +72,8 @@ heat = [dict(id=e["id"], peak=e["peak"], obs=e["obs"], trough=e["trough"], rec=e
              th={k: {kk: R(vv) for kk, vv in v.items()} for k, v in e["th"].items()}) for e in J["eps"]]
 sim = {k: dict(v, match=[dict(m, s=thin(m["s"]), ndx=thin(m["ndx"])) for m in v["match"]], s=thin(v["s"]), ndx=thin(v["ndx"])) for k, v in L["sim"].items()}
 lead = dict(rules=L["rules"], summ=L["summ"], change=L["change"], now=L["now_us"])
-data = dict(asof=J["asof"], heat=heat, quarters=J["quarters"], cases=cases, themes=J["themes"], tv=tv, feat=feat, strat=strat,
+E6 = json.loads((D / "e60b.json").read_text()); E6N = json.loads((D / "e60b_now.json").read_text())
+data = dict(e6=E6, e6n=E6N, asof=J["asof"], heat=heat, quarters=J["quarters"], cases=cases, themes=J["themes"], tv=tv, feat=feat, strat=strat,
             lead=lead, sim=sim, kr=K, peak=L["peak"])
 tpl = (Path(__file__).parent / "thm_page.tpl.html").read_text()
 out = tpl.replace("/*DATA*/null", json.dumps(data, ensure_ascii=False, separators=(",", ":"), default=lambda o: None))

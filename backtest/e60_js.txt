@@ -1,0 +1,36 @@
+/* ---------- 60선 첫 이탈 ---------- */
+{
+const E6=D.e6;let e6m='US',e6t='intra';
+const MK={US:'미장',KR:'국장'},TY={intra:'장중 저가 첫 이탈',close:'종가 첫 이탈'};
+$('#e6f').innerHTML=['US','KR'].map(m=>`<button data-m="${m}" class="${m==='US'?'on':''}">${MK[m]}</button>`).join('')+'<span style="width:10px"></span>'+['intra','close'].map(t=>`<button data-t="${t}" class="${t==='intra'?'on':''}">${TY[t]}</button>`).join('');
+$('#e6f').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){e6m=b.dataset.m;$('#e6f').querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b))}else{e6t=b.dataset.t;$('#e6f').querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b))}draw6()};
+const HZ=[1,2,5,10,20,60];
+const hd='<thead><tr><th class="l">구분</th><th>신호</th>'+HZ.map(z=>`<th>${z}일 반등</th>`).join('')+'<th>5일 종료</th><th>20일 종료</th><th>60일 종료</th><th>20일 추가 하락</th><th>최고까지(일)</th><th>10일 +5%</th><th>성공(20일 +10%)</th><th>표준 매매 평균</th><th>승률</th><th>PF</th></tr></thead>';
+const rw=(l,x,b)=>!x||!x.n?'':`<tr><td class="l">${l}</td><td>${x.n.toLocaleString()}</td>`+HZ.map(z=>`<td class="p">${pc(x['up'+z],1)}</td>`).join('')+`<td class="${cls(x.ret5)}">${pc(x.ret5,1)}</td><td class="${cls(x.ret20)}">${pc(x.ret20,1)}</td><td class="${cls(x.ret60)}">${pc(x.ret60,1)}</td><td class="n">${pc(x.dn20,1)}</td><td>${x.tmax??'–'}</td><td>${pr(x.ok5)}</td><td${b&&x.ok>b.ok+.03?' class="p"':''}>${pr(x.ok)}</td><td class="${cls(x.std)}">${pc(x.std,1)}</td><td>${pr(x.win)}</td><td>${x.pf==null?'–':x.pf.toFixed(2)}</td></tr>`;
+const nm=(m,r)=>m==='US'?tvl(r.tk):krl(r.tk,r.tk);
+function draw6(){const R=E6[e6m+'_ema'],S=E6[e6m+'_sma'],x=R[e6t],b=R.base;
+  $('#e6t').innerHTML=hd+'<tbody>'+rw('첫 이탈 (EMA60)',x.first,b)+rw('· 지수 60선 위(상승 국면)',x.first_up,b)+rw('· 지수 60선 아래(하락·조정 국면)',x.first_dn,b)+rw('모든 이탈(2번째 이후 포함)',x.all,b)+rw('첫 이탈 (단순 60일선 SMA로 계산)',S[e6t].first,b)+rw('비교 기준: 묶음 종목 아무 날',b)+'</tbody>';
+  let h='<thead><tr><th class="l">조건</th><th class="l">구간</th><th>신호</th><th>5일 반등</th><th>20일 반등</th><th>20일 종료</th><th>20일 추가 하락</th><th>성공</th><th>표준 매매</th><th>PF</th></tr></thead><tbody>';
+  for(const [g,arr] of Object.entries(x.split)){arr.forEach((r,i)=>{if(!r.n)return;h+=`<tr><td class="l">${i===0?'<b>'+esc(g)+'</b>':''}</td><td class="l">${esc(r.k)}</td><td>${r.n}</td><td>${pc(r.up5,1)}</td><td>${pc(r.up20,1)}</td><td class="${cls(r.ret20)}">${pc(r.ret20,1)}</td><td class="n">${pc(r.dn20,1)}</td><td>${pr(r.ok)}</td><td class="${cls(r.std)}">${pc(r.std,1)}</td><td class="${r.pf>=1.8?'p':r.pf<1?'n':''}">${r.pf==null?'–':r.pf.toFixed(2)}</td></tr>`})}
+  $('#e6s').innerHTML=h+'</tbody>';
+  $('#e6r').innerHTML='<thead><tr><th class="l">최근 첫 이탈</th><th>날짜</th><th>5일 반등</th><th>20일 반등</th><th>20일 종료</th><th>추가 하락</th></tr></thead><tbody>'+x.recent.slice().reverse().map(r=>`<tr><td class="l">${nm(e6m,r)}<br><span class="m">${esc(r.th)}</span></td><td>${esc(r.d)}</td><td>${pc(r.up5,1)}</td><td>${pc(r.up20,1)}</td><td class="${cls(r.ret20)}">${pc(r.ret20,1)}</td><td class="n">${pc(r.dn20,1)}</td></tr>`).join('')+'</tbody>';
+  $('#e6x').innerHTML='<thead><tr><th class="l">실패 상위</th><th>날짜</th><th>표준 매매</th><th>20일 추가 하락</th><th>신호 전 고점 대비</th></tr></thead><tbody>'+x.worst.map(r=>`<tr><td class="l">${nm(e6m,r)}<br><span class="m">${esc(r.th)}</span></td><td>${esc(r.d)}</td><td class="n">${pc(r.std,1)}</td><td class="n">${pc(r.dn20,1)}</td><td>${pc(r.dd)}</td></tr>`).join('')+'</tbody>';
+}
+draw6();
+const u=E6.US_ema.intra,k=E6.KR_ema.intra,ub=E6.US_ema.base,kb=E6.KR_ema.base;
+const cU=u.split['조합(첫 이탈)'],cK=k.split['조합(첫 이탈)'];
+$('#e6lead').textContent=`미장 테마 상위 4 묶음에서 장중 첫 이탈 ${u.first.n.toLocaleString()}건, 국장 강세 상위 30 묶음에서 ${k.first.n.toLocaleString()}건(2010~). 첫 이탈은 아무 날에 사는 것보다 조금 나은 정도였고, 반등이 잘 나오는 조건이 따로 있었습니다: 그날 종가가 60선 −2% 안쪽에서 버티고, 60선 기울기가 가파르고, 거래량이 터지지 않은 경우.`;
+$('#e6kp').innerHTML=[[pr(u.first.ok),`미장 첫 이탈 20일 안 +10% 성공 (아무 날 ${pr(ub.ok)})`],[pc(u.first.up5,1)+' / '+pc(u.first.up20,1),'미장 5일·20일 최대 반등 중앙값'],[pr(cU[4].ok),`미장 최적 조합 성공률 (n=${cU[4].n}, PF ${cU[4].pf.toFixed(2)})`],[pr(k.first.ok),`국장 첫 이탈 성공 (아무 날 ${pr(kb.ok)}), 20일 추가 하락 ${pc(k.first.dn20)}`]].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
+$('#e6txt').innerHTML=`<h3>순위가 바뀌어도 통하는 기준</h3><ul>
+<li><b>그날 종가 위치가 가장 큰 갈림길</b>: 장중에 깨도 종가가 60선 −2% 안쪽이면 미장 PF ${cU[0].pf.toFixed(2)}·국장 ${cK[0].pf.toFixed(2)}, −2% 넘게 아래에서 마감하면 미장 ${cU[5].pf.toFixed(2)}·국장 ${cK[5].pf.toFixed(2)}로 손실. 실전 규칙: 장중 60선 터치에 사되, 종가가 60선 −2% 아래로 마감하면 다음날 정리.</li>
+<li><b>60선 기울기</b>: 이탈 직전 20일 동안 60선이 +5% 이상 오르던 종목은 미장 성공률 ${pr(cU[2].ok)}(전체 ${pr(u.first.ok)}). 막 올라선 종목보다 가파르게 오르던 대장이 반등을 줬습니다.</li>
+<li><b>지수 국면</b>: 미장은 지수가 60선 아래일 때(PF ${u.first_dn.pf.toFixed(2)})가 위일 때(${u.first_up.pf.toFixed(2)})보다 좋았고, 지수 고점 대비 −10~−20% 조정 중이 가장 좋았습니다. 지금 나스닥100이 이 구간입니다.</li>
+<li><b>거래량 2배 이상 터진 이탈</b>은 미장·국장 모두 성과가 나빴습니다(투매·악재형).</li>
+<li><b>묶음 안 순위</b>: 미장 1위가 조금 낫지만 1~4위 모두 비슷해서, 순위가 바뀌어도 묶음 전체에 같은 규칙을 쓰면 됩니다.</li>
+<li><b>국장</b>: 반등 폭은 크지만(20일 최고 ${pc(k.first.up20)}) 20일 추가 하락도 ${pc(k.first.dn20)}라 표준 매매 PF는 ${k.first.pf.toFixed(2)}에 그쳤습니다. 종가 −2% 정리 조건을 붙이면 PF ${cK[0].pf.toFixed(2)}.</li></ul>`;
+const N=D.e6n;const wl=N.us.filter(r=>r.armed&&r.n===0&&r.gap>0).sort((a,b)=>a.gap-b.gap).slice(0,14);
+const kl=N.kr.filter(r=>r.armed).sort((a,b)=>a.gap-b.gap);
+$('#e6w').innerHTML='<thead><tr><th class="l">종목</th><th>60선까지</th><th>60선 기울기</th><th>신고가 후</th><th>고점 대비</th></tr></thead><tbody>'+
+ wl.map(r=>`<tr><td class="l">${tvl(r.tk)} <span class="m">${esc(r.th)} ${r.rk}위</span></td><td>${pc(-r.gap/(1+r.gap),1)}</td><td class="${cls(r.sl)}">${pc(r.sl,1)}</td><td>${r.ds}일</td><td class="n">${pc(r.dd,1)}</td></tr>`).join('')+
+ kl.map(r=>`<tr><td class="l">${krl(r.tk,r.nm)} <span class="m">국장 보안${r.n?' · 신고가 후 '+r.n+'번 터치':''}</span></td><td>${pc(-r.gap/(1+r.gap),1)}</td><td class="${cls(r.sl)}">${pc(r.sl,1)}</td><td>${r.ds}일</td><td class="n">${pc(r.dd,1)}</td></tr>`).join('')+'</tbody>';
+}
