@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지수 약세 속 강한 테마 2010~</title>
+<meta name="claude:search" content="2010년 이후 나스닥100이 조정받거나 횡보한 구간에 업종 전체가 지수보다 강했던 미국 테마 사례 약 540건을 연도별 타임라인, 히트맵, 사례 카드, 시작=100 정렬 비교 차트로 보여 줍니다. 대장주의 20·60 EMA 이탈, 이후 3·6·12개월 지속성, 20 EMA 분할 매수 검증, 대장주 선별 규칙 비교, 보안주(센티넬원·래티스·안랩·지니언스) 대입이 들어 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0e2f52;--bg3:#123a63;--ink:#fff;--mut:#a9c4dc;--sky:#8fd3ff;--pk:#ff5c8a;--yl:#ffd166;--ln:#24496f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk","Noto Sans KR",sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding:0 18px}
+header{padding:34px 0 14px}
+h1{font-weight:300;font-size:clamp(28px,4.6vw,48px);line-height:1.1;margin:0 0 14px}
+h2{font-weight:400;font-size:24px;margin:0 0 6px;line-height:1.25}h3{font-weight:600;font-size:16px;margin:0 0 4px}
+p{margin:0 0 10px;max-width:75ch}.m{color:var(--mut);font-size:14px}
+.k{display:flex;flex-wrap:wrap;gap:10px 34px;margin:18px 0 4px}.k div{font-size:14px;color:var(--mut);max-width:15em}.k b{display:block;font:300 36px/1.1 "Hanken Grotesk";color:var(--ink)}
+section{padding:26px 0;border-top:1px solid var(--ln)}
+nav.scroll{display:flex;gap:6px;padding:8px 0;white-space:nowrap}nav a{color:var(--sky);font-size:14px;text-decoration:none;border:1px solid var(--ln);padding:6px 10px;border-radius:3px;flex:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg2);border:1px solid var(--ln);padding:8px 12px;min-height:40px;cursor:pointer;border-radius:3px}
+button.on{background:var(--sky);color:#0a2540;border-color:var(--sky)}button:focus-visible,a:focus-visible{outline:2px solid var(--pk)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 7px;border-bottom:1px solid var(--ln);text-align:right;vertical-align:top;white-space:nowrap}
+th{color:var(--mut);font-weight:400}td.l,th.l{text-align:left;white-space:normal}
+a.tv{color:var(--sky);text-decoration:none;border-bottom:1px dotted var(--sky)}a.tv:hover{color:var(--pk)}
+.p{color:var(--sky)}.n{color:var(--pk)}.y{color:var(--yl)}
+ul{margin:0;padding-left:20px}li{margin:5px 0;max-width:85ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.box{background:var(--bg2);padding:16px 18px;border-radius:4px}
+.tl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:4px 12px;font-size:14px}
+.tl .yr{font:300 22px/1.2 "Hanken Grotesk";padding-top:4px}.tl .row{border-bottom:1px solid var(--ln);padding:6px 0 8px}
+.tg{display:inline-block;padding:3px 8px;margin:2px 3px 2px 0;border-radius:3px;font-size:13px;cursor:pointer;border:1px solid var(--ln);background:var(--bg2);color:var(--ink)}
+.tg.s{border-color:var(--sky)}.tg.f{border-color:var(--pk)}.tg.o{border-color:var(--yl)}
+.tg i{font-style:normal;color:var(--mut)}
+.hm td{padding:3px 4px;font-size:12.5px;text-align:center;min-width:3.6em}.hm th{font-size:12.5px;padding:3px 4px}.hm td.l{text-align:left;white-space:nowrap;position:sticky;left:0;background:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.card{background:var(--bg2);border-radius:4px;padding:12px 14px;border-left:3px solid var(--ln);cursor:pointer}
+.card.s{border-left-color:var(--sky)}.card.f{border-left-color:var(--pk)}.card.o{border-left-color:var(--yl)}.card.sel{outline:2px solid var(--sky)}
+.card .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.card .hd b{font-size:17px}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 10px;margin:6px 0 0;font-size:13.5px}.card dt{color:var(--mut)}.card dd{margin:0}
+.card svg{width:100%;height:110px;display:block;margin-top:6px}
+svg.big{width:100%;height:420px;display:block}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin:6px 0}.leg span::before{content:"";display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle;background:var(--c)}
+select{font:inherit;font-size:16px;background:var(--bg2);color:var(--ink);border:1px solid var(--ln);padding:6px;min-height:40px;border-radius:3px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;margin:4px 0}
+.bar .t{height:16px;background:var(--bg2);position:relative}.bar .t i{position:absolute;left:0;top:0;bottom:0;background:var(--sky)}
+#krt td.l{white-space:nowrap}
+details summary{cursor:pointer;color:var(--sky)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="w">
+<h1>지수가 빠질 때 강했던 테마는 추가 하락은 대체로 버티지만, 다음 상승장 주도주가 되는 경우는 드뭅니다</h1>
+<p class="m" id="lead"></p>
+<div class="k" id="kp"></div>
+</header>
+<nav class="w scroll"><a href="#now">지금 보안 대입</a><a href="#timeline">연도별 타임라인</a><a href="#heat">조정별 히트맵</a><a href="#cases">사례 카드·정렬 차트</a><a href="#feat">지속 vs 꺾임</a><a href="#ema">20 EMA 분할 매수</a><a href="#pick">대장주 고르기</a><a href="#sim">센티넬원·래티스 닮은꼴</a><a href="#kr">국장 보안</a><a href="#spec">조건·한계</a></nav>
+
+<section class="w" id="now"><h2>지금 보안 테마에 대입하면</h2>
+<div class="two"><div class="box" id="nowtxt"></div><div class="box"><h3>미국 보안주 지금 위치 (20 EMA 분할 레벨)</h3><p class="m">20 EMA×1.04 / ×1.02 / ×1.00 세 단계가 검증한 분할 매수 자리입니다. 이격 = 종가가 20 EMA·60 EMA보다 몇 % 위인지.</p><div class="scroll"><table id="nowtb"></table></div></div></div>
+</section>
+
+<section class="w" id="timeline"><h2>연도별 타임라인: 지수가 약할 때 업종 전체가 강했던 테마</h2>
+<p class="m">줄마다 그해의 나스닥100 조정(고점 대비 −10% 이상)과 약세 분기(분기 수익률 +2% 이하)를 적었습니다. 칩 = 그 구간에 구성종목 70% 이상이 지수보다 강하고 중앙값이 지수보다 5%p 이상 강한 테마. 테두리 <span class="p">하늘색 = 지속</span>(조정: 지수가 더 빠지는 동안에도 지수보다 강함 / 약세 분기: 다음 3개월도 지수보다 강함), <span class="n">분홍 = 꺾임</span>, <span class="y">노랑 = 진행 중</span>, 회색 = 지수가 추가로 안 빠져 판정 없음. 칩을 누르면 아래 사례 카드로 이동합니다.</p>
+<div class="chips" id="tlf"></div>
+<div class="tl" id="tl"></div>
+</section>
+
+<section class="w" id="heat"><h2>나스닥100 조정 19번 × 27개 테마 히트맵</h2>
+<p class="m">값 = 테마 구성종목 중앙값의 나스닥100 대비 초과수익(%p). 구간을 바꿔 보세요: 초기(고점→관찰일 = 지수가 처음 −10%에 닿은 날, 최소 20거래일) / 후반(관찰일→바닥) / 바닥 후 6개월. 진행 중인 조정(2026-10)은 초기 칸 대신 고점→오늘.</p>
+<div class="chips" id="hmf"></div>
+<div class="scroll"><table class="hm" id="hm"></table></div>
+</section>
+
+<section class="w" id="cases"><h2>사례 카드와 시작=100 정렬 비교</h2>
+<p class="m">카드를 누르면 아래 차트에 겹쳐 그립니다(최대 8개). 조정 사례는 지수 고점일, 약세 분기는 분기 시작일 = 100. 실선 = 테마 구성종목 평균, 점선 = 그 사례의 대장주(구간 수익률 1위), 흰 점선 = 나스닥100. 회색 세로선 = 사례 확인일(관찰일·분기 말).</p>
+<div class="chips" id="cf"></div>
+<div class="chips"><select id="cs" aria-label="정렬"><option value="y">연도순</option><option value="ex">지수 대비 강도순</option><option value="f126">이후 6개월 성과순</option></select><select id="cl" aria-label="차트 선"><option value="th">테마+대장주</option><option value="th1">테마만</option><option value="ld">대장주만</option></select><button id="clr">차트 비우기</button></div>
+<svg class="big" id="cmp"></svg><div class="leg" id="cmpl"></div>
+<p class="m" id="ccount"></p>
+<div class="cards" id="cards"></div>
+<p><button id="more">더 보기</button></p>
+</section>
+
+<section class="w" id="feat"><h2>지속된 사례와 꺾인 사례를 가르는 특징</h2>
+<p class="m">지속 = 조정: 관찰일 이후 지수가 바닥까지 더 빠지는 동안에도 테마가 지수보다 강함 / 약세 분기: 다음 3개월도 지수보다 강함. 바닥(분기 말) 후 6개월 = 그 뒤 테마 중앙값의 지수 대비. 다음 주도 = 그 뒤 12개월 27개 테마 중 상위 5위 안(무작위라면 19%).</p>
+<div class="two"><div><h3>나스닥100 조정 사례</h3><div class="scroll"><table class="stack" id="ft1"></table></div></div><div><h3>약세 분기 사례</h3><div class="scroll"><table class="stack" id="ft2"></table></div></div></div>
+</section>
+
+<section class="w" id="ema"><h2>대장주는 지수가 빠질 때 20 EMA를 지켰나, 그리고 20 EMA 분할 매수는 통했나</h2>
+<div class="two"><div><h3>대장주가 종가로 한 번도 깨지 않은 가장 짧은 이평선</h3><p class="m">조정 사례, 지수 고점→바닥 전체 구간. EMA 기준(20·60·120·200).</p><div id="keepbar"></div><p class="m" id="keepnote"></p></div>
+<div><h3>검증한 전략</h3><ul class="m">
+<li>대상: 각 사례의 대장주(확인일까지 구간 수익률 1위, 하루 거래대금 2천만 달러 이상). 확인일 다음날부터 60거래일 안에 눌림이 오면 진입.</li>
+<li>분할: 전날 20 EMA×1.04 / ×1.02 / ×1.00에 1/3씩. 저가가 닿으면 체결, 시가가 더 낮으면 시가.</li>
+<li>청산: A 종가가 20 EMA 아래면 다음날 시가 / B 종가가 60 EMA 아래면 다음날 시가 / C 20 EMA 이탈 때 절반, 60 EMA 이탈 때 나머지. 최대 126거래일.</li>
+<li>왕복 거래비용 0.23%. 비교: 같은 테마의 대장주가 아닌 구성종목, 그리고 확인일 종가에 사서 126일 그냥 보유.</li></ul></div></div>
+<div class="scroll"><table id="st1"></table></div>
+<h3 style="margin-top:18px">대장주가 구간 동안 지킨 이평선별 성과 (청산 규칙 B·C)</h3>
+<div class="scroll"><table id="st2"></table></div>
+<h3 style="margin-top:18px">테마 유형별 (규칙 B)</h3><div class="scroll"><table id="st3"></table></div>
+<details style="margin-top:12px"><summary>실패 사례: 규칙 B 손실 상위 8건</summary><div class="scroll"><table id="st4"></table></div></details>
+</section>
+
+<section class="w" id="pick"><h2>대장주를 그때 미리 고를 수 있었나: 규칙 6가지 비교</h2>
+<p class="m">사례 확인일에 알 수 있던 정보만 썼습니다. 이후 126거래일(약 6개월) 성과를 같은 테마 구성종목 중앙값, 나스닥100과 비교. 시가총액은 과거 주식 수 데이터가 없어 60일 평균 거래대금 1위로 대신했습니다.</p>
+<div class="scroll"><table id="pk"></table></div>
+<div class="two" style="margin-top:16px"><div class="box" id="pktxt"></div><div class="box" id="chg"></div></div>
+</section>
+
+<section class="w" id="sim"><h2>센티넬원(S)·래티스(LSCC)와 닮은 과거 강세주</h2>
+<p class="m">나스닥100 고점(2026-10-06)부터 오늘까지와 같은 거래일 수만큼, 과거 조정 18번의 고점부터 같은 길이 구간에서 지수보다 15% 이상 강했던 종목을 모아 흐름이 가까운 순으로 골랐습니다. 거리 = 지수 대비 상대 경로 차이 + 주가 경로 차이의 절반 + 20 EMA 위 비율 차이×0.3 + 20 EMA 이탈 횟수 차이×0.01. 작을수록 닮음. 차트는 고점=100, 굵은 선 = 지금 종목, 세로선 = 오늘에 해당하는 날.</p>
+<div class="chips" id="simf"></div>
+<svg class="big" id="simc"></svg><div class="leg" id="siml"></div>
+<div class="scroll"><table id="simt"></table></div>
+<p class="m" id="simnote"></p>
+</section>
+
+<section class="w" id="kr"><h2>국장 보안 테마: 같은 규칙으로 보면 누가 대장인가</h2>
+<p class="m" id="krlead"></p>
+<div class="chips" id="krp"></div>
+<div class="scroll"><table id="krt"></table></div>
+<p class="m">시가총액 = 최근 상장주식수(야후) × 종가, 근사치. 상대강도 = 코스닥 고점일 이후 수익률의 코스닥 대비. 신고가 = 고점일 이후 52주 신고가를 처음 넘은 날.</p>
+</section>
+
+<section class="w" id="spec"><h2>조건 명세와 한계</h2>
+<div class="two"><div><h3>조건 명세</h3><ul class="m">
+<li>기간: 2010-01 ~ 2026-12-15 일봉, 야후 수정주가(깃허브 액션으로 수집). EMA는 2008-06부터 계산.</li>
+<li>구간 A, 나스닥100 조정: 역사적 고점 대비 −10% 이상 하락한 19번. 관찰일 = 처음 −10%에 닿은 날(고점 후 최소 20거래일). 바닥 = 고점 회복 전 최저 종가일.</li>
+<li>구간 B, 약세 분기: 나스닥100 분기 수익률 +2% 이하인 분기.</li>
+<li>테마: 27개, 테마마다 대표 ETF와 대형 구성종목 9~21개(지금 상장 종목). 업종 전체 강세 = 구성종목 70% 이상이 지수보다 강하고 중앙값이 지수 대비 +5%p 이상.</li>
+<li>대장주 = 구간 수익률 1위(하루 거래대금 2천만 달러 이상). 20 EMA = Jin의 21선.</li>
+<li>스크립트: github.com/loveccj86-svg/leader-screener 브랜치 backtest-ema60, backtest/thm_fetch.py, thm_analyze.py, thm_strategy.py, thm_leader.py, thm_kr.py, thm_page.py</li></ul></div>
+<div><h3>한계·반증</h3><ul class="m">
+<li>생존편향: 지금 상장된 종목만 넣었습니다. 사라진 종목(예: 파이어아이, 셀진, 알렉시온)과 그때만 있던 테마 종목이 빠져 과거 테마 강도가 실제와 다를 수 있습니다.</li>
+<li>테마 구성은 지금 시점에 고른 것이라 과거 그 시점에 '테마'로 인식됐는지는 다릅니다. 특히 보안 테마는 2015년 이전 종목이 적습니다(CRWD·ZS·NET·OKTA·S 등은 상장 이후만).</li>
+<li>조정 사례는 19번이고 그중 성장주 테마 강세는 수십 건뿐입니다. 사례들이 같은 조정 안에서 겹쳐 서로 독립이 아닙니다.</li>
+<li>나스닥100은 기술주 비중이 커서 방어주는 조정 때 거의 자동으로 '지수보다 강함'이 됩니다. 그래서 사례의 절반 가까이가 방어·가치 테마입니다.</li>
+<li>20 EMA 분할 매수는 체결가를 전날 EMA 기준으로 단순화했고 슬리피지는 0.23%만 넣었습니다.</li>
+<li>국장 시가총액은 야후 주식 수 기준 근사치이고, 국장은 대장 규칙 검증(미국 사례)을 그대로 옮겨 쓴 것입니다.</li></ul></div></div>
+</section>
+<footer class="w m" style="padding:20px 18px 40px">기준일 <span id="asof"></span>. 종목 이름을 누르면 트레이딩뷰 차트가 새 창으로 열립니다.</footer>
+
+<script>
+{
+const D=/*DATA*/null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pc=(v,d=0)=>v==null?'–':(v>0?'+':'')+(v*100).toFixed(d)+'%';
+const pp=(v,d=0)=>v==null?'–':(v>0?'+':'')+(v*100).toFixed(d);
+const pr=v=>v==null?'–':Math.round(v*100)+'%';
+const cls=v=>v==null?'':v>0?'p':'n';
+const tvl=t=>`<a class="tv" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(D.tv[t]||t)}" target="_blank" rel="noopener"><b>${esc(t)}</b></a>`;
+const krl=(c,n)=>`<a class="tv" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent('KRX:'+c)}" target="_blank" rel="noopener"><b>${esc(n)}</b></a>`;
+const KEEP=k=>k==null?'200 EMA도 이탈':k+' EMA';
+$('#asof').textContent=D.asof;
+const C=D.cases, hist=C.filter(c=>!c.og&&c.k!=='현재');
+const FA=D.feat.filter(f=>f.k==='조정'),FB=D.feat.filter(f=>f.k==='약세분기');
+const fa=FA[0],fb=FB[0];
+$('#lead').textContent=`2010년 이후 나스닥100 조정 ${D.heat.length}번과 약세 분기 ${D.quarters.filter(q=>q.weak).length}개에서, 27개 테마(약 390종목) 중 업종 전체가 지수보다 강했던 사례 ${hist.length}건을 찾아 그 뒤를 따라갔습니다. 핵심 질문은 지속성: 지수가 더 빠질 때 버텼는지, 반등장에서 주도주가 됐는지입니다.`;
+$('#kp').innerHTML=[[hist.length+'건','과거 사례 (조정 '+fa.n+' + 약세 분기 '+fb.n+')'],[pr(fa.sus),'조정 사례 중 지수가 더 빠지는 동안에도 지수보다 강했던 비율'],[pr(fa.f126p),'바닥 후 6개월 동안도 지수보다 강했던 비율'],[pr(fa.lead),'다음 12개월 상위 5개 테마에 든 비율 (무작위 19%)']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
+
+/* ---------- 지금 대입 ---------- */
+const nowSec=C.find(c=>c.id==='NOW-사이버보안');
+const fG=FA.find(f=>f.f==='유형: 성장'),fUp=FA.find(f=>f.f==='테마 중앙값이 플러스(실제로 오름)'),fK=FA.find(f=>f.f==='대장주 60EMA까지 지킴'),fBig=FA.find(f=>f.f==='지수 대비 +20% 이상');
+const bk=D.strat.bykeep.B, k20=bk.find(x=>x.keep===20), gB=D.strat.bytype.B.find(x=>x.ty==='성장');
+$('#nowtxt').innerHTML=`<h3>보안 테마는 과거 기준으로 '강한 사례' 조건을 모두 충족합니다</h3>
+<ul>
+<li>나스닥100 고점(${esc(D.peak)}) 이후 구성종목 ${nowSec?nowSec.n:''}개 중 ${nowSec?Math.round(nowSec.br*100):''}%가 지수보다 강하고, 중앙값 ${nowSec?pc(nowSec.med,1):''}(지수 대비 ${nowSec?pp(nowSec.ex):''}%p). 대장주 ${nowSec&&nowSec.ld?tvl(nowSec.ld.tk):''}는 이 구간 ${nowSec&&nowSec.ld?KEEP(nowSec.ld.keep):''}까지 지켰습니다.</li>
+<li><b>지수가 더 빠질 때</b>: 과거 조정 사례는 ${pr(fa.sus)}가 추가 하락 구간에서도 지수보다 강했습니다. 대장주가 60 EMA까지 지킨 사례는 ${pr(fK.sus)}(n=${fK.nh}), 성장 테마는 ${pr(fG.sus)}(n=${fG.nh}). <b>버틸 확률은 높은 편</b>입니다.</li>
+<li><b>지수가 바닥을 치고 오를 때</b>: 바닥 후 6개월 지수 대비 중앙값 ${pp(fa.f126,1)}%p, 지수보다 강했던 비율 ${pr(fa.f126p)}. 실제로 오른 테마(중앙값 플러스)는 ${pp(fUp.f126,1)}%p, 지수 대비 +20% 이상 강했던 테마는 ${pp(fBig.f126,1)}%p로 <b>더 크게 뒤처졌습니다</b>. 약세장 피난처 성격이 강할수록 반등장에선 자금이 빠져나갔습니다.</li>
+<li><b>그래서 운용</b>: 지수가 전저점을 깨며 더 빠지는 동안은 보안이 상대적으로 유리하지만, 지수가 바닥을 확인하고 20·60 EMA를 회복하면 보안 비중을 줄이고 그때 새로 강해지는 테마로 갈아타는 쪽이 과거 확률에 맞습니다.</li>
+<li><b>20 EMA 분할 매수</b>: 대장주가 조정 내내 20 EMA를 지킨 경우에만 성과가 좋았습니다(규칙 B 승률 ${pr(k20.win)}, 손익비 ${k20.pf}, n=${k20.n}). 성장 테마 대장주 전체는 승률 ${pr(gB.win)}, 손익비 ${gB.pf}. 승률은 낮고 이길 때 크게 버는 구조라 <b>손절(60 EMA 종가 이탈)을 지키는 게 전제</b>입니다.</li>
+</ul>`;
+const nr=Object.entries(D.strat.now).sort((a,b)=>b[1].gap20-a[1].gap20);
+$('#nowtb').innerHTML='<thead><tr><th class="l">종목</th><th>종가</th><th>20 EMA 이격</th><th>60 EMA 이격</th><th>20 EMA 기울기(20일)</th><th>분할 1·2·3</th></tr></thead><tbody>'+nr.map(([t,v])=>`<tr><td class="l">${tvl(t)}</td><td>${v.c.toFixed(2)}</td><td class="${cls(v.gap20)}">${pc(v.gap20,1)}</td><td class="${cls(v.gap60)}">${pc(v.gap60,1)}</td><td class="${cls(v.sl20)}">${pc(v.sl20,1)}</td><td>${v.lv.map(x=>x.toFixed(2)).join(' / ')}</td></tr>`).join('')+'</tbody>';
+
+/* ---------- 타임라인 ---------- */
+const st=c=>c.og?'o':c.sus==null?'':c.sus?'s':'f';
+let tlType='all';
+const TY=['all','성장','방어','경기·가치'];
+$('#tlf').innerHTML=TY.map(t=>`<button data-t="${t}" class="${t==='all'?'on':''}">${t==='all'?'전체 유형':t}</button>`).join('');
+$('#tlf').onclick=e=>{const b=e.target.closest('button');if(!b)return;tlType=b.dataset.t;[...$('#tlf').children].forEach(x=>x.classList.toggle('on',x===b));drawTL()};
+function drawTL(){
+  const ys=[];for(let y=2010;y<=+D.asof.slice(0,4);y++)ys.push(y);
+  $('#tl').innerHTML=ys.map(y=>{
+    const eps=D.heat.filter(e=>+e.peak.slice(0,4)===y);
+    const qs=D.quarters.filter(q=>q.weak&&+q.q.slice(0,4)===y);
+    const fil=c=>tlType==='all'||c.ty===tlType;
+    const chip=c=>`<span class="tg ${st(c)}" data-id="${esc(c.id)}">${esc(c.th)} <i>${pp(c.ex)}</i></span>`;
+    const er=eps.map(e=>{const cs=C.filter(c=>e.og?c.k==='현재':(c.k==='조정'&&c.id.startsWith(e.id+'-'))).filter(fil);
+      return `<div><b>조정</b> ${esc(e.peak)} 고점 → ${esc(e.trough)} 바닥, 나스닥100 <span class="n">${pc(e.mdd)}</span>${e.og?' <span class="y">진행 중(고점→오늘 기준)</span>':''}<br>${cs.map(chip).join('')||'<span class="m">해당 유형 없음</span>'}</div>`}).join('');
+    const qr=qs.map(q=>{const cs=C.filter(c=>c.k==='약세분기'&&c.q===q.q).filter(fil);
+      return `<div><b>${esc(q.q)}</b> 나스닥100 <span class="${cls(q.ndx)}">${pc(q.ndx)}</span> ${cs.map(chip).join('')||'<span class="m">업종 전체 강세 없음</span>'}</div>`}).join('');
+    return `<div class="yr">${y}</div><div class="row">${er+qr||'<span class="m">조정·약세 분기 없음</span>'}</div>`}).join('');
+}
+drawTL();
+$('#tl').onclick=e=>{const t=e.target.closest('.tg');if(!t)return;const c=C.find(x=>x.id===t.dataset.id);if(!c)return;
+  fK_='all';fT='all';fS='all';shown=9999;pick(c.id,true);drawCards();document.getElementById('card-'+c.id)?.scrollIntoView({behavior:'smooth',block:'center'})};
+
+/* ---------- 히트맵 ---------- */
+const THS=Object.keys(D.themes);
+let hmPh='ex1';
+const PH=[['ex1','초기 (고점→관찰일)'],['ex2','후반 (관찰일→바닥)'],['f126','바닥 후 6개월'],['f252','바닥 후 12개월']];
+$('#hmf').innerHTML=PH.map(p=>`<button data-p="${p[0]}" class="${p[0]==='ex1'?'on':''}">${p[1]}</button>`).join('');
+$('#hmf').onclick=e=>{const b=e.target.closest('button');if(!b)return;hmPh=b.dataset.p;[...$('#hmf').children].forEach(x=>x.classList.toggle('on',x===b));drawHM()};
+function col(v){if(v==null)return '';const a=Math.min(1,Math.abs(v)/0.3);return v>0?`background:rgba(143,211,255,${(a*.75).toFixed(2)});color:${a>.55?'#0a2540':'#fff'}`:`background:rgba(255,92,138,${(a*.75).toFixed(2)})`}
+function drawHM(){
+  const eps=D.heat;
+  let h='<thead><tr><th class="l">테마</th>'+eps.map(e=>`<th title="${esc(e.peak)}">${esc(e.peak.slice(2,7).replace('-','.'))}<br><span class="n">${pc(e.mdd)}</span></th>`).join('')+'</tr></thead><tbody>';
+  h+=THS.map(t=>'<tr><td class="l">'+esc(t)+'</td>'+eps.map(e=>{const x=e.th[t]||{};let v=x[hmPh];if(e.og&&hmPh==='ex1')v=x.exnow;
+    return `<td style="${col(v)}">${v==null?'':pp(v)}</td>`}).join('')+'</tr>').join('');
+  $('#hm').innerHTML=h+'</tbody>';
+}
+drawHM();
+
+/* ---------- 차트 ---------- */
+const PAL=['#8fd3ff','#ff5c8a','#ffd166','#7ae582','#c39bff','#ff9f68','#5ee7df','#f4a6ff'];
+function lines(svg,S,vline){
+  const W=svg.clientWidth||800,H=svg.clientHeight||300,L=42,R=8,T=10,B=22;
+  let xmin=1e9,xmax=-1e9,ymin=1e9,ymax=-1e9;
+  S.forEach(s=>s.y.forEach((v,i)=>{if(v==null)return;const x=s.x0+i*s.k;xmin=Math.min(xmin,x);xmax=Math.max(xmax,x);ymin=Math.min(ymin,v);ymax=Math.max(ymax,v)}));
+  if(xmin>xmax){svg.innerHTML='';return}
+  ymin=Math.min(ymin,95);ymax=Math.max(ymax,105);
+  const sx=x=>L+(x-xmin)/(xmax-xmin||1)*(W-L-R),sy=y=>T+(1-(Math.log(y)-Math.log(ymin))/(Math.log(ymax)-Math.log(ymin)))*(H-T-B);
+  let g='';const step=[5,10,20,25,50,100,200].find(s=>(ymax-ymin)/s<7)||200;
+  for(let y=Math.ceil(ymin/step)*step;y<=ymax;y+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${sy(y)}" y2="${sy(y)}" stroke="#24496f" ${y===100?'stroke-width="1.5"':''}/><text x="${L-5}" y="${sy(y)+4}" fill="#a9c4dc" font-size="11" text-anchor="end">${y}</text>`;
+  for(let x=Math.ceil(xmin/63)*63;x<=xmax;x+=63)g+=`<text x="${sx(x)}" y="${H-5}" fill="#a9c4dc" font-size="11" text-anchor="middle">${x===0?'시작':(x>0?'+':'')+Math.round(x/21)+'개월'}</text>`;
+  g+=`<line x1="${sx(0)}" x2="${sx(0)}" y1="${T}" y2="${H-B}" stroke="#a9c4dc" stroke-dasharray="2 3"/>`;
+  (vline||[]).forEach(v=>{if(v>=xmin&&v<=xmax)g+=`<line x1="${sx(v)}" x2="${sx(v)}" y1="${T}" y2="${H-B}" stroke="#a9c4dc" opacity=".45"/>`});
+  S.forEach(s=>{let d='',pen=false;s.y.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+sx(s.x0+i*s.k).toFixed(1)+' '+sy(v).toFixed(1);pen=true});
+    g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w||1.6}" ${s.dash?`stroke-dasharray="${s.dash}"`:''} opacity="${s.o||1}"/>`});
+  svg.innerHTML=g;
+}
+let sel=[];
+const cmpMode=()=>$('#cl').value;
+function drawCmp(){
+  const S=[],lg=[],vl=[];
+  if(sel.length){const c0=C.find(c=>c.id===sel[0]);S.push({x0:c0.ser.x,k:2,y:c0.ser.ndx,c:'#fff',dash:'4 4',w:1.2});lg.push(`<span style="--c:#fff">나스닥100 (${esc(c0.a)} 시작)</span>`)}
+  sel.forEach((id,i)=>{const c=C.find(x=>x.id===id),col=PAL[i%8],m=cmpMode();
+    if(m!=='ld')S.push({x0:c.ser.x,k:2,y:c.ser.th,c:col,w:2});
+    if(m!=='th1'&&c.ser.ld)S.push({x0:c.ser.x,k:2,y:c.ser.ld,c:col,dash:'5 3',w:1.4});
+    const ib=tdiff(c.a,c.b);vl.push(ib);
+    lg.push(`<span style="--c:${col}">${esc(c.th)} ${esc(c.q||c.a.slice(0,7))}${c.ld?' · '+esc(c.ld.tk):''}</span>`)});
+  lines($('#cmp'),S,vl);$('#cmpl').innerHTML=lg.join('')||'<span class="m" style="--c:transparent">카드를 눌러 추가하세요</span>';
+}
+function tdiff(a,b){return Math.round((new Date(b)-new Date(a))/864e5*252/365)}
+function pick(id,force){const i=sel.indexOf(id);if(i>=0&&!force)sel.splice(i,1);else if(i<0){sel.push(id);if(sel.length>8)sel.shift()}drawCmp();document.querySelectorAll('.card').forEach(x=>x.classList.toggle('sel',sel.includes(x.dataset.id)))}
+$('#cl').onchange=drawCmp;$('#clr').onclick=()=>{sel=[];drawCmp();document.querySelectorAll('.card.sel').forEach(x=>x.classList.remove('sel'))};
+new ResizeObserver(drawCmp).observe($('#cmp'));
+
+/* ---------- 카드 ---------- */
+let fK_="all",fT="all",fS="all",shown=24;
+const FL=[['k',[['all','전체 종류'],['조정','나스닥100 조정'],['약세분기','약세 분기'],['현재','지금 진행 중']]],['t',[['all','전체 유형'],['성장','성장'],['방어','방어'],['경기·가치','경기·가치']]],['s',[['all','전체 결과'],['s','지속'],['f','꺾임'],['up','실제로 오른 테마만']]]];
+$('#cf').innerHTML=FL.map(([g,o])=>o.map(([v,l])=>`<button data-g="${g}" data-v="${v}" class="${v==='all'?'on':''}">${l}</button>`).join('')).join('<span style="width:10px"></span>');
+$('#cf').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g,v=b.dataset.v;if(g==='k')fK_=v;if(g==='t')fT=v;if(g==='s')fS=v;
+  $('#cf').querySelectorAll(`[data-g="${g}"]`).forEach(x=>x.classList.toggle('on',x===b));shown=24;drawCards()};
+$('#cs').onchange=drawCards;$('#more').onclick=()=>{shown+=24;drawCards()};
+function list(){let L=C.filter(c=>(fK_==='all'||c.k===fK_)&&(fT==='all'||c.ty===fT)&&(fS==='all'||(fS==='up'?c.med>0:st(c)===fS)));
+  const s=$('#cs').value;L.sort((a,b)=>s==='y'?(a.a<b.a?-1:1):s==='ex'?b.ex-a.ex:((b.f126??-9)-(a.f126??-9)));return L}
+function card(c){const l=c.ld;const sx=st(c);
+  const res=c.k==='현재'?'<span class="y">진행 중</span>':c.k==='조정'?(c.held==null?'<span class="m">지수 추가 하락 없음</span>':c.held?'<span class="p">더 빠질 때 버팀</span>':'<span class="n">더 빠질 때 같이 꺾임</span>'):(c.sus==null?'':c.sus?'<span class="p">다음 3개월도 강함</span>':'<span class="n">다음 3개월 꺾임</span>');
+  return `<div class="card ${sx}${sel.includes(c.id)?' sel':''}" data-id="${esc(c.id)}" id="card-${esc(c.id)}"><div class="hd"><b>${esc(c.th)}</b><span class="m">${esc(c.k==='약세분기'?c.q:c.k==='현재'?'지금':'조정 '+c.a.slice(0,7))} · ${esc(c.ty)} · ${esc(c.etf)}</span></div>
+  <dl><dt>구간</dt><dd>${esc(c.a)} → ${esc(c.b)}${c.k==='조정'?' (바닥 '+esc(c.t)+')':''}</dd>
+  <dt>나스닥100</dt><dd class="n">${pc(c.ndx,1)}${c.mdd!=null?' <span class="m">(조정 최대 '+pc(c.mdd)+')</span>':''}</dd>
+  <dt>테마</dt><dd>중앙값 <span class="${cls(c.med)}">${pc(c.med,1)}</span>, 지수 대비 <span class="p">${pp(c.ex)}%p</span>, ${c.n}종목 중 ${Math.round(c.br*100)}% 지수보다 강함</dd>
+  <dt>이후</dt><dd>${res}${c.ex2!=null?' ('+pp(c.ex2)+'%p)':''}<br>${c.k==='조정'?'바닥':'분기 말'} 후 3·6·12개월 지수 대비 <span class="${cls(c.f63)}">${pp(c.f63)}</span> / <span class="${cls(c.f126)}">${pp(c.f126)}</span> / <span class="${cls(c.f252)}">${pp(c.f252)}</span>%p${c.rk?`, 다음 1년 테마 순위 ${c.rk}/27`:''}</dd>
+  ${l?`<dt>대장주</dt><dd>${tvl(l.tk)} <span class="${cls(l.r)}">${pc(l.r)}</span> · ${l.ath?'<span class="p">역사적 신고가 갱신</span>':l.hi52?'52주 신고가':'신고가 아님'}<br>종가로 안 깬 최단 이평: <b>${KEEP(l.keep)}</b>${c.k==='조정'&&l.keepF!==undefined?' (바닥까지: '+KEEP(l.keepF)+')':''}<br>20 EMA 위 ${Math.round(l.a20*100)}%${l.a20dn!=null?' (지수 −5% 아래 날 '+Math.round(l.a20dn*100)+'%)':''}, 20 EMA 이탈 ${l.br20}번, 60 EMA 이탈 ${l.br60}번, 60 EMA 기울기 ${pc(l.sl60,1)}<br>이후 첫 60 EMA 이탈 ${esc(l.f60||'없음')}${l.r60!=null?' ('+pc(l.r60)+' 지점)':''}, 6개월 지수 대비 <span class="${cls(l.f126)}">${pp(l.f126)}%p</span></dd>`:''}</dl>
+  <svg data-id="${esc(c.id)}"></svg></div>`}
+function drawCards(){const L=list();$('#ccount').textContent=`${L.length}건 중 ${Math.min(L.length,shown)}건 표시`;
+  $('#cards').innerHTML=L.slice(0,shown).map(card).join('');$('#more').style.display=L.length>shown?'':'none';
+  document.querySelectorAll('#cards svg').forEach(s=>{const c=C.find(x=>x.id===s.dataset.id);
+    lines(s,[{x0:c.ser.x,k:2,y:c.ser.ndx,c:'#fff',dash:'3 3',w:1},{x0:c.ser.x,k:2,y:c.ser.th,c:'#8fd3ff',w:1.6},...(c.ser.ld?[{x0:c.ser.x,k:2,y:c.ser.ld,c:'#ffd166',w:1.1}]:[])],[tdiff(c.a,c.b)])})}
+$('#cards').onclick=e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)pick(c.dataset.id)};
+drawCards();
+sel=[nowSec?.id].filter(Boolean);
+const pastSec=C.filter(c=>c.th==='사이버보안'&&c.k==='조정').map(c=>c.id);sel.push(...pastSec.slice(-3));drawCmp();
+
+/* ---------- 특징 ---------- */
+const ftb=F=>'<thead><tr><th class="l">조건</th><th>사례</th><th>지속</th><th>이후 6개월 지수 대비</th><th>6개월 플러스 비율</th><th>다음 주도</th></tr></thead><tbody>'+F.map(f=>`<tr><td class="l">${esc(f.f)}</td><td>${f.n}</td><td>${pr(f.sus)} <span class="m">(${f.nh})</span></td><td class="${cls(f.f126)}">${pp(f.f126,1)}%p</td><td>${pr(f.f126p)}</td><td>${pr(f.lead)}</td></tr>`).join('')+'</tbody>';
+$('#ft1').innerHTML=ftb(FA);$('#ft2').innerHTML=ftb(FB);
+
+/* ---------- EMA ---------- */
+const kc={};hist.filter(c=>c.k==='조정'&&c.ld).forEach(c=>{const k=c.ld.keepF??'none';kc[k]=(kc[k]||0)+1});
+const kt=Object.values(kc).reduce((a,b)=>a+b,0);
+$('#keepbar').innerHTML=[[20,'20 EMA 지킴'],[60,'60 EMA까지'],[120,'120 EMA까지'],[200,'200 EMA까지'],['none','200 EMA도 이탈']].map(([k,l])=>`<div class="bar"><span>${l}</span><span class="t"><i style="width:${(kc[k]||0)/kt*100}%"></i></span><span>${Math.round((kc[k]||0)/kt*100)}%</span></div>`).join('');
+const a20s=hist.filter(c=>c.ld&&c.ld.a20dn!=null).map(c=>c.ld.a20dn).sort((a,b)=>a-b);
+$('#keepnote').textContent=`대장주 ${kt}건 중 조정 내내 20 EMA를 종가로 지킨 경우는 ${Math.round((kc[20]||0)/kt*100)}%, 60 EMA까지 지킨 경우를 합쳐도 ${Math.round(((kc[20]||0)+(kc[60]||0))/kt*100)}%입니다. 지수가 고점 대비 −5% 아래에 있던 날 대장주가 20 EMA 위에 있던 비율은 중앙값 ${Math.round(a20s[a20s.length>>1]*100)}%. '대장주는 21선을 안 깬다'는 일반 법칙은 아니고, 지킨 소수가 따로 성과가 좋았습니다(아래 표).`;
+const R=D.strat.rules,H=D.strat.hold,RN={A:'A 20 EMA 종가 이탈 청산',B:'B 60 EMA 종가 이탈 청산',C:'C 20 EMA 절반 + 60 EMA 전부'};
+const srow=(n,x)=>`<tr><td class="l">${n}</td><td>${x.n}</td><td>${pr(x.fill)}</td><td>${pr(x.win)}</td><td class="${cls(x.avg)}">${pc(x.avg,1)}</td><td>${x.pf==null?'–':x.pf.toFixed(2)}</td><td class="p">${pc(x.aw,1)}</td><td class="n">${pc(x.al,1)}</td><td class="n">${pc(x.mae,1)}</td><td class="n">${pc(x.worst)}</td><td>${x.days}</td></tr>`;
+$('#st1').innerHTML='<thead><tr><th class="l">규칙</th><th>거래</th><th>체결률</th><th>승률</th><th>평균</th><th>손익비(PF)</th><th>평균 이익</th><th>평균 손실</th><th>보유 중 낙폭(중앙)</th><th>최악</th><th>보유일(중앙)</th></tr></thead><tbody>'+
+ ['A','B','C'].map(r=>srow(RN[r]+' · 대장주',R[r])+srow(RN[r]+' · 대장주 외 구성종목',R[r+'_others'])).join('')+
+ `<tr><td class="l">비교: 확인일 종가 매수, 126일 보유 · 대장주</td><td>${H.n}</td><td>–</td><td>${pr(H.win)}</td><td class="${cls(H.avg)}">${pc(H.avg,1)}</td><td>–</td><td></td><td></td><td class="n">${pc(H.mae,1)}</td><td class="n">${pc(H.worst)}</td><td>126</td></tr></tbody>`;
+const s2=(r,x)=>`<tr><td class="l">${r} · ${KEEP(x.keep===999?null:x.keep)}</td><td>${x.n}</td><td>${pr(x.win)}</td><td class="${cls(x.avg)}">${pc(x.avg,1)}</td><td>${x.pf==null?'–':x.pf}</td><td class="n">${pc(x.mae,1)}</td><td class="n">${pc(x.worst)}</td></tr>`;
+$('#st2').innerHTML='<thead><tr><th class="l">규칙 · 구간 동안 지킨 이평</th><th>거래</th><th>승률</th><th>평균</th><th>PF</th><th>보유 중 낙폭</th><th>최악</th></tr></thead><tbody>'+['B','C'].map(r=>D.strat.bykeep[r].map(x=>s2(r,x)).join('')).join('')+'</tbody>';
+$('#st3').innerHTML='<thead><tr><th class="l">유형</th><th>거래</th><th>승률</th><th>평균</th><th>PF</th></tr></thead><tbody>'+D.strat.bytype.B.map(x=>`<tr><td class="l">${esc(x.ty)}</td><td>${x.n}</td><td>${pr(x.win)}</td><td class="${cls(x.avg)}">${pc(x.avg,1)}</td><td>${x.pf}</td></tr>`).join('')+'</tbody>';
+$('#st4').innerHTML='<thead><tr><th class="l">종목</th><th class="l">사례</th><th>진입</th><th>청산</th><th>수익</th><th>보유 중 낙폭</th><th>보유일</th></tr></thead><tbody>'+D.strat.worst.B.map(x=>`<tr><td class="l">${tvl(x.tk)}</td><td class="l">${esc(x.case)}</td><td>${esc(x.entry)}</td><td>${esc(x.exit)}</td><td class="n">${pc(x.r,1)}</td><td class="n">${pc(x.mae,1)}</td><td>${x.days}</td></tr>`).join('')+'</tbody>';
+
+/* ---------- 대장 고르기 ---------- */
+const P=D.lead.summ;
+$('#pk').innerHTML='<thead><tr><th class="l">규칙</th><th>사례</th><th>테마 중앙값 대비(중앙)</th><th>테마보다 나은 비율</th><th>나스닥100 대비(중앙)</th><th>이후 6개월 테마 내 3위 안</th><th>테마 내 1위</th><th>성장 테마: 3위 안</th><th>최악</th><th class="l">지금 미국 보안</th></tr></thead><tbody>'+
+ D.lead.rules.filter(r=>P[r]).map(r=>{const x=P[r];return `<tr><td class="l">${esc(r)}</td><td>${x.n}</td><td class="${cls(x.vs_th)}">${pp(x.vs_th,1)}%p</td><td>${pr(x.beat_th)}</td><td class="${cls(x.vs_ndx)}">${pp(x.vs_ndx,1)}%p</td><td>${pr(x.top3)}</td><td>${pr(x.best)}</td><td>${x['성장']?pr(x['성장'].top3)+' <span class="m">('+x['성장'].n+')</span>':'–'}</td><td class="n">${pc(x.worst)}</td><td class="l">${D.lead.now[r]?tvl(D.lead.now[r]):'–'}</td></tr>`}).join('')+'</tbody>';
+const ch=D.lead.change;
+$('#pktxt').innerHTML=`<h3>추천 기준</h3><ul>
+<li>어떤 단일 규칙도 '이후 6개월 1위'를 무작위(테마당 약 12종목이면 8%)보다 뚜렷하게 잘 맞히지 못했습니다. <b>절대 기준 하나로 대장을 고르는 건 과거에 통하지 않았습니다.</b></li>
+<li>그나마 나은 쪽은 <b>거래대금 1위(시가총액 대용)</b>: 테마 중앙값보다 나은 비율 ${pr(P['거래대금 1위'].beat_th)}, 최악 ${pc(P['거래대금 1위'].worst)}로 가장 덜 깨졌습니다. 구간 수익률 1위(상대강도)·최근 3개월 1위는 그 뒤 평균으로 되돌아가는 경향(테마보다 나은 비율 ${pr(P['상대강도 1위'].beat_th)})이 있었습니다.</li>
+<li>그래서 추천: <b>① 거래대금 상위 2~3종목을 바구니로 담고 ② 그중 60 EMA 위·신고가권(52주 고점 −10% 이내)인 것만 남기고 ③ 상대강도 1위는 덤으로 소량</b>. 한 종목에 몰지 않는 게 핵심입니다.</li>
+<li>확증 편향 주의: 뒤에서 보면 대장주는 늘 신고가를 돌파하고 이평을 지킨 것처럼 보이지만, 그 시점에 같은 조건을 갖춘 종목 중 상당수는 이후 테마 평균보다 못했습니다.</li></ul>`;
+$('#chg').innerHTML=`<h3>대장주는 얼마나 자주 바뀌었나</h3><ul>
+<li>확인일의 상대강도 1위가 이후 6개월에도 1위였던 경우 <b>${pr(ch.same)}</b>, 3위 안에 남은 경우 ${pr(ch.intop3)} (사례 ${ch.n}건). <b>대장은 거의 항상 바뀝니다.</b></li>
+<li>확인일 대장의 ${pr(ch.br60)}가 6개월 안에 60 EMA를 종가로 한 번 이상 깼습니다. 60 EMA 이탈 이후 남은 기간 지수 대비 중앙값은 ${pp(ch.after_br60_med,1)}%p, 지수보다 못한 비율 ${pr(ch.after_br60_neg)}로, 60 EMA 이탈은 '교체 신호'로는 약한 편이지만 손절선으로는 손실을 제한했습니다.</li></ul>`;
+
+/* ---------- 닮은꼴 ---------- */
+let simT='S';
+$('#simf').innerHTML=['S','LSCC'].map(t=>`<button data-t="${t}" class="${t==='S'?'on':''}">${t==='S'?'센티넬원 (S)':'래티스 (LSCC)'}</button>`).join('');
+$('#simf').onclick=e=>{const b=e.target.closest('button');if(!b)return;simT=b.dataset.t;[...$('#simf').children].forEach(x=>x.classList.toggle('on',x===b));drawSim()};
+function drawSim(){const s=D.sim[simT];const S=[];
+  s.match.forEach((m,i)=>S.push({x0:m.x0,k:2,y:m.s,c:PAL[(i+1)%8],w:1.2,o:.85}));
+  S.push({x0:s.x0,k:2,y:s.ndx,c:'#fff',dash:'4 4',w:1.2});S.push({x0:s.x0,k:2,y:s.s,c:'#fff',w:3});
+  lines($('#simc'),S,[s.N]);
+  $('#siml').innerHTML=`<span style="--c:#fff">${simT} 지금</span>`+s.match.map((m,i)=>`<span style="--c:${PAL[(i+1)%8]}">${esc(m.tk)} ${esc(m.peak.slice(0,7))}</span>`).join('');
+  $('#simt').innerHTML='<thead><tr><th class="l">과거 종목</th><th class="l">테마·조정</th><th>거리</th><th>같은 시점 지수 대비</th><th>20 EMA 위</th><th>20 EMA 이탈</th><th>이후 3개월 지수 대비</th><th>6개월</th><th>12개월</th><th>이후 3개월 최대 낙폭</th></tr></thead><tbody>'+
+   `<tr><td class="l"><b>${simT} 지금</b></td><td class="l">사이버보안·${esc(D.peak.slice(0,7))}</td><td>–</td><td class="p">${pc(s.rel)}</td><td>${Math.round(s.a20*100)}%</td><td>${s.b20}번</td><td colspan="4" class="m">?</td></tr>`+
+   s.match.map(m=>`<tr><td class="l">${tvl(m.tk)}</td><td class="l">${esc(m.th)} · ${esc(m.peak.slice(0,7))}</td><td>${m.score.toFixed(3)}</td><td class="p">${pc(m.rel_now)}</td><td>${Math.round(m.a20*100)}%</td><td>${m.b20}번</td><td class="${cls(m.f63)}">${pp(m.f63)}%p</td><td class="${cls(m.f126)}">${pp(m.f126)}%p</td><td class="${cls(m.f252)}">${pp(m.f252)}%p</td><td class="n">${pc(m.dd63)}</td></tr>`).join('')+'</tbody>';
+  const f=s.match.map(m=>m.f126).filter(v=>v!=null).sort((a,b)=>a-b),p=f.filter(v=>v>0).length;
+  $('#simnote').textContent=`닮은 ${s.match.length}건 중 6개월 뒤 지수보다 강했던 건 ${p}/${f.length}건, 중앙값 ${pp(f[f.length>>1])}%p. 과거 조정에서 ${simT}만큼(지수 대비 ${pc(s.rel)}) 강했던 성장주는 드물어서 닮은꼴 상당수가 방어·가치주입니다. 흐름 모양은 닮았어도 업종 성격이 달라, 참고 신호로만 보세요.`;
+}
+new ResizeObserver(drawSim).observe($('#simc'));
+
+/* ---------- 국장 ---------- */
+const K=D.kr;
+const kA=K.rows.find(r=>r.nm==='안랩'),kG=K.rows.find(r=>r.nm==='지니언스');
+$('#krlead').textContent=`코스닥은 ${K.kq.peak} 고점 이후 ${pc(K.kq.r)}. 같은 기간 보안 ${K.rows.length}종목을 미국에서 검증한 규칙 그대로 줄 세웠습니다. 시가총액·상대강도·최근 3개월은 안랩, 거래대금·종합 점수는 지니언스가 1위로 둘이 갈립니다. 상대강도는 사실상 같고(안랩 ${pc(kA.rs)}, 지니언스 ${pc(kG.rs)}), 52주 고점에 더 가까운 쪽은 안랩(${pc(kA.near)}, 지니언스 ${pc(kG.near)}), 20 EMA 기울기·거래대금은 지니언스가 앞섭니다. 미국 검증상 한 종목을 대장으로 확정하는 규칙은 통하지 않았으니, 둘을 바구니로 담고 60 EMA 종가 이탈을 각각의 손절선으로 두는 쪽을 권합니다.`;
+$('#krp').innerHTML=Object.entries(K.pick).map(([r,n])=>`<span class="tg">${esc(r)}: <b>${esc(n)}</b></span>`).join('');
+$('#krt').innerHTML='<thead><tr><th class="l">종목</th><th>시가총액(억)</th><th>고점일 이후</th><th>코스닥 대비</th><th>최근 3개월</th><th>60일 거래대금(억)</th><th>52주 신고가 처음</th><th>52주 고점 대비</th><th>20 EMA 기울기(10일)</th><th>20 EMA 이격</th><th>60 EMA 이격</th><th>20 EMA 위</th><th>20 EMA 이탈</th></tr></thead><tbody>'+
+ K.rows.map(r=>`<tr><td class="l">${krl(r.tk,r.nm)}</td><td>${r.cap==null?'–':r.cap.toLocaleString()}</td><td class="${cls(r.r)}">${pc(r.r)}</td><td class="${cls(r.rs)}">${pc(r.rs)}</td><td class="${cls(r.r63)}">${pc(r.r63)}</td><td>${r.dv.toLocaleString()}</td><td>${esc(r.nh||'–')}</td><td class="n">${pc(r.near)}</td><td class="${cls(r.sl20)}">${pc(r.sl20,1)}</td><td class="${cls(r.gap20)}">${pc(r.gap20,1)}</td><td class="${cls(r.gap60)}">${pc(r.gap60,1)}</td><td>${Math.round(r.a20*100)}%</td><td>${r.b20}번</td></tr>`).join('')+'</tbody>';
+}
+</script>
+</body></html>

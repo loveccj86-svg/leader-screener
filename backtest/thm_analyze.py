@@ -9,7 +9,8 @@ import numpy as np
 import pandas as pd
 
 D = Path(__file__).parent / "results_thm"
-px = pd.read_csv(D / "px.csv.gz")
+END = "2026-12-15"  # 마지막 완성 일봉
+px = pd.read_csv(D / "px.csv.gz"); px = px[px.date <= END]  # 수집일 장중 봉 제외
 M = json.loads((D / "meta.json").read_text())
 cl = px.pivot(index="date", columns="tk", values="Close").sort_index()
 cl.index = pd.to_datetime(cl.index)

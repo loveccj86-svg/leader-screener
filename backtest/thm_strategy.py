@@ -9,7 +9,8 @@ import numpy as np
 import pandas as pd
 
 D = Path(__file__).parent / "results_thm"
-px = pd.read_csv(D / "px.csv.gz"); px["date"] = pd.to_datetime(px["date"])
+END = "2026-12-15"  # 마지막 완성 일봉
+px = pd.read_csv(D / "px.csv.gz"); px = px[px.date <= END]; px["date"] = pd.to_datetime(px["date"])  # 수집일 장중 봉 제외
 P = {c: px.pivot(index="date", columns="tk", values=c).sort_index() for c in ("Open", "High", "Low", "Close")}
 C = P["Close"]; E20 = C.ewm(span=20, adjust=False).mean(); E60 = C.ewm(span=60, adjust=False).mean()
 J = json.loads((D / "thm.json").read_text())
