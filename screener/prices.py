@@ -71,8 +71,9 @@ NXT_START = pd.Timestamp("2025-03-04")   # NXT 개장. 이후 네이버 종가�
 
 
 def naver_prev_close(code, rows):
-    """네이버 일별시세(모바일 API, 한 쪽 60줄) → {날짜: 전 거래일 KRX 정규장 종가}.
-    종가 − 전일대비 = 그날의 기준가 = 전 거래일 KRX 정규장 종가 (규칙봇 rb_data.krx_close_fix 와 같은 방식)."""
+    """네이버 일별시세(모바일 API, 한 쪽 60줄) → {날짜: (종가, 기준가)}.
+    종가 − 전일대비 = 그날의 기준가 = 전 거래일 KRX 정규장 종가 (규칙봇 rb_data.krx_close_fix 와 같은 방식).
+    주의: 둘 다 '그날 거래된 원래 가격'이다. 증자·분할 전 날짜는 수정주가인 fchart 일봉과 단위가 다르다."""
     import requests
 
     out = {}
@@ -91,7 +92,7 @@ def naver_prev_close(code, rows):
             except (KeyError, TypeError, ValueError):
                 continue
             if c > 0:
-                out[pd.Timestamp(it["localTradedAt"]).normalize()] = c - pre
+                out[pd.Timestamp(it["localTradedAt"]).normalize()] = (c, c - pre)
         if len(js) < 60:
             break
     return out
@@ -116,8 +117,29 @@ def naver_regular_close(code, day):
     return last if last and last > 0 else None
 
 
+def adj_factors(close, raw):
+    """날짜별 수정계수 = fchart 종가(수정주가) ÷ 일별시세 종가(원주가). 둘은 같은 순간의 가격이라 비율이 곧 계수다.
+    계수는 증자·분할 날짜에만 바뀌므로, 이어진 같은 구간은 중앙값으로 묶어 원 단위 반올림 오차를 없앤다. 모르면 NaN."""
+    c, r = np.asarray(close, float), np.asarray(raw, float)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        f = np.where((c > 0) & (r > 0), c / r, np.nan)
+    out = np.full(len(f), np.nan)
+    ok = np.flatnonzero(~np.isnan(f))
+    i = 0
+    while i < len(ok):
+        j = i + 1
+        while j < len(ok) and abs(f[ok[j]] / f[ok[i]] - 1) < 0.01:
+            j += 1
+        m = float(np.median(f[ok[i:j]]))
+        out[ok[i:j]] = 1.0 if abs(m - 1) < 0.001 else m
+        i = j
+    return out
+
+
 def krx_close_fix(d, code):
     """네이버 fchart 종가를 KRX 정규장 종가로 되돌린다 (NXT 개장 이후 봉만, 마지막 봉 = 오늘·장중은 그대로).
+    fchart 는 시·고·저·종·거래량이 모두 수정주가 기준, 일별시세는 원주가 → 수정계수를 곱해 같은 기준으로 맞춘 뒤 넣는다.
+    전날 종가에는 '다음 날' 계수를 쓴다: 권리락일 기준가는 이미 증자·분할 뒤 가격이기 때문.
     일별시세 조회가 실패하면 보정 없이 원본을 돌려준다 — 실행이 멈추지 않게."""
     if d is None or len(d) < 2 or not str(code).isdigit():
         return d
@@ -134,10 +156,12 @@ def krx_close_fix(d, code):
     ic, ih, il = (d.columns.get_loc(k) for k in ("Close", "High", "Low"))
     rows = list(range(len(d) - 1))
     fixed = {}
+    none = (np.nan, np.nan)
+    fac = adj_factors(d["Close"].to_numpy(float), [pc.get(t, none)[0] for t in idx])
     for i in rows:
-        k = pc.get(idx[i + 1])
-        if k and k > 0:
-            fixed[i] = k
+        k = pc.get(idx[i + 1], none)[1] * fac[i + 1]
+        if k > 0:                                  # 계수를 모르는 날(NaN)은 원본 그대로
+            fixed[i] = float(round(k))
     if idx[-1] >= NXT_START:                       # 마지막 봉(오늘 또는 어제): 분봉 15:30 종가로
         try:
             k = naver_regular_close(code, idx[-1])
@@ -152,8 +176,16 @@ def krx_close_fix(d, code):
     return d
 
 
+def fill_halts(d):
+    """거래정지일은 네이버가 시가·고가·저가를 0 으로 준다 → 종가로 채워 캔들이 0 까지 꽂히지 않게 (야후도 같은 방식)."""
+    d = d.copy()
+    for k in ("Open", "High", "Low"):
+        d[k] = d[k].where(d[k] > 0, d["Close"])
+    return d
+
+
 def naver_daily(code, count=800, krx=True):
-    """네이버 fchart 일봉 (수정주가 아님). code: 005930 / KOSPI / KOSDAQ
+    """네이버 fchart 일봉 (증자·분할이 반영된 수정주가, 거래량 포함). code: 005930 / KOSPI / KOSDAQ
     krx=True 면 종목의 종가를 KRX 정규장 종가로 보정 (krx_close_fix). 지수는 그대로."""
     import re
     import requests
@@ -176,7 +208,7 @@ def naver_daily(code, count=800, krx=True):
     if not rows:
         return None
     d = pd.DataFrame(rows, columns=["Date", "Open", "High", "Low", "Close", "Volume"]).set_index("Date")
-    d = _norm(d)
+    d = fill_halts(_norm(d))
     return krx_close_fix(d, code) if krx else d
 
 
