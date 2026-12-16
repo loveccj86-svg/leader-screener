@@ -1,0 +1,2801 @@
+{
+ "themes": {
+  "사이버보안": {
+   "etf": "HACK",
+   "tk": [
+    "PANW",
+    "FTNT",
+    "CHKP",
+    "CRWD",
+    "ZS",
+    "OKTA",
+    "NET",
+    "QLYS",
+    "TENB",
+    "RPD",
+    "VRNS",
+    "S",
+    "CYBR",
+    "FFIV",
+    "AKAM",
+    "NTCT",
+    "VRSN",
+    "CVLT"
+   ]
+  },
+  "반도체": {
+   "etf": "SOXX",
+   "tk": [
+    "NVDA",
+    "AMD",
+    "AVGO",
+    "TXN",
+    "QCOM",
+    "INTC",
+    "MU",
+    "AMAT",
+    "LRCX",
+    "KLAC",
+    "ADI",
+    "MCHP",
+    "NXPI",
+    "ON",
+    "MPWR",
+    "TER",
+    "MRVL",
+    "SWKS",
+    "QRVO",
+    "TSM",
+    "ASML"
+   ]
+  },
+  "소프트웨어": {
+   "etf": "IGV",
+   "tk": [
+    "MSFT",
+    "ORCL",
+    "CRM",
+    "ADBE",
+    "NOW",
+    "INTU",
+    "WDAY",
+    "ADSK",
+    "CDNS",
+    "SNPS",
+    "TEAM",
+    "HUBS",
+    "DDOG",
+    "TYL",
+    "PTC",
+    "MANH",
+    "FICO",
+    "ANSS"
+   ]
+  },
+  "인터넷·플랫폼": {
+   "etf": "FDN",
+   "tk": [
+    "AMZN",
+    "GOOGL",
+    "META",
+    "NFLX",
+    "BKNG",
+    "EBAY",
+    "EXPE",
+    "ETSY",
+    "PINS",
+    "SNAP",
+    "UBER",
+    "ABNB",
+    "SHOP",
+    "MELI"
+   ]
+  },
+  "하드웨어·네트워크": {
+   "etf": "XLK",
+   "tk": [
+    "AAPL",
+    "CSCO",
+    "ANET",
+    "HPQ",
+    "HPE",
+    "DELL",
+    "NTAP",
+    "STX",
+    "WDC",
+    "JNPR",
+    "CIEN",
+    "GLW",
+    "APH",
+    "TEL"
+   ]
+  },
+  "바이오": {
+   "etf": "IBB",
+   "tk": [
+    "AMGN",
+    "GILD",
+    "BIIB",
+    "REGN",
+    "VRTX",
+    "INCY",
+    "ALNY",
+    "BMRN",
+    "EXEL",
+    "NBIX",
+    "UTHR",
+    "SRPT",
+    "IONS",
+    "HALO"
+   ]
+  },
+  "대형제약": {
+   "etf": "PPH",
+   "tk": [
+    "JNJ",
+    "PFE",
+    "MRK",
+    "LLY",
+    "ABBV",
+    "BMY",
+    "AZN",
+    "NVS",
+    "NVO",
+    "GSK",
+    "SNY"
+   ]
+  },
+  "의료기기": {
+   "etf": "IHI",
+   "tk": [
+    "ISRG",
+    "SYK",
+    "BSX",
+    "MDT",
+    "ABT",
+    "EW",
+    "DXCM",
+    "BDX",
+    "ZBH",
+    "RMD",
+    "IDXX",
+    "TFX",
+    "STE"
+   ]
+  },
+  "헬스케어서비스": {
+   "etf": "IHF",
+   "tk": [
+    "UNH",
+    "CVS",
+    "CI",
+    "ELV",
+    "HUM",
+    "CNC",
+    "MOH",
+    "HCA",
+    "UHS",
+    "DVA"
+   ]
+  },
+  "유틸리티": {
+   "etf": "XLU",
+   "tk": [
+    "NEE",
+    "DUK",
+    "SO",
+    "D",
+    "AEP",
+    "EXC",
+    "SRE",
+    "XEL",
+    "ED",
+    "PEG",
+    "WEC",
+    "ES",
+    "AEE",
+    "DTE",
+    "ETR"
+   ]
+  },
+  "필수소비재": {
+   "etf": "XLP",
+   "tk": [
+    "PG",
+    "KO",
+    "PEP",
+    "WMT",
+    "COST",
+    "MO",
+    "PM",
+    "CL",
+    "KMB",
+    "GIS",
+    "MDLZ",
+    "HSY",
+    "KHC",
+    "SYY",
+    "CHD",
+    "CLX"
+   ]
+  },
+  "리츠": {
+   "etf": "VNQ",
+   "tk": [
+    "PLD",
+    "AMT",
+    "CCI",
+    "EQIX",
+    "PSA",
+    "SPG",
+    "O",
+    "WELL",
+    "AVB",
+    "EQR",
+    "DLR",
+    "VTR",
+    "ESS",
+    "MAA"
+   ]
+  },
+  "에너지": {
+   "etf": "XLE",
+   "tk": [
+    "XOM",
+    "CVX",
+    "COP",
+    "EOG",
+    "SLB",
+    "OXY",
+    "PSX",
+    "MPC",
+    "VLO",
+    "HAL",
+    "DVN",
+    "HES",
+    "APA",
+    "FANG"
+   ]
+  },
+  "금·금광": {
+   "etf": "GDX",
+   "tk": [
+    "NEM",
+    "GOLD",
+    "AEM",
+    "KGC",
+    "AU",
+    "WPM",
+    "FNV",
+    "RGLD",
+    "AGI",
+    "HMY"
+   ]
+  },
+  "은행": {
+   "etf": "KBE",
+   "tk": [
+    "JPM",
+    "BAC",
+    "WFC",
+    "C",
+    "USB",
+    "PNC",
+    "TFC",
+    "MTB",
+    "FITB",
+    "KEY",
+    "RF",
+    "HBAN"
+   ]
+  },
+  "증권·거래소": {
+   "etf": "IAI",
+   "tk": [
+    "GS",
+    "MS",
+    "SCHW",
+    "ICE",
+    "CME",
+    "NDAQ",
+    "CBOE",
+    "RJF",
+    "IBKR",
+    "LPLA"
+   ]
+  },
+  "보험": {
+   "etf": "KIE",
+   "tk": [
+    "BRK-B",
+    "CB",
+    "PGR",
+    "TRV",
+    "ALL",
+    "AIG",
+    "MET",
+    "PRU",
+    "AFL",
+    "HIG",
+    "MMC",
+    "AON",
+    "AJG"
+   ]
+  },
+  "결제·핀테크": {
+   "etf": "IPAY",
+   "tk": [
+    "V",
+    "MA",
+    "PYPL",
+    "AXP",
+    "FIS",
+    "GPN",
+    "COF",
+    "SYF",
+    "DFS"
+   ]
+  },
+  "방산·항공우주": {
+   "etf": "ITA",
+   "tk": [
+    "LMT",
+    "NOC",
+    "RTX",
+    "GD",
+    "LHX",
+    "HII",
+    "TDG",
+    "HEI",
+    "TXT",
+    "BA"
+   ]
+  },
+  "주택건설": {
+   "etf": "ITB",
+   "tk": [
+    "DHI",
+    "LEN",
+    "PHM",
+    "NVR",
+    "TOL",
+    "KBH",
+    "MTH",
+    "TMHC",
+    "HD",
+    "LOW"
+   ]
+  },
+  "산업기계·전력기기": {
+   "etf": "XLI",
+   "tk": [
+    "CAT",
+    "DE",
+    "ETN",
+    "EMR",
+    "PH",
+    "ROK",
+    "ITW",
+    "CMI",
+    "PCAR",
+    "GE",
+    "HON",
+    "URI",
+    "PWR"
+   ]
+  },
+  "운송·항공": {
+   "etf": "IYT",
+   "tk": [
+    "UNP",
+    "CSX",
+    "NSC",
+    "UPS",
+    "FDX",
+    "ODFL",
+    "JBHT",
+    "DAL",
+    "UAL",
+    "LUV",
+    "AAL",
+    "CHRW"
+   ]
+  },
+  "소재·화학": {
+   "etf": "XLB",
+   "tk": [
+    "LIN",
+    "APD",
+    "SHW",
+    "ECL",
+    "DD",
+    "DOW",
+    "PPG",
+    "NUE",
+    "FCX",
+    "STLD",
+    "CF",
+    "MOS",
+    "ALB"
+   ]
+  },
+  "소비재·리테일": {
+   "etf": "XRT",
+   "tk": [
+    "TJX",
+    "ROST",
+    "TGT",
+    "DG",
+    "DLTR",
+    "BBY",
+    "ULTA",
+    "LULU",
+    "NKE",
+    "SBUX",
+    "MCD",
+    "CMG",
+    "ORLY",
+    "AZO"
+   ]
+  },
+  "통신·미디어": {
+   "etf": "XLC",
+   "tk": [
+    "T",
+    "VZ",
+    "TMUS",
+    "CMCSA",
+    "CHTR",
+    "DIS",
+    "WBD",
+    "TTWO",
+    "EA"
+   ]
+  },
+  "태양광·클린에너지": {
+   "etf": "TAN",
+   "tk": [
+    "FSLR",
+    "ENPH",
+    "SEDG",
+    "RUN",
+    "NEE",
+    "BEP",
+    "CWEN",
+    "ORA"
+   ]
+  },
+  "원전·우라늄·전력": {
+   "etf": "URA",
+   "tk": [
+    "CCJ",
+    "UEC",
+    "DNN",
+    "NXE",
+    "CEG",
+    "VST",
+    "NRG",
+    "LEU",
+    "BWXT"
+   ]
+  }
+ },
+ "tickers": {
+  "PANW": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Palo Alto Networks, Inc.",
+   "theme": "사이버보안"
+  },
+  "FTNT": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Fortinet, Inc.",
+   "theme": "사이버보안"
+  },
+  "CHKP": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Check Point Software Technologies Ltd.",
+   "theme": "사이버보안"
+  },
+  "CRWD": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "CrowdStrike Holdings, Inc.",
+   "theme": "사이버보안"
+  },
+  "ZS": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Zscaler, Inc.",
+   "theme": "사이버보안"
+  },
+  "OKTA": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Okta, Inc.",
+   "theme": "사이버보안"
+  },
+  "NET": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Cloudflare, Inc.",
+   "theme": "사이버보안"
+  },
+  "QLYS": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Qualys, Inc.",
+   "theme": "사이버보안"
+  },
+  "TENB": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Tenable Holdings, Inc.",
+   "theme": "사이버보안"
+  },
+  "RPD": {
+   "ex": "NasdaqGM",
+   "exc": "NGM",
+   "name": "Rapid7, Inc.",
+   "theme": "사이버보안"
+  },
+  "VRNS": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Varonis Systems, Inc.",
+   "theme": "사이버보안"
+  },
+  "S": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "SentinelOne, Inc.",
+   "theme": "사이버보안"
+  },
+  "FFIV": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "F5, Inc.",
+   "theme": "사이버보안"
+  },
+  "AKAM": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Akamai Technologies, Inc.",
+   "theme": "사이버보안"
+  },
+  "NTCT": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "NetScout Systems, Inc.",
+   "theme": "사이버보안"
+  },
+  "VRSN": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "VeriSign, Inc.",
+   "theme": "사이버보안"
+  },
+  "CVLT": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Commvault Systems, Inc.",
+   "theme": "사이버보안"
+  },
+  "NVDA": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "NVIDIA Corporation",
+   "theme": "반도체"
+  },
+  "AMD": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Advanced Micro Devices, Inc.",
+   "theme": "반도체"
+  },
+  "AVGO": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Broadcom Inc.",
+   "theme": "반도체"
+  },
+  "TXN": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Texas Instruments Incorporated",
+   "theme": "반도체"
+  },
+  "QCOM": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "QUALCOMM Incorporated",
+   "theme": "반도체"
+  },
+  "INTC": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Intel Corporation",
+   "theme": "반도체"
+  },
+  "MU": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Micron Technology, Inc.",
+   "theme": "반도체"
+  },
+  "AMAT": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Applied Materials, Inc.",
+   "theme": "반도체"
+  },
+  "LRCX": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Lam Research Corporation",
+   "theme": "반도체"
+  },
+  "KLAC": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "KLA Corporation",
+   "theme": "반도체"
+  },
+  "ADI": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Analog Devices, Inc.",
+   "theme": "반도체"
+  },
+  "MCHP": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Microchip Technology Incorporated",
+   "theme": "반도체"
+  },
+  "NXPI": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "NXP Semiconductors N.V.",
+   "theme": "반도체"
+  },
+  "ON": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "ON Semiconductor Corporation",
+   "theme": "반도체"
+  },
+  "MPWR": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Monolithic Power Systems, Inc.",
+   "theme": "반도체"
+  },
+  "TER": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Teradyne, Inc.",
+   "theme": "반도체"
+  },
+  "MRVL": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Marvell Technology, Inc.",
+   "theme": "반도체"
+  },
+  "SWKS": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Skyworks Solutions, Inc.",
+   "theme": "반도체"
+  },
+  "QRVO": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Qorvo, Inc.",
+   "theme": "반도체"
+  },
+  "TSM": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Taiwan Semiconductor Manufacturing Company Limited",
+   "theme": "반도체"
+  },
+  "ASML": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "ASML Holding N.V.",
+   "theme": "반도체"
+  },
+  "MSFT": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Microsoft Corporation",
+   "theme": "소프트웨어"
+  },
+  "ORCL": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Oracle Corporation",
+   "theme": "소프트웨어"
+  },
+  "CRM": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Salesforce, Inc.",
+   "theme": "소프트웨어"
+  },
+  "ADBE": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Adobe Inc.",
+   "theme": "소프트웨어"
+  },
+  "NOW": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "ServiceNow, Inc.",
+   "theme": "소프트웨어"
+  },
+  "INTU": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Intuit Inc.",
+   "theme": "소프트웨어"
+  },
+  "WDAY": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Workday, Inc.",
+   "theme": "소프트웨어"
+  },
+  "ADSK": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Autodesk, Inc.",
+   "theme": "소프트웨어"
+  },
+  "CDNS": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Cadence Design Systems, Inc.",
+   "theme": "소프트웨어"
+  },
+  "SNPS": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Synopsys, Inc.",
+   "theme": "소프트웨어"
+  },
+  "TEAM": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Atlassian Corporation",
+   "theme": "소프트웨어"
+  },
+  "HUBS": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "HubSpot, Inc.",
+   "theme": "소프트웨어"
+  },
+  "DDOG": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Datadog, Inc.",
+   "theme": "소프트웨어"
+  },
+  "TYL": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Tyler Technologies, Inc.",
+   "theme": "소프트웨어"
+  },
+  "PTC": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "PTC Inc.",
+   "theme": "소프트웨어"
+  },
+  "MANH": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Manhattan Associates, Inc.",
+   "theme": "소프트웨어"
+  },
+  "FICO": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Fair Isaac Corporation",
+   "theme": "소프트웨어"
+  },
+  "ANSS": {
+   "ex": "Cboe US",
+   "exc": "BTS",
+   "name": "Leverage Shares 1X Short Anthropic Daily ETF",
+   "theme": "소프트웨어"
+  },
+  "AMZN": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Amazon.com, Inc.",
+   "theme": "인터넷·플랫폼"
+  },
+  "GOOGL": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Alphabet Inc.",
+   "theme": "인터넷·플랫폼"
+  },
+  "META": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Meta Platforms, Inc.",
+   "theme": "인터넷·플랫폼"
+  },
+  "NFLX": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Netflix, Inc.",
+   "theme": "인터넷·플랫폼"
+  },
+  "BKNG": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Booking Holdings Inc.",
+   "theme": "인터넷·플랫폼"
+  },
+  "EBAY": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "eBay Inc.",
+   "theme": "인터넷·플랫폼"
+  },
+  "EXPE": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Expedia Group, Inc.",
+   "theme": "인터넷·플랫폼"
+  },
+  "ETSY": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Etsy, Inc.",
+   "theme": "인터넷·플랫폼"
+  },
+  "PINS": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Pinterest, Inc.",
+   "theme": "인터넷·플랫폼"
+  },
+  "SNAP": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Snap Inc.",
+   "theme": "인터넷·플랫폼"
+  },
+  "UBER": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Uber Technologies, Inc.",
+   "theme": "인터넷·플랫폼"
+  },
+  "ABNB": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Airbnb, Inc.",
+   "theme": "인터넷·플랫폼"
+  },
+  "SHOP": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Shopify Inc.",
+   "theme": "인터넷·플랫폼"
+  },
+  "MELI": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "MercadoLibre, Inc.",
+   "theme": "인터넷·플랫폼"
+  },
+  "AAPL": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Apple Inc.",
+   "theme": "하드웨어·네트워크"
+  },
+  "CSCO": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Cisco Systems, Inc.",
+   "theme": "하드웨어·네트워크"
+  },
+  "ANET": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Arista Networks, Inc.",
+   "theme": "하드웨어·네트워크"
+  },
+  "HPQ": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "HP Inc.",
+   "theme": "하드웨어·네트워크"
+  },
+  "HPE": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Hewlett Packard Enterprise Company",
+   "theme": "하드웨어·네트워크"
+  },
+  "DELL": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Dell Technologies Inc.",
+   "theme": "하드웨어·네트워크"
+  },
+  "NTAP": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "NetApp, Inc.",
+   "theme": "하드웨어·네트워크"
+  },
+  "STX": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Seagate Technology Holdings plc",
+   "theme": "하드웨어·네트워크"
+  },
+  "WDC": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Western Digital Corporation",
+   "theme": "하드웨어·네트워크"
+  },
+  "CIEN": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Ciena Corporation",
+   "theme": "하드웨어·네트워크"
+  },
+  "GLW": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Corning Incorporated",
+   "theme": "하드웨어·네트워크"
+  },
+  "APH": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Amphenol Corporation",
+   "theme": "하드웨어·네트워크"
+  },
+  "TEL": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "TE Connectivity plc",
+   "theme": "하드웨어·네트워크"
+  },
+  "AMGN": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Amgen Inc.",
+   "theme": "바이오"
+  },
+  "GILD": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Gilead Sciences, Inc.",
+   "theme": "바이오"
+  },
+  "BIIB": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Biogen Inc.",
+   "theme": "바이오"
+  },
+  "REGN": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Regeneron Pharmaceuticals, Inc.",
+   "theme": "바이오"
+  },
+  "VRTX": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Vertex Pharmaceuticals Incorporated",
+   "theme": "바이오"
+  },
+  "INCY": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Incyte Corporation",
+   "theme": "바이오"
+  },
+  "ALNY": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Alnylam Pharmaceuticals, Inc.",
+   "theme": "바이오"
+  },
+  "BMRN": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "BioMarin Pharmaceutical Inc.",
+   "theme": "바이오"
+  },
+  "EXEL": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Exelixis, Inc.",
+   "theme": "바이오"
+  },
+  "NBIX": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Neurocrine Biosciences, Inc.",
+   "theme": "바이오"
+  },
+  "UTHR": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "United Therapeutics Corporation",
+   "theme": "바이오"
+  },
+  "SRPT": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Sarepta Therapeutics, Inc.",
+   "theme": "바이오"
+  },
+  "IONS": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Ionis Pharmaceuticals, Inc.",
+   "theme": "바이오"
+  },
+  "HALO": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Halozyme Therapeutics, Inc.",
+   "theme": "바이오"
+  },
+  "JNJ": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Johnson & Johnson",
+   "theme": "대형제약"
+  },
+  "PFE": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Pfizer Inc.",
+   "theme": "대형제약"
+  },
+  "MRK": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Merck & Co., Inc.",
+   "theme": "대형제약"
+  },
+  "LLY": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Eli Lilly and Company",
+   "theme": "대형제약"
+  },
+  "ABBV": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "AbbVie Inc.",
+   "theme": "대형제약"
+  },
+  "BMY": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Bristol-Myers Squibb Company",
+   "theme": "대형제약"
+  },
+  "AZN": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "AstraZeneca PLC",
+   "theme": "대형제약"
+  },
+  "NVS": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Novartis AG",
+   "theme": "대형제약"
+  },
+  "NVO": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Novo Nordisk A/S",
+   "theme": "대형제약"
+  },
+  "GSK": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "GSK plc",
+   "theme": "대형제약"
+  },
+  "SNY": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Sanofi",
+   "theme": "대형제약"
+  },
+  "ISRG": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Intuitive Surgical, Inc.",
+   "theme": "의료기기"
+  },
+  "SYK": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Stryker Corporation",
+   "theme": "의료기기"
+  },
+  "BSX": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Boston Scientific Corporation",
+   "theme": "의료기기"
+  },
+  "MDT": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Medtronic plc",
+   "theme": "의료기기"
+  },
+  "ABT": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Abbott Laboratories",
+   "theme": "의료기기"
+  },
+  "EW": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Edwards Lifesciences Corporation",
+   "theme": "의료기기"
+  },
+  "DXCM": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "DexCom, Inc.",
+   "theme": "의료기기"
+  },
+  "BDX": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Becton, Dickinson and Company",
+   "theme": "의료기기"
+  },
+  "ZBH": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Zimmer Biomet Holdings, Inc.",
+   "theme": "의료기기"
+  },
+  "RMD": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "ResMed Inc.",
+   "theme": "의료기기"
+  },
+  "IDXX": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "IDEXX Laboratories, Inc.",
+   "theme": "의료기기"
+  },
+  "TFX": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Teleflex Incorporated",
+   "theme": "의료기기"
+  },
+  "STE": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "STERIS plc",
+   "theme": "의료기기"
+  },
+  "UNH": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "UnitedHealth Group Incorporated",
+   "theme": "헬스케어서비스"
+  },
+  "CVS": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "CVS Health Corporation",
+   "theme": "헬스케어서비스"
+  },
+  "CI": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The Cigna Group",
+   "theme": "헬스케어서비스"
+  },
+  "ELV": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Elevance Health, Inc.",
+   "theme": "헬스케어서비스"
+  },
+  "HUM": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Humana Inc.",
+   "theme": "헬스케어서비스"
+  },
+  "CNC": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Centene Corporation",
+   "theme": "헬스케어서비스"
+  },
+  "MOH": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Molina Healthcare, Inc.",
+   "theme": "헬스케어서비스"
+  },
+  "HCA": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "HCA Healthcare, Inc.",
+   "theme": "헬스케어서비스"
+  },
+  "UHS": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Universal Health Services, Inc.",
+   "theme": "헬스케어서비스"
+  },
+  "DVA": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "DaVita Inc.",
+   "theme": "헬스케어서비스"
+  },
+  "NEE": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "NextEra Energy, Inc.",
+   "theme": "유틸리티"
+  },
+  "DUK": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Duke Energy Corporation",
+   "theme": "유틸리티"
+  },
+  "SO": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The Southern Company",
+   "theme": "유틸리티"
+  },
+  "D": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Dominion Energy, Inc.",
+   "theme": "유틸리티"
+  },
+  "AEP": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "American Electric Power Company, Inc.",
+   "theme": "유틸리티"
+  },
+  "EXC": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Exelon Corporation",
+   "theme": "유틸리티"
+  },
+  "SRE": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Sempra",
+   "theme": "유틸리티"
+  },
+  "XEL": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Xcel Energy Inc.",
+   "theme": "유틸리티"
+  },
+  "ED": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Consolidated Edison, Inc.",
+   "theme": "유틸리티"
+  },
+  "PEG": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Public Service Enterprise Group Incorporated",
+   "theme": "유틸리티"
+  },
+  "WEC": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "WEC Energy Group, Inc.",
+   "theme": "유틸리티"
+  },
+  "ES": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Eversource Energy",
+   "theme": "유틸리티"
+  },
+  "AEE": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Ameren Corporation",
+   "theme": "유틸리티"
+  },
+  "DTE": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "DTE Energy Company",
+   "theme": "유틸리티"
+  },
+  "ETR": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Entergy Corporation",
+   "theme": "유틸리티"
+  },
+  "PG": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The Procter & Gamble Company",
+   "theme": "필수소비재"
+  },
+  "KO": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The Coca-Cola Company",
+   "theme": "필수소비재"
+  },
+  "PEP": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "PepsiCo, Inc.",
+   "theme": "필수소비재"
+  },
+  "WMT": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Walmart Inc.",
+   "theme": "필수소비재"
+  },
+  "COST": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Costco Wholesale Corporation",
+   "theme": "필수소비재"
+  },
+  "MO": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Altria Group, Inc.",
+   "theme": "필수소비재"
+  },
+  "PM": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Philip Morris International Inc.",
+   "theme": "필수소비재"
+  },
+  "CL": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Colgate-Palmolive Company",
+   "theme": "필수소비재"
+  },
+  "KMB": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Kimberly-Clark Corporation",
+   "theme": "필수소비재"
+  },
+  "GIS": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "General Mills, Inc.",
+   "theme": "필수소비재"
+  },
+  "MDLZ": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Mondelez International, Inc.",
+   "theme": "필수소비재"
+  },
+  "HSY": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The Hershey Company",
+   "theme": "필수소비재"
+  },
+  "KHC": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The Kraft Heinz Company",
+   "theme": "필수소비재"
+  },
+  "SYY": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Sysco Corporation",
+   "theme": "필수소비재"
+  },
+  "CHD": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Church & Dwight Co., Inc.",
+   "theme": "필수소비재"
+  },
+  "CLX": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The Clorox Company",
+   "theme": "필수소비재"
+  },
+  "PLD": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Prologis, Inc.",
+   "theme": "리츠"
+  },
+  "AMT": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "American Tower Corporation",
+   "theme": "리츠"
+  },
+  "CCI": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Crown Castle Inc.",
+   "theme": "리츠"
+  },
+  "EQIX": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Equinix, Inc.",
+   "theme": "리츠"
+  },
+  "PSA": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Public Storage",
+   "theme": "리츠"
+  },
+  "SPG": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Simon Property Group, Inc.",
+   "theme": "리츠"
+  },
+  "O": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Realty Income Corporation",
+   "theme": "리츠"
+  },
+  "WELL": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Welltower Inc.",
+   "theme": "리츠"
+  },
+  "AVB": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "AvalonBay Communities Inc",
+   "theme": "리츠"
+  },
+  "EQR": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Equity Residential",
+   "theme": "리츠"
+  },
+  "DLR": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Digital Realty Trust, Inc.",
+   "theme": "리츠"
+  },
+  "VTR": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Ventas, Inc.",
+   "theme": "리츠"
+  },
+  "ESS": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Essex Property Trust, Inc.",
+   "theme": "리츠"
+  },
+  "MAA": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Mid-America Apartment Communities, Inc.",
+   "theme": "리츠"
+  },
+  "XOM": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "ExxonMobil Holdings Corporation",
+   "theme": "에너지"
+  },
+  "CVX": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Chevron Corporation",
+   "theme": "에너지"
+  },
+  "COP": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "ConocoPhillips",
+   "theme": "에너지"
+  },
+  "EOG": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "EOG Resources, Inc.",
+   "theme": "에너지"
+  },
+  "SLB": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "SLB N.V.",
+   "theme": "에너지"
+  },
+  "OXY": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Occidental Petroleum Corporation",
+   "theme": "에너지"
+  },
+  "PSX": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Phillips 66",
+   "theme": "에너지"
+  },
+  "MPC": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Marathon Petroleum Corporation",
+   "theme": "에너지"
+  },
+  "VLO": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Valero Energy Corporation",
+   "theme": "에너지"
+  },
+  "HAL": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Halliburton Company",
+   "theme": "에너지"
+  },
+  "DVN": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Devon Energy Corporation",
+   "theme": "에너지"
+  },
+  "APA": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "APA Corporation",
+   "theme": "에너지"
+  },
+  "FANG": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Diamondback Energy, Inc.",
+   "theme": "에너지"
+  },
+  "NEM": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Newmont Corporation",
+   "theme": "금·금광"
+  },
+  "GOLD": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Gold.com, Inc.",
+   "theme": "금·금광"
+  },
+  "AEM": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Agnico Eagle Mines Limited",
+   "theme": "금·금광"
+  },
+  "KGC": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Kinross Gold Corporation",
+   "theme": "금·금광"
+  },
+  "AU": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "AngloGold Ashanti plc",
+   "theme": "금·금광"
+  },
+  "WPM": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Wheaton Precious Metals Corp.",
+   "theme": "금·금광"
+  },
+  "FNV": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Franco-Nevada Corporation",
+   "theme": "금·금광"
+  },
+  "RGLD": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Royal Gold, Inc.",
+   "theme": "금·금광"
+  },
+  "AGI": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Alamos Gold Inc.",
+   "theme": "금·금광"
+  },
+  "HMY": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Harmony Gold Mining Company Limited",
+   "theme": "금·금광"
+  },
+  "JPM": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "JPMorgan Chase & Co.",
+   "theme": "은행"
+  },
+  "BAC": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Bank of America Corporation",
+   "theme": "은행"
+  },
+  "WFC": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Wells Fargo & Company",
+   "theme": "은행"
+  },
+  "C": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Citigroup Inc.",
+   "theme": "은행"
+  },
+  "USB": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "U.S. Bancorp",
+   "theme": "은행"
+  },
+  "PNC": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The PNC Financial Services Group, Inc.",
+   "theme": "은행"
+  },
+  "TFC": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Truist Financial Corporation",
+   "theme": "은행"
+  },
+  "MTB": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "M&T Bank Corporation",
+   "theme": "은행"
+  },
+  "FITB": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Fifth Third Bancorp",
+   "theme": "은행"
+  },
+  "KEY": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "KeyCorp",
+   "theme": "은행"
+  },
+  "RF": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Regions Financial Corporation",
+   "theme": "은행"
+  },
+  "HBAN": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Huntington Bancshares Incorporated",
+   "theme": "은행"
+  },
+  "GS": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The Goldman Sachs Group, Inc.",
+   "theme": "증권·거래소"
+  },
+  "MS": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Morgan Stanley",
+   "theme": "증권·거래소"
+  },
+  "SCHW": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The Charles Schwab Corporation",
+   "theme": "증권·거래소"
+  },
+  "ICE": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Intercontinental Exchange, Inc.",
+   "theme": "증권·거래소"
+  },
+  "CME": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "CME Group Inc.",
+   "theme": "증권·거래소"
+  },
+  "NDAQ": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Nasdaq, Inc.",
+   "theme": "증권·거래소"
+  },
+  "CBOE": {
+   "ex": "Cboe US",
+   "exc": "BTS",
+   "name": "Cboe Global Markets, Inc.",
+   "theme": "증권·거래소"
+  },
+  "RJF": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Raymond James Financial, Inc.",
+   "theme": "증권·거래소"
+  },
+  "IBKR": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Interactive Brokers Group, Inc.",
+   "theme": "증권·거래소"
+  },
+  "LPLA": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "LPL Financial Holdings Inc.",
+   "theme": "증권·거래소"
+  },
+  "BRK-B": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Berkshire Hathaway Inc.",
+   "theme": "보험"
+  },
+  "CB": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Chubb Limited",
+   "theme": "보험"
+  },
+  "PGR": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The Progressive Corporation",
+   "theme": "보험"
+  },
+  "TRV": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The Travelers Companies, Inc.",
+   "theme": "보험"
+  },
+  "ALL": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The Allstate Corporation",
+   "theme": "보험"
+  },
+  "AIG": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "American International Group, Inc.",
+   "theme": "보험"
+  },
+  "MET": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "MetLife, Inc.",
+   "theme": "보험"
+  },
+  "PRU": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Prudential Financial, Inc.",
+   "theme": "보험"
+  },
+  "AFL": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Aflac Incorporated",
+   "theme": "보험"
+  },
+  "HIG": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The Hartford Insurance Group, Inc.",
+   "theme": "보험"
+  },
+  "AON": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Aon plc",
+   "theme": "보험"
+  },
+  "AJG": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Arthur J. Gallagher & Co.",
+   "theme": "보험"
+  },
+  "V": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Visa Inc.",
+   "theme": "결제·핀테크"
+  },
+  "MA": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Mastercard Incorporated",
+   "theme": "결제·핀테크"
+  },
+  "PYPL": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "PayPal Holdings, Inc.",
+   "theme": "결제·핀테크"
+  },
+  "AXP": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "American Express Company",
+   "theme": "결제·핀테크"
+  },
+  "FIS": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Fidelity National Information Services, Inc.",
+   "theme": "결제·핀테크"
+  },
+  "GPN": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Global Payments Inc.",
+   "theme": "결제·핀테크"
+  },
+  "COF": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Capital One Financial Corporation",
+   "theme": "결제·핀테크"
+  },
+  "SYF": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Synchrony Financial",
+   "theme": "결제·핀테크"
+  },
+  "LMT": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Lockheed Martin Corporation",
+   "theme": "방산·항공우주"
+  },
+  "NOC": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Northrop Grumman Corporation",
+   "theme": "방산·항공우주"
+  },
+  "RTX": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "RTX Corporation",
+   "theme": "방산·항공우주"
+  },
+  "GD": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "General Dynamics Corporation",
+   "theme": "방산·항공우주"
+  },
+  "LHX": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "L3Harris Technologies, Inc.",
+   "theme": "방산·항공우주"
+  },
+  "HII": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Huntington Ingalls Industries, Inc.",
+   "theme": "방산·항공우주"
+  },
+  "TDG": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "TransDigm Group Incorporated",
+   "theme": "방산·항공우주"
+  },
+  "HEI": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "HEICO Corporation",
+   "theme": "방산·항공우주"
+  },
+  "TXT": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Textron Inc.",
+   "theme": "방산·항공우주"
+  },
+  "BA": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The Boeing Company",
+   "theme": "방산·항공우주"
+  },
+  "DHI": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "D.R. Horton, Inc.",
+   "theme": "주택건설"
+  },
+  "LEN": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Lennar Corporation",
+   "theme": "주택건설"
+  },
+  "PHM": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "PulteGroup, Inc.",
+   "theme": "주택건설"
+  },
+  "NVR": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "NVR, Inc.",
+   "theme": "주택건설"
+  },
+  "TOL": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Toll Brothers, Inc.",
+   "theme": "주택건설"
+  },
+  "KBH": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "KB Home",
+   "theme": "주택건설"
+  },
+  "MTH": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Meritage Homes Corporation",
+   "theme": "주택건설"
+  },
+  "HD": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The Home Depot, Inc.",
+   "theme": "주택건설"
+  },
+  "LOW": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Lowe's Companies, Inc.",
+   "theme": "주택건설"
+  },
+  "CAT": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Caterpillar Inc.",
+   "theme": "산업기계·전력기기"
+  },
+  "DE": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Deere & Company",
+   "theme": "산업기계·전력기기"
+  },
+  "ETN": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Eaton Corporation plc",
+   "theme": "산업기계·전력기기"
+  },
+  "EMR": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Emerson Electric Co.",
+   "theme": "산업기계·전력기기"
+  },
+  "PH": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Parker-Hannifin Corporation",
+   "theme": "산업기계·전력기기"
+  },
+  "ROK": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Rockwell Automation, Inc.",
+   "theme": "산업기계·전력기기"
+  },
+  "ITW": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Illinois Tool Works Inc.",
+   "theme": "산업기계·전력기기"
+  },
+  "CMI": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Cummins Inc.",
+   "theme": "산업기계·전력기기"
+  },
+  "PCAR": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "PACCAR Inc",
+   "theme": "산업기계·전력기기"
+  },
+  "GE": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "GE Aerospace",
+   "theme": "산업기계·전력기기"
+  },
+  "HON": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Honeywell International Inc.",
+   "theme": "산업기계·전력기기"
+  },
+  "URI": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "United Rentals, Inc.",
+   "theme": "산업기계·전력기기"
+  },
+  "PWR": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Quanta Services, Inc.",
+   "theme": "산업기계·전력기기"
+  },
+  "UNP": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Union Pacific Corporation",
+   "theme": "운송·항공"
+  },
+  "CSX": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "CSX Corporation",
+   "theme": "운송·항공"
+  },
+  "NSC": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Norfolk Southern Corporation",
+   "theme": "운송·항공"
+  },
+  "UPS": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "United Parcel Service, Inc.",
+   "theme": "운송·항공"
+  },
+  "FDX": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "FedEx Corporation",
+   "theme": "운송·항공"
+  },
+  "ODFL": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Old Dominion Freight Line, Inc.",
+   "theme": "운송·항공"
+  },
+  "JBHT": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "J.B. Hunt Transport Services, Inc.",
+   "theme": "운송·항공"
+  },
+  "DAL": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Delta Air Lines, Inc.",
+   "theme": "운송·항공"
+  },
+  "UAL": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "United Airlines Holdings, Inc.",
+   "theme": "운송·항공"
+  },
+  "LUV": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Southwest Airlines Co.",
+   "theme": "운송·항공"
+  },
+  "AAL": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "American Airlines Group Inc.",
+   "theme": "운송·항공"
+  },
+  "CHRW": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "C.H. Robinson Worldwide, Inc.",
+   "theme": "운송·항공"
+  },
+  "LIN": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Linde plc",
+   "theme": "소재·화학"
+  },
+  "APD": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Air Products and Chemicals, Inc.",
+   "theme": "소재·화학"
+  },
+  "SHW": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The Sherwin-Williams Company",
+   "theme": "소재·화학"
+  },
+  "ECL": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Ecolab Inc.",
+   "theme": "소재·화학"
+  },
+  "DD": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "DuPont de Nemours, Inc.",
+   "theme": "소재·화학"
+  },
+  "DOW": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Dow Inc.",
+   "theme": "소재·화학"
+  },
+  "PPG": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "PPG Industries, Inc.",
+   "theme": "소재·화학"
+  },
+  "NUE": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Nucor Corporation",
+   "theme": "소재·화학"
+  },
+  "FCX": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Freeport-McMoRan Inc.",
+   "theme": "소재·화학"
+  },
+  "STLD": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Steel Dynamics, Inc.",
+   "theme": "소재·화학"
+  },
+  "CF": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "CF Industries Holdings, Inc.",
+   "theme": "소재·화학"
+  },
+  "MOS": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The Mosaic Company",
+   "theme": "소재·화학"
+  },
+  "ALB": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Albemarle Corporation",
+   "theme": "소재·화학"
+  },
+  "TJX": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The TJX Companies, Inc.",
+   "theme": "소비재·리테일"
+  },
+  "ROST": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Ross Stores, Inc.",
+   "theme": "소비재·리테일"
+  },
+  "TGT": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Target Corporation",
+   "theme": "소비재·리테일"
+  },
+  "DG": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Dollar General Corporation",
+   "theme": "소비재·리테일"
+  },
+  "DLTR": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Dollar Tree, Inc.",
+   "theme": "소비재·리테일"
+  },
+  "BBY": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Best Buy Co., Inc.",
+   "theme": "소비재·리테일"
+  },
+  "ULTA": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Ulta Beauty, Inc.",
+   "theme": "소비재·리테일"
+  },
+  "LULU": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "lululemon athletica inc.",
+   "theme": "소비재·리테일"
+  },
+  "NKE": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "NIKE, Inc.",
+   "theme": "소비재·리테일"
+  },
+  "SBUX": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Starbucks Corporation",
+   "theme": "소비재·리테일"
+  },
+  "MCD": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "McDonald's Corporation",
+   "theme": "소비재·리테일"
+  },
+  "CMG": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Chipotle Mexican Grill, Inc.",
+   "theme": "소비재·리테일"
+  },
+  "ORLY": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "O'Reilly Automotive, Inc.",
+   "theme": "소비재·리테일"
+  },
+  "AZO": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "AutoZone, Inc.",
+   "theme": "소비재·리테일"
+  },
+  "T": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "AT&T Inc.",
+   "theme": "통신·미디어"
+  },
+  "VZ": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Verizon Communications Inc.",
+   "theme": "통신·미디어"
+  },
+  "TMUS": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "T-Mobile US, Inc.",
+   "theme": "통신·미디어"
+  },
+  "CMCSA": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Comcast Corporation",
+   "theme": "통신·미디어"
+  },
+  "CHTR": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Charter Communications, Inc.",
+   "theme": "통신·미디어"
+  },
+  "DIS": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "The Walt Disney Company",
+   "theme": "통신·미디어"
+  },
+  "WBD": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Warner Bros. Discovery Inc",
+   "theme": "통신·미디어"
+  },
+  "TTWO": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Take-Two Interactive Software, Inc.",
+   "theme": "통신·미디어"
+  },
+  "EA": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Electronic Arts Inc",
+   "theme": "통신·미디어"
+  },
+  "FSLR": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "First Solar, Inc.",
+   "theme": "태양광·클린에너지"
+  },
+  "ENPH": {
+   "ex": "NasdaqGM",
+   "exc": "NGM",
+   "name": "Enphase Energy, Inc.",
+   "theme": "태양광·클린에너지"
+  },
+  "SEDG": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "SolarEdge Technologies, Inc.",
+   "theme": "태양광·클린에너지"
+  },
+  "RUN": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Sunrun Inc.",
+   "theme": "태양광·클린에너지"
+  },
+  "BEP": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Brookfield Renewable Partners L.P.",
+   "theme": "태양광·클린에너지"
+  },
+  "CWEN": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Clearway Energy, Inc.",
+   "theme": "태양광·클린에너지"
+  },
+  "ORA": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Ormat Technologies, Inc.",
+   "theme": "태양광·클린에너지"
+  },
+  "CCJ": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Cameco Corporation",
+   "theme": "원전·우라늄·전력"
+  },
+  "UEC": {
+   "ex": "NYSE American",
+   "exc": "ASE",
+   "name": "Uranium Energy Corp.",
+   "theme": "원전·우라늄·전력"
+  },
+  "DNN": {
+   "ex": "NYSE American",
+   "exc": "ASE",
+   "name": "Denison Mines Corp.",
+   "theme": "원전·우라늄·전력"
+  },
+  "NXE": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "NexGen Energy Ltd.",
+   "theme": "원전·우라늄·전력"
+  },
+  "CEG": {
+   "ex": "NasdaqGS",
+   "exc": "NMS",
+   "name": "Constellation Energy Corporation",
+   "theme": "원전·우라늄·전력"
+  },
+  "VST": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Vistra Corp.",
+   "theme": "원전·우라늄·전력"
+  },
+  "NRG": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "NRG Energy, Inc.",
+   "theme": "원전·우라늄·전력"
+  },
+  "LEU": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "Centrus Energy Corp.",
+   "theme": "원전·우라늄·전력"
+  },
+  "BWXT": {
+   "ex": "NYSE",
+   "exc": "NYQ",
+   "name": "BWX Technologies, Inc.",
+   "theme": "원전·우라늄·전력"
+  },
+  "XLK": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street Technology Select Sector SPDR ETF",
+   "theme": null
+  },
+  "XLV": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street Health Care Select Sector SPDR ETF",
+   "theme": null
+  },
+  "XLU": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street Utilities Select Sector SPDR ETF",
+   "theme": null
+  },
+  "XLP": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street Consumer Staples Select Sector SPDR ETF",
+   "theme": null
+  },
+  "XLE": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street Energy Select Sector SPDR ETF",
+   "theme": null
+  },
+  "XLF": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street Financial Select Sector SPDR ETF",
+   "theme": null
+  },
+  "XLI": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street Industrial Select Sector SPDR ETF",
+   "theme": null
+  },
+  "XLB": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street Materials Select Sector SPDR ETF",
+   "theme": null
+  },
+  "XLY": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street Consumer Discretionary Select Sector SPDR ETF",
+   "theme": null
+  },
+  "XLRE": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street Real Estate Select Sector SPDR ETF",
+   "theme": null
+  },
+  "XLC": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street Communication Services Select Sector SPDR ETF",
+   "theme": null
+  },
+  "SOXX": {
+   "ex": "NasdaqGM",
+   "exc": "NGM",
+   "name": "iShares Semiconductor ETF",
+   "theme": null
+  },
+  "SMH": {
+   "ex": "NasdaqGM",
+   "exc": "NGM",
+   "name": "VanEck Semiconductor ETF",
+   "theme": null
+  },
+  "IGV": {
+   "ex": "Cboe US",
+   "exc": "BTS",
+   "name": "iShares Expanded Tech-Software Sector ETF",
+   "theme": null
+  },
+  "HACK": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "Amplify Cybersecurity ETF",
+   "theme": null
+  },
+  "CIBR": {
+   "ex": "NasdaqGM",
+   "exc": "NGM",
+   "name": "First Trust NASDAQ Cybersecurity ETF",
+   "theme": null
+  },
+  "IBB": {
+   "ex": "NasdaqGM",
+   "exc": "NGM",
+   "name": "iShares Biotechnology ETF",
+   "theme": null
+  },
+  "XBI": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street SPDR S&P Biotech ETF",
+   "theme": null
+  },
+  "IHI": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "iShares U.S. Medical Devices ETF",
+   "theme": null
+  },
+  "IHF": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "iShares U.S. Healthcare Providers ETF",
+   "theme": null
+  },
+  "PPH": {
+   "ex": "NasdaqGM",
+   "exc": "NGM",
+   "name": "VanEck Pharmaceutical ETF",
+   "theme": null
+  },
+  "ITA": {
+   "ex": "Cboe US",
+   "exc": "BTS",
+   "name": "iShares U.S. Aerospace & Defense ETF",
+   "theme": null
+  },
+  "ITB": {
+   "ex": "Cboe US",
+   "exc": "BTS",
+   "name": "iShares U.S. Home Construction ETF",
+   "theme": null
+  },
+  "XHB": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street SPDR S&P Homebuilders ETF",
+   "theme": null
+  },
+  "KBE": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street SPDR S&P Bank ETF",
+   "theme": null
+  },
+  "KRE": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street SPDR S&P Regional Banking ETF",
+   "theme": null
+  },
+  "IAI": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "iShares U.S. Broker-Dealers & Securities Exchanges ETF",
+   "theme": null
+  },
+  "KIE": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street SPDR S&P Insurance ETF",
+   "theme": null
+  },
+  "IPAY": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "Amplify Digital Payments ETF",
+   "theme": null
+  },
+  "GDX": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "VanEck Gold Miners ETF",
+   "theme": null
+  },
+  "GLD": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "SPDR Gold Shares",
+   "theme": null
+  },
+  "URA": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "Global X Uranium ETF",
+   "theme": null
+  },
+  "TAN": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "Invesco Solar ETF",
+   "theme": null
+  },
+  "ICLN": {
+   "ex": "NasdaqGM",
+   "exc": "NGM",
+   "name": "iShares Global Clean Energy ETF",
+   "theme": null
+  },
+  "IYT": {
+   "ex": "Cboe US",
+   "exc": "BTS",
+   "name": "iShares U.S. Transportation ETF",
+   "theme": null
+  },
+  "XRT": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street SPDR S&P Retail ETF",
+   "theme": null
+  },
+  "FDN": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "First Trust Dow Jones Internet Index Fund",
+   "theme": null
+  },
+  "XOP": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street SPDR S&P Oil & Gas Exploration & Production ETF",
+   "theme": null
+  },
+  "SLX": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "VanEck Steel ETF",
+   "theme": null
+  },
+  "XME": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street SPDR S&P Metals & Mining ETF",
+   "theme": null
+  },
+  "VNQ": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "Vanguard Real Estate Index Fund ETF Shares",
+   "theme": null
+  },
+  "MTUM": {
+   "ex": "Cboe US",
+   "exc": "BTS",
+   "name": "iShares MSCI USA Momentum Factor ETF",
+   "theme": null
+  },
+  "USMV": {
+   "ex": "Cboe US",
+   "exc": "BTS",
+   "name": "iShares MSCI USA Min Vol Factor ETF",
+   "theme": null
+  },
+  "SPLV": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "Invesco S&P 500 Low Volatility ETF",
+   "theme": null
+  },
+  "^NDX": {
+   "ex": "Nasdaq GIDS",
+   "exc": "NIM",
+   "name": "NASDAQ-100",
+   "theme": null
+  },
+  "^GSPC": {
+   "ex": "SNP",
+   "exc": "SNP",
+   "name": "S&P 500",
+   "theme": null
+  },
+  "QQQ": {
+   "ex": "NasdaqGM",
+   "exc": "NGM",
+   "name": "Invesco QQQ Trust",
+   "theme": null
+  },
+  "SPY": {
+   "ex": "NYSEArca",
+   "exc": "PCX",
+   "name": "State Street SPDR S&P 500 ETF Trust",
+   "theme": null
+  },
+  "^VIX": {
+   "ex": "Cboe Indices",
+   "exc": "CXI",
+   "name": "CBOE Volatility Index",
+   "theme": null
+  }
+ }
+}
