@@ -24,6 +24,7 @@ button.on{background:var(--sky);color:#0a2540;border-color:var(--sky)}button:foc
 th,td{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:right;vertical-align:top;white-space:nowrap}
 th{color:var(--mut);font-weight:400;cursor:pointer;position:sticky;top:0;background:var(--bg)}
 td.l,th.l{text-align:left;white-space:normal}td.l small{display:block;color:var(--mut);font-size:13px;min-width:18em;max-width:34em}
+a.tv{color:var(--sky);text-decoration:none;border-bottom:1px dotted var(--sky)}a.tv:hover{color:var(--pk)}a.tv b{color:var(--ink)}
 .p{color:var(--sky)}.n{color:var(--pk)}tr.sel td{background:#123a63}
 ul{margin:0;padding-left:20px}li{margin:4px 0;max-width:80ch}
 .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
@@ -33,7 +34,7 @@ ul{margin:0;padding-left:20px}li{margin:4px 0;max-width:80ch}
 <p id="lead" class="m"></p>
 <div class="k" id="kp"></div>
 </header>
-<section class="w"><h2>지수보다 강하거나 버틴 29종목을 사업 공통점으로 묶으면</h2>
+<section class="w grp"><h2>지수보다 강하거나 버틴 29종목을 사업 공통점으로 묶으면</h2>
 <p class="m">조건: 나스닥100 고점(10월 6일) 이후 수익률이 지수(−17.6%)보다 낫고, 나스닥100이 전저점(11월 20일 25,029)을 다시 시험하러 내려온 12월 3일 이후(지수 −6.8%)에도 지수보다 나은 종목. 60일선 아래인 7종목(AAPL·AMZN·ISRG·DLR·INTU·WDAY·SNOW)은 버텼지만 추세가 약해 아래에서 뺐습니다. 수익률은 고점 이후 / 12월 3일 이후.</p>
 <div class="three">
 <div><h2>보안</h2><ul>
@@ -57,7 +58,7 @@ ul{margin:0;padding-left:20px}li{margin:4px 0;max-width:80ch}
 </div></section>
 <section class="w"><h2>테마별 상대강도 (고점 이후, 나스닥100 대비 중앙값)</h2><p class="m">막대 오른쪽 = 나스닥100보다 덜 빠지거나 더 오름. 괄호는 종목 수 중 고점 이후 플러스인 종목 수.</p><div class="bars" id="bars"></div></section>
 <section class="w"><h2>나스닥100 고점일 = 100 기준 주가</h2><p class="m">표에서 종목 행을 누르면 차트에 넣고 뺍니다. 흰 점선 = 나스닥100.</p><svg id="chart"></svg><div class="chips" id="leg"></div></section>
-<section class="w"><h2>종목 순위</h2><p class="m">점수 = 고점 이후 상대강도 35 + 최근 20일 상대강도 20 + 52주 고점 근접 20 + 20·60일선 위 15 + 60일선 상승 10. 머리글을 누르면 정렬.</p>
+<section class="w"><h2>종목 순위</h2><p class="m">종목 이름(↗)을 누르면 트레이딩뷰 차트가 새 창으로 열립니다. 행의 다른 곳을 누르면 위 차트에 넣고 뺍니다. 점수 = 고점 이후 상대강도 35 + 최근 20일 상대강도 20 + 52주 고점 근접 20 + 20·60일선 위 15 + 60일선 상승 10. 머리글을 누르면 정렬.</p>
 <div class="chips" id="th"></div><div class="scroll"><table id="tb"></table></div></section>
 <section class="w"><div class="three">
 <div><h2>조건 명세</h2><ul id="cond"></ul></div>
@@ -79,6 +80,8 @@ const D=/*DATA*/null;
 const M=D.meta,R=D.rows,S=D.ser;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pc=(v,d=1)=>(v>0?'+':'')+Number(v).toFixed(d)+'%';
+const TVX={S:'NYSE:S',AI:'NYSE:AI',ON:'NASDAQ:ON',DE:'NYSE:DE',RR:'NASDAQ:RR'};
+const tv=t=>'https://www.tradingview.com/chart/?symbol='+encodeURIComponent(TVX[t]||t);
 const cls=v=>v>0?'p':v<0?'n':'';
 const kd=s=>{const [y,m,d]=s.split('-');return `${+m}월 ${+d}일`};
 document.getElementById('lead').textContent=`기준: 나스닥100 최근 1년 최고 종가일 ${M.ndx_peak.slice(0,4)}년 ${kd(M.ndx_peak)} → ${kd(M.last)} 종가. AI와 엮인 미국 종목 ${M.n}개를 같은 구간에서 비교했습니다.`;
@@ -113,18 +116,20 @@ const ths=['전체',...D.themes.map(t=>t.theme)];
 function chips(){document.getElementById('th').innerHTML=ths.map(t=>`<button class="${t==th?'on':''}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}
 function tab(){const rs=R.filter(r=>th=='전체'||r.th==th).sort((a,b)=>sk=='tk'?sd*a.tk.localeCompare(b.tk):sd*((a[sk]??0)-(b[sk]??0)));
  document.getElementById('tb').innerHTML='<tr>'+C.map(c=>`<th class="${c[2]||''}" data-s="${c[0]}">${c[1]}${sk==c[0]?(sd<0?' ↓':' ↑'):''}</th>`).join('')+'</tr>'+
- rs.map(r=>`<tr data-k="${esc(r.tk)}" style="cursor:pointer"><td class="l"><b>${esc(r.tk)}</b> <span class="m">${esc(r.th)}</span><small>${esc(r.ds)}</small></td><td>${r.sc}</td>`+
+ rs.map(r=>`<tr data-k="${esc(r.tk)}" style="cursor:pointer"><td class="l"><a class="tv" href="${tv(r.tk)}" target="_blank" rel="noopener"><b>${esc(r.tk)}</b> ↗</a> <span class="m">${esc(r.th)}</span><small>${esc(r.ds)}</small></td><td>${r.sc}</td>`+
  ['r','rs','r20','rs20','dd','lo'].map(k=>`<td class="${cls(r[k])}">${pc(r[k])}</td>`).join('')+
  `<td>${r.a20?'<span class="p">20위</span>':'<span class="n">20아래</span>'} · ${r.a60?'<span class="p">60위</span>':'<span class="n">60아래</span>'}</td><td class="${cls(r.sl)}">${pc(r.sl)}</td><td>${r.cap}</td><td>${Math.round(r.dv).toLocaleString()}</td></tr>`).join('');draw()}
 document.getElementById('th').addEventListener('click',e=>{const b=e.target.closest('button');if(b){th=b.dataset.t;chips();tab()}});
 document.getElementById('tb').addEventListener('click',e=>{const h=e.target.closest('th');if(h){const s=h.dataset.s;if(s=='e')return;sd=sk==s?-sd:-1;sk=s;tab();return}
- const t=e.target.closest('tr[data-k]');if(t){const k=t.dataset.k;sel=sel.includes(k)?sel.filter(x=>x!=k):[...sel,k].slice(-8);draw()}});
+ if(e.target.closest('a'))return;const t=e.target.closest('tr[data-k]');if(t){const k=t.dataset.k;sel=sel.includes(k)?sel.filter(x=>x!=k):[...sel,k].slice(-8);draw()}});
 document.getElementById('cond').innerHTML=[`구간: 나스닥100 최근 1년 최고 종가일(${M.ndx_peak}) 종가 → ${M.last} 종가, 수정주가`,
  `유니버스: AI 연관 미국 상장 종목 10개 테마 약 140개 중 데이터가 있는 ${M.n}개`,
  '지수 대비 = (1+종목 수익률)/(1+나스닥100 수익률)−1. 최근 20일도 같은 방식',
  '20·60일선 = 종가 기준 지수이동평균(EMA). 기울기 = 60일선의 20거래일 전 대비 변화',
  '52주 고점 대비 = 최근 250거래일 최고 고가 대비 현재 종가','고점 후 최저 = 나스닥100 고점일 이후 가장 낮은 종가의 하락폭',
  '거래대금 = 최근 20일 일별 거래대금 중위수'].map(s=>`<li>${esc(s)}</li>`).join('');
+const TK=new Set(R.map(r=>r.tk));
+document.querySelectorAll('.grp li').forEach(li=>{li.innerHTML=li.innerHTML.replace(/\b([A-Z]{1,5})\b/g,(m,t)=>TK.has(t)&&t!=='AI'?`<a class="tv" href="${tv(t)}" target="_blank" rel="noopener">${t}</a>`:m)});
 chips();tab();
 }
 </script></body></html>
