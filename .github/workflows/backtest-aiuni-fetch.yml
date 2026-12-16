@@ -2,7 +2,7 @@ name: AI 유니버스 일봉 수집
 on:
   push:
     branches: [backtest-ema60]
-    paths: ["backtest/aiuni_fetch.py", ".github/workflows/backtest-aiuni-fetch.yml"]
+    paths: ["backtest/aiuni_fetch.py", "backtest/aiuni_universe.json", "backtest/aiuni_run.txt", ".github/workflows/backtest-aiuni-fetch.yml"]
 permissions:
   contents: write
 jobs:
@@ -11,6 +11,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: backtest-ema60
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -23,4 +25,4 @@ jobs:
           git add backtest/results_aiuni
           git commit -m "AI 유니버스 일봉 수집 결과 [skip ci]" || true
           git pull --rebase || true
-          git push
+          git push origin HEAD:backtest-ema60
