@@ -1,0 +1,183 @@
+<body>
+<div class="wrap">
+  <div class="bar">
+    <h1>나스닥 엔벨로프 10·10 하단 터치 → 반등</h1>
+    <div class="grp" id="tks"></div>
+    <div class="grp" id="eras" style="flex-wrap:wrap"></div>
+    <div class="grp" id="rss"></div>
+    <div class="grp">열 <span id="cols"></span></div>
+    <div class="grp">기간 <span id="per"></span></div>
+    <div class="grp">선 굵기 <input type="range" id="lw" min="1" max="4" step="1"></div>
+    <div class="grp">타점 크기 <input type="range" id="ms" min="0" max="3" step="1"></div>
+    <div class="grp">차트 높이 <input type="range" id="ht" min="140" max="520" step="20"></div>
+    <label class="grp"><input type="checkbox" id="wheel"> 차트 위 휠 = 확대/축소</label>
+  </div>
+  <div class="legend">
+    <span><i style="border-color:var(--lvl)"></i>엔벨로프 하단 (SMA10 −10%)</span><span><i style="border-color:#9a988f"></i>SMA10</span><span><i style="border-color:#D4A000"></i>EMA20</span><span><i style="border-color:#12a150"></i>EMA60</span>
+    <span>▲ 터치 = 신호일(진입가 = 하단선) · ● 최대 = 20일 안 최고가 · ▲ 바닥 = SMA10 회복 전 최저가 · ● 회복 = 종가가 SMA10 위로 올라선 날</span>
+    <span id="asof" class="mono"></span>
+  </div>
+  <div id="sum"></div>
+  <div class="sec"><h2>전체 흐름</h2><span>로그 눈금 · 점 = 신호일 (빨강 = 20일 뒤 플러스, 파랑 = 마이너스)</span></div>
+  <div class="card"><div class="cv" id="ov" style="height:300px"></div></div>
+  <div class="sec"><h2>신호별 차트</h2><span id="cnt"></span><span>차트를 누르면 조작 · <kbd>Shift</kbd>+클릭 두 번 = 기간 수익률 · ⤢ 크게 보기</span></div>
+  <div class="grid" id="grid"></div>
+</div>
+<div class="modal" id="modal" hidden><div class="mbox">
+  <div class="mhead"><h3 id="mTitle"></h3><span id="mTag"></span><span class="mhelp">드래그 = 이동 · 휠 = 확대 · <kbd>Shift</kbd>+클릭 두 번 = 기간 수익률 · <kbd>Esc</kbd> 닫기</span><span class="sp"></span><a id="mTv" class="ibtn" target="_blank" rel="noopener">TradingView ↗</a><button class="ibtn" id="mClose">닫기 ✕</button></div>
+  <div class="meta" id="mMeta" style="padding-top:6px"></div>
+  <div class="mchart" id="mChart"></div>
+</div></div>
+<script>__LWC__</script>
+<script id="dat" type="application/json">__DATA__</script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const D=JSON.parse(document.getElementById('dat').textContent);
+const NM={'^IXIC':'나스닥 종합','^NDX':'나스닥100'}, TV={'^IXIC':'NASDAQ:IXIC','^NDX':'NASDAQ:NDX'};
+const H=[1,2,5,10,20,60];
+const ERAS=['1990년대','닷컴 붕괴','2008 금융위기','그 외 평상시','2020 코로나','2022 긴축','2025 관세 쇼크'];
+const RS=[['','전체'],['ok','20일 뒤 플러스'],['fail','20일 뒤 마이너스'],['deep','20일 안 −10% 더 빠짐']];
+const def={tk:'^IXIC',era:'',rs:'',cols:3,per:'sig',lw:2,ms:1,ht:240,wheel:false};
+let P={...def}; try{P={...def,...JSON.parse(localStorage.getItem('env10P')||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('env10P',JSON.stringify(P))}catch(e){}};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const pct=(v,d=1)=>v==null?'–':(v>0?'+':'')+(v*100).toFixed(d)+'%';
+const pc0=v=>v==null?'–':Math.round(v*100)+'%';
+const kd=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return`${y}년 ${m}월 ${d}일`};
+const KD=t=>{if(typeof t==='string'){const[y,m,d]=t.split('-').map(Number);return{year:y,month:m,day:d}}return t};
+const krTime=t=>{const b=KD(t);return`${b.year}년 ${b.month}월 ${b.day}일`};
+const krTick=(t,type)=>{const b=KD(t);return type===0?`${b.year}년`:type===1?`${b.month}월`:`${b.day}일`};
+// 지표 (지수별 1회)
+const IND={};
+for(const tk in D.series){const s=D.series[tk],c=s.c,n=c.length,sma=new Array(n).fill(null),e20=[],e60=[];
+  let a=0;for(let i=0;i<n;i++){a+=c[i];if(i>=10)a-=c[i-10];if(i>=9)sma[i]=a/10;}
+  let x=c[0],y=c[0];for(let i=0;i<n;i++){x=i?c[i]*2/21+x*19/21:c[i];y=i?c[i]*2/61+y*59/61:c[i];e20.push(x);e60.push(y);}
+  IND[tk]={sma,e20,e60};}
+$('#asof').textContent='데이터 '+kd(D.series['^IXIC'].d.at(-1))+'까지 (야후 일봉)';
+function chips(el,items,cur,on){el.innerHTML=items.map(([v,l,n])=>`<button class="chip" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${l}${n!=null?`<span class="n">${n}</span>`:''}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)on(b.dataset.v)}}
+const evs=()=>D.ev.filter(r=>r.tk===P.tk);
+const rsOk=r=>!P.rs||(P.rs==='ok'?r.end20>0:P.rs==='fail'?r.end20!=null&&r.end20<=0:r.dd20!=null&&r.dd20<=-0.10);
+function bar(){
+  chips($('#tks'),Object.keys(NM).map(k=>[k,NM[k],D.ev.filter(r=>r.tk===k).length]),P.tk,v=>{P.tk=v;save();all()});
+  const E=evs();
+  chips($('#eras'),[['','전체 시기',E.length],...ERAS.map(e=>[e,e,E.filter(r=>r.era===e).length]).filter(x=>x[2])],P.era,v=>{P.era=v;save();all()});
+  chips($('#rss'),RS.map(([v,l])=>[v,l,E.filter(r=>(!P.era||r.era===P.era)&&(()=>{const o=P.rs;P.rs=v;const k=rsOk(r);P.rs=o;return k})()).length]),P.rs,v=>{P.rs=v;save();cards()});
+  chips($('#cols'),[1,2,3,4,5,6].map(n=>[n,n]),P.cols,v=>{P.cols=+v;save();bar();cards()});
+  chips($('#per'),[['sig','타점 구간'],['3m','3개월'],['6m','6개월']],P.per,v=>{P.per=v;save();bar();cards()});
+  for(const k of ['lw','ms','ht']){const el=$('#'+k);el.value=P[k];el.oninput=()=>{P[k]=+el.value;save();cards()}}
+  $('#wheel').checked=P.wheel;$('#wheel').onchange=e=>{P.wheel=e.target.checked;save();cards()};
+}
+// ── 요약 ──
+function summary(){
+  const R=D.res,tk=P.tk,S=R.summary[tk],B=R.base[tk];
+  const head='<tr><th class="l">기간</th><th>표본</th><th>최대 반등 평균</th><th>중앙</th><th>최고점까지 일수(중앙)</th><th>+3% 도달</th><th>+5% 도달</th><th>+10% 도달</th><th>종료 수익 평균</th><th>상승 확률</th><th>PF</th><th>최대낙폭 평균</th><th>최악 낙폭</th></tr>';
+  let rows='';for(const k of H){const s=S[k],b=B[k];if(!s)continue;
+    rows+=`<tr><td class="l"><b>${k}일</b></td><td>${s.n}</td><td class="${k==20?'hl':''}">${pct(s.mx_mean)}</td><td>${pct(s.mx_med)}</td><td>${s.t_med}</td><td>${pc0(s.p3)}</td><td>${pc0(s.p5)}</td><td>${pc0(s.p10)}</td><td class="${k==20?'hl':''}">${pct(s.end_mean)}</td><td>${pc0(s.win)}</td><td>${s.pf?s.pf.toFixed(2):'–'}</td><td>${pct(s.dd_mean)}</td><td>${pct(s.dd_min)}</td></tr>
+    <tr class="base"><td class="l">└ 아무 날</td><td></td><td>${pct(b.mx_mean)}</td><td></td><td></td><td>${pc0(b.p3)}</td><td>${pc0(b.p5)}</td><td></td><td>${pct(b.end_mean)}</td><td>${pc0(b.win)}</td><td></td><td>${pct(b.dd_mean)}</td><td></td></tr>`}
+  const E=evs(),f=E.filter(r=>r.end20!=null&&r.end20<=0),dp=E.filter(r=>r.dd20!=null&&r.dd20<=-0.10);
+  const md=a=>{const v=a.filter(x=>x!=null).sort((x,y)=>x-y);return v.length?v[Math.floor((v.length-1)/2)]:null};
+  const er=R.era[tk];let erow='';for(const e of ERAS){const v=er[e];if(!v)continue;const a=v['20'],c=v['60'];
+    erow+=`<tr><td class="l">${e}</td><td>${a.n}</td><td>${pct(a.mx_mean)}</td><td>${pct(a.end_mean)}</td><td>${pc0(a.win)}</td><td>${pct(a.dd_mean)}</td><td>${pct(a.dd_min)}</td><td>${c&&c.n?pct(c.end_mean):'–'}</td><td>${c&&c.n?pct(c.dd_min):'–'}</td></tr>`}
+  const frow=f.concat(dp.filter(r=>!f.includes(r))).sort((a,b)=>a.date<b.date?-1:1).map(r=>`<tr><td class="l">${kd(r.date)}</td><td class="l">${r.era}</td><td>${pct(r.mx20)}</td><td>${pct(r.end20)}</td><td>${pct(r.dd20)}</td><td>${pct(r.dd60)}</td><td>${r.recd??'–'}</td></tr>`).join('');
+  $('#sum').innerHTML=`
+  <div class="three">
+   <div class="box"><h3>조건 명세</h3><ul>
+    <li>지수: <b>${NM[tk]}</b> 일봉, 1990-01-02 ~ ${kd(D.series[tk].d.at(-1))}</li>
+    <li>하단선 = 종가 10일 단순이평(SMA10) × 0.90 (스크리너 charts.py 엔벨로프 정의)</li>
+    <li>터치 = 장중 <b>저가 ≤ 하단선</b>. 진입가 = 하단선 가격 (시가가 이미 아래면 시가)</li>
+    <li>중복 제외: 신호 뒤 <b>종가가 SMA10 위로 회복하기 전</b>의 터치는 같은 1건</li>
+    <li>N일 창 = 신호일(0일)~N거래일 뒤. 최대 반등 = 0일 종가와 1~N일 고가 중 최고 / 진입가</li>
+    <li>종료 수익 = N일 뒤 종가 / 진입가 − 왕복 0.23%. 최대낙폭 = 0~N일 저가 최저 / 진입가</li>
+    <li>비교 기준 = 아무 날 종가 매수 같은 지표 (1990~)</li></ul></div>
+   <div class="box"><h3>결과 요약</h3><ul>
+    <li>터치한 날 전체 <b>${R.raw[tk]}일</b> → 묶은 신호 <b>${E.length}건</b> (2026년은 터치 없음, 11월 20일 하단선 1~2% 위까지 근접)</li>
+    <li>20일 안 최대 반등 평균 <b>${pct(S[20].mx_mean)}</b>, +5% 도달 <b>${pc0(S[20].p5)}</b> (아무 날 ${pc0(B[20].p5)})</li>
+    <li>+3% 첫 도달 중앙 <b>${md(E.map(r=>r.f3))}일</b>, +5% <b>${md(E.map(r=>r.f5))}일</b>, +10% <b>${md(E.map(r=>r.f10))}일</b> (60일 안 도달 ${pc0(E.filter(r=>r.f10!=null).length/E.length)})</li>
+    <li>20일 뒤 종료 수익 평균 <b>${pct(S[20].end_mean)}</b>, 플러스 ${pc0(S[20].win)} (아무 날 ${pct(B[20].end_mean)}, ${pc0(B[20].win)})</li>
+    <li>실패: 20일 뒤 마이너스 <b>${f.length}건</b>, 20일 안 −10% 더 빠짐 <b>${dp.length}건</b> — 대부분 닷컴·2008·2020 하락장 초입</li></ul></div>
+   <div class="box"><h3>한계·반증</h3><ul>
+    <li>표본이 적다: ${E.length}건, 그중 절반 이상이 닷컴·2008 두 시기에 몰려 있다. 시기 하나가 평균을 좌우한다</li>
+    <li>장중 터치 기준이라 최대 반등에 <b>0일 종가 반등분(평균 ${pct(E.reduce((a,r)=>a+r.c0,0)/E.length)})</b>이 들어 있다. 하단선에 미리 지정가를 걸어 둔 경우의 숫자다</li>
+    <li>신호일 <b>종가에 사면</b> 20일 종료 평균 ${(()=>{const a=E.filter(r=>r.end20!=null).map(r=>(1+r.end20+.0023)/(1+r.c0)-1-.0023);return pct(a.reduce((x,y)=>x+y,0)/a.length)+', 플러스 '+pc0(a.filter(x=>x>0).length/a.length)})()}로 떨어진다</li>
+    <li>최대 반등은 사후에 본 최고점이다. 실제로 그 가격에 파는 것은 불가능에 가깝다</li>
+    <li>하락장 초입 신호(2000년 4월, 2008년 9~10월, 2020년 2월)는 반등 뒤 −20% 이상 더 빠졌다. 첫 터치가 바닥이라는 보장은 없다</li>
+    <li>지수 자체는 매매할 수 없다. QQQ·선물은 추적오차·비용이 다르다</li></ul></div>
+  </div>
+  <div class="sec"><h2>기간별 결과 — ${NM[tk]}</h2><span>회색 줄 = 아무 날 종가 매수 기준</span></div>
+  <div class="pwrap"><table class="ptable sumt"><thead>${head}</thead><tbody>${rows}</tbody></table></div>
+  <div class="sec"><h2>시기별 (20일 기준, 오른쪽 두 칸은 60일)</h2></div>
+  <div class="pwrap"><table class="ptable"><thead><tr><th class="l">시기</th><th>표본</th><th>최대 반등</th><th>20일 종료</th><th>플러스</th><th>낙폭 평균</th><th>최악 낙폭</th><th>60일 종료</th><th>60일 최악 낙폭</th></tr></thead><tbody>${erow}</tbody></table></div>
+  <div class="sec"><h2>실패 사례</h2><span>20일 뒤 마이너스이거나 20일 안에 진입가보다 −10% 이상 더 빠진 신호</span></div>
+  <div class="pwrap"><table class="ptable"><thead><tr><th class="l">신호일</th><th class="l">시기</th><th>20일 최대 반등</th><th>20일 종료</th><th>20일 최대낙폭</th><th>60일 최대낙폭</th><th>SMA10 회복까지(일)</th></tr></thead><tbody>${frow}</tbody></table></div>`;
+}
+// ── 차트 ──
+const opts=(el,big)=>({width:el.clientWidth,height:el.clientHeight,layout:{background:{color:'transparent'},textColor:css('--ink2'),fontSize:big?12:10,fontFamily:'IBM Plex Sans KR'},
+  grid:{vertLines:{color:css('--line2')},horzLines:{color:css('--line2')}},rightPriceScale:{borderVisible:false,scaleMargins:{top:.08,bottom:.18}},
+  timeScale:{borderVisible:false,tickMarkFormatter:krTick},localization:{timeFormatter:krTime,priceFormatter:p=>p.toLocaleString('ko-KR',{maximumFractionDigits:0})},
+  crosshair:{mode:0},handleScroll:big||P.wheel?true:false,handleScale:big||P.wheel?true:false});
+function rangeOf(r,s){const i=r.i,n=s.d.length;let a,b;
+  if(P.per==='3m'){a=i-25;b=i+63}else if(P.per==='6m'){a=i-25;b=i+126}else{a=i-40;b=Math.max(i+30,(r.recd!=null?i+r.recd:i+20))+15}
+  return[Math.max(0,a),Math.min(n-1,b)]}
+function draw(el,r,big){
+  const s=D.series[r.tk],I=IND[r.tk],[a,b]=rangeOf(r,s),lw=big?Math.max(2,P.lw):P.lw;
+  const ch=LightweightCharts.createChart(el,opts(el,big));
+  const cs=ch.addCandlestickSeries({upColor:css('--up'),downColor:css('--down'),borderVisible:false,wickUpColor:css('--up'),wickDownColor:css('--down'),priceLineVisible:false,lastValueVisible:false});
+  const cd=[],sm=[],lo=[],e2=[],e6=[],vo=[];
+  for(let k=a;k<=b;k++){const t=s.d[k];cd.push({time:t,open:s.o[k],high:s.h[k],low:s.l[k],close:s.c[k]});
+    if(I.sma[k]!=null){sm.push({time:t,value:I.sma[k]});lo.push({time:t,value:I.sma[k]*.9})}
+    e2.push({time:t,value:I.e20[k]});e6.push({time:t,value:I.e60[k]});
+    if(s.v[k]>0)vo.push({time:t,value:s.v[k],color:s.c[k]>=s.o[k]?'rgba(214,39,28,.35)':'rgba(28,111,209,.35)'})}
+  cs.setData(cd);
+  if(vo.length){const v=ch.addHistogramSeries({priceScaleId:'v',priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false});ch.priceScale('v').applyOptions({scaleMargins:{top:.85,bottom:0}});v.setData(vo)}
+  const L=(c,d,w,st)=>{const x=ch.addLineSeries({color:c,lineWidth:w,lineStyle:st||0,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});x.setData(d);return x};
+  L('#D4A000',e2,Math.max(1,lw-1));L('#12a150',e6,Math.max(1,lw-1));L('#9a988f',sm,1,2);L(css('--lvl'),lo,lw+1);
+  cs.createPriceLine({price:r.ent,color:css('--ink3'),lineWidth:1,lineStyle:2,axisLabelVisible:true,title:'진입'});
+  const sz=[0,1,1.5,2.2][P.ms]||1,M=[];
+  if(P.ms>0){M.push({time:s.d[r.i],position:'belowBar',color:'#f08c00',shape:'arrowUp',text:'터치',size:sz});
+    if(r.t20!=null){const k=r.i+r.t20;M.push({time:s.d[k],position:'aboveBar',color:css('--up'),shape:'circle',text:'최대 '+pct(r.mx20),size:sz})}
+    if(r.bi!==r.i)M.push({time:s.d[r.bi],position:'belowBar',color:css('--down'),shape:'arrowUp',text:'바닥 '+pct(r.bot),size:sz});
+    if(r.recd!=null)M.push({time:s.d[r.i+r.recd],position:'aboveBar',color:'#12a150',shape:'circle',text:'회복',size:sz});
+    M.sort((x,y)=>x.time<y.time?-1:x.time>y.time?1:0);cs.setMarkers(M)}
+  ch.timeScale().fitContent();
+  // Shift+클릭 두 번 = 기간 수익률
+  let p0=null;const lab=document.createElement('div');lab.className='rlab';lab.hidden=true;el.appendChild(lab);
+  ch.subscribeClick(q=>{if(!q.time||!q.point||!window.__shift)return;const pr=cs.coordinateToPrice(q.point.y);
+    if(!p0){p0={t:q.time,p:pr};lab.hidden=false;lab.textContent=`시작 ${krTime(q.time)} ${Math.round(pr).toLocaleString()} — 끝점을 Shift+클릭`;return}
+    const i0=s.d.indexOf(p0.t),i1=s.d.indexOf(q.time);lab.textContent=`${krTime(p0.t)} → ${krTime(q.time)} · ${pct(pr/p0.p-1,2)} · ${Math.abs(i1-i0)}거래일`;p0=null});
+  return ch}
+document.addEventListener('keydown',e=>{if(e.key==='Shift')window.__shift=true;if(e.key==='Escape')closeM()});
+document.addEventListener('keyup',e=>{if(e.key==='Shift')window.__shift=false});
+let CH=[],ov=null;
+function tagOf(r){if(r.end20==null)return'<span class="tag">진행</span>';if(r.dd20<=-0.10&&r.end20<=0)return`<span class="tag hot">실패 ${pct(r.end20)}</span>`;if(r.end20<=0)return`<span class="tag warm">20일 ${pct(r.end20)}</span>`;return`<span class="tag ok">20일 ${pct(r.end20)}</span>`}
+function meta(r){return[`진입 ${Math.round(r.ent).toLocaleString()}`,`당일 종가 ${pct(r.c0)}`,`5일 최대 ${pct(r.mx5)}`,`20일 최대 ${pct(r.mx20)} (${r.t20}일째)`,`+5% 도달 ${r.f5!=null?r.f5+'일':'없음'}`,`20일 낙폭 ${pct(r.dd20)}`,`60일 종료 ${pct(r.end60)}`,`SMA10 회복 ${r.recd!=null?r.recd+'일':'–'}`].map(x=>`<span>${x}</span>`).join('')}
+function cards(){
+  CH.forEach(c=>c.remove());CH=[];
+  const E=evs().filter(r=>(!P.era||r.era===P.era)&&rsOk(r));
+  $('#cnt').textContent=`${E.length}건`;
+  const g=$('#grid');g.style.setProperty('--cols',P.cols);g.style.setProperty('--h',P.ht+'px');
+  g.innerHTML=E.length?E.map((r,k)=>`<div class="card" data-k="${k}"><div class="ch"><a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(TV[r.tk])}" target="_blank" rel="noopener">${kd(r.date)}</a><span>${tagOf(r)} <span class="ix">${r.era}</span><button class="ibtn" data-big="${k}" title="크게 보기">⤢</button></span></div><div class="cv"></div><div class="meta">${meta(r)}</div></div>`).join(''):'<div class="empty">조건에 맞는 신호가 없습니다.</div>';
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);const c=en.target,r=E[+c.dataset.k];CH.push(draw(c.querySelector('.cv'),r,false))}),{rootMargin:'300px'});
+  g.querySelectorAll('.card').forEach(c=>io.observe(c));
+  g.onclick=e=>{const b=e.target.closest('[data-big]');if(b){openM(E[+b.dataset.big]);return}
+    const c=e.target.closest('.card');if(c&&!P.wheel){g.querySelectorAll('.card.act').forEach(x=>x.classList.remove('act'));c.classList.add('act')}};
+}
+function overview(){
+  if(ov){ov.remove();ov=null}
+  const el=$('#ov'),s=D.series[P.tk],ch=LightweightCharts.createChart(el,{...opts(el,true),handleScroll:P.wheel,handleScale:P.wheel,rightPriceScale:{mode:1,borderVisible:false}});ch.timeScale().applyOptions({minBarSpacing:0.01});
+  const ln=ch.addLineSeries({color:css('--ink2'),lineWidth:1,priceLineVisible:false,lastValueVisible:false});
+  const st=s.d.findIndex(d=>d>='1990-01-01');ln.setData(s.d.slice(st).map((t,k)=>({time:t,value:s.c[k+st]})));
+  ln.setMarkers(evs().map(r=>({time:r.date,position:'belowBar',shape:'circle',size:.8,color:r.end20==null?'#f08c00':r.end20>0?css('--up'):css('--down')})));
+  ch.timeScale().fitContent();ov=ch}
+let MC=null;
+function openM(r){$('#modal').hidden=false;$('#mTitle').textContent=`${NM[r.tk]} · ${kd(r.date)} 하단 터치`;$('#mTag').innerHTML=tagOf(r)+` <span class="ix">${r.era}</span>`;$('#mMeta').innerHTML=meta(r);
+  $('#mTv').href='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(TV[r.tk]);const el=$('#mChart');el.innerHTML='';
+  requestAnimationFrame(()=>{MC=draw(el,r,true)})}
+function closeM(){$('#modal').hidden=true;if(MC){MC.remove();MC=null}}
+$('#mClose').onclick=closeM;$('#modal').onclick=e=>{if(e.target.id==='modal')closeM()};
+function all(){bar();summary();overview();cards()}
+all();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{overview();cards()},200)});
+})();
+</script>
+</body></html>
