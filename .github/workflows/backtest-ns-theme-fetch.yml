@@ -1,0 +1,26 @@
+name: 네이버 테마 분류 수집
+on:
+  push:
+    branches: [backtest-ema60]
+    paths: ["backtest/ns_theme_fetch.py", ".github/workflows/backtest-ns-theme-fetch.yml"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install yfinance pandas requests pyarrow finance-datareader
+      - run: mkdir -p backtest/results_ns && python backtest/ns_theme_fetch.py 2>&1 | tee backtest/results_ns/theme_log.txt
+      - if: always()
+        run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add backtest/results_ns
+          git commit -m "네이버 테마 분류 수집 결과 [skip ci]" || true
+          git pull --rebase || true
+          git push
