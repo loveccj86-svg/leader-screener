@@ -1,6 +1,7 @@
 """새 테마 첫날 대장 상한가 사례 차트 데이터 -> /home/user/ns/gal.json"""
 import json, sys
 import numpy as np, pandas as pd
+from ns_groups import group_of
 BT = __import__("pathlib").Path(__file__).parent
 R = BT / "results_ns"
 T = pd.read_csv(R / "trades.csv", dtype={"code": str}, parse_dates=["date"], low_memory=False)
@@ -29,7 +30,7 @@ for _, e in A.sort_values("date").iterrows():
     rd = (lambda z: int(round(z))) if e.c >= 100 else (lambda z: round(float(z), 2))
     nz = lambda v: None if pd.isna(v) else round(float(v), 4)
     cards.append({
-        "k": f"{e.code}_{e.date:%Y%m%d}", "code": e.code, "name": e["name"], "date": f"{e.date:%Y-%m-%d}", "theme": e.theme,
+        "k": f"{e.code}_{e.date:%Y%m%d}", "code": e.code, "name": e["name"], "date": f"{e.date:%Y-%m-%d}", "theme": e.theme, "g": group_of(e.theme),
         "ns": int(e.ns), "tn": int(e.tn), "r": nz(e.r), "amt": round(float(e.amt) / 1e8), "ir": nz(e.ir), "ab": str(e.ab60) == "True",
         "dd52": nz(e.dd52), "r20": nz(e.r20p), "quiet": str(e.quiet) == "True",
         "g1": nz(e.gap1), "h1": nz(e.hi1), "c1": nz(e.ret1), "c3": nz(e.ret3), "c5": nz(e.ret5), "nu": bool(e.next_up) if pd.notna(e.c1) else None,

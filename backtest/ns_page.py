@@ -65,6 +65,10 @@ x = NT
 ex = [("다음날 시가 매도", x.gap1), ("갭상승이면 시가, 갭하락이면 종가까지", pd.Series(np.where(x.gap1 > 0, x.gap1, x.ret1))),
       ("다음날 +10% 지정가, 못 닿으면 종가", pd.Series(np.where(x.hi1 >= 0.10, 0.10 - 0.0023, x.ret1))), ("5일 보유", x.ret5)]
 t4 = table([[l, cell(v)] for l, v in ex], ["청산 방법 (① 기준)", "평균 / 승률 / PF"])
+# 테마군별
+G = pd.read_csv(W / "groups.csv")
+t5 = table([[r.g, r.n, r.cell_g1, r.cell_c1, r.cell_c3, r.cell_c5, r.m5, r.nu, f"{r.on} / {r.o5}", r.top, r.best, r.worst] for r in G.itertuples()],
+           ["테마군", "표본", "다음날 시가", "다음날 종가", "3일", "5일", "5일 중앙값", "연속 상한가", "이미 뜬 테마 대장 표본 / 5일", "자주 나온 테마(새 테마 첫날 횟수)", "5일 최고", "5일 최악"])
 # 대표 사례
 feat = set()
 lk = NT[(NT.date == "2023-08-01") & (NT.theme == "초전도체")]
@@ -75,12 +79,13 @@ for sub in [r.nlargest(6, "ret5"), r.nsmallest(6, "ret5"), r.nsmallest(3, "gap1"
 facts = {"base": base, "n_nt": len(NT), "worst_g1": float(NT.gap1.min()), "worst_c5": float(NT.ret5.min()), "p_gap_m5": float((NT.gap1 <= -0.05).mean())}
 json.dump(facts, open(W / "facts.json", "w"), ensure_ascii=False)
 open(W / "tables.md", "w").write("\n\n".join([t1[0], t2[0], t3[0], t4[0]]))
+open(W / "groups.md", "w").write(t5[0])
 cards = json.load(open(W / "gal.json"))
 keys = {c["k"] for c in cards}
 feat = sorted(feat & keys)
 summ = f"""<details class="sum" open><summary>결과 요약 (2010-01 ~ {base['asof']}, 칸 = 평균 / 승률 / PF, 거래비용 0.23% 반영)</summary>
 <p class="key"><b>한 줄 결론</b>: 돈이 되는 건 <b>'상한가로 마감했는가'</b>입니다. 상한가 마감 종목을 종가에 사서 <b>다음날 시가에 파는 것</b>이 평균 +4~5%, 승률 약 75%. 상한가를 못 간 장대양봉 종가 베팅은 평균 0% 근처(Jin이 겪은 2~6% 고가 후 밀림과 같음). '새 테마 첫날'은 다음날 시가 성적은 단독 상한가와 비슷하지만 <b>3~5일 들고 갈 때</b> 더 낫고, 이미 뜬 테마의 재발화는 5일 보유 시 거의 0입니다. 아무 날 기준: 다음날 {base['ret1']*100:+.2f}%, 5일 {base['ret5']*100:+.2f}%.</p>
-<b>1. 그룹 비교</b>{t1[1]}<b>2. 새 테마 첫날 대장 상한가(①) 조건별</b>{t2[1]}<b>3. 상한가 따라잡기(장중 상한가 가격에 매수, 풀린 날 포함)</b>{t3[1]}<b>4. 청산 방법</b>{t4[1]}
+<b>1. 그룹 비교</b>{t1[1]}<b>2. 새 테마 첫날 대장 상한가(①) 조건별</b>{t2[1]}<b>3. 상한가 따라잡기(장중 상한가 가격에 매수, 풀린 날 포함)</b>{t3[1]}<b>4. 청산 방법</b>{t4[1]}<b>5. 테마군별 (① 새 테마 첫날 대장 상한가 종가 매수, 칸 = 평균 / 승률, 5일 수익 높은 순)</b>{t5[1]}<p class="key" style="color:var(--ink2)">테마군은 네이버 테마 263개를 15개로 묶은 것. 한 종목이 여러 테마에 걸치면 그날 가장 많이 같이 오른 테마 하나로 셈. 군별 표본이 40~180건이라 5일 수익 차이 2~3%p는 우연일 수 있음.</p>
 <p class="key" style="color:var(--ink2)">한계: 지금 상장된 종목만(상장폐지 제외 → 실제보다 좋게 나옴), 테마 분류는 2026-12 네이버 기준(과거엔 다른 테마였을 수 있음), 일봉만 있어 상한가 잔량 때문에 종가에 못 사는 경우를 모름(점상 제외 줄 참고), '대장'과 '동반 급등'은 장 마감 후에 확정되는 정보.</p></details>"""
 html = open(W / "tpl/page.html").read()
 html = html.replace("__SUMMARY__", summ).replace("__LWC__", open(W / "lwc.js").read())
