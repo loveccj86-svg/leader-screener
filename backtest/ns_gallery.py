@@ -18,7 +18,7 @@ A["yr"] = A.date.dt.year
 rep = A[A.yr < 2020].sort_values("ret5")
 rep = pd.concat([rep.groupby("yr").head(5), rep.groupby("yr").tail(5)]).drop_duplicates()
 A["rep"] = A.index.isin(rep.index)
-A = A[(A.yr >= 2020) | A.rep]
+# 2010~ 전부 싣기 (연도×테마군 표에서 바로 보기)
 for _, e in A.sort_values("date").iterrows():
     x = G[e.code]
     i = int(np.searchsorted(x.date.values, np.datetime64(e.date)))

@@ -89,6 +89,6 @@ summ = f"""<details class="sum" open><summary>결과 요약 (2010-01 ~ {base['as
 <p class="key" style="color:var(--ink2)">한계: 지금 상장된 종목만(상장폐지 제외 → 실제보다 좋게 나옴), 테마 분류는 2026-12 네이버 기준(과거엔 다른 테마였을 수 있음), 일봉만 있어 상한가 잔량 때문에 종가에 못 사는 경우를 모름(점상 제외 줄 참고), '대장'과 '동반 급등'은 장 마감 후에 확정되는 정보.</p></details>"""
 html = open(W / "tpl/page.html").read()
 html = html.replace("__SUMMARY__", summ).replace("__LWC__", open(W / "lwc.js").read())
-html = html.replace("__DATA__", json.dumps({"asof": base["asof"], "feat": feat, "cards": cards}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+html = html.replace("__DATA__", json.dumps({"asof": base["asof"], "feat": feat, "yg": json.load(open(W / "yg.json")), "cards": cards}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
 open(W / "page_out.html", "w").write(html)
 print(len(feat), len(html))
