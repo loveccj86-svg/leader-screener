@@ -4,7 +4,7 @@ import pandas as pd
 import yfinance as yf
 out = Path(__file__).parent / "results_idx"; out.mkdir(exist_ok=True)
 fr = []
-for t in ["^IXIC", "^NDX", "^GSPC", "BTC-USD", "^KS11", "^KQ11"]:
+for t in ["^IXIC", "^NDX", "^GSPC", "^SOX", "BTC-USD", "^KS11", "^KQ11"]:
     x = yf.Ticker(t).history(period="max", auto_adjust=False).reset_index()
     x["date"] = pd.to_datetime(x["Date"]).dt.tz_localize(None).dt.strftime("%Y-%m-%d")
     x["tk"] = t
