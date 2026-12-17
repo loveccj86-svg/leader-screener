@@ -1,0 +1,44 @@
+['Code', 'Name', 'Market', 'Sector', 'Industry', 'Products', 'ListingDate', 'SettleMonth', 'Representative', 'HomePage', 'Region']
+px 150 2671
+px 300 2671
+px 450 2671
+px 600 2671
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: 121800.KQ"}}}
+$121800.KQ: possibly delisted; no timezone found
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: 377460.KQ"}}}
+$377460.KQ: possibly delisted; no timezone found
+
+2 Failed downloads:
+['121800.KQ', '377460.KQ']: possibly delisted; no timezone found
+px 750 2671
+px 900 2671
+$066410.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['066410.KQ']: possibly delisted; no timezone found
+px 1050 2671
+px 1200 2671
+px 1350 2671
+px 1500 2671
+px 1650 2671
+$217480.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['217480.KQ']: possibly delisted; no timezone found
+px 1800 2671
+px 1950 2671
+$068940.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['068940.KQ']: possibly delisted; no timezone found
+px 2100 2671
+$043220.KQ: possibly delisted; no price data found  (1d 2026-10-01 -> 2026-12-17)
+
+1 Failed download:
+['043220.KQ']: possibly delisted; no price data found  (1d 2026-10-01 -> 2026-12-17)
+px 2250 2671
+px 2400 2671
+px 2550 2671
+px 2671 2671
+recent 2589 2026-12-17 00:00:00
+done
