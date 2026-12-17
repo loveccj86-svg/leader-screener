@@ -13,7 +13,7 @@ rows, seen = [], set()
 for page in range(1, 15):
     r = requests.get(f"https://finance.naver.com/sise/theme.naver?&page={page}", headers=H, timeout=20)
     r.encoding = "euc-kr"
-    found = re.findall(r'sise_group_detail\.naver\?type=theme&no=(\d+)">([^<]+)</a>', r.text)
+    found = re.findall(r'sise_group_detail\.naver\?type=theme&(?:amp;)?no=(\d+)"[^>]*>([^<]+)</a>', r.text)
     new = [(n, t) for n, t in found if n not in seen]
     if page == 1:
         print(r.status_code, len(r.text), r.text[:300])
