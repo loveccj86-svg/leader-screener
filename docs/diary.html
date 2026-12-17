@@ -20,13 +20,17 @@ header{display:flex;align-items:center;gap:8px 16px;padding:10px 16px;border-bot
 .btn{background:var(--btn);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;min-height:36px;cursor:pointer}
 .btn[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 .hint{font-size:12px;color:var(--muted);margin-left:auto}
-main{display:flex;height:calc(100vh - 112px);min-height:640px}
-#charts{flex:1;min-width:0;display:flex;flex-direction:column}
-.cw{position:relative;border-bottom:1px solid var(--line);flex:1;min-height:150px}
+main{display:flex}
+#charts{flex:1;min-width:0;display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));grid-auto-rows:minmax(320px,1fr);overflow-y:auto}
+#charts.fix{grid-auto-rows:var(--h);align-content:start}
+#charts.one{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(max(100%,var(--h,0px)),auto)}
+.cw{position:relative;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.size{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}.size input{width:110px;accent-color:var(--accent)}
+@media (min-width:821px){body{height:100vh;display:flex;flex-direction:column}#app{flex:1;min-height:0;display:flex;flex-direction:column}main{flex:1;min-height:0}}
 .cw .c{position:absolute;inset:0}
-.legend{position:absolute;left:10px;top:6px;z-index:3;font-size:12px;pointer-events:none;line-height:1.5;text-shadow:0 0 4px var(--sh),0 0 2px var(--sh);font-variant-numeric:tabular-nums}
+.legend{position:absolute;left:10px;right:130px;top:6px;z-index:3;font-size:12px;pointer-events:none;line-height:1.5;text-shadow:0 0 4px var(--sh),0 0 2px var(--sh);font-variant-numeric:tabular-nums}
 .legend b{font-size:13px;margin-right:6px}.legend i{font-style:normal;color:var(--muted)}.legend span{margin-right:6px}
-.legend .iv{display:block;font-size:11px;line-height:1.35}.legend .iv span{margin-right:7px}
+.legend .iv{display:block;font-size:11px;line-height:1.35}.legend span{white-space:nowrap}.legend .iv{white-space:normal!important}.legend .iv span{margin-right:7px;display:inline-block}
 #indBox{position:absolute;z-index:30;top:100%;left:16px;width:min(560px,calc(100vw - 20px));max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 12px 36px #0007}
 #indBox h3{margin:10px 0 6px}#indBox h3:first-child{margin-top:0}
 .inds{display:flex;flex-wrap:wrap;gap:6px}
@@ -83,8 +87,10 @@ summary{cursor:pointer;padding:12px;font-size:14px;font-weight:600;min-height:44
   .hint{display:none}
   .inds label{min-height:44px}#indBox{left:10px}
   .legend .iv .x{display:none}
-  main{display:block;height:auto;min-height:0}
-  .cw{flex:none;height:20vh;min-height:160px}.legend{font-size:11px;left:6px}.legend span{margin-right:4px}.list{max-height:30vh}.cw.solo{height:calc(100vh - 250px)}.big{min-width:44px}
+  main{display:block}
+  #charts{--cols:1!important;grid-auto-rows:max(280px,42vh);overflow:visible}#colw{display:none}.size input{width:150px;min-height:44px}
+  #charts.one{grid-auto-rows:max(calc(100vh - 250px),var(--h,0px))}
+ .legend{font-size:11px;left:6px}.legend span{margin-right:4px}.list{max-height:30vh}.big{min-width:44px}
   aside{position:fixed;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-left:none;border-top:1px solid var(--line);border-radius:16px 16px 0 0;display:none;z-index:20;box-shadow:0 -10px 30px #0009}
   aside.open{display:flex}
   #fab,#close{display:block}
@@ -113,8 +119,9 @@ summary{cursor:pointer;padding:12px;font-size:14px;font-weight:600;min-height:44
   <button class="btn" id="next">다음 기록 ▸</button>
   <button class="btn" id="indBtn" aria-expanded="false" aria-controls="indBox">지표 ▾</button>
   <button class="btn" id="theme">밝게</button>
+  <span class="size" id="szw"><span id="colw">열 <button class="btn" data-c="1" aria-label="한 줄로">1</button> <button class="btn" data-c="2" aria-label="두 줄로">2</button></span> <label for="ht">높이</label><input type="range" id="ht" min="200" max="1000" step="20"><button class="btn" id="htA">자동</button></span>
   <div id="indBox" hidden></div>
-  <span class="hint">드래그·휠·핀치로 4개 지수가 함께 움직여요. 💬를 누르면 그날 기록이 열려요.</span>
+  <span class="hint">휠·드래그로 4개가 함께 움직여요. 가격 눈금을 위아래로 끌면 세로로 늘어나고, 두 번 누르면 돌아와요.</span>
 </div>
 <main>
   <section id="charts" aria-label="지수 차트 4개"><div class="msg" id="cmsg">지수를 불러오는 중…</div></section>
@@ -227,9 +234,9 @@ if(CAL.length){ $('#cmsg').remove(); const LC=LightweightCharts;
     const ch=LC.createChart(c,{autoSize:true,layout:{background:{color:'#0f1115'},textColor:'#9aa3ae',fontSize:11},
       grid:{vertLines:{color:'#1a1f27'},horzLines:{color:'#1a1f27'}},
       rightPriceScale:{borderColor:'#262c36',minimumWidth:72,scaleMargins:{top:0.2,bottom:0.06}},
-      timeScale:{borderColor:'#262c36',visible:i===IDX.length-1,rightOffset:4,minBarSpacing:0.02},
+      timeScale:{borderColor:'#262c36',visible:true,rightOffset:4,minBarSpacing:0.02},
       crosshair:{mode:LC.CrosshairMode.Normal},localization:{locale:'ko-KR',dateFormat:'yyyy-MM-dd'},
-      handleScroll:{vertTouchDrag:false},handleScale:{axisPressedMouseMove:{time:true,price:false}}});
+      handleScroll:{vertTouchDrag:false},handleScale:{axisPressedMouseMove:{time:true,price:!matchMedia('(pointer:coarse)').matches}}});
     const s=ch.addCandlestickSeries({upColor:'#f0525a',downColor:'#4c8dff',borderVisible:false,wickUpColor:'#f0525a',wickDownColor:'#4c8dff'});
     const rows=DATA[key]||[], map=new Map(rows.map((r,j)=>[r.time,{...r,prev:j?rows[j-1].close:null}])), days=rows.map(r=>r.time);
     s.setData(CAL.map(d=>{ const r=map.get(d); return r?{time:d,open:r.open,high:r.high,low:r.low,close:r.close}:{time:d}; }));
@@ -257,8 +264,8 @@ if(CAL.length){ $('#cmsg').remove(); const LC=LightweightCharts;
         bot.setMarkers(ON.m50?touch.map(d=>({time:d,position:'belowBar',shape:'circle',color:light?'#222':'#dfe3e8',text:'MDD -50%',size:solo?1.2:0.7})):[]);
         top.setMarkers([...m,...mk.values()].sort((a,b)=>a.time<b.time?-1:a.time>b.time?1:0));
         if(lines.rsi) lines.rsi[0].setMarkers(ON.rsi&&ON.div?(far?o.div.map(x=>({...x,text:''})):o.div):[]); },
-      draw(){ const big=w.classList.contains('solo'); if(ON.rsi) rsiOn(); for(const x of IND){ if(x.f&&ON[x.id]) ensure(x); (lines[x.id]||[]).forEach(q=>q.applyOptions({visible:!!ON[x.id]&&(x.id!=='rsi'||big)})); }   // RSI 칸은 크게 볼 때만
-        ch.priceScale('right').applyOptions({scaleMargins:{top:0.24,bottom:ON.rsi&&big?0.25:0.06}}); o.marks(); o.legend(); },
+      draw(){ o.legend(); const big=w.classList.contains('solo'); if(ON.rsi) rsiOn(); for(const x of IND){ if(x.f&&ON[x.id]) ensure(x); (lines[x.id]||[]).forEach(q=>q.applyOptions({visible:!!ON[x.id]&&(x.id!=='rsi'||big)})); }   // RSI 칸은 크게 볼 때만
+        ch.priceScale('right').applyOptions({scaleMargins:{top:Math.min(0.42,(lg.offsetHeight+16)/(w.clientHeight||400)),bottom:ON.rsi&&big?0.25:0.06}}); o.marks(); },
       off:d=>!days.length?'자료 없음':d>days[days.length-1]?'집계 전':'휴장',
       legend(d){ d=d||days[days.length-1]; const r=map.get(d);
         if(!r){ lg.innerHTML=`<b>${esc(name)}</b><i>일봉 · ${esc(d||'')} ${o.off(d||'')}</i>`; return; }
@@ -288,11 +295,24 @@ if(CAL.length){ $('#cmsg').remove(); const LC=LightweightCharts;
   }
 }else $('#cmsg').textContent='지수 자료를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.';
 function solo(a){ const on=!a.w.classList.contains('solo'), r=a.ch.timeScale().getVisibleLogicalRange();
-  for(const c of charts){ c.w.classList.toggle('solo',on&&c===a); c.w.hidden=on&&c!==a; c.w.querySelector('.big').textContent=on&&c===a?'⤡':'⤢'; c.ch.timeScale().applyOptions({visible:on?c===a:c===charts[charts.length-1]}); c.draw(); }
-  if(r) requestAnimationFrame(()=>requestAnimationFrame(()=>setRange(r.from,r.to))); }
+  for(const c of charts){ c.w.classList.toggle('solo',on&&c===a); c.w.hidden=on&&c!==a; c.w.querySelector('.big').textContent=on&&c===a?'⤡':'⤢'; }
+  $('#charts').classList.toggle('one',on); redraw(r); }
+const view=()=>charts.length?charts.find(c=>!c.w.hidden).ch.timeScale().getVisibleLogicalRange():null;
+const redraw=r=>requestAnimationFrame(()=>requestAnimationFrame(()=>{ for(const c of charts) c.draw(); if(r) setRange(r.from,r.to); }));   // 크기가 바뀐 뒤 글자 자리와 보던 기간을 다시 맞춤
+// 열·높이: 이 기기에 기억. 높이 0 = 자동(PC는 화면에 꽉 차게, 휴대폰은 화면의 42%)
+let SZ={cols:2,h:0,...(store('diarySize')||{})};
+function size(sv,r=view()){ const b=$('#charts'); b.style.setProperty('--cols',SZ.cols===1?1:2); b.classList.toggle('fix',SZ.h>0); if(SZ.h) b.style.setProperty('--h',SZ.h+'px'); else b.style.removeProperty('--h');
+  document.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.c===SZ.cols))); $('#htA').setAttribute('aria-pressed',String(!SZ.h)); if(sv) store('diarySize',SZ);
+  const now=charts.length?charts.find(c=>!c.w.hidden).w.clientHeight:360; $('#ht').value=SZ.h||now; redraw(r); }
+$('#szw').onclick=e=>{ const c=e.target.closest('[data-c]'); if(c) SZ.cols=+c.dataset.c; else if(e.target.closest('#htA')) SZ.h=0; else return; size(true); };
+$('#ht').oninput=e=>{ SZ.h=+e.target.value; size(true); };
+{ let t, W=innerWidth; addEventListener('resize',()=>{ clearTimeout(t); t=setTimeout(()=>{ if(innerWidth===W&&narrow.matches) return; W=innerWidth; size(); },150); }); }   // 휴대폰 주소창이 접히는 것은 무시
+// 휠은 차트 확대. 오른쪽 가격 눈금 위에서는 화면을 위아래로
+for(const c of charts) c.w.addEventListener('wheel',e=>{ if(e.clientX>c.w.getBoundingClientRect().right-72) e.stopPropagation(); },{capture:true,passive:true});
 const setRange=(from,to)=>{ active=null; for(const c of charts) c.ch.timeScale().setVisibleLogicalRange({from,to}); };
 function period(m){ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===m))); if(!CAL.length) return;
   let from=0; if(m){ const d=new Date(CAL[CAL.length-1]); d.setUTCMonth(d.getUTCMonth()-m); from=lastLE(CAL,d.toISOString().slice(0,10)); }
+  for(const c of charts) c.ch.priceScale('right').applyOptions({autoScale:true});   // 손으로 늘린 세로 눈금도 되돌림
   const L=CAL.length-from; setRange(from-0.5,CAL.length-1+Math.max(2,L*0.03)); }
 $('#per').onclick=e=>{ const b=e.target.closest('[data-m]'); if(b) period(+b.dataset.m); };
 function jump(d){ if(!CAL.length) return; const i=lastLE(CAL,d), r=charts[0].ch.timeScale().getVisibleLogicalRange(), span=r?r.to-r.from:130; setRange(i-span*0.6,i+span*0.4); }
@@ -344,7 +364,7 @@ $('#close').onclick=()=>$('#panel').classList.remove('open'); $('#fab').onclick=
 $('#next').disabled=!NOTES.length;
 $('#next').onclick=()=>{ const n=NOTES[(NOTES.findIndex(x=>x.date===cur)+1)%NOTES.length]; jump(n.date); open(n.date); };
 $('#pbody').innerHTML='<p class="empty">캔들 위 💬를 누르면 그날의 요약과 공포·탐욕 점수가 여기에 떠요.</p>';
-list(); period(narrow.matches?3:6); if(NOTES.length) open(NOTES[NOTES.length-1].date,false);
+list(); size(false,null); period(narrow.matches?3:6); if(NOTES.length) open(NOTES[NOTES.length-1].date,false);
 })();
 </script>
 </body>
