@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시황 일기 · 주도주 스크리너</title>
+<style>
+:root{--bg:#0f1115;--panel:#161a21;--line:#262c36;--text:#e6e8eb;--muted:#9aa3ae;--up:#f0525a;--down:#4c8dff;--accent:#f5b544;--chart:#0f1115;--grid:#1a1f27;--btn:#1c212b;--sh:#000;color-scheme:dark}
+:root.light{--bg:#f6f7f9;--panel:#fff;--line:#d9dde4;--text:#1b1f26;--muted:#5d6673;--up:#d6271c;--down:#1c6fd1;--accent:#b36b00;--chart:#fff;--grid:#eef0f4;--btn:#fff;--sh:#fff;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+header{display:flex;align-items:center;gap:8px 16px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-weight:700;font-size:15px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{padding:8px 12px;border-radius:8px;font-size:14px;color:var(--muted);border:1px solid transparent;text-decoration:none}
+.tab[aria-current]{color:var(--text);background:var(--btn);border-color:var(--line)}
+.toolbar{position:relative;display:flex;gap:6px;padding:8px 16px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.btn{background:var(--btn);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;min-height:36px;cursor:pointer}
+.btn[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.hint{font-size:12px;color:var(--muted);margin-left:auto}
+main{display:flex;height:calc(100vh - 112px);min-height:640px}
+#charts{flex:1;min-width:0;display:flex;flex-direction:column}
+.cw{position:relative;border-bottom:1px solid var(--line);flex:1;min-height:150px}
+.cw .c{position:absolute;inset:0}
+.legend{position:absolute;left:10px;top:6px;z-index:3;font-size:12px;pointer-events:none;line-height:1.5;text-shadow:0 0 4px var(--sh),0 0 2px var(--sh);font-variant-numeric:tabular-nums}
+.legend b{font-size:13px;margin-right:6px}.legend i{font-style:normal;color:var(--muted)}.legend span{margin-right:6px}
+.legend .iv{display:block;font-size:11px;line-height:1.35}.legend .iv span{margin-right:7px}
+#indBox{position:absolute;z-index:30;top:100%;left:16px;width:min(560px,calc(100vw - 20px));max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 12px 36px #0007}
+#indBox h3{margin:10px 0 6px}#indBox h3:first-child{margin-top:0}
+.inds{display:flex;flex-wrap:wrap;gap:6px}
+.inds label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;min-height:36px}
+.inds i{width:16px;border-top:3px solid}
+.indf{display:flex;gap:6px;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.big{position:absolute;right:80px;top:6px;z-index:4;padding:2px 8px;min-height:30px;opacity:.75}.big:hover{opacity:1}
+.msg{padding:16px;color:var(--muted);font-size:14px}
+aside{width:380px;flex:none;border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ph h2{margin:0;font-size:16px}
+#close{display:none;background:none;border:1px solid var(--line);border-radius:8px;min-width:44px;min-height:44px;font-size:18px}
+.pb{overflow:auto;padding:16px;flex:1;min-height:0}
+.empty{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+.date{font-size:20px;font-weight:700;margin:0 0 2px}
+.sub{font-size:13px;color:var(--muted);margin-bottom:14px;overflow-wrap:anywhere}
+.score{background:var(--btn);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px}
+.score .row{display:flex;justify-content:space-between;align-items:baseline}
+.num{font-size:28px;font-weight:800}
+.bar{height:10px;border-radius:6px;background:linear-gradient(90deg,#4c8dff,#8aa0b8 50%,#f0525a);position:relative;margin:10px 0 6px}
+.bar i{position:absolute;top:-4px;width:4px;height:18px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px #0008}
+.scale{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}
+.mood{font-size:13px;margin-top:8px;text-align:center}
+.chips,.kw{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.up{color:var(--up)}.dn{color:var(--down)}.mu{color:var(--muted)}
+h3{font-size:13px;color:var(--muted);margin:16px 0 8px;font-weight:600}
+ul.sum{margin:0;padding-left:18px;line-height:1.7;font-size:14px;overflow-wrap:anywhere}
+.kw span{font-size:12px;background:var(--btn);border-radius:6px;padding:3px 8px}
+details{margin-top:16px;border:1px solid var(--line);border-radius:10px}
+summary{cursor:pointer;padding:12px;font-size:14px;font-weight:600;min-height:44px}
+.raw{padding:0 12px 12px;font-size:13px;line-height:1.75;color:var(--text)}
+.raw pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.raw a{color:var(--accent)}
+.raw form{display:flex;gap:6px;margin:8px 0}
+.raw input,#setup input{flex:1;min-width:0;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;font-size:16px}
+.raw .btn,#setup .btn{min-height:44px}
+.err{color:#ff8a8f}
+.rawbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:var(--muted)}
+.list{border-top:1px solid var(--line);padding:12px 16px 6px;max-height:34%;overflow:auto;flex:none}
+.list h3{margin-top:0}
+.list button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;background:none;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:6px;min-height:44px;font-size:13px;cursor:pointer}
+.list button[aria-pressed=true]{border-color:var(--accent)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+#setup{max-width:560px;margin:24px auto;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:12px;line-height:1.7;font-size:14px}
+#setup input{margin:6px 0}
+#setup textarea{width:100%;height:120px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px}
+#fab{display:none;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:15;background:var(--accent);color:#1a1300;border:none;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:700;min-height:44px;white-space:nowrap;box-shadow:0 6px 20px #0008}
+[hidden]{display:none!important}
+@media (max-width:820px){
+  header{padding:8px 10px}.toolbar{padding:8px 10px}
+  .tab{min-height:44px;display:flex;align-items:center}
+  .btn{min-height:44px}
+  .hint{display:none}
+  .inds label{min-height:44px}#indBox{left:10px}
+  .legend .iv .x{display:none}
+  main{display:block;height:auto;min-height:0}
+  .cw{flex:none;height:20vh;min-height:160px}.legend{font-size:11px;left:6px}.legend span{margin-right:4px}.list{max-height:30vh}.cw.solo{height:calc(100vh - 250px)}.big{min-width:44px}
+  aside{position:fixed;left:0;right:0;bottom:0;width:auto;max-height:78vh;border-left:none;border-top:1px solid var(--line);border-radius:16px 16px 0 0;display:none;z-index:20;box-shadow:0 -10px 30px #0009}
+  aside.open{display:flex}
+  #fab,#close{display:block}
+  body{padding-bottom:72px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">주도주 스크리너</div>
+  <nav class="tabs" aria-label="탭"><a class="tab" href="./">주도주</a><a class="tab" href="charts.html">차트 모아보기</a><a class="tab" href="diary.html" aria-current="page">시황 일기</a></nav>
+</header>
+<section id="setup" hidden>
+  <b>대화 원문 비밀번호 만들기</b>
+  <p>비밀번호는 이 화면 밖으로 나가지 않아요. 아래에 나오는 <b>잠금 파일 내용</b>만 복사해서 전달하면 돼요. 잠금 파일은 공개돼도 되지만, 짧은 비밀번호는 맞혀 볼 수 있어서 <b>12자 이상</b>이어야 해요. 규칙봇 PIN이나 다른 곳에서 쓰는 비밀번호는 쓰지 마세요. 잊어버리면 되찾을 수 없어요(드라이브 원본은 그대로 남아요).</p>
+  <form id="setupForm">
+    <input type="password" id="pw1" autocomplete="new-password" placeholder="새 비밀번호 (12자 이상)" aria-label="새 비밀번호">
+    <input type="password" id="pw2" autocomplete="new-password" placeholder="한 번 더" aria-label="비밀번호 확인">
+    <button class="btn">잠금 파일 만들기</button> <span id="setupMsg" role="status"></span>
+  </form>
+  <div id="setupOut" hidden><p>잠금 파일 내용:</p><textarea id="setupTxt" readonly aria-label="잠금 파일 내용"></textarea><button class="btn" id="setupCopy">복사</button></div>
+</section>
+<div id="app">
+<div class="toolbar" id="per">
+  <button class="btn" data-m="3">3개월</button><button class="btn" data-m="6">6개월</button><button class="btn" data-m="12">1년</button><button class="btn" data-m="24">2년</button><button class="btn" data-m="0">전체</button>
+  <button class="btn" id="next">다음 기록 ▸</button>
+  <button class="btn" id="indBtn" aria-expanded="false" aria-controls="indBox">지표 ▾</button>
+  <button class="btn" id="theme">밝게</button>
+  <div id="indBox" hidden></div>
+  <span class="hint">드래그·휠·핀치로 4개 지수가 함께 움직여요. 💬를 누르면 그날 기록이 열려요.</span>
+</div>
+<main>
+  <section id="charts" aria-label="지수 차트 4개"><div class="msg" id="cmsg">지수를 불러오는 중…</div></section>
+  <aside id="panel" aria-label="그날의 기록">
+    <div class="ph"><h2>그날의 기록</h2><button id="close" aria-label="패널 닫기">▾</button></div>
+    <div class="pb" id="pbody"></div>
+    <div class="list"><h3>기록 목록</h3><div id="list"></div></div>
+  </aside>
+</main>
+<button id="fab">그날의 기록 · 목록 열기</button>
+</div>
+<script src="lwc-4.1.3.js"></script>
+<script>
+(async function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IDX=[['kospi','코스피'],['kosdaq','코스닥'],['nasdaq','나스닥'],['sp500','S&P 500']];
+const getJson=async u=>{ const r=await fetch(u,{cache:'no-cache'}); if(r.status===404) return null; if(!r.ok) throw new Error(r.status); return r.json(); };
+
+// ---------- 원문 잠금: 공개키로 잠근 암호문만 저장소에 있고, 여는 키는 비밀번호로 잠겨 있음 ----------
+const b64=b=>{ let s=''; for(const x of new Uint8Array(b)) s+=String.fromCharCode(x); return btoa(s); };
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const RSA={name:'RSA-OAEP',hash:'SHA-256'}, ITER=1000000, KEEP=3600e3;   // 접속 유지 1시간
+async function pwKey(pw,salt,iter,use){ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.normalize('NFKC')),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},k,{name:'AES-GCM',length:256},false,[use]); }
+async function makeLock(pw){ const kp=await crypto.subtle.generateKey({...RSA,modulusLength:3072,publicExponent:new Uint8Array([1,0,1])},true,['encrypt','decrypt']);
+  const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
+  return {v:1,iter:ITER,salt:b64(salt),iv:b64(iv),pub:b64(await crypto.subtle.exportKey('spki',kp.publicKey)),
+    priv:b64(await crypto.subtle.wrapKey('pkcs8',kp.privateKey,await pwKey(pw,salt,ITER,'wrapKey'),{name:'AES-GCM',iv}))}; }
+const unlockKey=async(lock,pw)=>crypto.subtle.unwrapKey('pkcs8',unb64(lock.priv),await pwKey(pw,unb64(lock.salt),lock.iter,'unwrapKey'),{name:'AES-GCM',iv:unb64(lock.iv)},RSA,false,['decrypt']);
+async function openRaw(key,j){ const k=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt(RSA,key,unb64(j.k)),'AES-GCM',false,['decrypt']);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(j.iv)},k,unb64(j.ct))); }
+// 로그인 상태: 꺼낼 수 없는 키 + 만료 시각만 이 브라우저에 보관 (비밀번호는 저장하지 않음)
+const idb=(mode,fn)=>new Promise((ok,no)=>{ const o=indexedDB.open('diary',1); o.onupgradeneeded=()=>o.result.createObjectStore('s'); o.onerror=()=>no(o.error);
+  o.onsuccess=()=>{ const t=o.result.transaction('s',mode), q=fn(t.objectStore('s')); t.oncomplete=()=>{ o.result.close(); ok(q.result); }; t.onerror=()=>no(t.error); }; });
+const SES={ mem:null, timer:0,
+  async get(){ let s=this.mem; if(!s){ try{ s=await idb('readonly',o=>o.get('ses')); }catch(e){} }
+    if(!s||s.until<=Date.now()||s.until>Date.now()+KEEP+1000){ if(s) await this.clear(); return null; } this.mem=s; this.arm(); return s; },
+  async set(key,pub){ this.mem={key,pub,until:Date.now()+KEEP}; try{ await idb('readwrite',o=>o.put(this.mem,'ses')); }catch(e){} this.arm(); },
+  async clear(){ this.mem=null; clearTimeout(this.timer); try{ await idb('readwrite',o=>o.delete('ses')); }catch(e){} },
+  arm(){ clearTimeout(this.timer); this.timer=setTimeout(expire,Math.max(0,this.mem.until-Date.now())); } };
+async function expire(){ if(SES.mem&&SES.mem.until>Date.now()) return SES.arm(); await SES.clear(); if($('#rawBox')&&$('#rawD').open) showRaw(); }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&SES.mem) expire(); });   // 폰이 잠들었다 깨면 바로 확인
+
+if(new URLSearchParams(location.search).has('setup')){
+  $('#app').hidden=true; $('#setup').hidden=false;
+  $('#setupForm').onsubmit=async e=>{ e.preventDefault(); const a=$('#pw1').value, b=$('#pw2').value, m=$('#setupMsg'); m.className='err';
+    if([...a].length<12){ m.textContent='12자 이상으로 정해 주세요.'; return; } if(a!==b){ m.textContent='두 칸이 서로 달라요.'; return; }
+    m.className=''; m.textContent='만드는 중…';
+    try{ $('#setupTxt').value=JSON.stringify(await makeLock(a),null,1); $('#setupOut').hidden=false; $('#pw1').value=$('#pw2').value=''; m.textContent='다 됐어요.'; }
+    catch(err){ m.className='err'; m.textContent='만들지 못했어요. https 주소에서 열었는지 확인해 주세요.'; } };
+  $('#setupCopy').onclick=async()=>{ $('#setupTxt').select(); try{ await navigator.clipboard.writeText($('#setupTxt').value); $('#setupCopy').textContent='복사됨'; }catch(e){ $('#setupCopy').textContent='직접 복사해 주세요'; } };
+  return;
+}
+
+// ---------- 기록 ----------
+const arr=v=>Array.isArray(v)?v:v==null||v===''?[]:[v];
+function mergeNotes(js){ const by=new Map();   // 같은 날짜는 하나로: 요약은 잇고 점수·제목은 마지막 값
+  for(const n of arr(js)){ const d=String(n&&n.date||''); if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||isNaN(Date.parse(d))) continue;
+    const s=Math.min(10,Math.max(1,Math.round(Number(n.score)))), p=by.get(d)||{date:d,title:'',score:null,mood:'',summary:[],keywords:[],source:[]};
+    by.set(d,{date:d,title:n.title||p.title,score:n.score==null||n.score===''||isNaN(s)?p.score:s,mood:n.mood||p.mood,summary:[...p.summary,...arr(n.summary)],keywords:[...new Set([...p.keywords,...arr(n.keywords)])],source:[...new Set([...p.source,...arr(n.source)])]}); }
+  return [...by.values()].sort((a,b)=>a.date<b.date?-1:1); }
+const color=s=>s==null?'#9aa3ae':s<=3?'#4c8dff':s>=7?'#f0525a':'#f5b544';
+const word=s=>s<=2?'극도의 공포':s<=3?'공포':s<=6?'중립':s<=8?'탐욕':'극도의 탐욕';
+
+const [dR,nR,kR]=await Promise.allSettled([getJson('diary/index_daily.json'),getJson('diary/notes.json'),getJson('diary/lock.json')]);
+const DATA=dR.value||{}, LOCK=kR.value||null, NOTES=mergeNotes(nR.value), BY=Object.fromEntries(NOTES.map(n=>[n.date,n]));
+// 4개 지수 날짜의 합집합 달력: 그날 봉이 없는 지수는 {time}만 넣어 같은 날 = 같은 번호가 되게 함
+const CAL=[...new Set(IDX.flatMap(([k])=>(DATA[k]||[]).map(r=>r.time)))].sort(), POS=new Map(CAL.map((d,i)=>[d,i]));
+const lastLE=(a,d)=>{ let lo=0,hi=a.length; while(lo<hi){ const m=lo+hi>>1; a[m]<=d?lo=m+1:hi=m; } return lo-1; };
+// ---------- 지표 (Jin 트레이딩뷰 설정 그대로 · 2026-12-17 코스피 값으로 대조함) ----------
+const roll=(a,n,f)=>a.map((_,i)=>i<n-1?null:f(a,i-n+1,i+1));
+const sma=(a,n)=>{ let s=0; return a.map((v,i)=>{ s+=v; if(i>=n) s-=a[i-n]; return i<n-1?null:s/n; }); };
+const ema=(a,n)=>{ let e=a[0]; return a.map((v,i)=>{ e=i?v*2/(n+1)+e*(1-2/(n+1)):v; return i<n-1?null:e; }); };
+const hi=(a,n)=>roll(a,n,(x,i,j)=>{ let m=-Infinity; for(;i<j;i++) if(x[i]>m) m=x[i]; return m; }), lo=(a,n)=>roll(a,n,(x,i,j)=>{ let m=Infinity; for(;i<j;i++) if(x[i]<m) m=x[i]; return m; });
+const mul=(a,k)=>a.map(v=>v==null?null:v*k);
+function rsi(c,n=14){ let u=0,d=0; return c.map((v,i)=>{ if(!i) return null; const g=v-c[i-1], U=Math.max(g,0), D=Math.max(-g,0);
+  if(i<=n){ u+=U/n; d+=D/n; if(i<n) return null; }else{ u=(u*(n-1)+U)/n; d=(d*(n-1)+D)/n; } return d?100-100/(1+u/d):100; }); }
+function bb(c,n,k){ const m=sma(c,n), sd=m.map((a,i)=>a==null?null:Math.sqrt(c.slice(i-n+1,i+1).reduce((s,v)=>s+(v-a)**2,0)/n)); return m.map((a,i)=>a==null?null:a+k*sd[i]); }
+// RSI 다이버전스: 트레이딩뷰 기본 RSI와 같은 방식 (좌우 5봉 꼭짓점, 직전 꼭짓점과 5~60봉 간격)
+function diverge(r,h,l){ const out=[], L=5; for(const [src,sg] of [[l,1],[h,-1]]){ let p=-1;
+    for(let i=L;i<r.length-L;i++){ if(r[i-L]==null) continue; let ok=true; for(let k=1;k<=L&&ok;k++) if(sg*(r[i-k]-r[i])<0||sg*(r[i+k]-r[i])<=0) ok=false; if(!ok) continue;
+      const g=i-p-1; if(p>=0&&g>=5&&g<=60&&sg*(r[i]-r[p])>0&&sg*(src[i]-src[p])<0) out.push([i,sg]); p=i; } } return out; }
+const BL='#2962ff', RE='#f23645', DOT=1, STEP=1;   // 점선 · 계단선
+const IND=[
+  ...[[3,'#ff9800',2],[5,'#e91e63',2],[10,BL,2],[20,'#f5b92e',2],[60,'#388e3c',3]].map(([n,c,w])=>({id:'e'+n,g:'이동평균',n:'EMA'+n,c,w,on:1,f:d=>ema(d.c,n)})),
+  {id:'e120',g:'이동평균',n:'EMA120',c:'#26a69a',w:2,f:d=>ema(d.c,120)},{id:'e240',g:'이동평균',n:'EMA240',c:BL,w:3,on:1,f:d=>ema(d.c,240)},
+  {id:'s100',g:'이동평균',n:'SMA100',c:'#ab7967',w:1,f:d=>sma(d.c,100)},{id:'s200',g:'이동평균',n:'SMA200',c:'#9e9e9e',w:1,f:d=>sma(d.c,200)},
+  {id:'v10',g:'엔벨로프 하단',n:'10-10',c:BL,w:2,s:DOT,on:1,f:d=>mul(sma(d.c,10),.9)},{id:'v20',g:'엔벨로프 하단',n:'20-20',c:RE,w:2,s:DOT,on:1,f:d=>mul(sma(d.c,20),.8)},{id:'v6',g:'엔벨로프 하단',n:'20-6',c:'#4caf50',w:2,s:DOT,on:1,f:d=>mul(sma(d.c,20),.94)},
+  ...[[25,'#5b9cf6'],[30,BL],[35,'#00bcd4'],[40,RE],[45,RE],[50,BL],[55,'#9c27b0']].map(([p,c])=>({id:'u'+p,g:'이평하방선 (EMA60 기준)',n:`-${p}%`,c,w:1,on:1,x:1,tag:`E60 -${p}%`,f:d=>mul(ema(d.c,60),1-p/100)})),
+  {id:'k120',g:'고점·기준선',n:'기준선 120',c:BL,w:2,t:STEP,on:1,f:d=>{ const a=hi(d.h,120), b=lo(d.l,120); return a.map((v,i)=>v==null?null:(v+b[i])/2); }},
+  {id:'m50',g:'고점·기준선',n:'52주 고가 -50% · 첫 터치',c:'#8b929c',w:3,t:STEP,on:1,f:d=>mul(hi(d.h,252),.5)},
+  {id:'bb',g:'고점·기준선',n:'볼린저밴드 20·2',c:'#7e8a9a',w:1,f:d=>bb(d.c,20,2),f2:d=>bb(d.c,20,-2)},
+  {id:'st',g:'표시',n:'연속 하락 (3일 파랑 · 4일+ 빨강)',c:BL,on:1,mark:1},
+  {id:'rsi',g:'표시',n:'RSI 14 + 평균 (⤢ 크게 볼 때 그림)',c:'#7e57c2',on:1,mark:1},{id:'div',g:'표시',n:'RSI 다이버전스 (Bull·Bear)',c:'#4caf50',on:1,mark:1},
+];
+const store=(k,v)=>{ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k,JSON.stringify(v)); }catch(e){} return null; };
+const narrow=matchMedia('(max-width:820px)');
+const indDef=()=>Object.fromEntries(IND.map(x=>[x.id,!!x.on]));
+let ON={...indDef(),...(store('diaryInd')||{})}, light=store('diaryLight')===true, far=false;
+const charts=[]; let active=null, cur=null;
+const pctS=p=>(p>=0?'+':'')+p.toFixed(2)+'%', num=v=>v.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+if(CAL.length){ $('#cmsg').remove(); const LC=LightweightCharts;
+  IDX.forEach(([key,name],i)=>{
+    const w=document.createElement('div'), c=document.createElement('div'), lg=document.createElement('div'), big=document.createElement('button');
+    w.className='cw'; c.className='c'; lg.className='legend'; big.className='btn big'; big.textContent='⤢'; big.title='이 차트만 크게 / 4개 모두 보기'; big.setAttribute('aria-label',name+' 크게 보기'); w.append(c,lg,big);
+    big.onclick=()=>solo(charts[i]); $('#charts').append(w);
+    const ch=LC.createChart(c,{autoSize:true,layout:{background:{color:'#0f1115'},textColor:'#9aa3ae',fontSize:11},
+      grid:{vertLines:{color:'#1a1f27'},horzLines:{color:'#1a1f27'}},
+      rightPriceScale:{borderColor:'#262c36',minimumWidth:72,scaleMargins:{top:0.2,bottom:0.06}},
+      timeScale:{borderColor:'#262c36',visible:i===IDX.length-1,rightOffset:4,minBarSpacing:0.02},
+      crosshair:{mode:LC.CrosshairMode.Normal},localization:{locale:'ko-KR',dateFormat:'yyyy-MM-dd'},
+      handleScroll:{vertTouchDrag:false},handleScale:{axisPressedMouseMove:{time:true,price:false}}});
+    const s=ch.addCandlestickSeries({upColor:'#f0525a',downColor:'#4c8dff',borderVisible:false,wickUpColor:'#f0525a',wickDownColor:'#4c8dff'});
+    const rows=DATA[key]||[], map=new Map(rows.map((r,j)=>[r.time,{...r,prev:j?rows[j-1].close:null}])), days=rows.map(r=>r.time);
+    s.setData(CAL.map(d=>{ const r=map.get(d); return r?{time:d,open:r.open,high:r.high,low:r.low,close:r.close}:{time:d}; }));
+    // 말풍선 자리: 그날 봉, 없으면(휴장·집계 전) 직전 봉
+    const D={c:rows.map(r=>r.close),h:rows.map(r=>r.high),l:rows.map(r=>r.low)}, ix=new Map(days.map((d,j)=>[d,j]));
+    const at=new Map(); for(const n of NOTES){ const j=lastLE(days,n.date); if(j>=0) at.set(n.date,days[j]); }
+    const mk=new Map(); for(const [d,b] of at) mk.set(b,{time:b,position:'aboveBar',color:color(BY[d].score),shape:'circle',text:'💬',size:1.4});
+    const val={}, lines={}, streak=[]; let touch=null;
+    const put=(a)=>CAL.map(d=>{ const j=ix.get(d), v=j==null?null:a[j]; return v==null?{time:d}:{time:d,value:v}; });
+    const line=(x,o={})=>ch.addLineSeries({color:x.c,lineWidth:x.w,lineStyle:x.s||0,lineType:x.t||0,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,autoscaleInfoProvider:()=>null,...o});
+    const hid={c:'rgba(0,0,0,0)',w:1}, top=line(hid), bot=line(hid); top.setData(put(D.h)); bot.setData(put(D.l));   // 표시용 투명 선: 캔들에 직접 달면 눈금이 눌림
+    const ensure=x=>{ if(lines[x.id]||!days.length) return; val[x.id]=x.f(D); const L=[line(x)]; L[0].setData(put(val[x.id]));
+      if(x.f2){ L.push(line(x)); L[1].setData(put(x.f2(D))); }
+      if(x.tag) L[0].setMarkers(days.filter((d,j)=>(days.length-1-j)%250===0&&val[x.id][j]!=null).map(d=>({time:d,position:'aboveBar',color:x.c,shape:'circle',size:0,text:x.tag})));   // 선 위 % 표시: 250봉마다
+      lines[x.id]=L; };
+    const rsiOn=()=>{ if(lines.rsi||!days.length) return; const r=val.rsi=rsi(D.c), k=r.findIndex(v=>v!=null), m=val.rsiM=r.map(()=>null); if(k<0) return; sma(r.slice(k),14).forEach((v,j)=>m[k+j]=v);
+      const opt={priceScaleId:'rsi',autoscaleInfoProvider:()=>({priceRange:{minValue:18,maxValue:82}})};
+      const a=line({c:'#7e57c2',w:1},opt), b=line({c:'#f5b92e',w:1},opt); a.setData(put(r)); b.setData(put(m)); ch.priceScale('rsi').applyOptions({scaleMargins:{top:0.78,bottom:0.01}});
+      for(const [v,c,st] of [[70,'#8b929c',2],[55,BL,0],[30,'#8b929c',2]]) a.createPriceLine({price:v,color:c,lineWidth:1,lineStyle:st,axisLabelVisible:false});
+      lines.rsi=[a,b]; o.div=diverge(r,D.h,D.l).map(([j,g])=>({time:days[j],position:g>0?'belowBar':'aboveBar',shape:g>0?'arrowUp':'arrowDown',color:g>0?'#4caf50':RE,text:g>0?'Bull':'Bear',size:0.6})).sort((p,q)=>p.time<q.time?-1:1); };
+    { let n=0; D.c.forEach((v,j)=>{ n=j&&v<D.c[j-1]?n+1:0; if(n>=3) streak.push([days[j],n]); }); }
+    { const a=hi(D.h,252); let done=true; touch=[]; a.forEach((v,j)=>{ if(v==null) return; if(D.h[j]>=v) done=false; if(!done&&D.l[j]<=v/2){ touch.push(days[j]); done=true; } }); }   // 새 52주 고가 뒤 첫 터치만
+    const o={key,name,ch,s,map,days,at,w,val,ix,
+      marks(){ const m=[], solo=w.classList.contains('solo'); if(ON.st) for(const [d,n] of streak) m.push({time:d,position:'aboveBar',shape:'arrowDown',color:n===3?BL:RE,text:far?'':solo?n+'일 하락':n+'일',size:far||!solo?0.4:0.8});
+        bot.setMarkers(ON.m50?touch.map(d=>({time:d,position:'belowBar',shape:'circle',color:light?'#222':'#dfe3e8',text:'MDD -50%',size:solo?1.2:0.7})):[]);
+        top.setMarkers([...m,...mk.values()].sort((a,b)=>a.time<b.time?-1:a.time>b.time?1:0));
+        if(lines.rsi) lines.rsi[0].setMarkers(ON.rsi&&ON.div?(far?o.div.map(x=>({...x,text:''})):o.div):[]); },
+      draw(){ const big=w.classList.contains('solo'); if(ON.rsi) rsiOn(); for(const x of IND){ if(x.f&&ON[x.id]) ensure(x); (lines[x.id]||[]).forEach(q=>q.applyOptions({visible:!!ON[x.id]&&(x.id!=='rsi'||big)})); }   // RSI 칸은 크게 볼 때만
+        ch.priceScale('right').applyOptions({scaleMargins:{top:0.24,bottom:ON.rsi&&big?0.25:0.06}}); o.marks(); o.legend(); },
+      off:d=>!days.length?'자료 없음':d>days[days.length-1]?'집계 전':'휴장',
+      legend(d){ d=d||days[days.length-1]; const r=map.get(d);
+        if(!r){ lg.innerHTML=`<b>${esc(name)}</b><i>일봉 · ${esc(d||'')} ${o.off(d||'')}</i>`; return; }
+        const p=r.prev?(r.close/r.prev-1)*100:null;
+        lg.innerHTML=`<b>${esc(name)}</b><i>일봉 · ${d}</i><br><i>시</i> <span>${num(r.open)}</span><i>고</i> <span>${num(r.high)}</span><i>저</i> <span>${num(r.low)}</span><i>종</i> <span>${num(r.close)}</span>${p==null?'':`<span class="${p>=0?'up':'dn'}">${pctS(p)}</span>`}`+o.inds(d); },
+      inds(d){ const j=ix.get(d), V=[]; if(j==null) return ''; const e60=val.e60||(val.e60=ema(D.c,60));
+        if(e60[j]!=null) V.push(`<span><i>60선 이격</i> <b style="margin:0;font-size:11px">${pctS((D.c[j]/e60[j]-1)*100)}</b></span>`);
+        if(ON.rsi&&val.rsi&&val.rsi[j]!=null) V.push(`<span style="color:#a285e0"><i>RSI</i> ${val.rsi[j].toFixed(1)}</span>`);
+        for(const x of IND) if(x.f&&!x.x&&ON[x.id]&&val[x.id]&&val[x.id][j]!=null) V.push(`<span class="x" style="color:${x.c}" title="${esc(x.n)}">${Math.round(val[x.id][j]).toLocaleString()}</span>`);
+        return `<span class="iv">${V.join('')}</span>`; }};
+    charts.push(o);
+  });
+  for(const c of charts) c.draw();
+  charts[0].ch.timeScale().subscribeVisibleLogicalRangeChange(r=>{ if(!r) return; const f=r.to-r.from>(narrow.matches?90:280); if(f!==far){ far=f; for(const c of charts) c.marks(); } });   // 멀리 보면 글자는 숨기고 화살표만
+  // 시간축·십자선 동기화: 손대고 있는 차트만 나머지를 움직임 (서로 되울리지 않게)
+  for(const a of charts){
+    for(const ev of ['pointerenter','pointerdown','wheel','touchstart']) a.w.addEventListener(ev,()=>{ active=a; },{capture:true,passive:true});
+    a.ch.timeScale().subscribeVisibleLogicalRangeChange(r=>{ if(active!==a||!r) return; for(const b of charts) if(b!==a) b.ch.timeScale().setVisibleLogicalRange(r); });
+    a.ch.subscribeCrosshairMove(p=>{ if(active!==a) return;
+      for(const b of charts){ if(!p.time){ if(b!==a) b.ch.clearCrosshairPosition(); b.legend(); continue; }
+        b.legend(p.time); if(b===a) continue;
+        const j=lastLE(b.days,p.time); if(j<0) b.ch.clearCrosshairPosition(); else b.ch.setCrosshairPosition(b.map.get(b.days[j]).close,p.time,b.s); } });
+    a.ch.subscribeClick(p=>{ if(!p.point) return; if(p.time&&BY[p.time]) return open(p.time);
+      const tol=matchMedia('(pointer:coarse)').matches?22:12; let best=null;   // 축소해서 봉이 가늘어도 말풍선을 누를 수 있게
+      for(const [d,b] of a.at){ const x=a.ch.timeScale().logicalToCoordinate(POS.get(b)); if(x==null) continue; const g=Math.abs(x-p.point.x); if(g<=tol&&(!best||g<=best.g)) best={d,g}; }
+      if(best) open(best.d); });
+  }
+}else $('#cmsg').textContent='지수 자료를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.';
+function solo(a){ const on=!a.w.classList.contains('solo'), r=a.ch.timeScale().getVisibleLogicalRange();
+  for(const c of charts){ c.w.classList.toggle('solo',on&&c===a); c.w.hidden=on&&c!==a; c.w.querySelector('.big').textContent=on&&c===a?'⤡':'⤢'; c.ch.timeScale().applyOptions({visible:on?c===a:c===charts[charts.length-1]}); c.draw(); }
+  if(r) requestAnimationFrame(()=>requestAnimationFrame(()=>setRange(r.from,r.to))); }
+const setRange=(from,to)=>{ active=null; for(const c of charts) c.ch.timeScale().setVisibleLogicalRange({from,to}); };
+function period(m){ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===m))); if(!CAL.length) return;
+  let from=0; if(m){ const d=new Date(CAL[CAL.length-1]); d.setUTCMonth(d.getUTCMonth()-m); from=lastLE(CAL,d.toISOString().slice(0,10)); }
+  const L=CAL.length-from; setRange(from-0.5,CAL.length-1+Math.max(2,L*0.03)); }
+$('#per').onclick=e=>{ const b=e.target.closest('[data-m]'); if(b) period(+b.dataset.m); };
+function jump(d){ if(!CAL.length) return; const i=lastLE(CAL,d), r=charts[0].ch.timeScale().getVisibleLogicalRange(), span=r?r.to-r.from:130; setRange(i-span*0.6,i+span*0.4); }
+
+// ---------- 지표 고르기 · 배경 ----------
+function indBox(){ const G=[...new Set(IND.map(x=>x.g))];
+  $('#indBox').innerHTML=G.map(g=>`<h3>${g}</h3><div class="inds">${IND.filter(x=>x.g===g).map(x=>`<label><input type="checkbox" data-i="${x.id}" ${ON[x.id]?'checked':''}><i style="border-color:${x.c};border-top-style:${x.s?'dotted':'solid'}"></i>${esc(x.n)}</label>`).join('')}</div>`).join('')+
+    '<div class="indf"><button class="btn" data-a="def">기본 설정으로</button><button class="btn" data-a="none">모두 끄기</button><button class="btn" data-a="x" style="margin-left:auto">닫기</button></div>'; }
+const indApply=()=>{ store('diaryInd',ON); for(const c of charts) c.draw(); };
+const indShow=v=>{ $('#indBox').hidden=!v; $('#indBtn').setAttribute('aria-expanded',String(v)); if(v) indBox(); };
+$('#indBtn').onclick=()=>indShow($('#indBox').hidden);
+$('#indBox').onchange=e=>{ const i=e.target.dataset.i; if(i){ ON[i]=e.target.checked; indApply(); } };
+$('#indBox').onclick=e=>{ const a=e.target.dataset.a; if(!a) return; if(a==='x') return indShow(false); ON=a==='def'?indDef():Object.fromEntries(IND.map(x=>[x.id,false])); indApply(); indBox(); };
+addEventListener('keydown',e=>{ if(e.key==='Escape') indShow(false); });
+document.addEventListener('pointerdown',e=>{ if(!$('#indBox').hidden&&!e.target.closest('#indBox,#indBtn')) indShow(false); });
+function theme(){ document.documentElement.classList.toggle('light',light); $('#theme').textContent=light?'어둡게':'밝게'; const v=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  for(const c of charts){ c.ch.applyOptions({layout:{background:{color:v('--chart')},textColor:v('--muted')},grid:{vertLines:{color:v('--grid')},horzLines:{color:v('--grid')}},rightPriceScale:{borderColor:v('--line')},timeScale:{borderColor:v('--line')}});
+    c.s.applyOptions({upColor:v('--up'),downColor:v('--down'),wickUpColor:v('--up'),wickDownColor:v('--down')}); c.marks(); } }
+$('#theme').onclick=()=>{ light=!light; store('diaryLight',light); theme(); }; theme();
+
+// ---------- 패널 ----------
+function list(){ $('#list').innerHTML=NOTES.length?NOTES.slice().reverse().map(n=>`<button data-d="${n.date}" aria-pressed="${n.date===cur}"><span class="dot" style="background:${color(n.score)}"></span><span><b>${n.date}</b> · 감정 ${n.score??'–'}/10<br><span class="mu">${esc(n.title)}</span></span></button>`).join(''):`<p class="empty">${nR.status==='rejected'?'기록 파일을 읽지 못했어요(형식 오류일 수 있어요). 차트는 그대로 볼 수 있어요.':'아직 기록이 없어요.'}</p>`; }
+$('#list').onclick=e=>{ const b=e.target.closest('[data-d]'); if(b){ jump(b.dataset.d); open(b.dataset.d); } };
+function open(d,show=true){ const n=BY[d]; if(!n) return; cur=d;
+  const chips=charts.map(c=>{ const r=c.map.get(d); return `<span class="chip">${esc(c.name)} ${r&&r.prev?`<span class="${r.close>=r.prev?'up':'dn'}">${pctS((r.close/r.prev-1)*100)}</span>`:`<span class="mu">${c.off(d)}</span>`}</span>`; }).join('');
+  $('#pbody').innerHTML=`<p class="date">${d}</p><div class="sub">${esc(n.title)}</div>`+
+    (n.score==null?'':`<div class="score"><div class="row"><span>그날의 공포·탐욕 점수</span><span><span class="num" style="color:${color(n.score)}">${n.score}</span> / 10</span></div><div class="bar"><i style="left:calc(${(n.score-1)/9*100}% - 2px)"></i></div><div class="scale"><span>1 극도의 공포</span><span>${word(n.score)}</span><span>10 극도의 탐욕</span></div>${n.mood?`<div class="mood">“${esc(n.mood)}”</div>`:''}</div>`)+
+    `<div class="chips">${chips}</div>`+(n.summary.length?`<h3>요약</h3><ul class="sum">${n.summary.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:'')+
+    (n.keywords.length?`<h3>키워드</h3><div class="kw">${n.keywords.map(k=>`<span>${esc(k)}</span>`).join('')}</div>`:'')+
+    `<details id="rawD"><summary>🔒 대화 원문 펼쳐보기</summary><div class="raw" id="rawBox"></div></details>`;
+  $('#pbody').scrollTop=0; $('#rawD').ontoggle=()=>{ if($('#rawD').open) showRaw(); else $('#rawBox').innerHTML=''; };
+  if(show) $('#panel').classList.add('open'); list(); }
+async function showRaw(msg=''){ const box=$('#rawBox'), d=cur; if(!box) return;
+  const src=BY[d].source.map(s=>`<div>원본: ${esc(s)} · <a href="https://drive.google.com/drive/search?q=${encodeURIComponent(String(s).split('/').pop())}" target="_blank" rel="noopener">드라이브에서 찾기</a></div>`).join('');
+  const put=h=>{ if(cur===d&&box.isConnected) box.innerHTML=h; };
+  if(!LOCK) return put(`<p class="empty">원문 비밀번호가 아직 없어요. 원문은 드라이브에만 있어요.</p>${src}`);
+  let ses=await SES.get(); if(ses&&ses.pub!==LOCK.pub){ await SES.clear(); ses=null; }
+  if(!ses){ put(`<form><input type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="원문 비밀번호"><button class="btn">열기</button></form><div role="status" class="${msg?'err':'mu'}">${msg||'한 번 열면 이 기기에서 1시간 동안 다시 묻지 않아요.'}</div>`);
+    const f=box.querySelector('form'); if(!f) return;
+    f.onsubmit=async e=>{ e.preventDefault(); const pw=f.querySelector('input').value; if(!pw) return; f.querySelector('button').disabled=true; box.querySelector('[role=status]').textContent='확인하는 중…';
+      let key; try{ key=await unlockKey(LOCK,pw); }catch(err){ return showRaw('비밀번호가 맞지 않아요.'); } await SES.set(key,LOCK.pub); if(cur) showRaw(); };
+    return; }
+  put('<p class="empty">여는 중…</p>');
+  const bar=`<div class="rawbar"><span>${new Date(ses.until).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}까지 열려 있어요</span><button class="btn" id="lockBtn">잠그기</button></div>`;
+  let body; try{ const j=await getJson(`diary/raw/${d}.json`); body=j?`<pre>${esc(await openRaw(ses.key,j))}</pre>`:`<p class="empty">이 날짜의 원문은 아직 올라오지 않았어요.</p>${src}`; }
+  catch(e){ body=`<p class="err">원문을 열지 못했어요. 잠금 파일을 바꾸기 전에 올린 원문이거나 파일이 깨졌을 수 있어요.</p>${src}`; }
+  if(!SES.mem) return; put(bar+body); const lb=$('#lockBtn'); if(lb) lb.onclick=async()=>{ await SES.clear(); $('#rawD').open=false; }; }
+$('#close').onclick=()=>$('#panel').classList.remove('open'); $('#fab').onclick=()=>$('#panel').classList.add('open');
+$('#next').disabled=!NOTES.length;
+$('#next').onclick=()=>{ const n=NOTES[(NOTES.findIndex(x=>x.date===cur)+1)%NOTES.length]; jump(n.date); open(n.date); };
+$('#pbody').innerHTML='<p class="empty">캔들 위 💬를 누르면 그날의 요약과 공포·탐욕 점수가 여기에 떠요.</p>';
+list(); period(narrow.matches?3:6); if(NOTES.length) open(NOTES[NOTES.length-1].date,false);
+})();
+</script>
+</body>
+</html>
