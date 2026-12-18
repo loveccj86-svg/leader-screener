@@ -2,979 +2,979 @@
  "NVDA": {
   "name": "NVIDIA Corporation",
   "industry": "Semiconductors",
-  "cap": 2947079995392,
+  "cap": 3389279961088,
   "summary": "NVIDIA Corporation operates as a data center scale AI infrastructure company in the United States, Taiwan, China, Hong Kong, Europe, and internationally. It operates through Compute & Networking, and Graphics segments. The Compute & Networking segment provides data center accelerated computing and networking platforms and artificial intelligence solutions and software, and automotive platforms and autonomous and electric vehicle solutions, including software. The Graphics segment offers GeForce "
  },
  "AMD": {
   "name": "Advanced Micro Devices, Inc.",
   "industry": "Semiconductors",
-  "cap": 720615571456,
+  "cap": 848783867904,
   "summary": "Advanced Micro Devices, Inc. operates as a semiconductor company internationally. It operates in three segments: Data Center, Client and Gaming, and Embedded. The company offers artificial intelligence (AI) accelerators, microprocessors, and graphics processing units (GPUs) as standalone devices or as incorporated into accelerated processing units, chipsets, and data center and professional GPUs; and embedded processors and semi-custom system-on-chip (SoC) products, microprocessor and SoC develo"
  },
  "AVGO": {
   "name": "Broadcom Inc.",
   "industry": "Semiconductors",
-  "cap": 1723757756416,
-  "summary": "Broadcom Inc. designs, develops, and supplies various semiconductor devices and infrastructure software solutions internationally. The company operates in two segments: Semiconductor Solutions and Infrastructure Software. The company offers networking connectivity, such as custom silicon solutions, ethernet switching & routing, ethernet NIC controllers, physical layer devices, and fiber optic components; wireless device connectivity, including RF semiconductor devices, connectivity solutions, cu"
+  "cap": 1870773878784,
+  "summary": "Broadcom Inc. designs, develops, and supplies various semiconductor devices and infrastructure software solutions internationally. It operates through Semiconductor Solutions and Infrastructure Software segments. The company offers networking connectivity, such as custom silicon solutions, ethernet switching & routing, ethernet NIC controllers, physical layer devices, and fiber optic components; wireless device connectivity, including RF semiconductor devices, connectivity solutions, custom touc"
  },
  "MRVL": {
   "name": "Marvell Technology, Inc.",
   "industry": "Semiconductors",
-  "cap": 139888082944,
+  "cap": 157676142592,
   "summary": "Marvell Technology, Inc., together with its subsidiaries, provides data infrastructure semiconductor solutions and spanning the data center core to network edge in the United States, Argentina, China, India, Israel, Japan, Singapore, South Korea, Taiwan, Vietnam, and internationally. The company develops and scales system-on-a-chip architectures, integrating analog, mixed-signal, and digital signal processing functionality. It offers a portfolio of ethernet solutions, including spanning controll"
  },
  "ARM": {
   "name": "Arm Holdings plc",
   "industry": "Semiconductors",
-  "cap": 179856293888,
+  "cap": 208917495808,
   "summary": "Arm Holdings plc researches, develops, licenses, and markets central processing unit (CPU) intellectual property (IP), graphics processing unit IP, systems IP, compute subsystems (CSS), and associated software, tools and related services. The company provides a product portfolio, including CPU IP, GPU and neural processing unit (NPU) accelerators, system IP such as interconnects, compute platform products including pre-integrated CSSs, and development tools and software. The company serves semic"
  },
  "QCOM": {
   "name": "QUALCOMM Incorporated",
   "industry": "Semiconductors",
-  "cap": 160322797568,
+  "cap": 180669513728,
   "summary": "QUALCOMM Incorporated engages in the development and commercialization of foundational technologies for the wireless industry in China, the United States, South Korea, and internationally. It operates through three segments: Qualcomm CDMA Technologies (QCT); Qualcomm Technology Licensing (QTL); and Qualcomm Strategic Initiatives (QSI). The QCT segment develops and supplies integrated circuits and system software with connectivity and computing technologies for use in mobile devices; automotive s"
  },
  "INTC": {
   "name": "Intel Corporation",
   "industry": "Semiconductors",
-  "cap": 282917437440,
+  "cap": 312521981952,
   "summary": "Intel Corporation designs, develops, manufactures, markets, sells, and services computing and related end products and services in the United States, Ireland, Israel, and internationally. It operates through three segments: CCG, DCAI, and Intel Foundry. The company offers client computing group products, including client and commercial CPUs, discrete client GPUs, edge computing, and connectivity products; data center and AI products, such as server CPUs, discrete GPUs, and networking products; a"
  },
  "TSM": {
   "name": "Taiwan Semiconductor Manufactur",
   "industry": "Semiconductors",
-  "cap": 1707361042432,
+  "cap": 1841509040128,
   "summary": "Taiwan Semiconductor Manufacturing Company Limited, together with its subsidiaries, manufactures, packages, tests, and sells integrated circuits and other semiconductor devices in Taiwan, China, Europe, the Middle East, Africa, Japan, the United States, and internationally. It provides various wafer fabrication processes, such as processes to manufacture complementary metal- oxide-semiconductor (CMOS) logic, mixed-signal, radio frequency, embedded memory, bipolar CMOS mixed-signal, and others. T"
  },
  "ASML": {
   "name": "ASML Holding N.V. - New York Re",
   "industry": "Semiconductor Equipment & Materials",
-  "cap": 513925644288,
+  "cap": 552854749184,
   "summary": "ASML Holding N.V. provides lithography solutions for the development, production, marketing, sales, upgrading, and servicing of advanced semiconductor equipment systems. The company offers lithography, metrology, and inspection systems. It also provides extreme ultraviolet lithography systems; and deep ultraviolet lithography systems comprising immersion and dry lithography systems solutions to manufacture various range of semiconductor nodes and technologies. In addition, the company offers met"
  },
  "AMAT": {
   "name": "Applied Materials, Inc.",
   "industry": "Semiconductor Equipment & Materials",
-  "cap": 240168353792,
+  "cap": 258382495744,
   "summary": "Applied Materials, Inc. provides materials engineering solutions, equipment, services, and software to the semiconductor and related industries in the United States, China, Korea, Taiwan, Japan, Southeast Asia, Europe, and internationally. The company operates through Semiconductor Systems and Applied Global Services (AGS) segments. The Semiconductor Systems segment includes semiconductor capital equipment to enable materials engineering steps, including etch, rapid thermal processing, depositio"
  },
  "LRCX": {
   "name": "Lam Research Corporation",
   "industry": "Semiconductor Equipment & Materials",
-  "cap": 230028591104,
+  "cap": 246311518208,
   "summary": "Lam Research Corporation designs, manufactures, markets, refurbishes, and services semiconductor processing equipment used in the fabrication of integrated circuits in the United States, China, Korea, Taiwan, Japan, Southeast Asia, and Europe. The company offers ALTUS systems to deposit conformal or selective films for tungsten or molybdenum metallization applications; SABRE electrochemical deposition products for copper interconnect transition, which support copper damascene manufacturing; Stri"
  },
  "KLAC": {
   "name": "KLA Corporation",
   "industry": "Semiconductor Equipment & Materials",
-  "cap": 183248633856,
+  "cap": 199118733312,
   "summary": "KLA Corporation, together with its subsidiaries, provides process control and process-enabling solutions for manufacturing wafers, reticles/masks, chemicals/materials, integrated circuits (ICs), packaged ICs, and printed circuit boards. It operates through three segments: Semiconductor Process Control; Specialty Semiconductor Process; and PCB and Component Inspection. The company offers inspection and review tools to identify, locate, characterize, review, and analyze defects on various surfaces"
  },
  "SMCI": {
   "name": "Super Micro Computer, Inc.",
   "industry": "Computer Hardware",
-  "cap": 14753508352,
+  "cap": 17179465728,
   "summary": "Super Micro Computer, Inc., together with its subsidiaries, develops and sells server and storage solutions based on modular and open-standard architecture in the United States, Asia, Europe, and internationally. The company offers liquid and air-cooled AI servers for training and inferencing with integrated graphics processing units (GPUs) or PCIe based architectures; SuperBlade, MicroBlade, FlexTwin, GrandTwin, and BigTwin blade and multi-node systems; SuperStorage systems; Hyper, CloudDC, and"
  },
  "MPWR": {
   "name": "Monolithic Power Systems, Inc.",
   "industry": "Semiconductors",
-  "cap": 65621241856,
+  "cap": 74989092864,
   "summary": "Monolithic Power Systems, Inc. provides semiconductor-based power electronics solutions in China, Taiwan, South Korea, Southeast Asia, Europe, the United States, Japan, and internationally. The company offers direct current (DC) to DC solutions to convert and control voltages within a range of electronic systems, such as cloud-based and on-premises CPU servers and workstations, AI systems, memory, storage solutions, notebooks, infotainment, power sources, home appliances, network infrastructure,"
  },
  "ADI": {
   "name": "Analog Devices, Inc.",
   "industry": "Semiconductors",
-  "cap": 160427163648,
+  "cap": 177214636032,
   "summary": "Analog Devices, Inc. design, manufacture, tests, and markets portfolio of solutions, including integrated circuits (ICs); software and subsystems; analog and mixed signal; and digital technologies products in the United States, rest of North and South America, Europe, Japan, China, and rest of Asia. The company provides data converter products, which translate real-world analog signals into digital data, as well as translates digital data into analog signals; power management and reference produ"
  },
  "TXN": {
   "name": "Texas Instruments Incorporated",
   "industry": "Semiconductors",
-  "cap": 243784794112,
+  "cap": 274039701504,
   "summary": "Texas Instruments Incorporated designs, manufactures, and sells semiconductors to electronics designers and manufacturers in the United States, China, the rest of Asia, Europe, the Middle East, Africa, Japan, and internationally. It operates through Analog and Embedded Processing segments. The Analog segment offers power products to manage power requirements across various voltage levels, including battery-management solutions, DC/DC switching regulators, AC/DC and isolated controllers and conve"
  },
  "NXPI": {
   "name": "NXP Semiconductors N.V.",
   "industry": "Semiconductors",
-  "cap": 62631718912,
+  "cap": 68959174656,
   "summary": "NXP Semiconductors N.V. provides semiconductor products in the United States, Germany, Japan, South Korea, Taiwan, Singapore, the Netherlands, Mainland China, Hong Kong, and internationally. The company's product portfolio includes microcontrollers; application processors; communication processors; wireless connectivity solutions, such as near field communications, ultra-wideband, Bluetooth low-energy, Zigbee, Thread, and Wi-Fi and Wi-Fi/Bluetooth integrated SoCs; analog and interface products; "
  },
  "MCHP": {
   "name": "Microchip Technology Incorporat",
   "industry": "Semiconductors",
-  "cap": 31907831808,
+  "cap": 35107868672,
   "summary": "Microchip Technology Incorporated develops, manufactures, and sells smart, connected, and secure embedded control solutions in the Americas, Europe, and Asia. It operates in two segments, Semiconductor Products and Technology Licensing. The company offers general-purpose 8-bit, 16-bit, 32-bit, and 64-bit mixed-signal microcontrollers; 32-bit and 64-bit embedded mixed-signal microprocessors; and specialized mixed-signal microcontrollers for automotive, industrial, computing, communications, light"
  },
  "ON": {
   "name": "ON Semiconductor Corporation",
   "industry": "Semiconductors",
-  "cap": 24731242496,
+  "cap": 27950626816,
   "summary": "ON Semiconductor Corporation provides intelligent sensing and power solutions in Hong Kong, Singapore, the United Kingdom, the United States, and internationally. It operates through three segments: Power Solutions Group, Analog and Mixed-Signal Group, and Intelligent Sensing Group. The Power Solutions Group segment offers discrete, module, and integrated semiconductor devices designed to enable power conversion, including power switching, signal conditioning, and circuit protection technologies"
  },
  "MU": {
   "name": "Micron Technology, Inc.",
   "industry": "Semiconductors",
-  "cap": 892001583104,
+  "cap": 915176947712,
   "summary": "Micron Technology, Inc. engages in the provision of semiconductor memory and storage products in the United States, Taiwan, Mainland China, other Asia Pacific countries, Japan, Europe, and internationally. It operates through Cloud Memory Business Unit, Core Data Center Business Unit, Mobile and Client Business Unit, and Automotive and Embedded Business Unit segments. The company provides dynamic random access memory (DRAM) products, including High-Bandwidth Memory, doublie data rate, low-power "
  },
  "WDC": {
   "name": "Western Digital Corporation",
   "industry": "Computer Hardware",
-  "cap": 126510030848,
+  "cap": 136665423872,
   "summary": "Western Digital Corporation engages in the development, manufacture, and sale of data storage devices and solutions based on hard disk drive (HDD) technology in the United States, Asia, Europe, the Middle East, and Africa. The company offers internal HDDs, data center drives, data center platforms, external drives, portable drives, NAS for home and office, and accessories. It sells its data storage devices and solutions through its computer sales personnel, dealers, distributors, retailers, and "
  },
  "STX": {
   "name": "Seagate Technology Holdings PLC",
   "industry": "Computer Hardware",
-  "cap": 127034523648,
+  "cap": 140851806208,
   "summary": "Seagate Technology Holdings plc engages in providing data storage solutions in Singapore, the United States, the Netherlands, and internationally. The company offers External and internal hard drives; external and internal solid-state drives (SSDs); enterprise hard drives and SSDs; data storage systems; network attached storage (NAS) hard drives; video and analytics hard drives; and hyperscale and cloud solution. It offers its products for Healthcare, Media & Entertainment, Surveillance & Securi"
  },
  "SNDK": {
   "name": "Sandisk Corporation",
   "industry": "Computer Hardware",
-  "cap": 101310021632,
+  "cap": 105089228800,
   "summary": "Sandisk Corporation develops, manufactures, and sells data storage devices and solutions using NAND flash technology in the Americas, Europe, the Middle East, Africa, Asia, and internationally. The company provides solid state drives for desktop and notebook PCs, gaming consoles, and set top boxes; and flash-based embedded storage products for mobile phones, tablets, notebook PCs and other portable and wearable devices, automotive applications, Internet of Things, industrial, and connected home "
  },
  "NTAP": {
   "name": "NetApp, Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 34669428736,
+  "cap": 38712258560,
   "summary": "NetApp, Inc. develops enterprise software, systems, and services to transform data infrastructures in the United States, Canada, Latin America, Europe, the Middle East, Africa, and the Asia Pacific. It operates through two segments, Hybrid Cloud and Public Cloud. The company offers data management software, such as NetApp ONTAP, ONTAP One, NetApp Snapshot, NetApp SnapCenter Backup Management, NetApp SnapMirror Data Replication, and NetApp SnapLock Data Compliance; and storage infrastructure solu"
  },
  "VST": {
   "name": "Vistra Corp.",
   "industry": "Utilities - Independent Power Producers",
-  "cap": 44749193216,
+  "cap": 47467741184,
   "summary": "Vistra Corp., together with its subsidiaries, operates as an integrated retail electricity and power generation company in the United States. The company operates through five segments: Retail, Texas, East, West, and Asset Closure. The company retails electricity and natural gas to residential, commercial, and industrial customers across states in the United States and the District of Columbia. It is also involved in electricity generation, wholesale energy purchases and sales, commodity risk ma"
  },
  "CEG": {
   "name": "Constellation Energy Corporatio",
   "industry": "Utilities - Independent Power Producers",
-  "cap": 86414827520,
+  "cap": 96224706560,
   "summary": "Constellation Energy Corporation produces and sells energy products and services in the United States. The company operates through five segments: Mid-Atlantic, Midwest, New York, ERCOT, and Other Power Regions. It offers electricity, natural gas, energy-related products, and sustainable solutions. The company has approximately 31,676 megawatts of generating capacity consisting of nuclear, wind, solar, natural gas, and hydroelectric assets. It serves distribution utilities, municipalities, coope"
  },
  "TLN": {
   "name": "Talen Energy Corporation",
   "industry": "Utilities - Independent Power Producers",
-  "cap": 16364522496,
+  "cap": 17800198144,
   "summary": "Talen Energy Corporation, an independent power producer and infrastructure company, produces and sells electricity, capacity, and ancillary services into wholesale power markets in the United States. The company's plants generate power using a variety of fuels, such as nuclear, fossil, oil, natural gas, and coal power plants. It owns and operates approximately 13.1 GW of power infrastructure. Talen Energy Corporation was incorporated in 2014 and is headquartered in Houston, Texas."
  },
  "NRG": {
   "name": "NRG Energy, Inc.",
   "industry": "Utilities - Independent Power Producers",
-  "cap": 21610139648,
+  "cap": 22503780352,
   "summary": "NRG Energy, Inc., together with its subsidiaries, operates as an energy and home services company in the United States and Canada. It operates through the Texas, East, West/Other, Vivint Smart Home, and Corporate Activities segments. The company offers retail electricity, energy management, demand response and virtual power plant programs, carbon offsets, smart home security, and automation services. It also offers system power, distributed and backup generation, energy storage, energy managemen"
  },
  "OKLO": {
   "name": "Oklo Inc.",
   "industry": "Utilities - Independent Power Producers",
-  "cap": 3540990976,
+  "cap": 4274889216,
   "summary": "Oklo Inc. develops fission power plants to provide energy at scale to customers in the United States. The company offers Aurora Powerhouse, which is designed to produce between 15 and up to 75 megawatts of electricity. It is also commercializing nuclear fuel recycling and fuel fabrication technology that can convert used nuclear fuel into usable fuel for its reactors. The company was formerly known as AltC Acquisition Corp. and changed its name to Oklo Inc. in May 2024. Oklo Inc. was founded in "
  },
  "SMR": {
   "name": "NuScale Power Corporation",
   "industry": "Specialty Industrial Machinery",
-  "cap": 1110587008,
+  "cap": 1272761472,
   "summary": "NuScale Power Corporation provides small modular reactor technology solutions. It offers NuScale Power Module (NPM), a light water nuclear reactor that can generate 77 megawatts of electricity (MWe). The company also provides design and nuclear regulatory licensing basis information to construct and operate the power plant; and licensing, design, development, construction, operation, and maintenance of the power plant. In addition, it offers regulatory licensing support services; start-up testin"
  },
  "NNE": {
   "name": "Nano Nuclear Energy Inc.",
   "industry": "Specialty Industrial Machinery",
-  "cap": 351687552,
+  "cap": 434008896,
   "summary": "NANO Nuclear Energy Inc. operates as a nuclear energy and technology company. The company is developing KRONOS MMR Energy System, a high-temperature gas-cooled reactor; LOKI MMR, a compact microreactor designed for remote and specialized applications; ZEUS, a solid core battery reactor; and ODIN, a low-pressure salt coolant reactor. It is also developing a high-assay low-enriched uranium fuel processing facility to provide a fuel pipeline for the nuclear reactor industry, and fuel transportation"
  },
  "CCJ": {
   "name": "Cameco Corporation",
   "industry": "Uranium",
-  "cap": 27965573120,
+  "cap": 29529139200,
   "summary": "Cameco Corporation provides uranium for the generation of electricity in the Americas, Europe, and Asia. It operates in three segments: Uranium, Fuel Services, and Westinghouse. The Uranium segment engages in the exploration for, mining, milling, purchase, and sale of uranium concentrate. Its Fuel Services segment is involved in the refining, conversion, and fabrication of uranium concentrate, as well as purchase and sale of conversion services. The Westinghouse segment operates as a nuclear rea"
  },
  "LEU": {
   "name": "Centrus Energy Corp.",
   "industry": "Uranium",
-  "cap": 1429314176,
+  "cap": 1643084288,
   "summary": "Centrus Energy Corp. supplies nuclear fuel components for the nuclear power industry in the United States, Japan, the Netherlands, and internationally. The company operates through two segments: Low-Enriched Uranium (LEU) and Technical Solutions. The LEU segment sells separative work units (SWU) components of LEU; natural uranium hexafluoride, uranium concentrates, and uranium conversion; and enriched uranium products to utilities that operate nuclear power plants. The Technical Solutions segmen"
  },
  "GEV": {
   "name": "GE Vernova Inc.",
   "industry": "Specialty Industrial Machinery",
-  "cap": 197547032576,
+  "cap": 216415846400,
   "summary": "GE Vernova Inc., an energy company, engages in the provision of various products and services that generate, transfer, orchestrate, convert, and store electricity in the United States, Europe, Asia, the Middle East, and Africa. The company operates through three segments: Power, Wind, and Electrification. The Power segment designs, manufactures, and services gas, nuclear, hydro, and steam technologies. It serves industrial, government, and other customers. The Wind segment offers wind generation"
  },
  "ETN": {
   "name": "Eaton Corporation, PLC",
   "industry": "Specialty Industrial Machinery",
-  "cap": 119957143552,
+  "cap": 130279587840,
   "summary": "Eaton Corporation plc operates as a power management company in the United States, Canada, Latin America, Europe, and the Asia Pacific. It operates through Electrical Americas, Electrical Global, Aerospace, Vehicle, and eMobility segments. The company offers electrical and industrial components, power distribution and assemblies, residential products, single- and three-phase power quality and connectivity products, wiring devices, circuit protection products, utility power distribution products,"
  },
  "PWR": {
   "name": "Quanta Services, Inc.",
   "industry": "Engineering & Construction",
-  "cap": 89690210304,
+  "cap": 99147071488,
   "summary": "Quanta Services, Inc. offers infrastructure solutions for the electric and gas utility, power generation, load center, manufacturing, communications, pipeline, and energy industries. The company's Electric Infrastructure Solutions segment engages in the design, procurement, construction, upgrade, repair, and maintenance of electric power transmission and distribution infrastructure and substation facilities; installation, maintenance, and upgrade of electric power infrastructure projects; instal"
  },
  "BE": {
   "name": "Bloom Energy Corporation",
   "industry": "Electrical Equipment & Parts",
-  "cap": 54238220288,
+  "cap": 62936440832,
   "summary": "Bloom Energy Corporation designs, manufactures, sells, and installs solid oxide fuel cell systems for on-site power generation in the United States and internationally. It offers Bloom Energy Server, an energy server platform to convert fuel, such as natural gas, biogas, hydrogen, or a blend of these fuels, into electricity through a non-combustion electrochemical process. The company also provides Bloom Electrolyzer for producing hydrogen. It sells its products through direct and indirect sales"
  },
  "HUBB": {
   "name": "Hubbell Inc",
   "industry": "Electrical Equipment & Parts",
-  "cap": 21753769984,
+  "cap": 23004375040,
   "summary": "Hubbell Incorporated, together with its subsidiaries, manufactures and sells electrical and utility solutions in the United States and internationally. It operates through two segments, Electrical Solutions and Utility Solutions. The Utility Solution segment offers critical components that allow the grid to transmit and distribute energy, as well as the communications and controls technologies, including utility transmission and distribution components, such as arresters, insulators, connectors,"
  },
  "VRT": {
   "name": "Vertiv Holdings, LLC",
   "industry": "Electrical Equipment & Parts",
-  "cap": 67893854208,
+  "cap": 73858441216,
   "summary": "Vertiv Holdings Co designs, manufactures, and services critical digital infrastructure technologies and life cycle services for data centers, communication networks, and commercial and industrial environments in the Americas, the Asia Pacific, Europe, the Middle East, and Africa. The company offers AC and DC power management products, low/medium voltage switchgear, busbar, thermal management products, air cooled and liquid cooled thermal management products, integrated modular solutions, racks, "
  },
  "MOD": {
   "name": "Modexus Solutions, Inc.",
   "industry": "Building Products & Equipment",
-  "cap": 13476102144,
+  "cap": 13406939136,
   "summary": "Modexus Solutions, Inc. designs, engineers, tests, manufactures, and sells mission-critical thermal solutions in the United States, Canada, Italy, Hungary, the United Kingdom, China, and internationally. It offers heat transfer products, such as round tube plate fin construction; gas-fired, hydronic, electric, and oil fired unit heaters; roof-mounted direct-and indirect-fired makeup air units, duct furnaces, infrared units, and perimeter heating products; single packaged unit ventilators, modula"
  },
  "NVT": {
   "name": "nVent Electric plc",
   "industry": "Electrical Equipment & Parts",
-  "cap": 18251694080,
+  "cap": 19500038144,
   "summary": "nVent Electric plc designs, manufactures, markets, installs, and services electrical connection and protection solutions in the America, Europe, the Middle East, India, Africa, the Asia Pacific, and internationally. It operates in two segments, Systems Protection and Electrical Connections. The company provides solutions to protect electronics, systems, and data in mission critical applications, including data centers. It also offers solutions that connect power and data infrastructure. In addit"
  },
  "ANET": {
   "name": "Arista Networks, Inc.",
   "industry": "Computer Hardware",
-  "cap": 249123995648,
+  "cap": 285781622784,
   "summary": "Arista Networks, Inc. engages in the development, marketing, and sale of data-driven, client to cloud networking solutions for AI, data center, campus, and routing environments in the Americas, Europe, the Middle East, Africa, and the Asia-Pacific. Its cloud networking solutions consist of Extensible Operating System (EOS), a publish-subscribe state-sharing networking operating system offered in combination with a set of network applications. The company offers data center, cloud and AI networki"
  },
  "CSCO": {
   "name": "Cisco Systems, Inc.",
   "industry": "Communication Equipment",
-  "cap": 471930765312,
+  "cap": 516342448128,
   "summary": "Cisco Systems, Inc. designs, develops, and sells technologies to power, help, secure, and draw insights from the internet in the Americas, Europe, the Middle East, Africa, the Asia Pacific, Japan, and China. The company provides data center switching; network security, identity and access management, and secure access service edge; identity and agentic security solutions; interconnects public and private wireline and mobile networks, delivering connectivity to campus, data center, and branch net"
  },
  "HPE": {
   "name": "Hewlett Packard Enterprise Comp",
   "industry": "Communication Equipment",
-  "cap": 57902469120,
+  "cap": 63472033792,
   "summary": "Hewlett Packard Enterprise Company, together with its subsidiaries, develops intelligent solutions in the United States, the Americas, Europe, the Middle East, Africa, the Asia Pacific, Japan, and internationally. It operates in five segments: Server, Hybrid Cloud, Networking, Financial Services, and Corporate Investments and Other. The company offers general-purpose servers, workload-optimized servers, and integrated systems, including HPE ProLiant Rack and Tower servers; HPE Synergy; HPE Scale"
  },
  "CIEN": {
   "name": "Ciena Corporation",
   "industry": "Communication Equipment",
-  "cap": 36666765312,
+  "cap": 41577021440,
   "summary": "Ciena Corporation, a network technology company, provides hardware, software, and services for various network operators in the Americas, Europe, the Middle East, Africa, the Asia Pacific, Japan, and India. It operates through Networking Platforms, Platform Software and Services, Blue Planet Automation Software and Services, and Global Services segments. The Networking Platforms segment consists optical networking; and routing, and switching products and services. This segment products include t"
  },
  "COHR": {
   "name": "Coherent Corp.",
   "industry": "Scientific & Technical Instruments",
-  "cap": 50151587840,
+  "cap": 57775857664,
   "summary": "Coherent Corp. develops, manufactures, and markets lasers, transceivers, other optical and optoelectronic devices, modules, and systems worldwide. Its products include critical components consisting of detectors, passive optics, thermal solutions, and PICS; silicon photonics and other advanced optical technologies; and coherent transmission components, transport products, optical amplifiers, passive optical components, optical line systems, and multi-rail platform. The company's Datacenter and C"
  },
  "LITE": {
   "name": "Lumentum Holdings Inc.",
   "industry": "Communication Equipment",
-  "cap": 55130984448,
+  "cap": 62680506368,
   "summary": "Lumentum Holdings Inc. manufactures and sells optical and photonic products in the Americas, the Asia-Pacific, Europe, the Middle East, and Africa. It offers component products, including semiconductor laser chips, laser sub-assemblies, line subsystems, and wavelength management systems. The company also offers system products, such as optical modules, optical circuit switches, and industrial lasers, including short-pulse solid-state lasers and kilowatt-class fiber lasers. Its products and solut"
  },
  "AAOI": {
   "name": "Applied Optoelectronics, Inc.",
   "industry": "Communication Equipment",
-  "cap": 2926927104,
+  "cap": 3213311488,
   "summary": "Applied Optoelectronics, Inc. engages in the design, manufacture, and sale of fiber-optic networking products in the United States, Taiwan, and China. The company offers optical modules, optical filters, lasers, laser components, subassemblies, transmitters and transceivers, turn-key equipment, headend, node, and distribution equipment, as well as amplifiers. It sells its products to internet data center operators, cable television, telecom equipment manufacturers, fiber-to-the-home, and interne"
  },
  "CRDO": {
   "name": "Credo Technology Group Holding ",
   "industry": "Semiconductors",
-  "cap": 17071222784,
+  "cap": 19364909056,
   "summary": "Credo Technology Group Holding Ltd provides various high-speed connectivity solutions for optical and electrical Ethernet and PCIe applications in the United States, Taiwan, Mainland China, Hong Kong, and other international markets. The company offers ZeroFlap (ZF) active electrical cables and ZF optical transceivers, OmniConnect memory solutions, and a suite of retimers and DSPs for optical and copper Ethernet and PCIe, as well as integrated circuits, active electrical cables, and SerDes chipl"
  },
  "ALAB": {
   "name": "Astera Labs, Inc.",
   "industry": "Semiconductors",
-  "cap": 34456539136,
+  "cap": 42056065024,
   "summary": "Astera Labs, Inc. designs, manufactures, and sells semiconductor-based connectivity solutions for cloud and AI infrastructure in Taiwan and the United States. It offers an intelligent connectivity platform, comprised of semiconductor-based, high-speed, mixed-signal connectivity products that integrate a matrix of microcontrollers and sensors, and COSMOS. The company provides COSMOS software suite, a connectivity system management and optimization software that enables management and optimization"
  },
  "FN": {
   "name": "Fabrinet",
   "industry": "Electronic Components",
-  "cap": 12143063040,
+  "cap": 13836965888,
   "summary": "Fabrinet provides optical packaging and precision optical, electro-mechanical, and electronic manufacturing services in North America, the Asia-Pacific, Europe, and internationally. The company offers a range of advanced optical and electro-mechanical capabilities in the manufacturing process, including process design and engineering, supply chain management, manufacturing, printed circuit board assembly, packaging, integration, final assembly, and testing. Its products include switching product"
  },
  "CLS": {
   "name": "Celestica, Inc.",
   "industry": "Electronic Components",
-  "cap": 27504355328,
+  "cap": 30746058752,
   "summary": "Celestica Inc., together with its subsidiaries, provides supply chain solutions in Asia, North America, and internationally. It operates through two segments, Advanced Technology Solutions, and Connectivity and Cloud Solutions. The company offers a range of product manufacturing and related supply chain services, including design and development, new product introduction, engineering services, component sourcing, electronics manufacturing and assembly, testing, mechanical assembly, systems integ"
  },
  "GLW": {
   "name": "Corning Incorporated",
   "industry": "Electronic Components",
-  "cap": 88129945600,
+  "cap": 96149594112,
   "summary": "Corning Incorporated operates in optical communications, display, specialty materials, automotive, and life sciences businesses in the United States, Canada, Mexico, Japan, Taiwan, China, South Korea, Germany, and internationally. The company provides optical fibers and cables; and hardware and equipment products, such as cable assemblies, fiber optic hardware and connectors, optical components and couplers, closures, network interface devices, and other accessories for the telecommunications in"
  },
  "DELL": {
   "name": "Dell Technologies Inc.",
   "industry": "Computer Hardware",
-  "cap": 195573972992,
+  "cap": 220886269952,
   "summary": "Dell Technologies Inc. designs, develops, manufactures, markets, sells, and supports various comprehensive and integrated solutions, products, and services in the Americas, Europe, the Middle East, Asia, and internationally. The company operates through Infrastructure Solutions Group (ISG) and Client Solutions Group (CSG) segments. The ISG segment provides modern and traditional storage solutions, including all-flash, purpose-built, hyper-converged infrastructure, software-defined storage, and g"
  },
  "CRWD": {
   "name": "CrowdStrike Holdings, Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 242076827648,
+  "cap": 262946406400,
   "summary": "CrowdStrike Holdings, Inc. provides cybersecurity solutions in the United States and internationally. Its unified platform provides cloud-delivered protection of endpoints, cloud workloads, identity, and data through a software as a service (SaaS) subscription-based model. The company offers corporate endpoint and cloud workload security, managed security, security and vulnerability management, IT operations management, identity protection, threat intelligence, data protection, SaaS security pos"
  },
  "S": {
   "name": "SentinelOne, Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 11014602752,
+  "cap": 11798633472,
   "summary": "SentinelOne, Inc. operates as a cybersecurity provider in the United States and internationally. The company's Singularity Platform delivers an artificial intelligence-powered autonomous threat prevention, detection, and response capabilities across an organization's endpoints, cloud workloads, and identify credentials, which enables seamless and autonomous protection against a spectrum of cyber threats. It also offers generative AI-security agent (Purple AI), security information and event mana"
  },
  "RPD": {
   "name": "Rapid7, Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 1296011392,
+  "cap": 1394017536,
   "summary": "Rapid7, Inc. provides cybersecurity software and services under the Rapid7, Nexpose, and Metasploit brand names. It offers Rapid7 Agent, a software-based agent that is used on assets across on-premises and cloud environments to centralize and monitor data on company's platform; Rapid7 Network Sensor that analyzes raw end-to-end network traffic to increase visibility into user activity, pinpoint real threats, and investigations; Rapid7 Cloud Event Data Harvesting that offers visibility into chang"
  },
  "PANW": {
   "name": "Palo Alto Networks, Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 369737367552,
+  "cap": 400196468736,
   "summary": "Palo Alto Networks, Inc. provides cybersecurity solutions in the Americas, Europe, the Middle East, Africa, the Asia Pacific, and Japan. It offers Prisma Access, a secure access service edge solution; Strata Cloud Manager, a network security management solution; and Prisma AIRS to protect customers' entire AI ecosystem. It provides a comprehensive cloud native application protection platform; and Code to Cloud platform, as well as offers VM-Series and CN-Series virtual firewalls for inline netwo"
  },
  "ZS": {
   "name": "Zscaler, Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 42915553280,
+  "cap": 46686412800,
   "summary": "Zscaler, Inc. operates as a cloud security company worldwide. The company offers cyberthreat protection products, including Zero Trust SASE, a solution that securely connects workforces, AI agents, workloads, and IoT/OT devices to cloud apps and AI services; Zscaler Internet Access, which provides advanced threat protection, sandbox, and zero trust firewall; Zscaler Private Access solution that includes cyberthreat and data protection, application discovery, secure application access, applicatio"
  },
  "FTNT": {
   "name": "Fortinet, Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 128295018496,
+  "cap": 139462606848,
   "summary": "Fortinet, Inc. provides cybersecurity and convergence of networking and security solutions worldwide. The company offers FortiOS, a unified operating system designed to address cybersecurity threats; FortiASIC application-specific integrated circuit (ASIC)-based security processing units; FortiCloud, a private cloud software as a service platform; FortiAI, which provides a dual-layered defense across the Fortinet Security Fabric; FortiEndpoint, which converges secure connectivity, endpoint prote"
  },
  "NET": {
   "name": "Cloudflare, Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 125258096640,
+  "cap": 134336167936,
   "summary": "Cloudflare, Inc. operates as a cloud services provider that delivers a range of services to businesses worldwide. The company provides a cloud-based security solution to secure a range of combination of platforms, including public and private cloud, on-premises, software-as-a-service applications, and Internet of things (IoT) devices; and application security products comprising web application firewall, bot management, distributed denial of service mitigation, API security, SSL/TLS encryption, "
  },
  "CHKP": {
   "name": "Check Point Software Technologi",
   "industry": "Software - Infrastructure",
-  "cap": 17092667392,
+  "cap": 17995237376,
   "summary": "Check Point Software Technologies Ltd. develops, markets, and supports a range of products and services for IT security worldwide. It provides a multilevel security architecture that defends enterprises' cloud, network, mobile devices, endpoints information, and IOT solutions. The company offers Mesh Network Security, which comprises Firewall, Maestro Hyperscale Firewall, Firewall Software R82.10, Spark Firewall, and AI Powered Security Management for hybrid cloud, internet and perimeter gateway"
  },
  "FFIV": {
   "name": "F5, Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 24372916224,
+  "cap": 25843290112,
   "summary": "F5, Inc. provides multi-cloud application security and delivery solutions in the United States, Europe, the Middle East, Africa, and the Asia Pacific region. The company's distributed cloud services enable its customers to deploy, secure, and operate applications in architecture, from on-premises to the public cloud. It also offers unified, security, networking, and application management solutions, such as web app and API protection; multi-cloud networking; application delivery and deployment; "
  },
  "OKTA": {
   "name": "Okta, Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 36396167168,
+  "cap": 39171104768,
   "summary": "Okta, Inc. operates as an identity partner in the United States and internationally. It offers Single Sign-on to secure access to cloud and on-premises applications from any device; Adaptive MFA for a risk-based layer of security for an organization's cloud, mobile, and web applications; API Access Management, which enables organizations to secure APIs as systems; Access Gateway, which extends the Okta platform to hybrid IT environments; Okta Device Access, which extends Okta platform's secure a"
  },
  "VRNS": {
   "name": "Varonis Systems, Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 5725726720,
+  "cap": 5749939712,
   "summary": "Varonis Systems, Inc. provides software products and services that continuously discover and classify critical data, remediate exposures, and detect advanced threats with AI-powered technology in North America, Europe, APAC, and rest of worlds. The company offers Varonis Data Security Platform, a Software-as-a-Service solution which includes Data security posture management, Data access intelligence, Data discovery & classification, Discovery policy library, least privilege automation, Data acti"
  },
  "TENB": {
   "name": "Tenable Holdings, Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 5480379904,
+  "cap": 5975746048,
   "summary": "Tenable Holdings, Inc. provides cyber exposure management solutions in the Americas, Europe, the Middle East, Africa, the Asia Pacific, and Japan. Its platforms include Tenable AI Exposure, a solution that helps organizations identify, assess, and reduce security risks associated with the use of artificial intelligence technologies; Tenable Vulnerability Management, a cloud-delivered software as a service that provides organizations with a risk-based view of traditional and modern attack surface"
  },
  "QLYS": {
   "name": "Qualys, Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 7944685056,
+  "cap": 8394667520,
   "summary": "Qualys, Inc. provides cloud-based platform delivering information technology (IT), security, and compliance solutions in the United States and internationally. The company provides Qualys Cloud Apps, which include cybersecurity asset management; enterprise TruRisk management; vulnerability management, detection, and response; total application security; patch management; custom assessment and remediation; multi-vector endpoint detection and response; policy audit; and file integrity monitoring. "
  },
  "RMBS": {
   "name": "Rambus, Inc.",
   "industry": "Semiconductors",
-  "cap": 9129932800,
+  "cap": 10438645760,
   "summary": "Rambus Inc. manufactures and sells semiconductor products in the United States, South Korea, Singapore, and internationally. It offers memory interface chips comprising DDR5 memory interface chips which include registering clock driver, multiplexed registering clock driver, multiplexed data buffer, power management integrated circuits, serial presence detect hubs, temperature sensors, and client clock driver products; and DDR4 memory interface chips. The company also provides silicon IP, such as"
  },
  "LSCC": {
   "name": "Lattice Semiconductor Corporati",
   "industry": "Semiconductors",
-  "cap": 23439505408,
+  "cap": 26324553728,
   "summary": "Lattice Semiconductor Corporation, together with its subsidiaries, develops and sells semiconductor, silicon-based and silicon-enabling, evaluation boards, and development hardware products in Asia, Europe, and the Americas. It offers field programmable gate arrays (FPGA), which are regular arrays of logic that can be custom-configured by the user through software. The company's products include small FPGA platforms, including Lattice Nexus and Lattice Nexus 2; Lattice Avant, a mid-range FPGA pl"
  },
  "TSLA": {
   "name": "Tesla, Inc.",
   "industry": "Auto Manufacturers",
-  "cap": 1446195494912,
+  "cap": 1554738315264,
   "summary": "Tesla, Inc. designs, develops, manufactures, leases, and sells electric vehicles, and energy generation and storage systems in the United States, China, and internationally. The company operates in two segments, Automotive; and Energy Generation and Storage. The company offers electric vehicles, as well as sells automotive regulatory credits; and non-warranty maintenance services and collision, automotive insurance services, as well as part sales and retail merchandise sale. It also provides sed"
  },
  "ISRG": {
   "name": "Intuitive Surgical, Inc.",
   "industry": "Medical Instruments & Supplies",
-  "cap": 139248500736,
+  "cap": 144720281600,
   "summary": "Intuitive Surgical, Inc. develops, manufactures, and markets products that enable physicians and healthcare providers to enhance the quality of and access to minimally invasive care in the United States and internationally. It offers the da Vinci Surgical System that enables surgical procedures using a minimally invasive approach; and Ion endoluminal system, which extends its commercial offerings beyond surgery into diagnostic endoluminal procedures enabling minimally invasive biopsies in the lu"
  },
  "TER": {
   "name": "Teradyne, Inc.",
   "industry": "Semiconductor Equipment & Materials",
-  "cap": 36391116800,
+  "cap": 38325501952,
   "summary": "Teradyne, Inc. engages in the design, development, manufacture, and sale of automated test systems and robotics products in the United States, Asia Pacific, Europe, the Middle East, and Africa. The company operates through Semiconductor Test, Robotics, and Other segments. The Semiconductor Test segment offers products and services for wafer level and device package testing, and system level testing of semiconductor devices in automotive, industrial, communications, consumer, smartphones, cloud, "
  },
  "ROK": {
   "name": "Rockwell Automation, Inc.",
   "industry": "Specialty Industrial Machinery",
-  "cap": 40923521024,
+  "cap": 43700416512,
   "summary": "Rockwell Automation, Inc., together with its subsidiaries, provides industrial automation and digital transformation solutions in North America, Europe, the Middle East, Africa, the Asia Pacific, and Latin America. It operates in three segments: Intelligent Devices, Software & Control, and Lifecycle Services. The company offers drives, motion, material handling, safety, sensing, industrial components, hardware, software, and configured-to-order products; and control and visualization software an"
  },
  "SYM": {
   "name": "Symbotic Inc.",
   "industry": "Specialty Industrial Machinery",
-  "cap": 19522297856,
+  "cap": 20649981952,
   "summary": "Symbotic Inc., an automation technology company, develops technologies to enhance operating efficiencies in modern warehouses. The company automates the processing of pallets, cases, and individual items in warehouses. Its systems enhance operations at the front end of the supply chain. It serves food and beverage, retail grocery, healthcare, apparel, retail general merchandise, and consumer packaged goods industries. The company is headquartered in Wilmington, Massachusetts."
  },
  "SERV": {
   "name": "Serve Robotics Inc.",
   "industry": "Integrated Freight & Logistics",
-  "cap": 163992960,
+  "cap": 189831072,
   "summary": "Serve Robotics Inc. designs, develops, and operates low-emission robots that serve people in public and commercial spaces for food delivery activity in the United States. It builds self-driving delivery robots. Serve Robotics Inc. was founded in 2017 and is based in San Carlos, California."
  },
  "RR": {
   "name": "Richtech Robotics Inc.",
   "industry": "Specialty Industrial Machinery",
-  "cap": 117007984,
+  "cap": 156085696,
   "summary": "Richtech Robotics Inc. develops, manufactures, deploys, and sells robotic solutions for automation in the service industry in the United States. The company offers commercial robotic products, including Matradee, a line of restaurant service robots for bussing, serving, hosting, advertising, and entertaining; and ADAM and Scorpion, which are dual-arm AI-powered service robots for beverage preparation and customer interaction in hospitality and retail environments. It also provides industrial rob"
  },
  "ZBRA": {
   "name": "Zebra Technologies Corporation",
   "industry": "Communication Equipment",
-  "cap": 14154489856,
+  "cap": 15482354688,
   "summary": "Zebra Technologies Corporation, together with its subsidiaries, operates in the automatic identification and data capture solutions industry worldwide. It operates in two segments, Connected Frontline, and Asset Visibility and Automation. The company designs, manufactures, and sells printers that produce labels, wristbands, tickets, receipts, and plastic cards; dye-sublimination thermal card printers that produce images, which are used for personal identification, access control, and financial t"
  },
  "CGNX": {
   "name": "Cognex Corporation",
   "industry": "Scientific & Technical Instruments",
-  "cap": 7905350144,
+  "cap": 8306089984,
   "summary": "Cognex Corporation provides machine vision products that capture and analyze visual information to automate manufacturing and distribution tasks in the United States, Europe, Greater China, and internationally. Its machine vision products are used to automate the manufacture and distribution of discrete items, such as mobile phones, automotive components, and e-commerce packages, by locating, identifying, inspecting, and measuring them. The company offers VisionPro software, a suite of patented "
  },
  "MBLY": {
   "name": "Mobileye Global Inc.",
   "industry": "Auto Parts",
-  "cap": 3796867584,
+  "cap": 4080825088,
   "summary": "Mobileye Global Inc. develops and deploys advanced driver assistance systems (ADAS) and autonomous driving technologies and solutions in the United States, Europe, China, and internationally. It operates through two segments, Mobileye and Moovit. It offers end-to-end ADAS and autonomous driving solutions, including Base ADAS, a front camera that delivers a combination of intelligent safety features to avoid unsafe driving situations; Cloud-Enhanced ADAS, which leverages crowdsourced data to offe"
  },
  "AUR": {
   "name": "Aurora Innovation, Inc.",
   "industry": "Auto Parts",
-  "cap": 6707886592,
+  "cap": 7111976448,
   "summary": "Aurora Innovation, Inc. engages in the self-driving technology business in the United States. It focuses on developing Aurora Driver, a platform that brings a suite of self-driving hardware, software, and data services together to adapt and interoperate various vehicle types and applications. The company was founded in 2017 and is headquartered in Pittsburgh, Pennsylvania."
  },
  "PONY": {
   "name": "Pony AI Inc.",
   "industry": "Information Technology Services",
-  "cap": 1196811648,
+  "cap": 1249036032,
   "summary": "Pony AI Inc., through its subsidiaries, engages in the autonomous mobility business in the People's Republic of China and internationally. The company provides robotaxi services that include autonomous vehicle (AV) engineering solutions, such as AV software deployment and maintenance; vehicle integration and engineering; and road-testing services to original equipment manufacturers and transportation network companies. It also offers robotruck services that provide transportation services to log"
  },
  "ABBNY": {
   "name": "ABB Ltd.",
   "industry": "Electrical Equipment & Parts",
-  "cap": 138796761088,
+  "cap": 143209398272,
   "summary": "ABB Ltd provides electrification, motion, and automation solutions and products for customers in utilities, industry and transport, and infrastructure in Europe, the Americas, Asia, the Middle East, and Africa. The company operates through Electrification, Motion, and Automation segments. Its Electrification segment offers renewable power solutions, modular substation packages, distribution automation products, switchboards and panelboards, switchgears, UPS solutions, circuit breakers, measuring"
  },
  "HON": {
   "name": "Honeywell International Inc.",
   "industry": "Conglomerates",
-  "cap": 68168613888,
+  "cap": 72199061504,
   "summary": "Honeywell International Inc. engages in the industrial automation, building automation, and energy and sustainability solutions businesses in the United States, Europe, and internationally. The Industrial Automation segment provides automation control and instrumentation products and services; smart energy products; sensing technologies, including custom-engineered sensors and related services; gas detection technologies and personal protective equipment; and system design automation equipment, "
  },
  "DE": {
   "name": "Deere & Company",
   "industry": "Farm & Heavy Construction Machinery",
-  "cap": 163581739008,
-  "summary": "Deere & Company manufactures and distributes various equipment worldwide. It operates through four segments: Production and Precision Agriculture, Small Agriculture and Turf, Construction and Forestry, and Financial Services. The Production and Precision Agriculture segment provides track and row crop tractors, harvesters, cotton pickers and strippers, sugarcane harvesters and loaders, soil preparation, tillage, seeding, and crop care equipment; and application equipment, such as sprayers and nu"
+  "cap": 167897595904,
+  "summary": "Deere & Company manufactures and distributes various equipment worldwide. It operates through Production and Precision Agriculture, Small Agriculture and Turf, Construction and Forestry, and Financial Services segments. The Production and Precision Agriculture segment provides 4WD/track and row crop tractors, mid-size tractors, harvesters, cotton pickers and strippers, sugarcane harvesters and loaders, soil preparation, tillage, seeding, and crop care equipment; and application equipment, such a"
  },
  "SYNA": {
   "name": "Synaptics Incorporated",
   "industry": "Semiconductors",
-  "cap": 4637906944,
+  "cap": 4680019456,
   "summary": "Synaptics Incorporated develops, markets, and sells semiconductor products worldwide. The company provides edge AI processors, wireless connectivity, touch controllers, biometrics, voice, audio, and multimedia products for physical AI and robotics, edge AI, smart home, industrial and automotive, personal computers, and mobile applications, as well as modular development kits, open software frameworks, and optimized AI/ML toolchains. It also offers Wi-Fi, Bluetooth, Bluetooth Low Energy, Zigbee, "
  },
  "CEVA": {
   "name": "CEVA, Inc.",
   "industry": "Semiconductors",
-  "cap": 733436160,
+  "cap": 785926400,
   "summary": "CEVA, Inc. provides silicon and software intellectual property (IP) solutions to semiconductor and original equipment manufacturer companies in the United States, Europe, the Middle East, the Asia Pacific, and internationally. The company offers PentaG-RAN, a hardware and software IP for implementing L1 PHY baseband processing in 5G and 5G-A base station and other cellular infrastructure system-on-chips (SoCs); Ceva XC20 DSPs and the PentaG2 platform support 5G/5G Advanced baseband for mobile br"
  },
  "SITM": {
   "name": "SiTime Corporation",
   "industry": "Semiconductors",
-  "cap": 13360555008,
+  "cap": 15872796672,
   "summary": "SiTime Corporation engages in the design, development, and sale of silicon timing systems solutions in Hong Kong, Taiwan, the United States, Singapore, and internationally. It offers various types of oscillators, as well as clock integrated circuits, resonators, and synchronization software for use in artificial intelligence systems, data center, communications, enterprise, automotive, industrial, aerospace, defense, mobile, Internet of Things, and consumer markets. The company was incorporated "
  },
  "AAPL": {
   "name": "Apple Inc.",
   "industry": "Consumer Electronics",
-  "cap": 4726664986624,
+  "cap": 4908390023168,
   "summary": "Apple Inc. designs, manufactures, and markets smartphones, personal computers, tablets, wearables, and accessories. The company offers iPhone, a line of smartphones; Mac, a line of personal computers; iPad, a line of multi-purpose tablets; and wearables, home, and accessories, including Apple Watch, AirPods, Beats products, Apple Vision Pro, Apple TV 4K, HomePod, and Apple HomeView, as well as Apple branded and third-party accessories. It also provides advertising services comprising third-party"
  },
  "PLTR": {
   "name": "Palantir Technologies Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 428854444032,
+  "cap": 492163956736,
   "summary": "Palantir Technologies Inc. builds and deploys software platforms for the intelligence community to assist in counterterrorism investigations and operations in the United States, the United Kingdom, and internationally. It provides Palantir Gotham integrates with other platforms for defense offerings which enables users to see, understand, and act in the modern battlespace; operations centers to the tactical edge; integrating data from domains and sensors in near real-time; and situational awaren"
  },
  "MSFT": {
   "name": "Microsoft Corporation",
   "industry": "Software - Infrastructure",
-  "cap": 3140314726400,
+  "cap": 3357753737216,
   "summary": "Microsoft Corporation, a technology company, develops and supports a portfolio of technology solutions for individuals and businesses worldwide. Its products include operating systems, server applications, business solution applications, software development tools, desktop and server management tools, and video games; and devices, such as PCs, tablets, gaming and entertainment consoles, other intelligent devices, and related accessories. The company's Productivity and Business Processes segment "
  },
  "NOW": {
   "name": "ServiceNow, Inc.",
   "industry": "Software - Application",
-  "cap": 79220776960,
+  "cap": 82504015872,
   "summary": "ServiceNow, Inc. provides cloud-based solution for digital workflows in the North America, Brazil, Europe, the Middle East and Africa, Asia Pacific, and internationally. The company provides asset management, integrated risk management, IT service management, Operational Technology management, Security Operations, strategic portfolio management, IT operations management products; customer service management product; field service management applications; and sales and order management services. "
  },
  "CRM": {
   "name": "Salesforce, Inc.",
   "industry": "Software - Application",
-  "cap": 124804833280,
+  "cap": 125497360384,
   "summary": "Salesforce, Inc. provides customer relationship management technology services that connect companies and customers together in the United States, Europe, and the Asia Pacific. The company offers Agentforce, which enables customers to build, deploy, and manage enterprise-grade, autonomous AI agents at scale, enabling humans and agents to work together; Agentforce Sales, an integrated platform that brings together the power of humans with AI agents to help sales teams for selling, managing, and a"
  },
  "SNOW": {
   "name": "Snowflake Inc.",
   "industry": "Software - Application",
-  "cap": 99534749696,
+  "cap": 105036259328,
   "summary": "Snowflake Inc. provides a cloud-based data platform for various organizations in the United States and internationally. The company's platform includes artificial intelligence (AI) Data Cloud, which enables customers to consolidate data into a single source of truth to drive meaningful business insights, build data applications, and share data and data products, as well as applies AI for solving business problems. It serves financial services, advertising, media and entertainment, retail and con"
  },
  "DDOG": {
   "name": "Datadog, Inc.",
   "industry": "Software - Application",
-  "cap": 67153915904,
+  "cap": 73334964224,
   "summary": "Datadog, Inc. operates an observability and security platform for cloud applications in the United States and internationally. The company's products comprise infrastructure and application performance monitoring, log management, observability pipelines, synthetics, real user monitoring, product analytics, continuous profiler, database monitoring, data observability, LLM observability, error tracking, network monitoring, incident response, workflow automation and App builder, event management, b"
  },
  "MDB": {
   "name": "MongoDB, Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 20802709504,
+  "cap": 21768011776,
   "summary": "MongoDB, Inc., together with its subsidiaries, provides general purpose database platform worldwide. The company offers MongoDB Atlas, a hosted multi-cloud database-as-a-service solution; MongoDB Enterprise Advanced, a commercial database server for enterprise customers to run in the cloud, on-premises, or in a hybrid environment; and Community Server, a free-to-download version of its database, which includes the functionality that developers need to get started with MongoDB. It offers professi"
  },
  "ORCL": {
   "name": "Oracle Corporation",
   "industry": "Software - Infrastructure",
-  "cap": 355621371904,
+  "cap": 378177781760,
   "summary": "Oracle Corporation offers products and services that build, run and support enterprise information technology frameworks worldwide. Its Oracle cloud software as a service offering includes various cloud software applications, including Oracle Fusion cloud enterprise resource planning ERP, Oracle Fusion cloud enterprise performance management EPM, Oracle Fusion cloud supply chain and manufacturing management SCM, Oracle Fusion cloud human capital management HCM, and NetSuite applications suite, O"
  },
  "ADBE": {
   "name": "Adobe Inc.",
   "industry": "Software - Application",
-  "cap": 76573155328,
+  "cap": 79821029376,
   "summary": "Adobe Inc. operates as a technology company worldwide. The Digital Media segment offers products and services that enable individuals, teams, and enterprises to create, publish, and promote content. This segment serves photographers, video editors, graphic and experience designers, game developers, content creators, students, marketers, business owners, knowledge workers, and consumers. The Digital Experience segment provides an integrated platform; and products, services, and solutions that ena"
  },
  "APP": {
   "name": "Applovin Corporation",
   "industry": "Advertising Agencies",
-  "cap": 149608480768,
+  "cap": 162914369536,
   "summary": "AppLovin Corporation provides end-to-end artificial intelligence-powered advertising solutions for businesses in the United States and internationally. It operates through two segments, Advertising and Apps. The company offers Axon Ads Manager, a suite of marketing solutions that enables developers to automate, optimize, and manage marketing efforts; MAX, an in-app bidding technology that optimizes the value of a publisher's advertising inventory by running a real-time competitive auction; Adjus"
  },
  "SOUN": {
   "name": "SoundHound AI, Inc.",
   "industry": "Software - Application",
-  "cap": 1140398592,
+  "cap": 1328430080,
   "summary": "SoundHound AI, Inc. provides independent voice artificial intelligence (AI) solutions that enables businesses across the automotive, TV, IoT, and customer service industries to deliver conversational experiences to customers in the United States, Korea, France, Japan, Germany, and internationally. The company offers Houndify platform, which provides a suite of Houndify tools to help brands build conversational voice assistants, such as Application Programming Interfaces (API) for text and voice "
  },
  "AI": {
   "name": "C3.ai, Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 719604416,
+  "cap": 785765504,
   "summary": "C3.ai, Inc. operates as an enterprise artificial intelligence application software company in North America, Europe, the Middle East, Africa, the Asia Pacific, and internationally. It offers C3 agentic AI platform, an application development and runtime environment that enables customers to design, develop, and deploy enterprise AI applications; C3 AI Studio, an integrated development environment in the C3 Agentic AI Platform that enables engineers, data scientists, and business analysts to desi"
  },
  "PATH": {
   "name": "UiPath, Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 4682899968,
+  "cap": 4782536192,
   "summary": "UiPath, Inc. provides an automation platform that offers a range of robotic process automation (RPA) solutions primarily in the United States, Romania, the United Kingdom, the Netherlands, and internationally. It offers the UiPath platform, an integrated enterprise software platform that enables AI agents, robots, people, and models to work together in coordinated workflows. The company's UiPath platform includes the UiPath Maestro process orchestration and process intelligence; UiPath agent bui"
  },
  "TEAM": {
   "name": "Atlassian Corporation",
   "industry": "Software - Application",
-  "cap": 31766214656,
+  "cap": 32159107072,
   "summary": "Atlassian Corporation provides a collaboration software that enables organizations to connect all teams through a system of work that unlocks productivity at scale worldwide. The company's product portfolio includes Jira, Confluence, Loom, Jira Service Management, Rovo, Bitbucket, Compass, Jira Product Discovery, Focus, Talent, Trello, and Guard. It also offers Collections, a curated sets of apps and agents built on the Atlassian cloud platform and designed to solve cross-functional customer wor"
  },
  "INTU": {
   "name": "Intuit Inc.",
   "industry": "Software - Application",
-  "cap": 69988007936,
+  "cap": 73181249536,
   "summary": "Intuit Inc. provides financial management, payments and capital, compliance, and marketing products and services in the United States. The company operates in two segments: Global Business Solutions and Consumer. Its Global Business Solutions segment provides QuickBooks services, which include financial and business management online services, desktop software, payroll solutions, time tracking, merchant payment processing and bill pay solutions, checking accounts, and financing services for smal"
  },
  "WDAY": {
   "name": "Workday, Inc.",
   "industry": "Software - Application",
-  "cap": 37815820288,
+  "cap": 39034380288,
   "summary": "Workday, Inc. provides enterprise cloud applications in the United States and internationally. The company offers a suite of financial management applications to maintain accounting information; manage financial processes, such as payables and receivables; identify real-time financial, operational, and management insights; perform financial consolidation; reduce time-to-close; promote internal control and auditability; and achieve consistency across finance operations. It also provides spend man"
  },
  "HUBS": {
   "name": "HubSpot, Inc.",
   "industry": "Software - Application",
-  "cap": 7868530176,
+  "cap": 7841181696,
   "summary": "HubSpot, Inc., together with its subsidiaries, provides a cloud-based customer relationship management (CRM) platform for businesses in the Americas, Europe, and the Asia Pacific. The company's CRM platform includes Marketing Hub, a toolset for marketing automation and email, social media, SEO, AEO, and reporting and analytics; Sales Hub offers email templates and tracking, conversations and live chat, meeting and call scheduling, lead and website visit alerts, lead scoring, sales automation, pi"
  },
  "IBM": {
   "name": "International Business Machines",
   "industry": "Information Technology Services",
-  "cap": 250116784128,
+  "cap": 261401509888,
   "summary": "International Business Machines Corporation, together with its subsidiaries, provides integrated solutions and services in the Americas, Europe, the Middle East, Africa, and the Asia Pacific. It operates through Software, Consulting, Infrastructure, and Financing segments. The Software segment offers hybrid cloud and AI platforms that allow clients to realize their digital and AI transformations across the applications, data, and environments in which they operate. The Consulting segment deliver"
  },
  "IONQ": {
   "name": "IonQ, Inc.",
   "industry": "Computer Hardware",
-  "cap": 13814709248,
+  "cap": 16997023744,
   "summary": "IonQ, Inc. develops quantum computing systems in the United States, Switzerland, and Internationally. It sells access to quantum computers of various qubit capacities. The company also makes access to its quantum computers through cloud platforms, such as Amazon Web Services (AWS), Braket, Microsoft's Azure Quantum, and Google's Cloud Marketplace, as well as through its cloud service. The company engages in quantum-safe communications and quantum detection systems. It provides contracts associat"
  },
  "RGTI": {
   "name": "Rigetti Computing, Inc.",
   "industry": "Computer Hardware",
-  "cap": 3633465600,
+  "cap": 4528163328,
   "summary": "Rigetti Computing, Inc., through its subsidiaries, builds and operates quantum computers and the superconducting quantum processors the United States, the United Kingdom, rest of Europe, Asia, and internationally. The company offers quantum processing units (QPUs) and quantum computing systems to provide access to quantum computing systems through the cloud in the form of quantum computing as a service (QCaaS). It provides Novera, a 9-qubit chip QPU that features tunable couplers for fast two-qu"
  },
  "QBTS": {
   "name": "D-Wave Quantum Inc.",
   "industry": "Computer Hardware",
-  "cap": 3363557888,
+  "cap": 3960256512,
   "summary": "D-Wave Quantum Inc. engages in the development and delivery of quantum computing systems, software, and services worldwide. It provides Advantage and Advantage 2 quantum computers; Ocean, a suite of open-source tools; and Leap quantum cloud service, a cloud-based service that provides real-time access to quantum computers and quantum hybrid solvers; and secure access and data protection services, as well as Ocean software development kit (SDK), a Python-based SDK for developers to learn and buil"
  },
  "QUBT": {
   "name": "Quantum Computing Inc.",
   "industry": "Computer Hardware",
-  "cap": 1178910592,
+  "cap": 1402438272,
   "summary": "Quantum Computing Inc., an integrated photonics company, provides quantum machines to commercial and government markets in the United States. The company develops thin-film lithium niobate chips for optical devices, such as electro-optical modulators, periodically poled devices for frequency conversion, and micro-ring resonator cavities markets. It is also developing the entropy quantum computer (EQC), a quantum application of Core Photonics Technology, designed to solve complex optimization pro"
  },
  "ARQQ": {
   "name": "Arqit Quantum Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 255641424,
+  "cap": 507058112,
   "summary": "Arqit Quantum Inc. provides cybersecurity services through satellite and terrestrial platforms in the United Kingdom. It offers QuantumCloud, a Platform as a Service that creates unbreakable software encryption keys. The company also provides maintenance and support, and professional services. Arqit Quantum Inc. is based in London, the United Kingdom."
  },
  "GOOGL": {
   "name": "Alphabet Inc.",
   "industry": "Internet Content & Information",
-  "cap": 3223118151680,
+  "cap": 3472931946496,
   "summary": "Alphabet Inc. offers various products and platforms in the United States, Europe, the Middle East, Africa, the Asia-Pacific, Canada, and Latin America. It operates through Google Services, Google Cloud, and Other Bets segments. The Google Services segment provides products and services, including ads, Android, Chrome, devices, Gmail, Google Drive, Google Maps, Google Photos, Google Play, Search, and YouTube. It is also involved in the sale of apps and in-app purchases and digital content in Goog"
  },
  "AMZN": {
   "name": "Amazon.com, Inc.",
   "industry": "Internet Retail",
-  "cap": 2675710885888,
+  "cap": 2858777575424,
   "summary": "Amazon.com, Inc. engages in the retail sale of consumer products, advertising, and subscriptions service through online and physical stores in North America and internationally. The company operates through three segments: North America, International, and Amazon Web Services (AWS). It also manufactures and sells electronic devices, including Kindle, fire tablets, fire TVs, echo, ring, blink, and eero; and develops and produces media content. In addition, the company offers programs that enable "
  },
  "META": {
   "name": "Meta Platforms, Inc.",
   "industry": "Internet Content & Information",
-  "cap": 1711531229184,
+  "cap": 1821219618816,
   "summary": "Meta Platforms, Inc. engages in the development of products that enable people to connect and share with friends and family through mobile devices, personal computers, virtual reality (VR) headsets, and AI glasses in the United States, Canada, Europe, Asia-Pacific, and internationally. It operates through two segments, Family of Apps (FoA) and Reality Labs (RL). The FoA segment offers Facebook, which enables people to build community through feed, reels, stories, groups, marketplace, and other; "
  },
  "CRWV": {
   "name": "CoreWeave, Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 24980819968,
+  "cap": 31259107328,
   "summary": "CoreWeave, Inc. operates as a cloud infrastructure technology company in the United States, Denmark, Middle East and Asia Pacific. The company offers CoreWeave Cloud platform that comprises proprietary software and cloud services that deliver the automation and efficiency needed to manage complex artificial intelligence (AI) infrastructure at scale. It also offers data and storage solutions, such as Local Object Transport Accelerator; infrastructure control solutions, including CoreWeave Kuberne"
  },
  "NBIS": {
   "name": "Nebius Group N.V.",
   "industry": "Internet Content & Information",
-  "cap": 25408550912,
+  "cap": 31097446400,
   "summary": "Nebius Group N.V., a technology company, engages in building full-stack infrastructure to service the global AI industry in the United States, the United Kingdom, and internationally. It offers Nebius builds full-stack infrastructure for AI, including large-scale GPU clusters, cloud platforms, and tools and services for developers. The company also provides TripleTen, an edtech platform for re-skilling individuals for careers in technolgy; and Avride, which develops autonomous driving technology"
  },
  "EQIX": {
   "name": "Equinix, Inc.",
   "industry": "REIT - Specialty",
-  "cap": 101807505408,
+  "cap": 104364384256,
   "summary": "Equinix, Inc. has its digital infrastructure, data center footprint and interconnected ecosystems empower innovations that enhance work, life and planet. The firm connects economies, countries, organizations and communities, delivering seamless digital experiences and cutting-edge AI quickly, efficiently and everywhere. Equinix, Inc. was established on June 22, 1998 and incorporated in Delaware. Equinix, Inc. is based in Redwood City, United States."
  },
  "DLR": {
   "name": "Digital Realty Trust, Inc.",
   "industry": "REIT - Specialty",
-  "cap": 64472498176,
+  "cap": 66545676288,
   "summary": "Digital Realty Trust, Inc. brings companies and data together by delivering the full spectrum of data center, colocation and interconnection solutions. Platform DIGITAL, the company's global data center platform, provides customers with a secure data meeting place and a proven Pervasive Datacenter Architecture (PDx) solution methodology for powering innovation, from cloud and digital transformation to emerging technologies like artificial intelligence (AI), and efficiently managing Data Gravity "
  },
  "IREN": {
   "name": "IREN LIMITED",
   "industry": "Capital Markets",
-  "cap": 5128358912,
+  "cap": 6017387520,
   "summary": "IREN Limited operates as a vertically integrated AI cloud services platform in Australia and Canada. It develops, owns, and operates data centers, including the associated land, grid connections, and substations, as well as buildings and cooling. The company also owns and operates compute layers, such as GPUs, CPUs, storage, servers, and networking deployed within that data center infrastructure; and software layers comprising managed services and enterprise support that enables customers to dep"
  },
  "CIFR": {
   "name": "Cipher Digital Inc.",
   "industry": "Information Technology Services",
-  "cap": 2945836800,
+  "cap": 3577902592,
   "summary": "Cipher Digital Inc., together with its subsidiaries, develops and operates industrial-scale data centers for bitcoin mining and high-performance compute (HPC) hosting in the United States. It develops HPC data center facilities across various sites for hyperscaler tenants; operates power at one bitcoin mining data center; and maintains a pipeline across various sites. The company was formerly known as Cipher Mining Inc. and change its name to Cipher Digital Inc. in February 2026. The company was"
  },
  "APLD": {
   "name": "Applied Digital Corporation",
   "industry": "Information Technology Services",
-  "cap": 3253685760,
+  "cap": 3710290176,
   "summary": "Applied Digital Corporation designs, develops, and operates digital infrastructure solutions to high-performance computing (HPC) and artificial intelligence industries in North America. It operates through: Data Center Hosting, and HPC Hosting Business. The company provides energized infrastructure services to crypto mining customers; and cloud services to customers, such as AI and machine learning developers. It also engages in the designing, constructing, and operating of data centers to provi"
  },
  "WULF": {
   "name": "TeraWulf Inc.",
   "industry": "Capital Markets",
-  "cap": 4822130176,
+  "cap": 5637102592,
   "summary": "TeraWulf Inc., together with its subsidiaries, owns, develops, operates digital infrastructure in the United States. It also develops and operates bitcoin mining facilities for bitcoin mining and high-performance computing workloads, leveraging clean, cost-effective, and reliable energy. The company was founded in 2021 and is headquartered in Easton, Maryland."
  },
  "CORZ": {
   "name": "Core Scientific, Inc.",
   "industry": "Software - Infrastructure",
-  "cap": 3412481280,
+  "cap": 3853944832,
   "summary": "Core Scientific, Inc. provides infrastructure for high-density colocation services and digital asset mining in the United States. It operates through three segments: Colocation, Digital Asset Self-Mining, and Digital Asset Hosted Mining. The company offers space, power, cooling, facilities operations, security, and other services to third-party customers to support workloads for machine learning and artificial intelligence; deployment, monitoring, troubleshooting, optimization, and maintenance o"
  },
  "LMT": {
   "name": "Lockheed Martin Corporation",
   "industry": "Aerospace & Defense",
-  "cap": 133879889920,
+  "cap": 138870751232,
   "summary": "Lockheed Martin Corporation, an aerospace and defense company, engages in the research, design, development, manufacture, integration, and sustainment of technology systems, products, and services in the United States, Europe, Asia, the Middle East, and internationally. The company operates through four segments: Aeronautics; Missiles and Fire Control (MFC); Rotary and Mission Systems (RMS); and Space. The Aeronautics segment offers combat and air mobility aircraft, unmanned air vehicles, and re"
  },
  "RTX": {
   "name": "RTX Corporation",
   "industry": "Aerospace & Defense",
-  "cap": 266689937408,
+  "cap": 272182149120,
   "summary": "RTX Corporation, an aerospace and defense company, provides systems and services for commercial, military, and government customers worldwide. It operates through three segments: Collins Aerospace (Collins), Pratt & Whitney, and Raytheon. The Collins segment offers aerospace and defense products, and aftermarket services for civil and military aircraft manufacturers and commercial airlines, as well as regional, business, and general aviation, defense, and commercial space operations. This segmen"
  },
  "NOC": {
   "name": "Northrop Grumman Corporation",
   "industry": "Aerospace & Defense",
-  "cap": 77933060096,
+  "cap": 79651299328,
   "summary": "Northrop Grumman Corporation operates as an aerospace and defense technology company in the United States, Asia/Pacific, Europe, and internationally. It operates through four segments: Aeronautics Systems, Defense Systems, Mission Systems and Space Systems. The Aeronautics Systems segment designs, develops, produces, integrates, sustains, and modernizes aircraft systems. This segment also offers unmanned autonomous aircraft systems, including high-altitude long-endurance strategic, surveillance "
  },
  "GD": {
   "name": "General Dynamics Corporation",
   "industry": "Aerospace & Defense",
-  "cap": 95637577728,
+  "cap": 99285598208,
   "summary": "General Dynamics Corporation operates as an aerospace and defense company worldwide. It operates through four segments: Aerospace, Marine Systems, Combat Systems, and Technologies. The Aerospace segment produces and sells business jets; and offers aircraft maintenance and repair, management, aircraft-on-ground support, customer support and custom completion services, modifications, upgrades, and lifecycle sustainment support services. The Marine Systems segment designs and builds nuclear-powered"
  },
  "LHX": {
   "name": "L3Harris Technologies, Inc.",
   "industry": "Aerospace & Defense",
-  "cap": 47925276672,
+  "cap": 49158856704,
   "summary": "L3Harris Technologies, Inc. provides mission-critical solutions for government and commercial customers worldwide. It operates through three segments: Space & Mission Systems (SMS), Communications & Spectrum Dominance (CSD), and Missile Solutions (MSL). The SMS segment integrates satellite and payload capabilities, including missile warning and defense, with maritime, air special missions, and other global defense and civil government programs. Its MSL segment unites propulsion, hypersonic, and "
  },
  "KTOS": {
   "name": "Kratos Defense & Security Solut",
   "industry": "Aerospace & Defense",
-  "cap": 6009106944,
+  "cap": 6305280000,
   "summary": "Kratos Defense & Security Solutions, Inc., a technology company, provides technology, hardware, products, system, and software for the defense, national security, and commercial markets in the United States, other North America, the Asia Pacific, the Middle East, Europe, and Internationally. The company operates through Kratos Government Solutions and Unmanned Systems segments. It offers virtualized ground systems for satellites and space vehicles, including software for command and control, tel"
  },
  "AVAV": {
   "name": "AeroVironment, Inc.",
   "industry": "Aerospace & Defense",
-  "cap": 6332391936,
+  "cap": 6978792960,
   "summary": "AeroVironment, Inc., a defense technology provider, designs, develops, produces, delivers, and supports a portfolio of robotic systems and related services for government agencies and businesses in the United States and internationally. The company operates in two segments, Autonomous Systems; and Space, Cyber and Directed Energy. The company provides uncrewed aircraft systems (UAS), which include small and medium UAS, and kinesis command and control software; and counter-UAS and precision strik"
  },
  "RKLB": {
   "name": "Rocket Lab Corporation",
   "industry": "Aerospace & Defense",
-  "cap": 36131872768,
+  "cap": 40331223040,
   "summary": "Rocket Lab Corporation, a space company, provides launch services and space systems solutions in the United States, Canada, Japan, and internationally. The company operates through launch services and space systems segments. The company provides launch services, spacecraft design services, spacecraft components, spacecraft manufacturing, optical systems, and other spacecraft and on-orbit management solutions and constellation management services, as well as designs and manufactures small and med"
  },
  "ASTS": {
   "name": "AST SpaceMobile, Inc.",
   "industry": "Communication Equipment",
-  "cap": 9146616832,
+  "cap": 11268471808,
   "summary": "AST SpaceMobile, Inc., together with its subsidiaries, designs and develops the constellation of BlueBird satellites in the United States. The company provides a cellular broadband network in space to be accessible directly by smartphones for commercial use and other applications, as well as for government use. Its SpaceMobile service provides cellular broadband services to end-users who are out of terrestrial cellular coverage. The company was founded in 2017 and is headquartered in Midland, Te"
  },
  "JPM": {
   "name": "JP Morgan Chase & Co.",
   "industry": "Banks - Diversified",
-  "cap": 766063673344,
+  "cap": 807916142592,
   "summary": "JPMorgan Chase & Co. operates as a bank and financial holding company in the United States, rest of North America, Europe, the Middle East, Africa, the Asia Pacific, Latin America, and the Caribbean. It operates in three segments: Consumer & Community Banking, Commercial & Investment Bank, and Asset & Wealth Management. The company offers deposit, investment and lending products, and cash management; mortgage origination and servicing activities; residential mortgages and home equity loans; and "
  },
  "GS": {
   "name": "Goldman Sachs Group, Inc. (The)",
   "industry": "Capital Markets",
-  "cap": 223510839296,
+  "cap": 237358596096,
   "summary": "The Goldman Sachs Group, Inc., a financial institution, provides a range of financial services for corporations, financial institutions, governments, and individuals in the Americas, Europe, the Middle East, Africa, and Asia. It operates through three segments: Global Banking & Markets, Asset & Wealth Management, and Platform Solutions. The Global Banking & Markets segment provides financial advisory services, including strategic advisory assignments related to mergers and acquisitions, divestit"
  },
  "MS": {
   "name": "Morgan Stanley",
   "industry": "Capital Markets",
-  "cap": 247742447616,
+  "cap": 262919618560,
   "summary": "Morgan Stanley, a financial holding company, provides various financial products and services to corporations, governments, financial institutions, and individuals in the Americas, Asia, Europe, the Middle East, and Africa. It operates through Institutional Securities, Wealth Management, and Investment Management segments. The company offers capital raising and financial advisory services, including services related to the underwriting of debt, equity securities, and other products, as well as a"
  },
  "BAC": {
   "name": "Bank of America Corporation",
   "industry": "Banks - Diversified",
-  "cap": 300920176640,
+  "cap": 321273757696,
   "summary": "Bank of America Corporation, through its subsidiaries, provides various financial products and services for individual consumers, small and middle-market businesses, institutional investors, large corporations, and governments worldwide. It operates through four segments: Consumer Banking, Global Wealth & Investment Management (GWIM), Global Banking, and Global Markets. The Consumer Banking segment offers traditional and money market savings accounts, certificates of deposit and IRAs, checking a"
  },
  "SCHW": {
   "name": "Charles Schwab Corporation (The",
   "industry": "Capital Markets",
-  "cap": 153580175360,
+  "cap": 160138985472,
   "summary": "The Charles Schwab Corporation, together with its subsidiaries, operates as a savings and loan holding company that provides wealth management, securities brokerage, banking, asset management, custody, and financial advisory services in the United States and internationally. The company operates in two segments, Investor Services and Advisor Services. It offers brokerage accounts with equity and fixed income trading, margin lending, options trading, futures and forex trading, and cash management"
  },
  "HOOD": {
   "name": "Robinhood Markets, Inc.",
   "industry": "Capital Markets",
-  "cap": 57816043520,
+  "cap": 65861931008,
   "summary": "Robinhood Markets, Inc. operates financial services platform in the United States. The company's platform allows users to invest in stocks, exchange-traded funds (ETFs), and American depository receipts. It offers fractional trading, recurring investments, access to investing on margin, fully-paid securities lending, cash sweep, instant withdrawals, retirement program, around-the-clock trading, joint investing accounts, event contracts, future contract services, and short selling. The company al"
  },
  "COIN": {
   "name": "Coinbase Global, Inc.",
   "industry": "Financial Data & Stock Exchanges",
-  "cap": 23352928256,
+  "cap": 24800389120,
   "summary": "Coinbase Global, Inc. operates platform for crypto assets in the United States and internationally. It provides the primary financial account in the crypto economy for consumers; a brokerage platform with a pool of liquidity across the crypto marketplace for institutions; and a suite of products granting access to build onchain for developers. The company was founded in 2012 and is based in New York, New York."
  },
  "V": {
   "name": "Visa Inc.",
   "industry": "Credit Services",
-  "cap": 775632388096,
+  "cap": 798311514112,
   "summary": "Visa Inc. operates as a payments technology company in the United States and internationally. It operates VisaNet, a transaction processing network that enables authorization, clearing, and settlement of payment transactions. The company also offers credit, debit, and prepaid card products; tap to pay, tokenization, and click to pay services; Visa Direct, a platform which facilitates money movement, enabling clients to collect, hold, convert, and send funds across its network; and issuing soluti"
  },
  "MA": {
   "name": "Mastercard Incorporated",
   "industry": "Credit Services",
-  "cap": 555418320896,
+  "cap": 570446118912,
   "summary": "Mastercard Incorporated, a technology company, provides transaction processing and other payment-related products and services in the United States and internationally. The company offers products and services for account holders, merchants, financial institutions, digital partners, businesses, governments, and other organizations, such as programs that enable issuers to provide consumers with credits to defer payments; payment products and solutions that allow its customers to access funds in d"
  },
  "XOM": {
   "name": "ExxonMobil Holdings Corporation",
   "industry": "Oil & Gas Integrated",
-  "cap": 597728493568,
+  "cap": 629464825856,
   "summary": "ExxonMobil Holdings Corporation engages in the exploration and production of crude oil and natural gas in the United States, Canada, and internationally. The company operates through Upstream, Energy Products, Chemical Products, and Specialty Products segments. Its Upstream segment explores for and produces crude oil and natural gas. The Energy Products segment offers fuels, aromatics, and catalysts, as well as licensing services. Its Chemical Products segment manufactures and sells olefins, pol"
  },
  "CVX": {
   "name": "Chevron Corporation",
   "industry": "Oil & Gas Integrated",
-  "cap": 373440675840,
+  "cap": 391362969600,
   "summary": "Chevron Corporation, through its subsidiaries, engages in the integrated energy and chemicals operations. It operates through Upstream and Downstream segments. The Upstream segment engages in the exploration for, development, production, and transportation of crude oil and natural gas; processing, liquefaction, transportation, and regasification of liquefied natural gas; transportation of crude oil through pipelines; transportation, storage, and marketing of natural gas; carbon capture and stora"
  },
  "COP": {
   "name": "ConocoPhillips",
   "industry": "Oil & Gas E&P",
-  "cap": 144918806528,
+  "cap": 153478922240,
   "summary": "ConocoPhillips explores for, produces, transports, and markets crude oil, bitumen, natural gas, liquefied natural gas (LNG), and natural gas liquids. It operates in five segments: Alaska; Lower 48; Canada; Europe, Middle East and North Africa; and Asia Pacific. The company's portfolio includes unconventional plays in North America; conventional assets in North America, Europe, Asia, and Australia; global LNG developments; oil sands assets in Canada; and an inventory of global exploration prospec"
  },
  "SLB": {
   "name": "SLB Limited",
   "industry": "Oil & Gas Equipment & Services",
-  "cap": 62229405696,
+  "cap": 66155642880,
   "summary": "SLB N.V. engages in the provision of technology for the energy industry worldwide. The company operates through four divisions: Digital & Integration, Reservoir Performance, Well Construction, and Production Systems. The company provides field development and hydrocarbon production, carbon management, and integration of adjacent energy systems; reservoir interpretation and data processing services for exploration data; and well construction and production improvement services and products. It al"
  },
  "FCX": {
   "name": "Freeport-McMoRan, Inc.",
   "industry": "Copper",
-  "cap": 68087717888,
+  "cap": 73023897600,
   "summary": "Freeport-McMoRan Inc. engages in the mining of mineral properties in North America, South America, and Indonesia. The company primarily explores for copper, gold, molybdenum, silver, and other metals. Its assets include the Grasberg minerals district in Indonesia; Morenci, Bagdad, Safford, Sierrita, and Miami in Arizona; Chino and Tyrone in New Mexico; and Henderson and Climax in Colorado, North America, as well as Cerro Verde in Peru and El Abra in Chile. The company was formerly known as Freep"
  },
  "NEM": {
   "name": "Newmont Corporation",
   "industry": "Gold",
-  "cap": 105493700608,
+  "cap": 110279188480,
   "summary": "Newmont Corporation operates as a gold producer. It also explores for copper, silver, lead, zinc, and other metals. It has operations and/or assets in the United States, Papua New Guinea, Australia, Ghana, Suriname, Argentina, Dominican Republic, Chile, Peru, Ecuador, Mexico, and Canada. The company was founded in 1916 and is headquartered in Denver, Colorado."
  },
  "LLY": {
   "name": "Eli Lilly and Company",
   "industry": "Drug Manufacturers - General",
-  "cap": 1184263307264,
+  "cap": 1171329646592,
   "summary": "Eli Lilly and Company discovers, develops, manufactures, and markets human pharmaceutical products in the United States, Europe, China, Japan, and internationally. The company offers cardiometabolic health products, including Basaglar, Humalog, Humalog Mix 75/25, Humalog U-100, Humalog U-200, Humalog Mix 50/50, insulin lispro, insulin lispro protamine, insulin lispro mix 75/25, Humulin, Humulin 70/30, Humulin N, Humulin R, Humulin U-500 for diabetes; Jardiance, Mounjaro, and Trulicity for type 2"
  },
  "NVO": {
   "name": "Novo Nordisk A/S",
   "industry": "Drug Manufacturers - General",
-  "cap": 175149236224,
+  "cap": 169469444096,
   "summary": "Novo Nordisk A/S, together with its subsidiaries, engages in the research and development, manufacture, and distribution of pharmaceutical products. It operates through two segments, Obesity and Diabetes Care, and Rare Disease. The Obesity and Diabetes care segment provides products for diabetes, obesity, cardiovascular, and other emerging therapy areas. The Rare Disease segment offers products in the areas of rare blood disorders, rare endocrine disorders, and hormone replacement therapy. The c"
  },
  "ABBV": {
   "name": "AbbVie Inc.",
   "industry": "Drug Manufacturers - General",
-  "cap": 493217972224,
+  "cap": 504071159808,
   "summary": "AbbVie Inc., a research-based biopharmaceutical company, engages in the research and development, manufacturing, commercializing, and sale of medicines and therapies worldwide. The company offers Skyrizi to treat autoimmune diseases; Rinvoq to treat inflammatory diseases; Imbruvica for the treatment of adult patients with blood cancers; Venclexta to treat blood cancers; Elahere to treat various cancer; and Epkinly to treat lymphoma; and Emrelis for the treatment of lung cancer. It also provides "
  },
  "JNJ": {
   "name": "Johnson & Johnson",
   "industry": "Drug Manufacturers - General",
-  "cap": 609169899520,
+  "cap": 611721609216,
   "summary": "Johnson & Johnson, together with its subsidiaries, engages in the research and development, manufacture, and sale of a range of products in the healthcare field worldwide. It operates in two segments, Innovative Medicine and MedTech. The Innovative Medicine segment offers products for various therapeutic areas, such as oncology, immunology, neuroscience, pulmonary hypertension, infectious diseases, and cardiovascular and metabolism distributed through retailers, wholesalers, distributors, hospit"
  },
  "MRK": {
   "name": "Merck & Company, Inc.",
   "industry": "Drug Manufacturers - General",
-  "cap": 332194349056,
+  "cap": 335322742784,
   "summary": "Merck & Co., Inc. operates as a healthcare company worldwide. It offers human health pharmaceutical for various areas under the Keytruda, Keytruda Qlex, Welireg, Gardasil, ProQuad, M-M-R II, Varivax, Vaxneuvance, Capvaxive, RotaTeq, Pneumovax 23, Bridion, Prevymis, Dificid, Zerbaxa, Winrevair, Adempas/ Verquvo, Ohtuvayre, Lagevrio, Isentress/Isentress HD, Delstrigo, Pifeltro, Belsomra, Januvia, and Janumet brands. The company also provides veterinary pharmaceuticals, vaccines and health manageme"
  },
  "UNH": {
   "name": "UnitedHealth Group Incorporated",
   "industry": "Healthcare Plans",
-  "cap": 303402188800,
+  "cap": 311170727936,
   "summary": "UnitedHealth Group Incorporated operates as a health care company in the United States and internationally. It operates through four segments: Optum Health, Optum Insight, Optum Rx; and UnitedHealthcare. The Optum Health segment provides care delivery, care management, wellness and consumer engagement, and health financial services with patients, consumers, care delivery systems, providers, employers, payers, and public-sector entities. The Optum Insight segment offers software and information p"
  },
  "VRTX": {
   "name": "Vertex Pharmaceuticals Incorpor",
   "industry": "Biotechnology",
-  "cap": 131433938944,
+  "cap": 133097144320,
   "summary": "Vertex Pharmaceuticals Incorporated operates as a biotechnology company in the United States, Europe, and internationally. The company offers transformative medicines for people with serious diseases with a focus on specialty markets, such as cystic fibrosis (CF), sickle cell disease (SCD), transfusion dependent beta thalassemia (TDT), and acute pain. It markets TRIKAFTA/KAFTRIO for people with CF with at least one F508del mutation for 2 years of age and older; ALYFTREK for the treatment for peo"
  },
  "WMT": {
   "name": "Walmart Inc.",
   "industry": "Discount Stores",
-  "cap": 952512806912,
+  "cap": 964311252992,
   "summary": "Walmart Inc. engages in the operation of retail and wholesale stores and clubs, ecommerce websites, and mobile applications worldwide. The company operates through three segments: Walmart U.S., Walmart International, and Sam's Club U.S. It operates supercenters, supermarkets, warehouse clubs, cash and carry stores, and discount stores under Walmart and Walmart Neighborhood Market brands; membership-only warehouse clubs; and ecommerce websites, such as walmart.com.mx, walmart.ca, flipkart.com, Ph"
  },
  "COST": {
   "name": "Costco Wholesale Corporation",
   "industry": "Discount Stores",
-  "cap": 444985933824,
+  "cap": 461976829952,
   "summary": "Costco Wholesale Corporation, together with its subsidiaries, engages in the operation of membership warehouses in the United States, Puerto Rico, Canada, Mexico, Japan, the United Kingdom, Korea, Australia, Taiwan, China, Spain, France, Sweden, Iceland, and New Zealand. It offers merchandise, including sundries, dry groceries, candies, coolers, freezers, liquor, and tobacco; non-food merchandise comprising consumer electronics, appliances, small electrics, health and beauty aids, hardware, lawn"
  },
  "PG": {
   "name": "Procter & Gamble Company (The)",
   "industry": "Household & Personal Products",
-  "cap": 398148763648,
+  "cap": 403943227392,
   "summary": "The Procter & Gamble Company provides branded consumer packaged goods worldwide. It operates through five segments: Beauty; Grooming; Health Care; Fabric & Home Care; and Baby, Feminine & Family Care. The company offers conditioners, shampoos, styling aids, and treatments under the Head & Shoulders, Herbal Essences, Pantene, and Rejoice brands; antiperspirants, deodorants, and personal cleansing products under the Native, Old Spice, Safeguard, and Secret brands; and facial moisturizers, cleaners"
  },
  "KO": {
   "name": "Coca-Cola Company (The)",
   "industry": "Beverages - Non-Alcoholic",
-  "cap": 395258789888,
+  "cap": 401711628288,
   "summary": "The Coca-Cola Company, a beverage company, manufactures and sells various nonalcoholic beverages in the United States and internationally. The company provides Trademark Coca-Cola, sparkling soft drinks and flavors; water, sports, coffee, and tea; juice, value-added dairy, and plant-based beverages; and emerging beverages. It also offers beverage concentrates and syrups, as well as fountain syrups to fountain retailers comprising restaurants and convenience stores. The company sells its products"
  },
  "NFLX": {
   "name": "Netflix, Inc.",
   "industry": "Entertainment",
-  "cap": 242067095552,
+  "cap": 252662235136,
   "summary": "Netflix, Inc. provides entertainment services worldwide. The company offers television (TV) series, documentaries, feature films, games, and live programming across various genres and languages. It also provides members the ability to receive streaming content through a host of internet-connected devices, including TVs, digital video players, TV set-top boxes, and mobile devices. The company comprises a 55-acre film and television production lot in Studio City, Los Angeles. Netflix, Inc. was inc"
  },
  "UBER": {
   "name": "Uber Technologies, Inc.",
   "industry": "Software - Application",
-  "cap": 116643430400,
+  "cap": 122166771712,
   "summary": "Uber Technologies, Inc. develops and operates proprietary technology applications in the United States, Canada, Latin America, Europe, the Middle East, Africa, and the Asia Pacific. The company operates through three segments: Mobility, Delivery, and Freight. The Mobility segment connects consumers with a range of transportation modalities, such as ridesharing, carsharing, micromobility, rentals, public transit, taxis, and other modalities; and offers riders in a variety of vehicle types, as wel"
  },
  "CAT": {
   "name": "Caterpillar, Inc.",
   "industry": "Farm & Heavy Construction Machinery",
-  "cap": 249249267712,
+  "cap": 261336596480,
   "summary": "Caterpillar Inc. provides construction and mining equipment, off-highway diesel and natural gas engines, industrial gas turbines, and diesel-electric locomotives in the United States and internationally. The Construction Industries segment offers asphalt pavers, cold planers, compactors, forestry machines, material handlers, motor graders, pipelayers, road reclaimers, telehandlers, track-type tractors, and track and wheel excavators; backhoe, compact track, skid steer, track-type, and wheel load"
  },
  "GE": {
   "name": "GE Aerospace",
   "industry": "Aerospace & Defense",
-  "cap": 335099494400,
+  "cap": 350760992768,
   "summary": "General Electric Company, doing business as GE Aerospace, designs and produces commercial and defense aircraft engines, integrated engine components, electric power, and aircraft systems. The company operates through two segments, Commercial Engines & Services, and Defense & Propulsion Technologies. The Commercial Engines & Services segment designs, develops, manufactures, maintenance, repair, and overhaul (MRO) services of jet engines and sale of spare parts for commercial airframes, business a"
  },
  "BA": {
   "name": "Boeing Company (The)",
   "industry": "Aerospace & Defense",
-  "cap": 118368239616,
+  "cap": 123891613696,
   "summary": "The Boeing Company, together with its subsidiaries, designs, develops, manufactures, sells, services, and supports commercial jetliners, military aircraft, satellites, missile defense, human space flight and launch systems, and services worldwide. The company operates through three segments: Commercial Airplanes; Defense, Space & Security; and Global Services. The Commercial Airplanes segment develops, produces, and markets commercial jet aircraft for passenger and cargo requirements. The Defens"
  }
 }
