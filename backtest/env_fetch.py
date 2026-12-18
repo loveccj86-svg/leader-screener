@@ -12,7 +12,7 @@ EXTRA = {"US": ["LLY", "^GSPC", "^IXIC"], "KR": ["^KS11", "^KQ11"]}
 
 def main():
     for m in ["KR", "US"]:
-        tks = sorted(json.loads((R / f"docs/data/charts_{m}.json").read_text())["charts"].keys())
+        tks = sorted(json.loads(Path(f"/tmp/charts_{m}.json").read_text())["charts"].keys())
         fr = []
         for t in tks + [x for x in EXTRA[m] if x not in tks]:
             try:

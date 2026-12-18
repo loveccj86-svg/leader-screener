@@ -17,6 +17,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install yfinance pandas
+      - run: git fetch --depth 1 origin main && git show FETCH_HEAD:docs/data/charts_KR.json > /tmp/charts_KR.json && git show FETCH_HEAD:docs/data/charts_US.json > /tmp/charts_US.json
       - run: mkdir -p backtest/results_env && python backtest/env_fetch.py 2>&1 | tee backtest/results_env/fetch_log.txt
       - if: always()
         run: |
