@@ -1,0 +1,28 @@
+name: 엔벨로프 종목 일봉 수집
+on:
+  push:
+    branches: [backtest-ema60]
+    paths: ["backtest/env_fetch.py", "backtest/env_run.txt", ".github/workflows/backtest-env-fetch.yml"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: backtest-ema60
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install yfinance pandas
+      - run: mkdir -p backtest/results_env && python backtest/env_fetch.py 2>&1 | tee backtest/results_env/fetch_log.txt
+      - if: always()
+        run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add backtest/results_env
+          git commit -m "엔벨로프 종목 일봉 수집 결과 [skip ci]" || true
+          git pull --rebase || true
+          git push origin HEAD:backtest-ema60
