@@ -1,6 +1,6 @@
 """백테스트 장부에 카드 1장 넣기.
 
-    python tools/add_backtest.py card.json 보고서.md 차트1.html [차트2.html ...]
+    python tools/add_backtest.py card.json 보고서.md 차트1.html [차트2.html ...] [사진.png ...]
 
 검사 → docs/backtests/reports/ 로 복사 → backtests.json 갱신 → 커밋. 푸시는 물어본다.
 하나라도 걸리면 아무 파일도 바꾸지 않고 멈춘다.
@@ -18,6 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / "docs" / "backtests"
 MAX_BYTES = 100 * 1000 * 1000
+MAX_IMAGE_BYTES = 5 * 1000 * 1000
+IMAGE_EXT = (".png", ".jpg", ".jpeg", ".webp")
 REQUIRED = ("id", "date", "title", "idea", "source", "markets", "verdict", "key", "conclusion", "sketch")
 VERDICTS = ("use", "cond", "no", "ref")
 INTUITION = ("맞음", "반반", "틀림", None)
@@ -97,12 +99,28 @@ def check_card(c):
             err.append(f"sketch 이름이 index.html 의 SK 에 없음: {sk}")
     elif sk and not (isinstance(sk, dict) and (sk.get("p") or sk.get("bars"))):
         err.append("sketch 객체에는 p 또는 bars 가 있어야 합니다")
+    if "pin" in c and not isinstance(c["pin"], bool):
+        err.append("pin 은 true 또는 false 여야 합니다")
+    rules = c.get("rules")
+    if rules is not None and not (isinstance(rules, list) and all(isinstance(r, str) and r.strip() for r in rules)):
+        err.append("rules 는 문장 목록([\"...\", ...])이어야 합니다")
+    imgs = c.get("images")
+    if imgs is not None and not (isinstance(imgs, list) and all(
+            isinstance(i, dict) and isinstance(i.get("name"), str) and i["name"]
+            and isinstance(i.get("cap"), str) for i in imgs)):
+        err.append("images 는 [{\"name\": \"파일.png\", \"cap\": \"설명\"}, ...] 이어야 합니다")
     return err
 
 
 def plain(p):
     """드라이브 PC 앱이 붙이는 ' (1)' 을 뗀 이름."""
     return re.sub(r" \(\d+\)(?=\.\w+$)", "", p.name)
+
+
+def sort_cards(cards):
+    """운용 중(pin) 먼저, 그다음 날짜 내림차순. index.html 과 같은 순서."""
+    cards.sort(key=lambda c: c["date"], reverse=True)
+    cards.sort(key=lambda c: not c.get("pin"))
 
 
 def git(*a):
@@ -128,18 +146,28 @@ def main(argv):
     err = check_card(card)
     reports = [p for p in files if p.suffix.lower() == ".md"]
     charts = [p for p in files if p.suffix.lower() == ".html"]
-    err += [f".md 나 .html 이 아님: {p.name}" for p in files if p not in reports and p not in charts]
+    images = [p for p in files if p.suffix.lower() in IMAGE_EXT]
+    err += [f".md·.html·사진(.png .jpg .webp)이 아님: {p.name}" for p in files
+            if p not in reports and p not in charts and p not in images]
     if not reports:
         err.append("보고서(.md)가 없습니다")
     names = [plain(p) for p in files]
     err += [f"이름이 겹치는 파일: {n}" for n in sorted({n for n in names if names.count(n) > 1})]
     err += [f"100MB 넘음: {p.name}" for p in files if p.stat().st_size > MAX_BYTES]
+    err += [f"사진이 5MB 넘음: {p.name}" for p in images if p.stat().st_size > MAX_IMAGE_BYTES]
+    if isinstance(card, dict) and isinstance(card.get("images"), list):
+        want = {i.get("name") for i in card["images"] if isinstance(i, dict)}
+        got = {plain(p) for p in images}
+        err += [f"card.images 에 적혔는데 넘기지 않은 사진: {n}" for n in sorted(want - got)]
+        err += [f"넘겼는데 card.images 에 없는 사진: {n}" for n in sorted(got - want)]
+    elif images:
+        err.append("사진을 넘겼으면 card.json 에 images 목록이 있어야 합니다")
     if err:
         print("\n".join(err))
         return 1
 
     hits = scan("card.json", json.dumps(card, ensure_ascii=False, indent=1))
-    for p in files:
+    for p in reports + charts:  # 사진은 글자 검사를 건너뛴다(눈으로 확인)
         hits += scan(p.name, p.read_text(encoding="utf-8", errors="replace"))
     if hits:
         print('보안 검사에 걸려 멈췄습니다. 주소·키는 "(별도 보관)"으로 바꾸고 다시 실행하세요.')
@@ -161,9 +189,11 @@ def main(argv):
         "charts": [{"name": plain(p), "mb": round(p.stat().st_size / 1e6, 1)} for p in charts],
     }
     cards = [card] + [c for c in cards if c["id"] != card["id"]]
-    cards.sort(key=lambda c: c["date"], reverse=True)
+    sort_cards(cards)
     book.write_text(json.dumps(cards, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"{'교체' if replaced else '추가'}: {card['title']} (카드 {len(cards)}장)")
+    if images:
+        print(f"사진 {len(images)}장은 글자 검사를 하지 않았습니다. 계좌·주소가 찍혀 있지 않은지 눈으로 확인하세요.")
 
     git("add", "docs/backtests")
     if subprocess.run(["git", "-C", str(ROOT), "diff", "--cached", "--quiet", "--", "docs/backtests"]).returncode == 0:

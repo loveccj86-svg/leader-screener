@@ -74,7 +74,7 @@ cd docs && python -m http.server 8000        # http://localhost:8000
 
 ## 백테스트 장부에 카드 넣기
 1. `card.json`(아이디어·판정·핵심 숫자·결론·그림 이름)을 만든다. 구조는 `docs/backtests/backtests.json` 의 카드 1장과 같고 `files` 는 자동으로 채워진다.
-2. `python tools/add_backtest.py card.json 보고서.md 차트1.html [차트2.html ...]` → 검사, 복사, 정렬, 커밋까지 한다(같은 `id` 는 교체).
+2. `python tools/add_backtest.py card.json 보고서.md 차트1.html [차트2.html ...] [사진.png ...]` → 검사, 복사, 정렬, 커밋까지 한다(같은 `id` 는 교체).
 3. 키·주소·업무·강의 내용이 걸리면 멈추고 줄을 보여준다. 푸시는 물어본 뒤에만 한다.
 
 투자 판단은 본인 책임이며, 점수는 규칙 대비 위치를 보여줄 뿐 매수 권유가 아니다.

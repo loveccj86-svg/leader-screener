@@ -78,6 +78,14 @@ details{width:100%}summary{cursor:pointer;min-height:40px;display:flex;align-ite
 code{font-size:14px;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 .note{font-size:13px;color:var(--mute);margin:14px 0 0}
 .miss{color:var(--mute);font-size:13px}
+.pinned{border:2px solid var(--y);box-shadow:0 0 0 3px color-mix(in srgb,var(--y) 25%,transparent)}
+.pinbadge{font:800 12px "Noto Sans KR",sans-serif;background:var(--y);color:#101418;border-radius:10px;padding:2px 8px;margin-right:6px}
+.rules{margin:0;padding:10px 12px 10px 30px;background:var(--soft);border-radius:8px;font-size:14px}
+.rules li{margin:2px 0}
+.shots{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.shots a{display:block;background:var(--soft);border-radius:8px;padding:6px;text-decoration:none;color:var(--mute);font-size:13px}
+.shots img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+.shots span{display:block;padding:4px 2px 0}
 .empty{color:var(--mute);padding:30px 0}
 @media(prefers-reduced-motion:no-preference){article{transition:border-color .15s}article:hover{border-color:var(--slate)}}
 </style>
@@ -207,19 +215,23 @@ function card(o){
   const rep=o.files.report.filter(has).map((f,i)=>`<a class="dl" href="${BASE+encodeURIComponent(f)}" download>보고서${o.files.report.length>1?" "+(i+1):""} 받기<small>.md</small></a>`).join("");
   const cs=o.files.charts.filter(f=>has(f.name)).map(f=>`<a href="${BASE+encodeURIComponent(f.name)}" target="_blank" rel="noopener">차트 ${esc(chartName(o,f.name))}<small>${f.mb<0.1?"0.1MB 미만":f.mb+"MB"}</small></a>`);
   const ch=cs.length>3?`<details><summary>차트 모아보기 ${cs.length}개</summary><div class="files">${cs.join("")}</div></details>`:cs.join("");
-  return `<article>
+  const shots=(o.images||[]).filter(f=>has(f.name)).map(f=>`<a href="${BASE+encodeURIComponent(f.name)}" target="_blank" rel="noopener"><img src="${BASE+encodeURIComponent(f.name)}" alt="${esc(f.cap)}" loading="lazy"><span>${esc(f.cap)}</span></a>`).join("");
+  const rules=o.rules&&o.rules.length?`<ol class="rules">${o.rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ol>`:"";
+  return `<article${o.pin?' class="pinned"':""}>
   ${sketch(o)}
   <div class="col">
-  <div class="top"><span>${fdate(o.date)} · ${esc(o.source)}</span><span class="pill ${v.c}">${v.t}</span></div>
+  <div class="top"><span>${o.pin?'<span class="pinbadge">운용 중</span>':""}${fdate(o.date)} · ${esc(o.source)}</span><span class="pill ${v.c}">${v.t}</span></div>
   <h2>${esc(o.title)}</h2>
   <p class="idea"><small>그때 낸 아이디어</small>${esc(o.idea)}</p>
   <p class="concl">${esc(o.conclusion)}</p>
+  ${rules}
   <div class="meta">${o.intuition?`<span class="int">직관 ${esc(o.intuition)}</span>`:""}${o.markets.map(m=>`<span>${esc(m)}</span>`).join("")}</div>
   </div>
   <div class="side">
   <div class="key"><span class="n">${esc(o.key.value)}</span><span class="l">${esc(o.key.label)} · ${esc(o.key.note)}</span></div>
   <div class="files">${rep}${ch}</div>${miss.length?`<small class="miss">원본을 못 찾은 파일 ${miss.length}개</small>`:""}
   </div>
+  ${shots?`<div class="shots">${shots}</div>`:""}
   </article>`;
 }
 function chartName(o,n){
@@ -229,12 +241,12 @@ function chartName(o,n){
 function draw(){
   const mk=$("mk").value,it=$("it").value,q=$("q").value.trim().toLowerCase();
   const r=D.filter(o=>(!vf||o.verdict===vf)&&(!mk||o.markets.includes(mk))&&(!it||o.intuition===it)&&(!q||(o.title+o.idea+o.conclusion+o.markets.join()).toLowerCase().includes(q)));
-  $("count").textContent=`${r.length}건 표시 · 최신순`;
+  $("count").textContent=`${r.length}건 표시 · 운용 중 전략 먼저, 그다음 최신순`;
   $("list").innerHTML=r.length?r.map(card).join(""):`<p class="empty">조건에 맞는 백테스트가 없습니다.</p>`;
 }
 function setV(v){vf=vf===v?"":v;document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===vf)));draw()}
 function init(data){
-  D=data.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  D=data.slice().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.date.localeCompare(a.date));
   const n=k=>D.filter(o=>o.verdict===k).length;
   $("headline").innerHTML=`검증한 아이디어 ${D.length}개 중 지금 쓰는 규칙은 <span class="slab">${n("use")}개</span>`;
   $("bar").innerHTML=Object.keys(V).map(k=>`<button class="${V[k].c}" data-v="${k}" style="flex:${n(k)}" title="${V[k].t} ${n(k)}개">${V[k].t} ${n(k)}</button>`).join("");
