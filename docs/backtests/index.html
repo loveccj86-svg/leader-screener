@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>백테스트 장부 · 주도주 스크리너</title>
+<meta name="claude:search" content="주식 백테스트 결과를 한곳에 모은 장부 페이지. 아이디어마다 처음 낸 생각, 검증 결론, 핵심 숫자, 판정(쓴다·조건부·안 쓴다·참고)을 카드로 보여주고 보고서와 차트 모아보기 파일을 받을 수 있다. 판정·시장·직관 맞음 여부로 거르고 검색할 수 있다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1115;--ink:#e6e8eb;--mute:#9aa3ae;--line:#262c36;--card:#161a21;--soft:#1c212b;--y:#ffd84a;--slate:#b8c3ce;--sk:#1c212b;--zone:#262d38;--no:#8a94a0;--accent:#f5b544}
+:root.light{color-scheme:light;--bg:#f6f7f9;--ink:#1b1f26;--mute:#5d6673;--line:#d9dde4;--card:#fff;--soft:#eef0f4;--slate:#3d4a57;--sk:#eef0f4;--zone:#dfe3ea;--no:#6f7883;--accent:#b36b00}
+.topbar{display:flex;align-items:center;gap:8px 16px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-weight:700;font-size:15px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.3;color:var(--mute);border:1px solid transparent;text-decoration:none}
+.tab[aria-current]{color:var(--ink);background:var(--soft);border-color:var(--line)}
+#theme{margin-left:auto;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;line-height:1.3;min-height:36px;cursor:pointer}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",Manrope,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--mute);font-size:14px;margin:0 0 6px}
+h1{font:800 clamp(30px,5vw,48px)/1.1 Manrope,"Noto Sans KR",sans-serif;margin:0;letter-spacing:-.01em}
+h1 .slab{white-space:nowrap;background:var(--y);color:#101418;padding:0 .18em;border-radius:4px}
+.lead{max-width:70ch;color:var(--mute);margin:12px 0 0}
+.bar{display:flex;height:42px;border-radius:8px;overflow:hidden;margin:24px 0 10px}
+.bar button{border:0;font:700 14px Manrope,"Noto Sans KR",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;padding:0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.legend b{color:var(--ink)}
+.v-use{background:var(--y);color:#101418}
+.v-cond{background:light-dark(#dfe5ea,#34404c);color:var(--ink)}
+.v-no{background:light-dark(#f1f2f3,#22282e);color:var(--no)}
+.v-ref{background:light-dark(#dfe8ff,#1f2c4d);color:light-dark(#1d3a8a,#b9c9ff)}
+.tools{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.tools .w{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px "Noto Sans KR",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select,input{min-height:40px;font:16px "Noto Sans KR",sans-serif;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 10px}
+input{flex:1 1 200px}
+:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+.count{color:var(--mute);font-size:14px;margin:18px 0 10px}
+#list{display:flex;flex-direction:column;gap:14px;padding-bottom:40px}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr) minmax(0,250px);gap:20px;align-items:start}
+.col{display:flex;flex-direction:column;gap:10px}
+.sk{background:var(--soft);border-radius:10px;padding:8px 8px 4px}
+.sk svg{display:block;width:100%;height:auto}
+.sk p{margin:2px 4px 2px;font-size:13px;color:var(--mute)}
+.side{display:flex;flex-direction:column;gap:12px;height:100%}
+.side .files{flex-direction:column;align-items:stretch}
+.marks{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-top:8px}
+.marks i{font-style:normal;font-weight:800}
+@media(max-width:1000px){article{grid-template-columns:minmax(0,300px) minmax(0,1fr)}.side{grid-column:1/-1}.side .files{flex-direction:row}}
+@media(max-width:640px){article{grid-template-columns:minmax(0,1fr)}}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.pill{font:700 13px "Noto Sans KR",sans-serif;padding:3px 10px;border-radius:12px;white-space:nowrap}
+h2{font:800 19px/1.35 "Noto Sans KR",sans-serif;margin:0}
+.idea{margin:0;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:15px}
+.idea small{display:block;color:var(--mute);font-size:13px;margin-bottom:2px}
+.key{display:flex;flex-direction:column;gap:2px}
+.key .n{font:800 30px/1 Manrope,"Noto Sans KR",sans-serif}
+.key .l{font-size:13px;color:var(--mute)}
+.concl{margin:0;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.meta span{border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--mute)}
+.meta .int{color:var(--ink);font-weight:700}
+.files{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.files a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none;color:var(--ink);background:var(--soft)}
+details{width:100%}summary{cursor:pointer;min-height:40px;display:flex;align-items:center;padding:0 12px;border-radius:8px;background:var(--soft);font-size:14px;font-weight:500}details .files{margin-top:8px}
+.files a.dl{background:var(--ink);color:var(--bg)}
+.files a small{color:inherit;opacity:.7;margin-left:6px}
+.how{background:var(--soft);padding:36px 0 44px;border-top:1px solid var(--line)}
+.how h3{font:800 24px/1.2 "Noto Sans KR",sans-serif;margin:0 0 16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--card);border-radius:12px;padding:16px;border:1px solid var(--line)}
+.steps b{display:block;margin-bottom:4px}
+code{font-size:14px;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+.miss{color:var(--mute);font-size:13px}
+.empty{color:var(--mute);padding:30px 0}
+@media(prefers-reduced-motion:no-preference){article{transition:border-color .15s}article:hover{border-color:var(--slate)}}
+</style>
+<script>try{if(JSON.parse(localStorage.getItem("diaryLight")))document.documentElement.classList.add("light")}catch(e){}</script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">주도주 스크리너</div>
+  <nav class="tabs" aria-label="탭"><a class="tab" href="../">주도주</a><a class="tab" href="../charts.html">차트 모아보기</a><a class="tab" href="../diary.html">시황 일기</a><a class="tab" href="./" aria-current="page">백테스트 장부</a></nav>
+  <button id="theme" type="button">밝게</button>
+</div>
+<header><div class="w">
+  <p class="kicker">Jin의 백테스트 장부 · 아이디어 → 검증 → 판정</p>
+  <h1 id="headline">검증한 아이디어 30개 중 지금 쓰는 규칙은 <span class="slab">7개</span></h1>
+  <p class="lead">아이디어마다 처음 낸 생각, 검증 결과 한 줄, 핵심 숫자, 판정을 모았습니다. 카드 아래에서 보고서와 차트 모아보기를 받을 수 있습니다.</p>
+  <div class="bar" id="bar" role="group" aria-label="판정별 개수"></div>
+  <div class="legend" id="legend"></div>
+  <div class="marks"><span><i style="color:#e03131">▲</i> 매수</span><span><i style="color:#2f6bff">▼</i> 매도</span><span><i style="color:#8a939c">✕</i> 손절·실패</span><span><i style="color:#7048e8">▼</i> 숏(하락에 걸기)</span><span style="color:var(--mute)">그림은 규칙을 보여주는 예시이고 실제 차트가 아닙니다</span></div>
+</div></header>
+
+<div class="tools"><div class="w">
+  <div class="chips" id="vchips" role="group" aria-label="판정"></div>
+  <select id="mk" aria-label="시장"></select>
+  <select id="it" aria-label="내 직관">
+    <option value="">직관: 전체</option><option>맞음</option><option>반반</option><option>틀림</option>
+  </select>
+  <input id="q" type="search" placeholder="검색: 엔벨, 주봉, IPO…" aria-label="검색">
+</div></div>
+
+<main class="w">
+  <p class="count" id="count"></p>
+  <div id="list"></div>
+</main>
+
+<section class="how"><div class="w">
+  <h3>새 백테스트는 이렇게 들어옵니다</h3>
+  <ol class="steps">
+    <li><b>1. 백테스트 방에서 결과 완성</b>보고서 <code>.md</code>와 차트 모아보기 <code>.html</code>을 만듭니다.</li>
+    <li><b>2. 카드 한 장 추가</b><code>tools/add_backtest.py</code>가 파일을 <code>reports/</code>에 넣고 <code>backtests.json</code>에 카드(아이디어·판정·핵심 숫자·결론)를 추가합니다.</li>
+    <li><b>3. 페이지 자동 갱신</b>깃허브 페이지가 다시 만들어지면 이 장부 맨 위에 새 카드가 뜹니다.</li>
+  </ol>
+</div></section>
+
+<script>
+{
+const V={use:{t:"쓴다",c:"v-use"},cond:{t:"조건부",c:"v-cond"},no:{t:"안 쓴다",c:"v-no"},ref:{t:"참고 자료",c:"v-ref"}};
+const BASE="reports/";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let D=[],vf="";
+const SK={
+env10:{p:[72,73,71,68,63,57,50,44,46,52,57,60,63,61,64],ln:[{ys:[66,67,68,68,67,65,62,58,55,54,54,55,57,58,59],t:"10일선",c:"ma"},{ys:[54,55,56,56,55,53,50,46,43,42,42,43,45,46,47],t:"엔벨 하단 −10%",c:"band"}],m:[{i:7,k:"buy",t:"하단 닿으면 매수"},{i:12,k:"sell",t:"며칠 뒤 반등에 매도"}]},
+drawdown:{p:[60,66,72,78,80,76,72,66,62,64,58,54,60,66,70,74,78],ln:[{y:68,t:"고점 −15%",c:"band"}],m:[{i:4,k:"info",t:"직전 고점"},{i:7,k:"buy",t:"처음 닿으면 매수"},{i:16,k:"sell",t:"60일 뒤 매도"}]},
+env_hi:{p:[50,55,58,62,68,74,80,78,72,66,60,63,68,74,79,84],ln:[{ys:[40,44,48,52,56,60,64,66,66,65,63,62,62,63,65,67],t:"엔벨 하단",c:"band"}],m:[{i:6,k:"info",t:"신고가"},{i:10,k:"buy",t:"첫 닿음 분할매수"},{i:15,k:"sell",t:"60일 뒤 매도"}]},
+w5ema:{p:[78,72,66,62,60,58,57,60,66,72,78,84,88,85,80],ln:[{ys:[80,77,73,69,66,63,61,60,61,64,68,73,77,78,77],t:"주봉 5EMA",c:"ma"},{y:56,t:"돌파 주 저가 = 손절선",c:"stop",a:8,b:14}],zone:[{a:2,b:7,t:"3주+ 5EMA 아래"}],m:[{i:8,k:"buy",t:"종가 돌파 매수"},{i:13,k:"sell",t:"고점 −8~10% 매도"}]},
+trail:{p:[40,48,55,52,60,68,64,72,80,78,74,70,68],ln:[{y:73.6,t:"",c:"band",a:8,b:12}],m:[{i:0,k:"buy",t:"돌파 매수"},{i:8,k:"info",t:"최고 종가"},{i:11,k:"stop",t:"고점 −8% 닿으면 매도"}]},
+monthly:{p:[60,66,72,76,74,68,60,54,52,58,66,72,78,84,88],ln:[{ys:[58,62,66,70,72,71,67,62,58,58,61,65,70,75,80],t:"월봉 5EMA",c:"ma"},{ys:[55,57,60,63,65,66,65,63,61,60,61,63,65,68,72],t:"10EMA",c:"ma2"},{y:57,t:"돌파월 저가",c:"stop",a:10,b:14}],m:[{i:6,k:"info",t:"둘 다 아래로 마감"},{i:10,k:"buy",t:"양봉 재돌파 매수"}]},
+rsi:{p:[80,74,68,62,56,52,50,53,60,66,70,74],ln:[{ys:[82,79,75,70,65,60,56,55,57,61,65,69],t:"주봉 5EMA",c:"ma"}],m:[{i:8,k:"buy",t:"5주선 종가 돌파 매수"}],sub:{ys:[55,45,38,32,27,24,26,35,48,55,58,60],y:30,t:"RSI 30"}},
+kijun:{p:[90,84,78,72,66,60,55,58,64,70,76,80],ln:[{y:56,t:"120주 기준선",c:"ma"},{y:32,t:"240주선 (더 빠지면)",c:"band"}],m:[{i:6,k:"buy",t:"기준선 닿으면 분할매수"},{i:11,k:"sell",t:"26주 보유"}]},
+w60:{p:[50,46,42,40,43,47,45,50,48,53,57],ln:[{y:68,t:"60주선",c:"ma2"},{ys:[54,51,47,44,43,44,45,47,48,50,53],t:"5주 EMA",c:"ma"}],m:[{i:4,k:"buy",t:"5주선 돌파 매수"},{i:6,k:"stop",t:"전주 저가 깨짐 손절"}],note:"원안은 평균 3주 만에 털림"},
+dbl:{p:[80,70,60,50,58,66,58,48,55,64,70,78,86,90,84,80],ln:[{y:66,t:"넥라인",c:"level"},{y:48,t:"두 번째 바닥 = 손절선",c:"stop",a:7,b:15}],m:[{i:3,k:"info",t:"바닥1"},{i:7,k:"info",t:"바닥2"},{i:10,k:"buy",t:"넥라인 돌파 매수"},{i:15,k:"sell",t:"고점 −10% 매도"}]},
+angle:{p:[50,56,62,68,74,78,80,78,72,66,60],ln:[{ys:[48,51,55,59,64,68,71,72,71,68,64],t:"60일 EMA",c:"ma"}],m:[{i:1,k:"buy",t:"각도 0° 넘으면 매수"},{i:10,k:"sell",t:"−20° 밑이면 매도"}]},
+ema60short:{p:[80,78,74,70,66,62,63,64,62,66,72,78],ln:[{ys:[72,72,72,71,70,69,68,67,66,66,67,69],t:"60일 EMA",c:"ma"}],m:[{i:5,k:"short",t:"5일 미회복에 숏"},{i:10,k:"stop",t:"대부분 다시 회복"}]},
+overlap:{p:[60,58,55,52,54,57,61,64,63,67,70],m:[{i:4,k:"buy",t:"조건 여러 개 겹친 날 매수"},{i:10,k:"sell",t:"60일 뒤 매도"}],note:"겹칠수록 표본이 줄어 운이 커짐"},
+ipo:{p:[70,78,74,66,58,52,56,62,70,79,74,62,52,48,55],ln:[{y:78,t:"첫날 고점",c:"level"}],m:[{i:1,k:"info",t:"상장 첫날"},{i:9,k:"buy",t:"재돌파 매수"},{i:13,k:"stop",t:"한 번 더 크게 흔들림"}]},
+ipo_dd:{p:[90,80,70,60,50,45,40,34,27,32,38,46,55,62],ln:[{y:45,t:"고점 −50%",c:"band",la:1},{y:36,t:"−60%",c:"band",la:1},{y:27,t:"−70%",c:"band",la:1}],m:[{i:0,k:"info",t:"상장 후 고점"},{i:5,k:"buy",t:""},{i:7,k:"buy",t:""},{i:8,k:"buy",t:""},{i:13,k:"sell",t:"2년 보유 뒤 매도"}],note:"▲ 세 번: −50·−60·−70%에 1/3씩 매수"},
+ihs:{p:[70,60,52,60,66,58,44,56,66,60,54,62,70,76,82],ln:[{y:66,t:"넥라인",c:"level"}],m:[{i:2,k:"info",t:"왼어깨"},{i:6,k:"info",t:"머리"},{i:10,k:"info",t:"오른어깨"},{i:13,k:"buy",t:"돌파 매수"}]},
+limitup:{p:[40,41,40,42,41,40,41,70,76,72,70],m:[{i:7,k:"buy",t:"상한가 마감 종가 매수"},{i:8,k:"sell",t:"다음날 시가 매도"}],note:"상한가 못 가면 다음날 평균 0%"},
+gap_high:{p:[50,60,70,80,76,70,66,64,68,72,75,88,92,96],ln:[{y:80,t:"앞선 신고가(꼬리)",c:"level",la:1}],zone:[{a:4,b:10,t:"조정"}],m:[{i:3,k:"info",t:""},{i:11,k:"buy",t:"갭 시작 매수"},{i:13,k:"sell",t:"60일 보유"}],note:"미국: 거래량이 조용한 갭이 더 좋았음"},
+touch4s:{p:[50,62,72,64,58,66,73,63,57,68,73,62,60,69,72,77,82],ln:[{y:70,t:"4터치 선",c:"level",la:1},{y:73,t:"",c:"band",a:6,b:16}],m:[{i:2,k:"info",t:"1"},{i:6,k:"info",t:"2"},{i:10,k:"info",t:"3"},{i:14,k:"info",t:"4"},{i:16,k:"buy",t:"종가 돌파 매수"}],note:"주황 점선 = 앞선 꼬리 고점, 그 위 종가만 돌파로 셈"},
+touch4:{p:[50,62,70,64,58,66,70,63,57,68,70,62,60,69,70,76,82],ln:[{y:70,t:"저항선",c:"level",la:1}],m:[{i:2,k:"info",t:"1"},{i:6,k:"info",t:"2"},{i:10,k:"info",t:"3"},{i:14,k:"info",t:"4"},{i:16,k:"buy",t:"4번째 뒤 돌파 매수"}]},
+leader21:{p:[60,66,72,78,74,70,72,78,84,80,74,66,58,52],ln:[{ys:[56,60,64,69,71,71,71,73,76,78,77,73,68,62],t:"20일 EMA",c:"ma"}],m:[{i:5,k:"buy",t:"20EMA 분할매수"},{i:12,k:"stop",t:"83%는 결국 이탈"}]},
+calendar:{p:[50,52,49,51,53,50,48,52,47,51,50,53],v:[{i:4,t:"네 마녀의 날"}],zone:[{a:5,b:9,t:"다음 주 방향 분명? → 아님"}]},
+volume:{p:[50,52,55,57,56,54,53,56,60,58,57],bars:{vals:[30,40,55,60,35,25,20,45,70,50,30],avg:40,t:"거래대금 20일선"},note:"거래대금은 방향 아닌 변동성 신호"},
+compare:{p:[50,58,66,76,88,100,90,76,62,50,46,44],p2:{ys:[52,60,70,80,92,100,86,68,52,40,34,38],t:"과거 −50% 사례"},pt:"엔비디아 2026",v:[{i:5,t:"고점 맞춤"}]}
+};
+const COL={buy:"#e03131",sell:"#2f6bff",stop:"#8a939c",short:"#7048e8",info:"var(--mute)"};
+const LC={ma:["var(--slate)",""],ma2:["#c08a00",""],band:["#e8590c","5 4"],level:["var(--ink)","2 3"],stop:["#8a939c","4 3"]};
+function sketch(o){
+  let s=o.sketch; if(typeof s==="string")s=SK[s]; if(!s)return "";
+  const W=320,H=170,L=10,R=310,T=14;
+  const B=s.sub?118:(s.bars&&s.p?120:138);
+  const x0=(i,n)=>L+i*(R-L)/(n-1);
+  let g="";
+  const tx=(x,y,t,c,a)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" font-size="12" text-anchor="${a}" font-weight="600" paint-order="stroke" stroke="var(--sk)" stroke-width="3">${esc(t)}</text>`;
+  const anc=x=>x<70?"start":x>250?"end":"middle";
+  if(s.bars&&!s.p){
+    const v=s.bars.vals,n=v.length,mx=Math.max(...v.map(Math.abs)),hasNeg=v.some(z=>z<0);
+    const base=hasNeg?95:140,sc=(hasNeg?70:115)/mx,bw=Math.min(60,(R-L)/n-14);
+    v.forEach((z,i)=>{const cx=L+(i+.5)*(R-L)/n,h=Math.abs(z)*sc,y=z>=0?base-h:base;
+      g+=`<rect x="${cx-bw/2}" y="${y}" width="${bw}" height="${h}" rx="3" fill="${z<0?"#8a939c":"#ffd84a"}"/>`;
+      g+=tx(cx,z>=0?y-4:y+h+13,String(z),"var(--ink)","middle");
+      g+=tx(cx,H-6,s.bars.labels[i],"var(--mute)","middle")});
+    g+=`<line x1="${L}" x2="${R}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
+  }else{
+    const all=[...s.p,...(s.p2?s.p2.ys:[]),...(s.ln||[]).flatMap(l=>l.ys||[l.y])];
+    const mn=Math.min(...all)-4,mx=Math.max(...all)+12;
+    const Y=v=>T+(mx-v)*(B-T)/(mx-mn),n=s.p.length,X=i=>x0(i,n);
+    (s.zone||[]).forEach(z=>{g+=`<rect x="${X(z.a)}" y="${T-8}" width="${X(z.b)-X(z.a)}" height="${B-T+8}" fill="var(--zone)"/>`+tx((X(z.a)+X(z.b))/2,T+4,z.t,"var(--mute)","middle")});
+    (s.v||[]).forEach(z=>{g+=`<line x1="${X(z.i)}" x2="${X(z.i)}" y1="${T}" y2="${B}" stroke="var(--mute)" stroke-dasharray="3 3"/>`+tx(X(z.i)+4,B-4,z.t,"var(--mute)","start")});
+    if(s.bars){const b=s.bars,bmx=Math.max(...b.vals),bw=(R-L)/n*.6;b.vals.forEach((z,i)=>{const h=z/bmx*36;g+=`<rect x="${X(i)-bw/2}" y="${H-6-h}" width="${bw}" height="${h}" fill="${z>b.avg?"#ffd84a":"var(--line)"}"/>`});const ay=H-6-b.avg/bmx*36;g+=`<line x1="${L}" x2="${R}" y1="${ay}" y2="${ay}" stroke="#e8590c" stroke-dasharray="4 3"/>`+tx(R,ay-4,b.t,"#e8590c","end")}
+    (s.ln||[]).forEach(l=>{const[c,d]=LC[l.c]||LC.ma;let pts,lx,ly;
+      if(l.ys){pts=l.ys.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");lx=R;ly=Y(l.ys[l.ys.length-1])}
+      else{const a=l.a??0,b=l.b??n-1;pts=`${X(a)},${Y(l.y)} ${X(b)},${Y(l.y)}`;lx=X(b);ly=Y(l.y)}
+      g+=`<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="${d}"/>`+tx(l.la?X(l.a??0):lx,ly+(l.c==="level"?-5:14),l.t,c,l.la?"start":"end")});
+    if(s.p2){g+=`<polyline points="${s.p2.ys.map((v,i)=>`${X(i)},${Y(v)}`).join(" ")}" fill="none" stroke="#e8590c" stroke-width="2" stroke-dasharray="5 4"/>`+tx(R,Y(s.p2.ys[n-1])+14,s.p2.t,"#e8590c","end")}
+    g+=`<polyline points="${s.p.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if(s.pt)g+=tx(X(0),Y(s.p[0])-8,s.pt,"var(--ink)","start");
+    (s.m||[]).forEach(k=>{const x=X(k.i),y=Y(s.p[k.i]),c=COL[k.k],a=anc(x);
+      if(k.k==="buy")g+=`<path d="M${x},${y+5} l-6,10 h12z" fill="${c}"/>`+tx(x,y+29,k.t,c,a);
+      else if(k.k==="sell"||k.k==="short")g+=`<path d="M${x},${y-5} l-6,-10 h12z" fill="${c}"/>`+tx(x,y-19,k.t,c,a);
+      else if(k.k==="stop")g+=`<path d="M${x-5},${y-5} l10,10 M${x+5},${y-5} l-10,10" stroke="${c}" stroke-width="2.4"/>`+tx(x,y+22,k.t,c,a);
+      else g+=`<circle cx="${x}" cy="${y}" r="3.5" fill="var(--sk)" stroke="var(--ink)" stroke-width="1.5"/>`+tx(x,y-9,k.t,"var(--mute)",a)});
+    if(s.sub){const u=s.sub,sy=v=>B+14+(70-v)*(H-B-18)/60;
+      g+=`<line x1="${L}" x2="${R}" y1="${sy(u.y)}" y2="${sy(u.y)}" stroke="#e8590c" stroke-dasharray="4 3"/>`+tx(R,sy(u.y)-4,u.t,"#e8590c","end");
+      g+=`<polyline points="${u.ys.map((v,i)=>`${X(i)},${sy(v)}`).join(" ")}" fill="none" stroke="var(--slate)" stroke-width="1.6"/>`;
+      g+=`<line x1="${L}" x2="${R}" y1="${B+8}" y2="${B+8}" stroke="var(--line)"/>`}
+  }
+  const note=s.note||(typeof o.sketch==="object"?o.sketch.note:"");
+  return `<div class="sk"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.title)} 예시 그림">${g}</svg>${note?`<p>${esc(note)}</p>`:""}</div>`;
+}
+
+const fdate=d=>{const[y,m,dd]=d.split("-");return `${y}. ${+m}. ${+dd}.`};
+function card(o){
+  const v=V[o.verdict];
+  const miss=o.files.missing||[],has=n=>!miss.includes(n);
+  const rep=o.files.report.filter(has).map((f,i)=>`<a class="dl" href="${BASE+encodeURIComponent(f)}" download>보고서${o.files.report.length>1?" "+(i+1):""} 받기<small>.md</small></a>`).join("");
+  const cs=o.files.charts.filter(f=>has(f.name)).map(f=>`<a href="${BASE+encodeURIComponent(f.name)}" target="_blank" rel="noopener">차트 ${esc(chartName(o,f.name))}<small>${f.mb<0.1?"0.1MB 미만":f.mb+"MB"}</small></a>`);
+  const ch=cs.length>3?`<details><summary>차트 모아보기 ${cs.length}개</summary><div class="files">${cs.join("")}</div></details>`:cs.join("");
+  return `<article>
+  ${sketch(o)}
+  <div class="col">
+  <div class="top"><span>${fdate(o.date)} · ${esc(o.source)}</span><span class="pill ${v.c}">${v.t}</span></div>
+  <h2>${esc(o.title)}</h2>
+  <p class="idea"><small>그때 낸 아이디어</small>${esc(o.idea)}</p>
+  <p class="concl">${esc(o.conclusion)}</p>
+  <div class="meta">${o.intuition?`<span class="int">직관 ${esc(o.intuition)}</span>`:""}${o.markets.map(m=>`<span>${esc(m)}</span>`).join("")}</div>
+  </div>
+  <div class="side">
+  <div class="key"><span class="n">${esc(o.key.value)}</span><span class="l">${esc(o.key.label)} · ${esc(o.key.note)}</span></div>
+  <div class="files">${rep}${ch}</div>${miss.length?`<small class="miss">원본을 못 찾은 파일 ${miss.length}개</small>`:""}
+  </div>
+  </article>`;
+}
+function chartName(o,n){
+  const s=n.replace(/\.html$/,"").replace(o.id,"").replace(/^\d{8}_/,"").replace(/^_/,"");
+  const t=s.replace(/^4터치돌파_/,"").replace(/_/g," ");return t||"모아보기";
+}
+function draw(){
+  const mk=$("mk").value,it=$("it").value,q=$("q").value.trim().toLowerCase();
+  const r=D.filter(o=>(!vf||o.verdict===vf)&&(!mk||o.markets.includes(mk))&&(!it||o.intuition===it)&&(!q||(o.title+o.idea+o.conclusion+o.markets.join()).toLowerCase().includes(q)));
+  $("count").textContent=`${r.length}건 표시 · 최신순`;
+  $("list").innerHTML=r.length?r.map(card).join(""):`<p class="empty">조건에 맞는 백테스트가 없습니다.</p>`;
+}
+function setV(v){vf=vf===v?"":v;document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===vf)));draw()}
+function init(data){
+  D=data.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  const n=k=>D.filter(o=>o.verdict===k).length;
+  $("headline").innerHTML=`검증한 아이디어 ${D.length}개 중 지금 쓰는 규칙은 <span class="slab">${n("use")}개</span>`;
+  $("bar").innerHTML=Object.keys(V).map(k=>`<button class="${V[k].c}" data-v="${k}" style="flex:${n(k)}" title="${V[k].t} ${n(k)}개">${V[k].t} ${n(k)}</button>`).join("");
+  $("legend").innerHTML=`<span><b>쓴다</b> 근거가 확실한 규칙</span><span><b>조건부</b> 특정 지수·조건에서만</span><span><b>안 쓴다</b> 아무 날보다 못함</span><span><b>참고 자료</b> 비교·보고서</span>`;
+  $("vchips").innerHTML=`<button class="chip" data-v="" aria-pressed="true">전체</button>`+Object.keys(V).map(k=>`<button class="chip" data-v="${k}" aria-pressed="false">${V[k].t}</button>`).join("");
+  const ms=[...new Set(D.flatMap(o=>o.markets))];
+  $("mk").innerHTML=`<option value="">시장: 전체</option>`+ms.map(m=>`<option>${esc(m)}</option>`).join("");
+  document.addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)setV(b.dataset.v)});
+  ["mk","it","q"].forEach(i=>$(i).addEventListener("input",draw));
+  addEventListener("claude:export",e=>e.detail.setRows("#list",D.map(o=>({날짜:o.date,제목:o.title,아이디어:o.idea,판정:V[o.verdict].t,직관:o.intuition||"",핵심숫자:`${o.key.label} ${o.key.value} (${o.key.note})`,결론:o.conclusion,보고서:o.files.report.join(", ")}))));
+  draw();
+}
+const root=document.documentElement,tl=()=>{$("theme").textContent=root.classList.contains("light")?"어둡게":"밝게"};
+$("theme").onclick=()=>{const l=root.classList.toggle("light");try{localStorage.setItem("diaryLight",JSON.stringify(l))}catch(e){}tl()};tl();
+fetch("backtests.json").then(r=>r.json()).then(init).catch(()=>{$("list").innerHTML='<p class="empty">목록을 불러오지 못했습니다.</p>'});
+}
+</script>
+</body>
+</html>

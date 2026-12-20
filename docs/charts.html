@@ -19,6 +19,9 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans KR",system-ui,sans-serif;font-size:14px}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .wrap{padding:0 14px 40px;max-width:none}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;padding:8px 0 0}
+.tab{padding:8px 12px;border-radius:8px;font-size:14px;color:var(--ink2);border:1px solid transparent;text-decoration:none}
+.tab[aria-current]{color:var(--ink);background:var(--panel);border-color:var(--line)}
 .bar{position:sticky;top:0;z-index:10;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
 .bar h1{font-size:17px;margin:0 6px 0 0}
 .grp{display:flex;gap:4px;align-items:center;color:var(--ink2);font-size:13px}
@@ -127,6 +130,7 @@ kbd{font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--line);border-
 </head>
 <body>
 <div class="wrap">
+  <nav class="tabs" aria-label="탭"><a class="tab" href="./">주도주</a><a class="tab" href="charts.html" aria-current="page">차트 모아보기</a><a class="tab" href="diary.html">시황 일기</a><a class="tab" href="backtests/">백테스트 장부</a></nav>
   <div class="bar">
     <h1>차트 모아보기</h1>
     <div class="grp" id="mkt"></div>
