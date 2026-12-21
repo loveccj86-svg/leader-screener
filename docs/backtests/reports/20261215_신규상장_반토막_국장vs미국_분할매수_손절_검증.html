@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>신규상장 반토막 — 국장 vs 미국, 분할매수·익절·손절 검증</title>
+<style>
+:root{--bg:#f6f6f4;--surface:#ffffff;--ink:#191919;--ink2:#666666;--line:#e4e4e0;--grid:#efefef;--kr:#257de0;--us:#f47230;--pos:#0aac23;--neg:#ec4647;}
+@media (prefers-color-scheme:dark){:root{--bg:#111111;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#2c2c2c;--grid:#2a2a2a;--kr:#338ced;--us:#e76624;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:22px;margin:0 0 4px}
+.meta{color:var(--ink2);font-size:12.5px;margin-bottom:18px}
+.verdict{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:8px;padding:14px 16px;margin-bottom:22px}
+.verdict b{font-weight:700}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+nav a{font-size:13px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--surface)}
+section{margin:30px 0}
+h2{font-size:17px;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:14.5px;margin:18px 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600;font-size:12px}
+tr.best td{font-weight:700;background:color-mix(in srgb,var(--kr) 9%,transparent)}
+.tbl{overflow-x:auto}
+.note{color:var(--ink2);font-size:12.5px;margin-top:6px}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--ink2);margin:2px 0 6px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+svg text{fill:var(--ink2);font-size:11px}
+svg .val{fill:var(--ink);font-size:11.5px;font-weight:600}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12px;padding:5px 8px;border-radius:5px;opacity:0;transition:opacity .08s;z-index:9}
+.lim li{margin:4px 0}
+.warn{color:var(--neg);font-weight:700}
+footer{color:var(--ink2);font-size:12px;margin-top:40px;border-top:1px solid var(--line);padding-top:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>신규상장 반토막 — 국장 vs 미국, 분할매수·익절·손절 검증</h1>
+<div class="meta">백테스트 · 2026-12-15 · 모집단 국장 49종목 / 미국 IPO 확인 49종목 (둘 다 2015-06-15 이후 상장, 급등폭 +30% 필터) · 짝 문서: 20261215_신규상장_반토막_국장vs미국_분할매수_손절_검증.md</div>
+
+<div class="verdict">
+<b>한 줄 결론</b> — 국장과 미국은 정반대 규칙이 필요합니다. 국장은 가격제한(±30%)이 꼬리를 잘라 줘 <b>손절 없이 버티는 쪽</b>이 낫고, 미국은 꼬리가 열려 있어 <b>-30% 손절이 필수</b>입니다. 두 시장 모두 <b>2차 매수(물타기)가 수익을 깎습니다.</b>
+</div>
+
+<nav><a href="#spec">① 조건 명세</a><a href="#result">② 결과 표</a><a href="#limit">③ 한계·반증</a><a href="#rule">결론 규칙</a></nav>
+
+<!-- ① 조건 명세 -->
+<section id="spec">
+<h2>① 조건 명세</h2>
+<div class="card tbl">
+<table>
+<tr><th>항목</th><th style="text-align:left">기준</th></tr>
+<tr><td>유니버스</td><td style="text-align:left;white-space:normal">국장: 2015-06-15 이후 상장, 스팩·분할 재상장 제외, 현재 상장 종목 · 미국: 2015-06-15 이후 나스닥·뉴욕 상장 중 Nasdaq IPO 캘린더에 있는 종목(스팩 이름 제외)</td></tr>
+<tr><td>사전 조건</td><td style="text-align:left;white-space:normal">상장일 종가 &gt; 시초가, 이후 3거래일 이상 연속 상승, 그 구간 최고가가 시초가 +30% 이상 → 최고점(러닝 최고가)에서 -50% 첫 터치까지</td></tr>
+<tr><td>매수</td><td style="text-align:left;white-space:normal">1차 터치 시 절반 → 2차 터치 시 나머지 절반 (예: -60% / -70%). 단독 매수 조합도 함께 비교</td></tr>
+<tr><td>익절</td><td style="text-align:left;white-space:normal">평단 +10% / +15% / +20% 장중 터치 시 전량</td></tr>
+<tr><td>손절</td><td style="text-align:left;white-space:normal">없음 / 평단 -15 ~ -50% 장중 터치 시 전량</td></tr>
+<tr><td>보유 한도</td><td style="text-align:left;white-space:normal">60거래일 (10·20·40·120일 비교), 미도달 시 기한 종가 청산</td></tr>
+<tr><td>비중가중</td><td style="text-align:left;white-space:normal">2차 체결 시 비중 2배로 계산한 수익률 — 실제 자금 기준에 가까운 숫자</td></tr>
+<tr><td>데이터</td><td style="text-align:left;white-space:normal">leader-screener 저장소 backtest-ema60 브랜치 — backtest/results_b4/(국장), backtest/results_us_ipo/(미국). yfinance 수정주가 일봉</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ② 결과 -->
+<section id="result">
+<h2>② 결과 표</h2>
+
+<h3>국장 vs 미국 — 같은 규칙, 다른 결과 (각 시장 최적 조합)</h3>
+<div class="card tbl">
+<table>
+<tr><th></th><th>국장</th><th>미국</th></tr>
+<tr><td>최적 조합</td><td>-60/-70, +15%, 손절 없음</td><td>-60/-70, +15%, -30% 손절</td></tr>
+<tr><td>표본</td><td>47건</td><td>49건</td></tr>
+<tr><td>비중가중 평균</td><td><b>+5.6%</b></td><td>+0.6%</td></tr>
+<tr><td>승률</td><td>74%</td><td>76%</td></tr>
+<tr><td>최악 1건</td><td><b>-27%</b></td><td class="warn">-92% (손절 없을 때)</td></tr>
+<tr><td>손절 효과</td><td>해롭다</td><td>필수</td></tr>
+<tr><td>보유 중앙</td><td>19일</td><td>9일</td></tr>
+</table>
+</div>
+
+<div class="grid2">
+<div class="card">
+<h3 style="margin-top:0">2차 매수 체결 여부별 평균 수익</h3>
+<div class="legend"><span><i class="sw" style="background:var(--kr)"></i>국장 (-55/-65, +15%, 손절 없음)</span><span><i class="sw" style="background:var(--us)"></i>미국 (-60/-70, +10%, 손절 없음)</span></div>
+<div id="c2nd"></div>
+<div class="note">두 시장 모두 승률이 97% vs 47%로 갈립니다. 2차 체결은 "더 싸게 샀다"가 아니라 "계속 무너지는 중"이라는 신호입니다. (국장 미체결 30 · 체결 17건 / 미국 미체결 32 · 체결 17건)</div>
+</div>
+<div class="card">
+<h3 style="margin-top:0">국장: 손절을 걸면 비중가중이 깎인다</h3>
+<div class="legend"><span><i class="sw" style="background:var(--kr)"></i>국장 -60/-70, 익절 +15%, 47건</span></div>
+<div id="cKrStop"></div>
+<div class="note">가격 손절은 국장에서 오히려 손해. 시간 손절도 60일보다 짧으면 손해 (아래 표).</div>
+</div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">미국: 손절 수준별 비중가중 평균 (익절 +15%, 49건)</h3>
+<div class="legend"><span><i class="sw" style="background:var(--us)"></i>미국 -60/-70 분할</span></div>
+<div id="cUsStop"></div>
+<div class="note">-25 ~ -30%에서만 플러스. -20%는 39%가 털리고, -35% 넘게 넓히면 손실이 커져 이득이 사라집니다.</div>
+</div>
+
+<h3>국장 전체 조합 (60일 보유)</h3>
+<div class="card tbl">
+<table id="tKr">
+<tr><th>진입</th><th>익절</th><th>손절</th><th>n</th><th>승률</th><th>평균</th><th>비중가중</th><th>익절%</th><th>손절%</th><th>보유</th><th>최악</th></tr>
+</table>
+</div>
+
+<h3>국장 시간 손절 (-60/-70, +15%, 손절 없음)</h3>
+<div class="card tbl">
+<table>
+<tr><th>보유 한도</th><th>승률</th><th>비중가중</th><th>익절 도달</th><th>최악</th></tr>
+<tr><td>10일</td><td>51%</td><td>+1.2%</td><td>34%</td><td>-22%</td></tr>
+<tr><td>20일</td><td>64%</td><td>+3.4%</td><td>51%</td><td>-23%</td></tr>
+<tr><td>40일</td><td>68%</td><td>+3.0%</td><td>60%</td><td>-31%</td></tr>
+<tr class="best"><td>60일</td><td>74%</td><td>+5.6%</td><td>70%</td><td>-27%</td></tr>
+<tr><td>120일</td><td>77%</td><td>+2.9%</td><td>77%</td><td>-41%</td></tr>
+</table>
+</div>
+
+<h3>미국 손절 × 익절 전체 (-60/-70 분할, 49건)</h3>
+<div class="card tbl">
+<table id="tUs">
+<tr><th>손절</th><th>익절</th><th>n</th><th>승률</th><th>평균</th><th>비중가중</th><th>익절%</th><th>손절%</th><th>보유</th></tr>
+</table>
+</div>
+
+<h3>2차 매수 체결 여부 상세</h3>
+<div class="grid2">
+<div class="card tbl"><b>국장</b> (-55/-65, +15%, 손절 없음)
+<table><tr><th></th><th>건수</th><th>승률</th><th>평균</th><th>중앙</th></tr>
+<tr><td>2차 미체결</td><td>30</td><td>97%</td><td>+14.2%</td><td>+15.0%</td></tr>
+<tr><td>2차 체결</td><td>17</td><td>47%</td><td>-7.7%</td><td>-15.6%</td></tr></table>
+<div class="note">손실 상위: 삼익제약 -40%, 시큐레터 -40%, 자이언트스텝 -37%, 에스피소프트 -29%, 티이엠씨 -27%</div></div>
+<div class="card tbl"><b>미국</b> (-60/-70, +10%, 손절 없음)
+<table><tr><th></th><th>건수</th><th>평단</th><th>승률</th><th>평균</th></tr>
+<tr><td>2차 미체결</td><td>32</td><td>-60%</td><td>97%</td><td>+9.1%</td></tr>
+<tr><td>2차 체결</td><td>17</td><td>-65%</td><td>47%</td><td>-24.6%</td></tr></table>
+<div class="note">손실 상위: Samfine -92%, Curanex -86%, CCSC -76%, Meiwu -76%, 17 Education -51%</div></div>
+</div>
+
+<h3>"저점 대비 +10% 반등"은 신호가 못 된다</h3>
+<div class="card">미국 -60% 진입 후 60일 동안 저점 대비 +10% 이상 순간 반등이 <b>49건 전부 한 번 이상</b>, 중앙 21회, 최다 46회 나왔습니다. 너무 흔해서 신호로 못 씁니다. 평단 기준으로 묶어야 의미가 생깁니다.</div>
+
+<h3>포지션 사이징 — 국장 손절 없이 갈 때 방어</h3>
+<div class="card tbl">
+<table>
+<tr><th>종목당 비중</th><th>최악 1건 (-27% 기준)</th><th>동시 5종목 동반 최악</th></tr>
+<tr><td>5%</td><td>-1.4%</td><td>-6.9%</td></tr>
+<tr class="best"><td>10%</td><td>-2.7%</td><td>-13.7%</td></tr>
+<tr><td>15%</td><td>-4.1%</td><td>-20.6%</td></tr>
+<tr><td>20%</td><td>-5.5%</td><td>-27.4%</td></tr>
+</table>
+<div class="note">상장폐지로 -100%를 가정하면 10%여도 계좌 -10%입니다. 동시 보유 3~4종목, 총 비중 30~40% 상한. 거래정지·관리종목·감사의견 거절 시 즉시 전량("상태 손절" — 데이터로 검증하지 않은 논리 규칙).</div>
+</div>
+</section>
+
+<!-- 결론 규칙 -->
+<section id="rule">
+<h2>결론 규칙</h2>
+<div class="card tbl">
+<table>
+<tr><th></th><th>국장</th><th>미국</th></tr>
+<tr><td>1차</td><td>-60%, 비중 절반</td><td>-60%, 비중 절반</td></tr>
+<tr><td>2차</td><td>-70% (또는 생략)</td><td>-70% (또는 생략)</td></tr>
+<tr><td>익절</td><td><b>+15%</b></td><td><b>+15%</b></td></tr>
+<tr><td>손절</td><td><b>없음</b> (대신 상태 손절)</td><td><b>-30% 필수</b></td></tr>
+<tr><td>보유 한도</td><td>60일</td><td>60일</td></tr>
+<tr><td>종목당 상한</td><td>10% 이하</td><td>10% 이하</td></tr>
+<tr><td>동시 보유</td><td>3~4종목</td><td>3~4종목</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ③ 한계 -->
+<section id="limit">
+<h2>③ 한계·반증 (반드시 함께 읽을 것)</h2>
+<div class="card">
+<ul class="lim">
+<li>표본 각 49건 안팎. 승률·기대값으로 쓰기엔 부족합니다.</li>
+<li><b>생존편향</b> — 양쪽 다 현재 상장 종목만. 상장폐지·거래정지 종목이 빠져 국장 최악이 -27%로 나왔고, <b>진짜 최악은 측정되지 않았습니다.</b> 국장의 "손절 없음이 최적"은 이 편향에 직접 영향받는 결론입니다. 미국은 상장폐지·합병이 많아 더 심각합니다.</li>
+<li>국장에서 연속 하한가·거래정지로 가면 가격 손절 자체가 작동하지 않습니다.</li>
+<li>거래비용·슬리피지 미반영.</li>
+<li>익절·손절 모두 장중 지정가 체결 가정 (갭 미반영 → 손절 성적이 실제보다 좋게 나옴). 같은 날 익절·손절이 둘 다 걸리면 익절을 먼저 봄 → 결과가 낙관적.</li>
+<li>2차 체결 여부별 비교는 사후 분류라 그대로 매매 규칙이 되지 않습니다.</li>
+<li><b>과최적화 경고</b>: 미국 27개, 국장 30개 조합을 훑어 최고 칸을 골랐습니다. 미국은 최고가 본전 근처(+0.6%)라 전략 자체에 우위가 거의 없다고 읽는 게 맞습니다.</li>
+</ul>
+<h3>다음에 할 것</h3>
+<ul class="lim">
+<li>-70%까지 빠지는 종목을 미리 거르는 필터 찾기 (초기 거래대금, 시총, 고점까지 일수, 섹터, 공모가 대비 시초가) — 가장 중요</li>
+<li>기간 분할 검증 (앞 절반 최적값이 뒤 절반에서도 통하는지)</li>
+<li>상장폐지 종목을 모집단에 넣어 생존편향 제거 — 국장 결론이 뒤집힐 수 있는 지점</li>
+<li>갭 체결 반영해 손절가 보정 · 종목 3~4개 차트 직접 대조</li>
+</ul>
+</div>
+</section>
+
+<footer>숫자는 짝 MD 문서에 있는 값만 옮겨 시각화했습니다 (백테스트 재실행 없음). 재현 스크립트는 MD 문서 맨 아래 "직접 돌려보기"에 있습니다.</footer>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const KR=[
+['-55/-65 분할','10%','없음',47,85,5.3,2.8,85,0,6,-37],['-55/-65 분할','10%','-25%',47,83,4.6,1.6,83,13,6,-25],['-55/-65 분할','10%','-30%',47,83,4.3,1.2,83,6,6,-30],
+['-55/-65 분할','15%','없음',47,79,6.3,2.6,79,0,10,-40],['-55/-65 분할','15%','-25%',47,74,5.3,1.1,74,21,7,-25],['-55/-65 분할','15%','-30%',47,74,4.6,0.1,74,15,7,-30],
+['-50/-60 분할','10%','없음',49,82,1.6,-3.1,82,0,7,-58],['-50/-60 분할','10%','-25%',49,80,3.2,-0.6,80,18,6,-25],['-50/-60 분할','15%','없음',49,80,4.4,-1.5,80,0,13,-58],['-50/-60 분할','15%','-25%',49,78,6.4,1.6,78,20,11,-25],
+['-60/-70 분할','10%','없음',47,83,5.7,4.3,83,0,12,-27],['-60/-70 분할','10%','-25%',47,66,-0.5,-4.6,66,26,10,-25],['-60/-70 분할','15%','없음',47,74,7.4,5.6,70,0,19,-27,1],['-60/-70 분할','15%','-25%',47,57,0.4,-4.2,53,26,16,-25],['-60/-70 분할','15%','-30%',47,66,3.0,-0.6,62,15,18,-30],
+['-55% 단독','15%','없음',47,74,2.3,2.3,74,0,10,-46],['-55% 단독','15%','-25%',47,66,1.7,1.7,66,32,6,-25],['-50% 단독','15%','없음',49,76,1.8,1.8,76,0,13,-62],['-50% 단독','15%','-25%',49,71,3.7,3.7,71,27,9,-25]];
+const US=[
+['-15%','10%',49,59,-0.4,-1.3,57,41,2],['-20%','10%',49,63,-1.2,-3.1,61,37,2],['-25%','10%',49,76,1.6,-2.1,73,22,3],['-30%','10%',49,78,1.5,-2.2,76,18,3],['-40%','10%',49,78,0.2,-4.0,76,14,3],['없음','10%',49,80,-2.6,-8.3,78,0,6],
+['-15%','15%',49,53,0.6,-0.3,51,47,2],['-20%','15%',49,61,1.1,-0.7,59,39,4],['-25%','15%',49,73,4.4,0.3,71,24,9],['-30%','15%',49,76,4.6,0.6,73,18,9,1],['-35%','15%',49,76,4.1,-0.2,73,16,9],['-50%','15%',49,76,2.0,-3.2,73,14,12],['없음','15%',49,78,0.7,-5.1,76,0,13],
+['-25%','20%',49,61,3.6,-1.2,57,29,12],['-30%','20%',49,63,3.7,-1.0,59,22,12],['없음','20%',49,65,-0.5,-6.8,61,0,17]];
+const pc=v=>(v>0?'+':'')+v.toFixed(1)+'%';
+const tK=document.getElementById('tKr');
+KR.forEach(r=>{const tr=tK.insertRow();if(r[11])tr.className='best';[r[0],r[1],r[2],r[3],r[4]+'%',pc(r[5]),pc(r[6]),r[7]+'%',r[8]+'%',r[9]+'일',r[10]+'%'].forEach(v=>tr.insertCell().textContent=v);});
+const tU=document.getElementById('tUs');
+US.forEach(r=>{const tr=tU.insertRow();if(r[9])tr.className='best';[r[0],r[1],r[2],r[3]+'%',pc(r[4]),pc(r[5]),r[6]+'%',r[7]+'%',r[8]+'일'].forEach(v=>tr.insertCell().textContent=v);});
+
+const tip=document.getElementById('tip');
+function hover(el,txt){el.addEventListener('mousemove',e=>{tip.textContent=txt;tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px';tip.style.opacity=1;});el.addEventListener('mouseleave',()=>tip.style.opacity=0);}
+const NS='http://www.w3.org/2000/svg';
+function mk(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+// vertical bar chart, groups of series, zero baseline
+function bars(id,cats,series,min,max,step,W=480){
+  const H=230,L=44,R=10,T=18,B=34,host=document.getElementById(id);
+  const svg=mk('svg',{viewBox:`0 0 ${W} ${H}`,width:'100%',role:'img'},host);
+  const y=v=>T+(max-v)/(max-min)*(H-T-B);
+  for(let v=min;v<=max+1e-9;v+=step){mk('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:v===0?'var(--ink2)':'var(--grid)','stroke-width':v===0?1:1},svg);const t=mk('text',{x:L-6,y:y(v)+4,'text-anchor':'end'},svg);t.textContent=(v>0?'+':'')+v+'%';}
+  const gw=(W-L-R)/cats.length,bw=Math.min(34,(gw-14)/series.length-2);
+  cats.forEach((c,i)=>{const gx=L+gw*i+(gw-(bw+2)*series.length+2)/2;
+    series.forEach((s,j)=>{const v=s.v[i];if(v==null)return;const x=gx+j*(bw+2),y0=y(0),y1=y(v),h=Math.abs(y1-y0),top=Math.min(y0,y1);
+      const r=Math.min(4,h);const d=v>=0?`M${x},${y0}V${top+r}Q${x},${top} ${x+r},${top}H${x+bw-r}Q${x+bw},${top} ${x+bw},${top+r}V${y0}Z`:`M${x},${y0}V${top+h-r}Q${x},${top+h} ${x+r},${top+h}H${x+bw-r}Q${x+bw},${top+h} ${x+bw},${top+h-r}V${y0}Z`;
+      const p=mk('path',{d,fill:s.c},svg);
+      const t=mk('text',{x:x+bw/2,y:v>=0?top-4:top+h+13,'text-anchor':'middle',class:'val'},svg);t.textContent=pc(v);
+      const hit=mk('rect',{x:x-3,y:T,width:bw+6,height:H-T-B,fill:'transparent'},svg);hover(hit,`${s.n} · ${c}: ${pc(v)}`+(s.extra?` · ${s.extra[i]}`:''));});
+    const t=mk('text',{x:L+gw*i+gw/2,y:H-B+18,'text-anchor':'middle'},svg);t.textContent=c;});
+}
+bars('c2nd',['2차 미체결','2차 체결'],[{n:'국장',c:'var(--kr)',v:[14.2,-7.7],extra:['30건 · 승률 97%','17건 · 승률 47%']},{n:'미국',c:'var(--us)',v:[9.1,-24.6],extra:['32건 · 승률 97%','17건 · 승률 47%']}],-30,20,10);
+bars('cKrStop',['손절 없음','-30% 손절','-25% 손절'],[{n:'국장 비중가중',c:'var(--kr)',v:[5.6,-0.6,-4.2],extra:['승률 74%','승률 66%','승률 57%']}],-6,8,2);
+bars('cUsStop',['-15%','-20%','-25%','-30%','-35%','-50%','없음'],[{n:'미국 비중가중',c:'var(--us)',v:[-0.3,-0.7,0.3,0.6,-0.2,-3.2,-5.1],extra:['손절 47%','손절 39%','손절 24%','손절 18% · 최적','손절 16%','손절 14%','최악 -92%']}],-6,2,2,960);
+</script>
+</body>
+</html>
