@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>52주 갭 돌파 익절 전략 비교</title>
+<style>
+.viz-root{color-scheme:light;--surface-1:#ffffff;--surface-2:#f6f6f4;--text-primary:#191919;--text-secondary:#666666;--grid:#e6e6e3;--axis:#bdbdb8;
+ --rec:#257de0;--idea:#f47230;--base:#7a7a76;--other:#c4c4bf;--s1:#257de0;--s2:#f47230;--s3:#00b894}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-1:#191919;--surface-2:#222221;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#303030;--axis:#555;
+ --rec:#338ced;--idea:#e76624;--base:#9c9c98;--other:#4a4a47;--s1:#338ced;--s2:#e76624;--s3:#00a888}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-1:#191919;--surface-2:#222221;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#303030;--axis:#555;
+ --rec:#338ced;--idea:#e76624;--base:#9c9c98;--other:#4a4a47;--s1:#338ced;--s2:#e76624;--s3:#00a888}
+html,body{margin:0;background:var(--surface-1)}
+.viz-root{background:var(--surface-1);color:var(--text-primary);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:17px;margin:34px 0 4px}.sub{color:var(--text-secondary);margin:0 0 14px}
+.take{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0 6px}
+.card{background:var(--surface-2);border-radius:10px;padding:12px 14px}.card b{font-size:15px}.card .big{font-size:24px;font-weight:700;display:block;margin:2px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:22px}
+.mk{font-weight:600;margin:10px 0 2px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--text-secondary);font-size:13px;margin:6px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend i.ln{height:3px;border-radius:2px;vertical-align:3px;width:16px}.legend i.dash{height:0;border-top:2px dashed var(--text-secondary);border-radius:0;vertical-align:3px;width:16px}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--text-secondary);font-size:12px}svg text.lab{fill:var(--text-primary)}
+.tt{position:fixed;pointer-events:none;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none;z-index:9;max-width:320px}
+.seg{display:inline-flex;border:1px solid var(--axis);border-radius:8px;overflow:hidden;margin-left:8px;vertical-align:2px}.seg button{border:0;background:none;color:var(--text-primary);padding:4px 12px;cursor:pointer;font:inherit}.seg button.on{background:var(--text-primary);color:var(--surface-1)}
+details{margin-top:10px}summary{cursor:pointer;color:var(--text-secondary)}table{border-collapse:collapse;font-size:13px;margin-top:6px}td,th{padding:4px 10px;border-bottom:1px solid var(--grid);text-align:right}td:first-child,th:first-child{text-align:left}
+.note{color:var(--text-secondary);font-size:13px}
+</style></head>
+<body><div class="viz-root">
+<h1>52주 신고가 첫 갭 돌파 — 익절 전략 비교</h1>
+<p class="sub">미국 3,022건 · 국내 3,865건 (2010~2026). 진입 = max(시가, 52주 고점), 손절 없음, 왕복 비용 0.23%. 기대 수익 = 거래 1건 평균.</p>
+<div class="take">
+ <div class="card"><b>미국: 팔지 말고 오래 보유</b><span class="big" style="color:var(--rec)">PF 3.04 · +10.7%</span>120일 보유 + 50일선보다 50% 위면 매도. 익절을 걸면 PF는 올라도 수익이 줄어듭니다.</div>
+ <div class="card"><b>국내: +20% 또는 엔벨 상단에서 전량</b><span class="big" style="color:var(--rec)">PF 1.27 · +2.6%</span>그냥 들고 있으면 PF 1.02. 국내는 진 거래 32%가 +20%를 찍고 내려옵니다.</div>
+ <div class="card"><b>+10% 절반 익절 + 본전 손절</b><span class="big" style="color:var(--idea)">미국 2.49 → 2.34</span>국내는 0.95 → 1.03으로 소폭. 남은 절반의 큰 상승을 자르는 쪽이 더 큽니다.</div>
+</div>
+
+<h2>1. 전략별 결과</h2>
+<p class="sub">왼쪽 막대 = 거래 1건 평균 수익, 오른쪽 막대 = PF(이익 합 ÷ 손실 합). 막대에 올리면 앞 기간(2010~17)·뒤 기간(2018~26) PF가 나옵니다.</p>
+<div class="legend"><span><i style="background:var(--rec)"></i>추천</span><span><i style="background:var(--idea)"></i>Jin 안(+10% 절반 + 본전 손절)</span><span><i style="background:var(--base)"></i>그냥 보유</span><span><i style="background:var(--other)"></i>다른 익절·지표 매도</span></div>
+<div class="mk">미국</div><div id="barsUS"></div>
+<div class="mk">국내</div><div id="barsKR"></div>
+
+<h2>2. 몇 %에서 익절하면 좋은가 <span class="seg" id="hseg"><button data-h="60">최대 60일</button><button data-h="120" class="on">최대 120일</button></span></h2>
+<p class="sub">가로 = 익절 기준(장중 닿으면 매도), 세로 = 거래 1건 평균 수익. 점선 = 익절 없이 그냥 보유.</p>
+<div class="legend"><span><i class="ln" style="background:var(--s1)"></i>전량 매도</span><span><i class="ln" style="background:var(--s2)"></i>절반 매도 + 나머지 보유</span><span><i class="ln" style="background:var(--s3)"></i>절반 매도 + 나머지 본전 손절</span><span><i class="dash"></i>그냥 보유</span></div>
+<div class="grid2"><div><div class="mk">미국</div><div id="lineUS"></div></div><div><div class="mk">국내</div><div id="lineKR"></div></div></div>
+
+<h2>3. 손실로 끝난 거래가 한때 얼마나 올랐나</h2>
+<p class="sub">60일째 손실인 거래 중, 그 전에 장중 +10·+20·+30%를 찍었던 비율. 국내는 이익을 줬다가 뺏기는 일이 많아 익절이 통하고, 미국은 드뭅니다.</p>
+<div class="legend"><span><i style="background:var(--s1)"></i>미국</span><span><i style="background:var(--s2)"></i>국내</span></div>
+<div id="mfe" style="max-width:620px"></div>
+
+<details><summary>표로 보기</summary><div id="tbl"></div></details>
+<p class="note">한계: 약 5,900개 조합 중 고른 결과라 상위 성적은 부풀려졌을 수 있습니다(국내 개선 폭 +0.5%p는 이 범위 안). 미국 종목은 주도주 목록이라 생존편향이 있고, 국내는 12/08까지·상장폐지 종목이 빠져 실제는 더 나쁠 수 있습니다. 일봉이라 같은 날 익절·손절 순서는 익절을 먼저로 가정했습니다.</p>
+</div>
+<div class="tt" id="tt"></div>
+<script>
+const D={"US": {"S": [{"name": "60일 보유 (기존)", "kind": "base", "pf": 2.49, "exp": 6.32, "win": 63, "pfA": 2.69, "pfB": 2.42}, {"name": "120일 보유", "kind": "base", "pf": 3.11, "exp": 11.49, "win": 65, "pfA": 3.09, "pfB": 3.12}, {"name": "추천: 120일 보유 + 50일선 +50% 과열 시 매도", "kind": "rec", "pf": 3.04, "exp": 10.67, "win": 66, "pfA": 3.09, "pfB": 3.02}, {"name": "Jin 안: +10% 절반 익절 + 나머지 본전 손절 (60일)", "kind": "idea", "pf": 2.34, "exp": 4.24, "win": 72, "pfA": 2.67, "pfB": 2.22}, {"name": "Jin 안: +10% 절반 익절 + 나머지 본전 손절 (120일)", "kind": "idea", "pf": 2.91, "exp": 6.24, "win": 80, "pfA": 3.01, "pfB": 2.86}, {"name": "+20% 전량 익절 (120일)", "kind": "other", "pf": 2.59, "exp": 7.29, "win": 71, "pfA": 2.87, "pfB": 2.48}, {"name": "BB 상단 위 마감 시 절반 + 본전 손절 (120일)", "kind": "other", "pf": 3.48, "exp": 3.55, "win": 82, "pfA": 3.3, "pfB": 3.57}, {"name": "BB 상단 닿으면 전량 (120일)", "kind": "other", "pf": 2.45, "exp": 1.24, "win": 86, "pfA": 2.21, "pfB": 2.56}, {"name": "RSI 70 이상이면 전량 (120일)", "kind": "other", "pf": 2.46, "exp": 3.04, "win": 87, "pfA": 2.4, "pfB": 2.49}, {"name": "RSI 70 아래로 꺾이면 전량 (120일)", "kind": "other", "pf": 2.39, "exp": 3.52, "win": 84, "pfA": 2.51, "pfB": 2.35}], "curves": {"60": {"base": 6.32, "basepf": 2.49, "lines": [{"name": "전량 매도", "pts": [{"tp": 5, "exp": 2.12, "pf": 2.06}, {"tp": 8, "exp": 3.0, "pf": 2.09}, {"tp": 10, "exp": 3.41, "pf": 2.08}, {"tp": 15, "exp": 4.2, "pf": 2.13}, {"tp": 20, "exp": 4.93, "pf": 2.25}, {"tp": 25, "exp": 5.22, "pf": 2.27}, {"tp": 30, "exp": 5.57, "pf": 2.34}, {"tp": 40, "exp": 5.85, "pf": 2.39}]}, {"name": "절반 매도 + 나머지 보유", "pts": [{"tp": 5, "exp": 4.22, "pf": 2.57}, {"tp": 8, "exp": 4.66, "pf": 2.5}, {"tp": 10, "exp": 4.86, "pf": 2.44}, {"tp": 15, "exp": 5.26, "pf": 2.39}, {"tp": 20, "exp": 5.62, "pf": 2.42}, {"tp": 25, "exp": 5.77, "pf": 2.4}, {"tp": 30, "exp": 5.94, "pf": 2.43}, {"tp": 40, "exp": 6.08, "pf": 2.45}]}, {"name": "절반 매도 + 나머지 본전 손절", "pts": [{"tp": 5, "exp": 2.93, "pf": 2.45}, {"tp": 8, "exp": 3.85, "pf": 2.4}, {"tp": 10, "exp": 4.24, "pf": 2.34}, {"tp": 15, "exp": 4.88, "pf": 2.31}, {"tp": 20, "exp": 5.45, "pf": 2.38}, {"tp": 25, "exp": 5.68, "pf": 2.38}, {"tp": 30, "exp": 5.88, "pf": 2.41}, {"tp": 40, "exp": 6.07, "pf": 2.44}]}]}, "120": {"base": 11.49, "basepf": 3.11, "lines": [{"name": "전량 매도", "pts": [{"tp": 5, "exp": 2.61, "pf": 2.41}, {"tp": 8, "exp": 3.84, "pf": 2.38}, {"tp": 10, "exp": 4.56, "pf": 2.4}, {"tp": 15, "exp": 5.97, "pf": 2.44}, {"tp": 20, "exp": 7.29, "pf": 2.59}, {"tp": 25, "exp": 8.05, "pf": 2.65}, {"tp": 30, "exp": 8.85, "pf": 2.76}, {"tp": 40, "exp": 9.76, "pf": 2.86}]}, {"name": "절반 매도 + 나머지 보유", "pts": [{"tp": 5, "exp": 7.05, "pf": 3.26}, {"tp": 8, "exp": 7.66, "pf": 3.18}, {"tp": 10, "exp": 8.02, "pf": 3.12}, {"tp": 15, "exp": 8.73, "pf": 3.01}, {"tp": 20, "exp": 9.39, "pf": 3.01}, {"tp": 25, "exp": 9.77, "pf": 2.98}, {"tp": 30, "exp": 10.17, "pf": 3.01}, {"tp": 40, "exp": 10.62, "pf": 3.02}]}, {"name": "절반 매도 + 나머지 본전 손절", "pts": [{"tp": 5, "exp": 4.01, "pf": 3.14}, {"tp": 8, "exp": 5.52, "pf": 2.98}, {"tp": 10, "exp": 6.24, "pf": 2.91}, {"tp": 15, "exp": 7.65, "pf": 2.85}, {"tp": 20, "exp": 8.64, "pf": 2.89}, {"tp": 25, "exp": 9.25, "pf": 2.89}, {"tp": 30, "exp": 9.81, "pf": 2.95}, {"tp": 40, "exp": 10.4, "pf": 2.98}]}]}}}, "KR": {"S": [{"name": "60일 보유 (기존)", "kind": "base", "pf": 0.95, "exp": -0.73, "win": 38, "pfA": 0.89, "pfB": 0.97}, {"name": "120일 보유", "kind": "base", "pf": 1.02, "exp": 0.26, "win": 36, "pfA": 1.01, "pfB": 1.02}, {"name": "추천: +20% 또는 (+10%↑ & 엔벨 20-20 상단) 전량 (120일)", "kind": "rec", "pf": 1.27, "exp": 2.62, "win": 69, "pfA": 1.29, "pfB": 1.27}, {"name": "+20% 또는 (+10%↑ & BB 상단) 전량 (120일)", "kind": "other", "pf": 1.27, "exp": 2.47, "win": 71, "pfA": 1.31, "pfB": 1.25}, {"name": "Jin 안: +10% 절반 익절 + 나머지 본전 손절 (60일)", "kind": "idea", "pf": 1.03, "exp": 0.18, "win": 71, "pfA": 0.96, "pfB": 1.05}, {"name": "Jin 안: +10% 절반 익절 + 나머지 본전 손절 (120일)", "kind": "idea", "pf": 1.03, "exp": 0.21, "win": 77, "pfA": 1.0, "pfB": 1.04}, {"name": "+20% 전량 익절 (120일)", "kind": "other", "pf": 1.2, "exp": 2.13, "win": 64, "pfA": 1.23, "pfB": 1.18}, {"name": "BB 상단 위 마감 시 절반 + 본전 손절 (120일)", "kind": "other", "pf": 0.92, "exp": -0.55, "win": 74, "pfA": 0.93, "pfB": 0.92}, {"name": "BB 상단 닿으면 전량 (120일)", "kind": "other", "pf": 1.07, "exp": 0.38, "win": 81, "pfA": 1.14, "pfB": 1.05}, {"name": "RSI 70 이상이면 전량 (120일)", "kind": "other", "pf": 0.98, "exp": -0.16, "win": 76, "pfA": 1.02, "pfB": 0.96}, {"name": "RSI 70 아래로 꺾이면 전량 (120일)", "kind": "other", "pf": 1.05, "exp": 0.49, "win": 68, "pfA": 1.16, "pfB": 1.01}], "curves": {"60": {"base": -0.73, "basepf": 0.95, "lines": [{"name": "전량 매도", "pts": [{"tp": 5, "exp": 0.45, "pf": 1.11}, {"tp": 8, "exp": 0.68, "pf": 1.12}, {"tp": 10, "exp": 0.68, "pf": 1.1}, {"tp": 15, "exp": 1.14, "pf": 1.13}, {"tp": 20, "exp": 1.31, "pf": 1.13}, {"tp": 25, "exp": 1.26, "pf": 1.11}, {"tp": 30, "exp": 1.37, "pf": 1.12}, {"tp": 40, "exp": 1.2, "pf": 1.09}]}, {"name": "절반 매도 + 나머지 보유", "pts": [{"tp": 5, "exp": -0.14, "pf": 0.98}, {"tp": 8, "exp": -0.02, "pf": 1.0}, {"tp": 10, "exp": -0.02, "pf": 1.0}, {"tp": 15, "exp": 0.2, "pf": 1.02}, {"tp": 20, "exp": 0.29, "pf": 1.03}, {"tp": 25, "exp": 0.26, "pf": 1.02}, {"tp": 30, "exp": 0.32, "pf": 1.03}, {"tp": 40, "exp": 0.24, "pf": 1.02}]}, {"name": "절반 매도 + 나머지 본전 손절", "pts": [{"tp": 5, "exp": 0.03, "pf": 1.01}, {"tp": 8, "exp": 0.16, "pf": 1.03}, {"tp": 10, "exp": 0.18, "pf": 1.03}, {"tp": 15, "exp": 0.47, "pf": 1.05}, {"tp": 20, "exp": 0.58, "pf": 1.06}, {"tp": 25, "exp": 0.53, "pf": 1.05}, {"tp": 30, "exp": 0.53, "pf": 1.05}, {"tp": 40, "exp": 0.31, "pf": 1.02}]}]}, "120": {"base": 0.26, "basepf": 1.02, "lines": [{"name": "전량 매도", "pts": [{"tp": 5, "exp": 0.55, "pf": 1.13}, {"tp": 8, "exp": 0.89, "pf": 1.15}, {"tp": 10, "exp": 1.1, "pf": 1.15}, {"tp": 15, "exp": 1.75, "pf": 1.19}, {"tp": 20, "exp": 2.13, "pf": 1.2}, {"tp": 25, "exp": 2.35, "pf": 1.19}, {"tp": 30, "exp": 2.52, "pf": 1.19}, {"tp": 40, "exp": 2.28, "pf": 1.15}]}, {"name": "절반 매도 + 나머지 보유", "pts": [{"tp": 5, "exp": 0.41, "pf": 1.04}, {"tp": 8, "exp": 0.58, "pf": 1.06}, {"tp": 10, "exp": 0.68, "pf": 1.07}, {"tp": 15, "exp": 1.01, "pf": 1.09}, {"tp": 20, "exp": 1.2, "pf": 1.1}, {"tp": 25, "exp": 1.31, "pf": 1.1}, {"tp": 30, "exp": 1.39, "pf": 1.1}, {"tp": 40, "exp": 1.27, "pf": 1.09}]}, {"name": "절반 매도 + 나머지 본전 손절", "pts": [{"tp": 5, "exp": -0.08, "pf": 0.98}, {"tp": 8, "exp": 0.06, "pf": 1.01}, {"tp": 10, "exp": 0.21, "pf": 1.03}, {"tp": 15, "exp": 1.17, "pf": 1.13}, {"tp": 20, "exp": 1.42, "pf": 1.13}, {"tp": 25, "exp": 1.51, "pf": 1.12}, {"tp": 30, "exp": 1.53, "pf": 1.12}, {"tp": 40, "exp": 1.25, "pf": 1.08}]}]}}}, "mfe": {"lv": ["+10%", "+20%", "+30%"], "US": [26, 7, 2], "KR": [53, 32, 19]}};
+const NS='http://www.w3.org/2000/svg',tt=document.getElementById('tt');
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function tx(p,x,y,s,a){const e=el('text',Object.assign({x,y},a||{}),p);e.textContent=s;return e}
+function showTT(ev,h){tt.innerHTML=h;tt.style.display='block';const w=tt.offsetWidth,hh=tt.offsetHeight;let x=ev.clientX+14,y=ev.clientY+14;if(x+w>innerWidth-8)x=ev.clientX-w-14;if(y+hh>innerHeight-8)y=ev.clientY-hh-14;tt.style.left=x+'px';tt.style.top=y+'px'}
+function hideTT(){tt.style.display='none'}
+const fmt=v=>(v>0?'+':'')+v.toFixed(1)+'%';
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function bars(id,S){
+  const box=document.getElementById(id);box.innerHTML='';const W=1140,LW=360,CW=(W-LW-40)/2,RH=30,H=S.length*RH+30;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'전략별 평균 수익과 PF'},box);
+  const emin=Math.min(0,...S.map(s=>s.exp)),emax=Math.max(...S.map(s=>s.exp))*1.15,pmax=Math.max(...S.map(s=>s.pf))*1.15;
+  const x0=LW,x1=LW+CW+40;const ex=v=>x0+(v-emin)/(emax-emin)*CW,px=v=>x1+v/pmax*CW;
+  tx(svg,x0,14,'평균 수익 (거래 1건)',{class:'lab','font-weight':600});tx(svg,x1,14,'PF',{class:'lab','font-weight':600});
+  el('line',{x1:ex(0),x2:ex(0),y1:22,y2:H,stroke:'var(--axis)'},svg);el('line',{x1:px(0),x2:px(0),y1:22,y2:H,stroke:'var(--axis)'},svg);
+  if(pmax>1){el('line',{x1:px(1),x2:px(1),y1:22,y2:H,stroke:'var(--grid)','stroke-dasharray':'3 3'},svg);tx(svg,px(1)+3,H-2,'PF 1',{'font-size':11})}
+  S.forEach((s,i)=>{const y=26+i*RH,c=`var(--${s.kind})`;
+    tx(svg,LW-12,y+RH/2+4,s.name,{'text-anchor':'end',class:'lab','font-weight':s.kind==='rec'?700:400});
+    const a=ex(Math.min(0,s.exp)),b=ex(Math.max(0,s.exp));el('rect',{x:a,y:y+6,width:Math.max(2,b-a),height:RH-12,rx:4,fill:c},svg);
+    tx(svg,b+6,y+RH/2+4,fmt(s.exp),{class:'lab'});
+    el('rect',{x:px(0),y:y+6,width:Math.max(2,px(s.pf)-px(0)),height:RH-12,rx:4,fill:c},svg);tx(svg,px(s.pf)+6,y+RH/2+4,s.pf.toFixed(2),{class:'lab'});
+    const hit=el('rect',{x:0,y,width:W,height:RH,fill:'transparent'},svg);
+    hit.addEventListener('mousemove',ev=>showTT(ev,`<b>${esc(s.name)}</b><br>평균 수익 ${fmt(s.exp)} · PF ${s.pf.toFixed(2)} · 승률 ${s.win}%<br>앞 기간 PF ${s.pfA.toFixed(2)} · 뒤 기간 PF ${s.pfB.toFixed(2)}`));hit.addEventListener('mouseleave',hideTT);});
+}
+function lines(id,C){
+  const box=document.getElementById(id);box.innerHTML='';const W=560,H=300,L=46,R=150,T=12,B=36;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'익절 기준별 평균 수익'},box);
+  const xs=C.lines[0].pts.map(p=>p.tp),all=C.lines.flatMap(l=>l.pts.map(p=>p.exp)).concat([C.base,0]);
+  let ymin=Math.min(...all),ymax=Math.max(...all);const pad=(ymax-ymin)*.08;ymin-=pad;ymax+=pad;
+  const X=v=>L+(v-xs[0])/(xs[xs.length-1]-xs[0])*(W-L-R),Y=v=>T+(ymax-v)/(ymax-ymin)*(H-T-B);
+  const step=(ymax-ymin)>8?2:(ymax-ymin)>4?1:0.5;
+  for(let v=Math.ceil(ymin/step)*step;v<=ymax;v+=step){el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:Math.abs(v)<1e-9?'var(--axis)':'var(--grid)'},svg);tx(svg,L-6,Y(v)+4,(v>0?'+':'')+(+v.toFixed(1))+'%',{'text-anchor':'end'})}
+  xs.filter(v=>v!==8).forEach(v=>tx(svg,X(v),H-B+18,'+'+v+'%',{'text-anchor':'middle'}));tx(svg,(L+W-R)/2,H-2,'익절 기준',{'text-anchor':'middle'});
+  el('line',{x1:L,x2:W-R,y1:Y(C.base),y2:Y(C.base),stroke:'var(--text-secondary)','stroke-dasharray':'5 4','stroke-width':1.5},svg);
+  tx(svg,W-R+8,Y(C.base)+4,'그냥 보유 '+fmt(C.base),{class:'lab'});
+  const cols=['var(--s1)','var(--s2)','var(--s3)'];const ends=[];
+  C.lines.forEach((l,k)=>{el('path',{d:l.pts.map((p,i)=>(i?'L':'M')+X(p.tp)+' '+Y(p.exp)).join(''),fill:'none',stroke:cols[k],'stroke-width':2},svg);
+    l.pts.forEach(p=>el('circle',{cx:X(p.tp),cy:Y(p.exp),r:3.5,fill:cols[k],stroke:'var(--surface-1)','stroke-width':2},svg));ends.push({y:Y(l.pts[l.pts.length-1].exp),k,n:l.name})});
+  ends.sort((a,b)=>a.y-b.y);let last=-99;ends.forEach(e=>{let y=Math.max(e.y,last+15);last=y;e.ly=y});
+  const by=Y(C.base);ends.forEach(e=>{if(Math.abs(e.ly-by)<14)e.ly=by+(e.ly<by?-14:14)});
+  ends.forEach(e=>{const s=e.n.replace('절반 매도 + ','절반+');tx(svg,W-R+8,e.ly+4,s,{class:'lab'})});
+  const cross=el('line',{y1:T,y2:H-B,stroke:'var(--axis)',visibility:'hidden'},svg);
+  const hit=el('rect',{x:L,y:T,width:W-L-R,height:H-T-B,fill:'transparent'},svg);
+  hit.addEventListener('mousemove',ev=>{const r=svg.getBoundingClientRect(),mx=(ev.clientX-r.left)*W/r.width;let bi=0;xs.forEach((v,i)=>{if(Math.abs(X(v)-mx)<Math.abs(X(xs[bi])-mx))bi=i});
+    cross.setAttribute('x1',X(xs[bi]));cross.setAttribute('x2',X(xs[bi]));cross.setAttribute('visibility','visible');
+    showTT(ev,`<b>+${xs[bi]}%에서 익절</b><br>`+C.lines.map((l,k)=>`<span style="color:${cols[k]}">●</span> ${l.name}: ${fmt(l.pts[bi].exp)} · PF ${l.pts[bi].pf.toFixed(2)}`).join('<br>')+`<br>그냥 보유: ${fmt(C.base)} · PF ${C.basepf.toFixed(2)}`)});
+  hit.addEventListener('mouseleave',()=>{cross.setAttribute('visibility','hidden');hideTT()});
+}
+function mfe(){
+  const box=document.getElementById('mfe'),M=D.mfe,W=620,H=230,L=40,T=10,B=30;const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'손실 거래의 최고 상승 도달 비율'},box);
+  const Y=v=>T+(60-v)/60*(H-T-B);for(let v=0;v<=60;v+=20){el('line',{x1:L,x2:W,y1:Y(v),y2:Y(v),stroke:v?'var(--grid)':'var(--axis)'},svg);tx(svg,L-6,Y(v)+4,v+'%',{'text-anchor':'end'})}
+  const gw=(W-L)/3,bw=56;M.lv.forEach((lv,i)=>{const cx=L+gw*i+gw/2;tx(svg,cx,H-8,lv+' 이상 찍음',{'text-anchor':'middle'});
+    [['US','var(--s1)','미국'],['KR','var(--s2)','국내']].forEach(([m,c,n],j)=>{const v=M[m][i],x=cx+(j?1:-1-0)*(bw/2+1)-(j?0:bw);
+      el('rect',{x,y:Y(v),width:bw,height:Y(0)-Y(v),rx:4,fill:c},svg);tx(svg,x+bw/2,Y(v)-6,v+'%',{'text-anchor':'middle',class:'lab'});
+      const h=el('rect',{x,y:T,width:bw,height:H-T-B,fill:'transparent'},svg);h.addEventListener('mousemove',ev=>showTT(ev,`${n}: 손실 거래의 ${v}%가 60일 안에 ${lv} 이상 찍음`));h.addEventListener('mouseleave',hideTT)})});
+}
+function table(){
+  let h='';for(const m of ['US','KR']){h+=`<table><tr><th>${m==='US'?'미국':'국내'} 전략</th><th>평균 수익</th><th>PF</th><th>승률</th><th>앞 PF</th><th>뒤 PF</th></tr>`+D[m].S.map(s=>`<tr><td>${esc(s.name)}</td><td>${fmt(s.exp)}</td><td>${s.pf.toFixed(2)}</td><td>${s.win}%</td><td>${s.pfA.toFixed(2)}</td><td>${s.pfB.toFixed(2)}</td></tr>`).join('')+'</table>'}
+  document.getElementById('tbl').innerHTML=h}
+let HOLD='120';function drawLines(){lines('lineUS',D.US.curves[HOLD]);lines('lineKR',D.KR.curves[HOLD])}
+document.querySelectorAll('#hseg button').forEach(b=>b.addEventListener('click',()=>{HOLD=b.dataset.h;document.querySelectorAll('#hseg button').forEach(x=>x.classList.toggle('on',x===b));drawLines()}));
+bars('barsUS',D.US.S);bars('barsKR',D.KR.S);drawLines();mfe();table();
+</script></body></html>
