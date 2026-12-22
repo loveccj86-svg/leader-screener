@@ -1,82 +1,75 @@
+
+1 Failed download:
+['138930.KS']: OperationalError('database is locked')
 ['Code', 'ISU_CD', 'Name', 'Market', 'Dept', 'Close', 'ChangeCode', 'Changes', 'ChangesRatio', 'Open', 'High', 'Low', 'Volume', 'Amount', 'Marcap', 'Stocks', 'MarketId', 'lateInfoMsgCd']
 listing 2672
-100 2672 miss 0
+100 2672 miss 1
 200 2672 miss 0
 300 2672 miss 0
 400 2672 miss 0
 500 2672 miss 0
 600 2672 miss 0
 700 2672 miss 0
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: 377460.KQ"}}}
-$377460.KQ: possibly delisted; no timezone found
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: 121800.KQ"}}}
+800 2672 miss 0
+900 2672 miss 0
+$121800.KQ: possibly delisted; no timezone found
+$066410.KQ: possibly delisted; no timezone found
+
+2 Failed downloads:
+['121800.KQ', '066410.KQ']: possibly delisted; no timezone found
+$066410.KQ: possibly delisted; no timezone found
 $121800.KQ: possibly delisted; no timezone found
 
 2 Failed downloads:
-['377460.KQ', '121800.KQ']: possibly delisted; no timezone found
-$121800.KQ: possibly delisted; no timezone found
-$377460.KQ: possibly delisted; no timezone found
-
-2 Failed downloads:
-['121800.KQ', '377460.KQ']: possibly delisted; no timezone found
-800 2672 miss 2
-900 2672 miss 2
-$066410.KQ: possibly delisted; no timezone found
-
-1 Failed download:
-['066410.KQ']: possibly delisted; no timezone found
-$066410.KQ: possibly delisted; no timezone found
-
-1 Failed download:
-['066410.KQ']: possibly delisted; no timezone found
+['066410.KQ', '121800.KQ']: possibly delisted; no timezone found
 1000 2672 miss 2
 1100 2672 miss 0
-1200 2672 miss 0
+$068940.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['068940.KQ']: possibly delisted; no timezone found
+$068940.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['068940.KQ']: possibly delisted; no timezone found
+1200 2672 miss 1
 1300 2672 miss 0
 1400 2672 miss 0
-1500 2672 miss 0
-1600 2672 miss 1
+$217480.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['217480.KQ']: possibly delisted; no timezone found
+$217480.KQ: possibly delisted; no timezone found
+
+1 Failed download:
+['217480.KQ']: possibly delisted; no timezone found
+1500 2672 miss 1
+1600 2672 miss 0
 1700 2672 miss 0
-$217480.KQ: possibly delisted; no timezone found
-
-1 Failed download:
-['217480.KQ']: possibly delisted; no timezone found
-$217480.KQ: possibly delisted; no timezone found
-
-1 Failed download:
-['217480.KQ']: possibly delisted; no timezone found
-1800 2672 miss 1
+1800 2672 miss 0
 1900 2672 miss 0
 2000 2672 miss 0
-$068940.KQ: possibly delisted; no timezone found
+2100 2672 miss 0
+$377460.KQ: possibly delisted; no timezone found
 
 1 Failed download:
-['068940.KQ']: possibly delisted; no timezone found
-$068940.KQ: possibly delisted; no timezone found
+['377460.KQ']: possibly delisted; no timezone found
+$377460.KQ: possibly delisted; no timezone found
 
 1 Failed download:
-['068940.KQ']: possibly delisted; no timezone found
-2100 2672 miss 1
-2200 2672 miss 0
-$043220.KQ: possibly delisted; no price data found  (1d 1928-01-03 -> 2026-12-09)
+['377460.KQ']: possibly delisted; no timezone found
+2200 2672 miss 1
+$043220.KQ: possibly delisted; no price data found  (1d 1928-01-16 -> 2026-12-22)
 
 1 Failed download:
-['043220.KQ']: possibly delisted; no price data found  (1d 1928-01-03 -> 2026-12-09)
-$043220.KQ: possibly delisted; no price data found  (1d 1928-01-03 -> 2026-12-09)
+['043220.KQ']: possibly delisted; no price data found  (1d 1928-01-16 -> 2026-12-22)
+$043220.KQ: possibly delisted; no price data found  (1d 1928-01-16 -> 2026-12-22)
 
 1 Failed download:
-['043220.KQ']: possibly delisted; no price data found  (1d 1928-01-03 -> 2026-12-09)
+['043220.KQ']: possibly delisted; no price data found  (1d 1928-01-16 -> 2026-12-22)
 2300 2672 miss 1
 2400 2672 miss 0
-$214610.KQ: possibly delisted; no timezone found
-
-1 Failed download:
-['214610.KQ']: possibly delisted; no timezone found
-$214610.KQ: possibly delisted; no timezone found
-
-1 Failed download:
-['214610.KQ']: possibly delisted; no timezone found
-2500 2672 miss 1
-2600 2672 miss 0
+2500 2672 miss 0
+2600 2672 miss 1
 2672 2672 miss 0
-saved 2661 8262264 2009-01-02 00:00:00 2026-12-08 00:00:00
+saved 2664 8284026 2009-01-02 00:00:00 2026-12-22 00:00:00
