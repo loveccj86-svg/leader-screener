@@ -1,0 +1,1706 @@
+symbol,name,mc,sector,sp
+AAPL,Apple Inc. Common Stock,4761178788660.0,Technology,True
+GOOGL,Alphabet Inc. Class A Common Stock,3225945600000.0,Technology,True
+GOOG,Alphabet Inc. Class C Capital Stock,3183162480000.0,Technology,True
+MSFT,Microsoft Corporation Common Stock,3136156221255.0,Technology,True
+NVDA,NVIDIA Corporation Common Stock,2859120000000.0,Technology,True
+AMZN,Amazon.com Inc. Common Stock,2712583875443.0,Consumer Discretionary,True
+SPCX,Space Exploration Technologies Corp. Class A Common Stock,2026837947931.0,Technology,False
+ANT,Anthropic PBC Class A Common Stock,1708242174905.0,Technology,False
+META,Meta Platforms Inc. Class A Common Stock,1681546621048.0,Technology,True
+AVGO,Broadcom Inc. Common Stock,1670197617166.0,Technology,True
+TSM,Taiwan Semiconductor Manufacturing Company Ltd.,1646404116726.0,Technology,False
+TSLA,Tesla Inc. Common Stock,1447658070143.0,Industrials,True
+LLY,Eli Lilly and Company Common Stock,1267414039290.0,Health Care,True
+BRK-A,Berkshire Hathaway Inc.,1225289544653.0,,False
+BRK-B,Berkshire Hathaway Inc.,1223024582286.0,,True
+WMT,Walmart Inc. Common Stock,952987852224.0,Consumer Discretionary,True
+SKHY,SK hynix Inc. American Depositary Shares,856052529750.0,Technology,False
+MU,Micron Technology Inc. Common Stock,842482037513.0,Technology,True
+JPM,JP Morgan Chase & Co. Common Stock,771428006269.0,Finance,True
+V,Visa Inc.,751936933616.0,Consumer Discretionary,True
+AMD,Advanced Micro Devices Inc. Common Stock,688282740865.0,Technology,True
+JNJ,Johnson & Johnson Common Stock,615573308119.0,Health Care,True
+XOM,ExxonMobil Holdings Corporation Common Stock,598258763637.0,Energy,True
+MA,Mastercard Incorporated Common Stock,557687745258.0,Consumer Discretionary,True
+ABBV,AbbVie Inc. Common Stock,495869402322.0,Health Care,True
+ASML,ASML Holding N.V. New York Registry Shares,490212728114.0,Technology,False
+CSCO,Cisco Systems Inc. Common Stock (DE),466923850672.0,Telecommunications,True
+COST,Costco Wholesale Corporation Common Stock,449022357939.0,Consumer Discretionary,True
+PLTR,Palantir Technologies Inc. Class A Common Stock,428770075498.0,Technology,True
+KO,Coca-Cola Company (The) Common Stock,401625601996.0,Consumer Staples,True
+PG,Procter & Gamble Company (The) Common Stock,398380566619.0,Consumer Discretionary,True
+CVX,Chevron Corporation Common Stock,376309463110.0,Energy,True
+PANW,Palo Alto Networks Inc. Common Stock,360845920000.0,Technology,True
+GE,GE Aerospace Common Stock,340169118874.0,Technology,True
+MRK,Merck & Company Inc. Common Stock (new),335187129969.0,Health Care,True
+HD,Home Depot Inc. (The) Common Stock,329620532752.0,Consumer Discretionary,True
+ORCL,Oracle Corporation Common Stock,327636914280.0,Technology,True
+BAC,Bank of America Corporation Common Stock,305023739110.0,Finance,True
+UNH,UnitedHealth Group Incorporated Common Stock (DE),302618196526.0,Health Care,True
+NVS,Novartis AG Common Stock,285173268427.0,Health Care,False
+PM,Philip Morris International Inc Common Stock,281415273816.0,Health Care,True
+AZN,AstraZeneca PLC Ordinary Shares,275329590220.0,Health Care,False
+INTC,Intel Corporation Common Stock,272739225000.0,Technology,True
+TM,Toyota Motor Corporation Common Stock,272448279969.0,Industrials,False
+RTX,RTX Corporation Common Stock,269361827786.0,Industrials,True
+HSBC,HSBC Holdings plc. Common Stock,258856545426.0,Finance,False
+SHEL,Shell PLC American Depositary Shares (each representing two (2) Ordinary Shares) ,253882750000.0,Energy,False
+IBM,International Business Machines Corporation Common Stock,251071341848.0,Technology,True
+AMGN,Amgen Inc. Common Stock,250977522245.0,Health Care,True
+MS,Morgan Stanley Common Stock,247723850000.0,Finance,True
+RY,Royal Bank Of Canada Common Stock,245750133620.0,Finance,False
+TMO,Thermo Fisher Scientific Inc Common Stock,245602000842.0,Industrials,True
+CAT,Caterpillar Inc. Common Stock,242007830803.0,Industrials,True
+ANET,Arista Networks Inc. Common Stock,240614974701.0,Telecommunications,True
+NFLX,Netflix Inc. Common Stock,240425381621.0,Consumer Discretionary,True
+SAP,SAP  SE ADS,239865451298.0,Technology,False
+CRWD,CrowdStrike Holdings Inc. Class A Common Stock,238840743742.0,Technology,True
+TXN,Texas Instruments Incorporated Common Stock,236611685625.0,Technology,True
+AMAT,Applied Materials Inc. Common Stock,228337837071.0,Technology,True
+LIN,Linde plc Ordinary Shares,223973203261.0,Basic Materials,True
+GS,Goldman Sachs Group Inc. (The) Common Stock,223245482896.0,Finance,True
+DIS,Walt Disney Company (The) Common Stock,221548528236.0,Consumer Discretionary,True
+WFC,Wells Fargo & Company Common Stock,219825498714.0,Finance,True
+SHOP,Shopify Inc. Class A Subordinate Voting Shares,216714633090.0,Technology,False
+CCZ,Comcast Holdings ZONES,216615647643.0,Telecommunications,False
+LRCX,Lam Research Corporation Common Stock,213933025460.0,Technology,True
+MUFG,Mitsubishi UFJ Financial Group Inc. Common Stock,204033247912.0,Finance,False
+MCD,McDonald's Corporation Common Stock,199553578519.0,Consumer Discretionary,True
+VZ,Verizon Communications Inc. Common Stock,198173969436.0,Telecommunications,True
+AXP,American Express Company Common Stock,194191797358.0,Finance,True
+GILD,Gilead Sciences Inc. Common Stock,191495878615.0,Health Care,True
+PEP,PepsiCo Inc. Common Stock,189330953576.0,Consumer Staples,True
+GEV,GE Vernova Inc. Common Stock,186966556037.0,Technology,True
+DELL,Dell Technologies Inc. Class C Common Stock ,185999640942.0,Technology,True
+WELL,Welltower Inc. Common Stock,184422183460.0,Real Estate,True
+BHP,BHP Group Limited American Depositary Shares (Each representing two Ordinary Shares),179954636402.0,Energy,False
+ABT,Abbott Laboratories Common Stock,179152039207.0,Health Care,True
+NVO,Novo Nordisk A/S Common Stock,176608008790.0,Health Care,False
+APH,Amphenol Corporation Common Stock,173786602411.0,Technology,True
+WMB,Williams Companies Inc. (The) Common Stock,173058771260.0,Utilities,True
+KLAC,KLA Corporation Common Stock,172850996627.0,Technology,True
+TTE,TotalEnergies SE Ordinary Shares,172847092113.0,Energy,False
+C,Citigroup Inc. Common Stock,172653912000.0,Finance,True
+TD,Toronto Dominion Bank (The) Common Stock,172561564406.0,Finance,False
+ARM,Arm Holdings plc American Depositary Shares,166439522518.0,Technology,False
+UNP,Union Pacific Corporation Common Stock,166113790037.0,Industrials,True
+NEE,NextEra Energy Inc. Common Stock,166106639081.0,Utilities,True
+DE,Deere & Company Common Stock,165040410939.0,Industrials,True
+TMUS,T-Mobile US Inc. Common Stock,165034666562.0,Telecommunications,True
+BLK,BlackRock Inc. Common Stock,163878767068.0,Finance,True
+DHR,Danaher Corporation Common Stock,156106452540.0,Industrials,True
+QCOM,QUALCOMM Incorporated Common Stock,156080900000.0,Technology,True
+ADI,Analog Devices Inc. Common Stock,155890001107.0,Technology,True
+SAN,Banco Santander S.A. Sponsored ADR (Spain),155675489218.0,Finance,False
+SCHW,Charles Schwab Corporation (The) Common Stock,153830436708.0,Finance,True
+ACN,Accenture plc Class A Ordinary Shares (Ireland),152795583992.0,Consumer Discretionary,True
+BUD,Anheuser-Busch Inbev SA Sponsored ADR (Belgium),151637310522.0,Consumer Staples,False
+PFE,Pfizer Inc. Common Stock,151616109298.0,Health Care,True
+T,AT&T Inc.,150257039923.0,Telecommunications,True
+TJX,TJX Companies Inc. (The) Common Stock,149137180834.0,Consumer Discretionary,True
+SONY,Sony Group Corporation American Depositary Shares ,148403642784.0,Consumer Staples,False
+HDB,HDFC Bank Limited Common Stock,148109858929.0,Finance,False
+COP,ConocoPhillips Common Stock,145486328764.0,Energy,True
+APP,Applovin Corporation Class A Common Stock,143247096100.0,Technology,True
+UL,Unilever PLC American Depositary Shares (each representing One Ordinary Share),140612945743.0,Consumer Discretionary,False
+ISRG,Intuitive Surgical Inc. Common Stock,139225982898.0,Health Care,True
+LMT,Lockheed Martin Corporation Common Stock,135839968506.0,Industrials,True
+CB,Chubb Limited  Common Stock,133383856400.0,Finance,True
+SMFG,Sumitomo Mitsui Financial Group Inc Unsponsored American Depositary Shares (Japan),133158464976.0,Finance,False
+IBN,ICICI Bank Limited Common Stock,132462082545.0,Finance,False
+VRTX,Vertex Pharmaceuticals Incorporated Common Stock,131847196610.0,Health Care,True
+MRVL,Marvell Technology Inc. Common Stock,130973590524.0,Technology,True
+SPOT,Spotify Technology S.A. Ordinary Shares,129194934347.0,Consumer Discretionary,False
+SNY,Sanofi ADS,129161718008.0,Health Care,False
+UBS,UBS Group AG Registered Ordinary Shares,128358082312.0,Finance,False
+CRM,Salesforce Inc. Common Stock,128299280000.0,Technology,True
+PGR,Progressive Corporation (The) Common Stock,127645074396.0,Finance,True
+SPGI,S&P Global Inc. Common Stock,127386408500.0,Finance,True
+FTNT,Fortinet Inc. Common Stock,126094559299.0,Technology,True
+BBVA,Banco Bilbao Vizcaya Argentaria S.A. Common Stock,125137962210.0,Finance,False
+PDD,PDD Holdings Inc. American Depositary Shares,124461786637.0,Consumer Discretionary,False
+BTI,British American Tobacco  Industries p.l.c. Common Stock ADR,123668294356.0,Health Care,False
+NET,Cloudflare Inc. Class A Common Stock,123161498431.0,Technology,False
+MO,Altria Group Inc.,122478860051.0,Health Care,True
+LOW,Lowe's Companies Inc. Common Stock,121604330553.0,Consumer Discretionary,True
+PLD,Prologis Inc. Common Stock,120933768990.0,Real Estate,True
+MCK,McKesson Corporation Common Stock,120457092118.0,Health Care,True
+ETN,Eaton Corporation PLC Ordinary Shares,119001435000.0,Technology,True
+BA,Boeing Company (The) Common Stock,118994282990.0,Industrials,True
+ADP,Automatic Data Processing Inc. Common Stock,118704161202.0,Technology,True
+UBER,Uber Technologies Inc. Common Stock,117643957303.0,Consumer Discretionary,True
+SBUX,Starbucks Corporation Common Stock,117316290000.0,Consumer Discretionary,True
+STX,Seagate Technology Holdings PLC Ordinary Shares (Ireland),117257518866.0,Technology,True
+WDC,Western Digital Corporation Common Stock,117208101989.0,Technology,True
+MDT,Medtronic plc. Ordinary Shares,115649081505.0,Health Care,True
+PH,Parker-Hannifin Corporation Common Stock,114851482822.0,Industrials,True
+SCCO,Southern Copper Corporation Common Stock,112335649825.0,Basic Materials,False
+CME,CME Group Inc. Class A Common Stock,112036098437.0,Finance,True
+SYK,Stryker Corporation Common Stock,111723292399.0,Health Care,True
+BMY,Bristol-Myers Squibb Company Common Stock,109389253246.0,Health Care,True
+BKNG,Booking Holdings Inc. Common Stock,108959671163.0,Consumer Discretionary,True
+NEM,Newmont Corporation,107120033510.0,Basic Materials,True
+MFG,Mizuho Financial Group Inc. Sponosred ADR (Japan),106627766038.0,Finance,False
+SO,Southern Company (The) Common Stock,106541526764.0,Utilities,True
+ABNB,Airbnb Inc. Class A Common Stock,105775221726.0,Consumer Discretionary,True
+BP,BP p.l.c. Common Stock,105633491680.0,Energy,False
+SNDK,Sandisk Corporation Common Stock,105304195692.0,Technology,True
+REGN,Regeneron Pharmaceuticals Inc. Common Stock,104528889127.0,Health Care,True
+MAR,Marriott International Class A Common Stock,102484174962.0,Consumer Discretionary,True
+ENB,Enbridge Inc Common Stock,102138796633.0,Energy,False
+EQIX,Equinix Inc. Common Stock REIT,100985902257.0,Real Estate,True
+SNOW,Snowflake Inc. Common Stock,100414561000.0,Technology,False
+BMO,Bank Of Montreal Common Stock,100121519759.0,Finance,False
+CVS,CVS Health Corporation Common Stock,99645449761.0,Consumer Staples,True
+GSK,GSK plc American Depositary Shares (Each representing two Ordinary Shares),98879964380.0,Health Care,False
+COF,Capital One Financial Corporation Common Stock,98639406429.0,Finance,True
+HCA,HCA Healthcare Inc. Common Stock,98281832325.0,Health Care,True
+GD,General Dynamics Corporation Common Stock,98280362963.0,Industrials,True
+ICE,Intercontinental Exchange Inc. Common Stock,98085239890.0,Finance,True
+MRSH,Marsh Common Stock,97903644786.0,Finance,True
+DUK,Duke Energy Corporation (Holding Company) Common Stock,97775420444.0,Utilities,True
+PBR,Petroleo Brasileiro S.A. Petrobras ADS,97696594336.0,Energy,False
+RIO,Rio Tinto Plc Common Stock,94152652257.0,Basic Materials,False
+WM,Waste Management Inc. Common Stock,93992941444.0,Utilities,True
+BNS,Bank Nova Scotia Halifax Pfd 3 Ordinary Shares,93936655518.0,Finance,False
+HWM,Howmet Aerospace Inc. Common Stock,93505887619.0,Industrials,True
+MMM,3M Company Common Stock,92132883044.0,Health Care,True
+RACE,Ferrari N.V. Common Shares,92012724668.0,Industrials,False
+CMCSA,Comcast Corporation Class A Common Stock,91580453380.0,Telecommunications,True
+MPC,Marathon Petroleum Corporation Common Stock,91337090826.0,Energy,True
+UPS,United Parcel Service Inc. Common Stock,91269001985.0,Industrials,True
+VLO,Valero Energy Corporation Common Stock,91252370102.0,Energy,True
+CM,Canadian Imperial Bank of Commerce Common Stock,90308247494.0,Finance,False
+PSX,Phillips 66 Common Stock,89689338195.0,Energy,True
+MSI,Motorola Solutions Inc. Common Stock,89667209020.0,Technology,True
+BNY,The Bank of New York Mellon Corporation Common Stock,89414751351.0,Finance,True
+EQNR,Equinor ASA,89209670350.0,Energy,False
+AMT,American Tower Corporation (REIT) Common Stock,88833908960.0,Real Estate,True
+MRNA,Moderna Inc. Common Stock,88490607233.0,Health Care,True
+PWR,Quanta Services Inc. Common Stock,87594651474.0,Industrials,True
+CNQ,Canadian Natural Resources Limited Common Stock,86842721420.0,Energy,False
+CSX,CSX Corporation Common Stock,86658149852.0,Industrials,True
+CTAS,Cintas Corporation Common Stock,85978669887.0,Industrials,True
+SNPS,Synopsys Inc. Common Stock,85669246228.0,Technology,True
+GLW,Corning Incorporated Common Stock,85416533671.0,Industrials,True
+CEG,Constellation Energy Corporation Common Stock ,85198256604.0,Utilities,True
+TT,Trane Technologies plc,85183120394.0,Industrials,True
+MNST,Monster Beverage Corporation,84926654736.0,Consumer Staples,True
+AEM,Agnico Eagle Mines Limited Common Stock,84431317792.0,Basic Materials,False
+CVNA,Carvana Co. Class A Common Stock,84245017596.0,Consumer Discretionary,True
+CDNS,Cadence Design Systems Inc. Common Stock,82906358640.0,Technology,True
+RCL,Royal Caribbean Cruises Ltd. Common Stock,82802311607.0,Consumer Discretionary,True
+EMR,Emerson Electric Company Common Stock,82550451519.0,Technology,True
+ECL,Ecolab Inc. Common Stock,82502403636.0,Consumer Discretionary,True
+BX,Blackstone Inc. Common Stock,81661257264.0,Finance,True
+SHW,Sherwin-Williams Company (The) Common Stock,80992401138.0,Consumer Discretionary,True
+ING,ING Group N.V. Common Stock,80629718973.0,Finance,False
+NOW,ServiceNow Inc. Common Stock,80206260000.0,Technology,True
+MDLZ,Mondelez International Inc. Class A Common Stock,80140227774.0,Consumer Staples,True
+NGG,National Grid Transco PLC National Grid PLC (NEW) American Depositary Shares,80059457649.0,Utilities,False
+JCI,Johnson Controls International plc Ordinary Share,79364411091.0,Industrials,True
+NOC,Northrop Grumman Corporation Common Stock,79330941625.0,Industrials,True
+USB,U.S. Bancorp Common Stock,78705127751.0,Finance,True
+BAM,Brookfield Asset Management Inc Class A Limited Voting Shares,78551692115.0,Real Estate,False
+MCO,Moody's Corporation Common Stock,78470446000.0,Finance,True
+HLT,Hilton Worldwide Holdings Inc. Common Stock ,78223631044.0,Consumer Discretionary,True
+ADBE,Adobe Inc. Common Stock,77073276000.0,Technology,True
+ELV,Elevance Health Inc. Common Stock,76989356199.0,Health Care,True
+E,ENI S.p.A. Common Stock,76434924619.0,Energy,False
+CP,Canadian Pacific Kansas City Limited Common Shares,76433861646.0,Industrials,False
+TRV,The Travelers Companies Inc. Common Stock,76383503527.0,Finance,True
+EPD,Enterprise Products Partners L.P. Common Stock,76289896852.0,Utilities,False
+KKR,KKR & Co. Inc. Common Stock,75894310157.0,Finance,True
+ITW,Illinois Tool Works Inc. Common Stock,75787614000.0,Industrials,True
+PNC,PNC Financial Services Group Inc. (The) Common Stock,75562404034.0,Finance,True
+CL,Colgate-Palmolive Company Common Stock,75310769402.0,Consumer Discretionary,True
+RSG,Republic Services Inc. Common Stock,73351135649.0,Utilities,True
+DASH,DoorDash Inc. Class A Common Stock,73148114092.0,Consumer Discretionary,True
+SU,Suncor Energy  Inc. Common Stock,72653761282.0,Energy,False
+INTU,Intuit Inc. Common Stock,72126257850.0,Technology,True
+TGT,Target Corporation Common Stock,71818485510.0,Consumer Discretionary,True
+RELX,RELX PLC PLC American Depositary Shares (Each representing One Ordinary Share),71335418059.0,Consumer Discretionary,False
+CNI,Canadian National Railway Company Common Stock,71244360000.0,Industrials,False
+SPG,Simon Property Group Inc. Common Stock,70982142845.0,Real Estate,True
+BN,Brookfield Corporation Ltd. Class A Limited Voting Shares,70912708729.0,Real Estate,False
+MELI,MercadoLibre Inc. Common Stock,70694409033.0,Consumer Discretionary,False
+AJG,Arthur J. Gallagher & Co. Common Stock,70625380000.0,Finance,True
+NSC,Norfolk Southern Corporation Common Stock,70356684556.0,Industrials,True
+EOG,EOG Resources Inc. Common Stock,70332384986.0,Energy,True
+ARGX,argenx SE American Depositary Shares,69918187734.0,Health Care,False
+NTES,NetEase Inc. American Depositary Shares,69338999889.0,Technology,False
+HON,Honeywell International Inc. Common Stock,68952485206.0,Industrials,True
+TAK,Takeda Pharmaceutical Company Limited American Depositary Shares (each representing 1/2 of a share of Common Stock),68884612454.0,Health Care,False
+ORLY,O'Reilly Automotive Inc. Common Stock,68839842753.0,Consumer Discretionary,True
+KMI,Kinder Morgan Inc. Common Stock,68691599086.0,Utilities,True
+FCX,Freeport-McMoRan Inc. Common Stock,68554069024.0,Basic Materials,True
+GM,General Motors Company Common Stock,68209406344.0,Industrials,True
+TDG,Transdigm Group Incorporated Common Stock,68198536216.0,Industrials,True
+FDX,FedEx Corporation Common Stock,67875656486.0,Consumer Discretionary,True
+DDOG,Datadog Inc. Class A Common Stock,67533008042.0,Technology,True
+COR,Cencora Inc. Common Stock,67238329641.0,Health Care,True
+AON,Aon plc Class A Ordinary Shares (Ireland),66666149414.0,Finance,True
+BCS,Barclays PLC Common Stock,66348500447.0,Finance,False
+BSX,Boston Scientific Corporation Common Stock,66153957852.0,Health Care,True
+AEP,American Electric Power Company Inc. Common Stock,65898576457.0,Utilities,True
+CI,The Cigna Group Common Stock,65764969174.0,Health Care,True
+GWW,W.W. Grainger Inc. Common Stock,65225684267.0,Industrials,True
+VRT,Vertiv Holdings LLC Class A Common Stock,64774864021.0,Technology,True
+MFC,Manulife Financial Corporation Common Stock,64591628102.0,Finance,False
+ASX,ASE Technology Holding Co. Ltd. American Depositary Shares (each representing Two Common Shares) ,64190357651.0,Technology,False
+LYG,Lloyds Banking Group Plc American Depositary Shares,64149963036.0,Finance,False
+TRP,TC Energy Corporation Common Stock,63715000000.0,Utilities,False
+KMB,Kimberly-Clark Corporation Common Stock,63607446296.0,Consumer Discretionary,True
+URI,United Rentals Inc. Common Stock,63547161345.0,Consumer Discretionary,True
+APD,Air Products and Chemicals Inc. Common Stock,63120219847.0,Basic Materials,True
+APO,Apollo Global Management Inc. (New) Common Stock,62538619297.0,Finance,True
+MPWR,Monolithic Power Systems Inc. Common Stock,62428404480.0,Technology,True
+DLR,Digital Realty Trust Inc. Common Stock,62377225235.0,Real Estate,True
+TRGP,Targa Resources Inc. Common Stock,62368705458.0,Utilities,True
+LNG,Cheniere Energy Inc. Common Stock,62100452287.0,Utilities,False
+SLB,SLB Limited Common Shares,61690657675.0,Energy,True
+ROST,Ross Stores Inc. Common Stock,61238954944.0,Consumer Discretionary,True
+DEO,Diageo plc Common Stock,61083572776.0,Consumer Staples,False
+ALL,Allstate Corporation (The) Common Stock,61033418188.0,Finance,True
+CAH,Cardinal Health Inc. Common Stock,61001585988.0,Health Care,True
+NXPI,NXP Semiconductors N.V. Common Stock,60906084020.0,Technology,True
+NU,Nu Holdings Ltd. Class A Ordinary Shares,60841590609.0,Finance,False
+NDAQ,Nasdaq Inc. Common Stock,60285603641.0,Finance,True
+EW,Edwards Lifesciences Corporation Common Stock,60139250000.0,Health Care,True
+WPM,Wheaton Precious Metals Corp Common Shares (Canada),60002905223.0,Basic Materials,False
+PSA,Public Storage Common Stock,59397532437.0,Real Estate,True
+FAST,Fastenal Company Common Stock,58879512364.0,Consumer Discretionary,True
+CMI,Cummins Inc. Common Stock,58062081867.0,Industrials,True
+TEL,TE Connectivity plc Ordinary Shares,57694521320.0,Technology,True
+HOOD,Robinhood Markets Inc. Class A Common Stock,57568407339.0,Finance,True
+DB,Deutsche Bank AG Common Stock,57311280000.0,Finance,False
+NWG,NatWest Group plc American Depositary Shares (each representing two (2) Ordinary Shares),56786972127.0,Finance,False
+CRH,CRH PLC Ordinary Shares,56235281536.0,Industrials,True
+HPE,Hewlett Packard Enterprise Company Common Stock,56024052269.0,Technology,True
+O,Realty Income Corporation Common Stock,55623817338.0,Real Estate,True
+BDX,Becton Dickinson and Company Common Stock,55321246551.0,Health Care,True
+D,Dominion Energy Inc. Common Stock,55263136681.0,Utilities,True
+B,Barrick Mining Corporation Common Shares,55178075537.0,Basic Materials,False
+AFL,AFLAC Incorporated Common Stock,55161052367.0,Finance,True
+PCAR,PACCAR Inc. Common Stock,54519626818.0,Industrials,True
+IDXX,IDEXX Laboratories Inc. Common Stock,54406643158.0,Health Care,True
+OKE,ONEOK Inc. Common Stock,54382654696.0,Utilities,True
+NUE,Nucor Corporation Common Stock,54231791633.0,Industrials,True
+MDLN,Medline Inc. Class A Common Stock,54178089866.0,Health Care,False
+MET,MetLife Inc. Common Stock,53599830376.0,Finance,True
+LITE,Lumentum Holdings Inc. Common Stock,53079363300.0,Telecommunications,True
+DAL,Delta Air Lines Inc. Common Stock,52876417981.0,Consumer Discretionary,True
+BE,Bloom Energy Corporation Class A Common Stock,52657934594.0,Energy,True
+GRMN,Garmin Ltd. Common Stock (Switzerland),52235841382.0,Industrials,True
+HONA,Honeywell Aerospace Inc. Common Stock ,51720573725.0,Industrials,True
+IMO,Imperial Oil Limited Common Stock,51555488527.0,Energy,False
+KEYS,Keysight Technologies Inc. Common Stock,51536489206.0,Industrials,True
+AME,AMETEK Inc.,51525460971.0,Industrials,True
+CCEP,Coca-Cola Europacific Partners plc Ordinary Shares,51417020242.0,Consumer Staples,False
+VMRK,Vivmark Residential Common Shares of Beneficial Interest,51384639504.0,Real Estate,True
+RBLX,Roblox Corporation Class A Common Stock,51252232850.0,Technology,False
+INFY,Infosys Limited American Depositary Shares,50704501138.0,Technology,False
+SRE,DBA Sempra Common Stock,50583067972.0,Utilities,True
+NKE,Nike Inc. Common Stock,50210864964.0,Consumer Discretionary,True
+HUM,Humana Inc. Common Stock,50111880030.0,Health Care,True
+HEI,Heico Corporation Common Stock,49931128084.0,Industrials,False
+ONC,BeOne Medicines Ltd. American Depositary Shares,49525001072.0,Health Care,False
+XEL,Xcel Energy Inc. Common Stock,49504566802.0,Utilities,True
+A,Agilent Technologies Inc. Common Stock,49499658541.0,Industrials,True
+COHR,Coherent Corp. Common Stock,49452382613.0,Technology,True
+LHX,L3Harris Technologies Inc. Common Stock,48820901189.0,Industrials,True
+FNV,Franco-Nevada Corporation,48468082432.0,Basic Materials,False
+TFC,Truist Financial Corporation Common Stock,48251143467.0,Finance,True
+OXY,Occidental Petroleum Corporation Common Stock,47844963548.0,Energy,True
+ETR,Entergy Corporation Common Stock,47787490371.0,Utilities,True
+AZO,AutoZone Inc. Common Stock,47512586896.0,Consumer Discretionary,True
+CMG,Chipotle Mexican Grill Inc. Common Stock,46935632400.0,Consumer Discretionary,True
+VTR,Ventas Inc. Common Stock,46435684200.0,Real Estate,True
+WAB,Westinghouse Air Brake Technologies Corporation Common Stock,46350374508.0,Industrials,True
+KDP,Keurig Dr Pepper Inc. Common Stock,46083412749.0,Consumer Staples,True
+FERG,Ferguson Enterprises Inc. Common Stock,45929091301.0,Miscellaneous,True
+LYV,Live Nation Entertainment Inc. Common Stock,45557784796.0,Consumer Discretionary,True
+TEVA,Teva Pharmaceutical Industries Limited Ordinary Shares,45471239772.0,Health Care,False
+FANG,Diamondback Energy Inc. Common Stock,45462482907.0,Energy,True
+F,Ford Motor Company Common Stock,45342984326.0,Industrials,True
+WAT,Waters Corporation Common Stock,45303780136.0,Industrials,True
+YUM,Yum! Brands Inc.,45161344906.0,Consumer Discretionary,True
+VYLR,Vylor Inc. Common Stock,45146386495.0,Consumer Staples,True
+ADSK,Autodesk Inc. Common Stock,45113120000.0,Technology,True
+DVN,Devon Energy Corporation Common Stock,45013016673.0,Energy,True
+MSCI,MSCI Inc. Common Stock,44906290000.0,Consumer Discretionary,True
+CVE,Cenovus Energy Inc Common Stock,44859875115.0,Energy,False
+SE,Sea Limited American Depositary Shares each representing one Class A Ordinary Share,44824679743.0,Consumer Discretionary,False
+EXC,Exelon Corporation Common Stock,44283229194.0,Utilities,True
+ROP,Roper Technologies Inc. Common Stock,44255418663.0,Industrials,True
+HMC,Honda Motor Company Ltd. Common Stock,44102936408.0,Industrials,False
+PYPL,PayPal Holdings Inc. Common Stock,44066422709.0,Industrials,True
+EBAY,eBay Inc. Common Stock,44018530000.0,Consumer Discretionary,True
+FER,Ferrovial N.V. Ordinary Shares,43994841535.0,Industrials,False
+VST,Vistra Corp. Common Stock,43917671980.0,Utilities,True
+UI,Ubiquiti Inc. Common Stock,43668002555.0,Technology,False
+XYZ,Block Inc. Class A Common Stock,43646488400.0,Technology,True
+RKT,Rocket Companies Inc. Class A Common Stock,43618470204.0,Finance,True
+BIIB,Biogen Inc. Common Stock,43547837696.0,Health Care,True
+BKR,Baker Hughes Company Class A Common Stock,43308152208.0,Consumer Discretionary,True
+TRI,Thomson Reuters Corporation Common Shares,43233187195.0,Consumer Discretionary,False
+MT,Arcelor Mittal NY Registry Shares NEW,43220529632.0,Industrials,False
+NTRA,Natera Inc. Common Stock,43140295043.0,Health Care,False
+VEEV,Veeva Systems Inc. Class A Common Stock,43056509630.0,Technology,True
+NOK,Nokia Corporation Sponsored American Depositary Shares,42750974537.0,Technology,False
+WCN,Waste Connections Inc. Common Shares,42573619627.0,Utilities,False
+ED,Consolidated Edison Inc. Common Stock,42491104182.0,Utilities,True
+ZS,Zscaler Inc. Common Stock,42423988961.0,Technology,False
+IQV,IQVIA Holdings Inc. Common Stock,42225056000.0,Health Care,True
+HLN,Haleon plc American Depositary Shares (Each representing two Ordinary Shares),41707496576.0,Consumer Discretionary,False
+TKO,TKO Group Holdings Inc. Class A Common Stock,41653941128.0,Consumer Discretionary,True
+ABEV,Ambev S.A. American Depositary Shares (Each representing 1 Common Share),41610726316.0,Consumer Staples,False
+VIK,Viking Holdings Ltd Ordinary Shares,41591837439.0,Consumer Discretionary,False
+FMX,Fomento Economico Mexicano S.A.B. de C.V. Common Stock,41311034810.0,Consumer Staples,False
+ROK,Rockwell Automation Inc. Common Stock,40684247321.0,Industrials,True
+STT,State Street Corporation Common Stock,40613089479.0,Finance,True
+ARES,Ares Management Corporation Class A Common Stock,40609409623.0,Finance,True
+FITB,Fifth Third Bancorp Common Stock,40415556840.0,Finance,True
+CHT,Chunghwa Telecom Co. Ltd.,40400781580.0,Telecommunications,False
+CARR,Carrier Global Corporation Common Stock ,40310753350.0,Industrials,True
+PCG,Pacific Gas & Electric Co. Common Stock,39572758671.0,Utilities,True
+AMP,Ameriprise Financial Inc. Common Stock,39531794009.0,Finance,True
+FOXA,Fox Corporation Class A Common Stock,39250351004.0,Industrials,True
+SKYD,Skydance Corporation Class B Common Stock,39092723352.0,Industrials,True
+MLM,Martin Marietta Materials Inc. Common Stock,38876919825.0,Industrials,True
+TTWO,Take-Two Interactive Software Inc. Common Stock,38876752918.0,Technology,True
+FIX,Comfort Systems USA Inc. Common Stock,38605545628.0,Industrials,True
+KR,Kroger Company (The) Common Stock,38576031337.0,Consumer Staples,True
+WDAY,Workday Inc. Class A Common Stock,38367980000.0,Technology,True
+EL,Estee Lauder Companies Inc. (The) Common Stock,38352679191.0,Consumer Discretionary,True
+RPRX,Royalty Pharma plc Class A Ordinary Shares ,38259473710.0,Health Care,False
+ESLT,Elbit Systems Ltd. Ordinary Shares,38096862288.0,Industrials,False
+CCL,Carnival Corporation Ltd. Common Shares,38092804955.0,Consumer Discretionary,True
+RVMD,Revolution Medicines Inc. Common Stock,37931184685.0,Health Care,False
+AU,AngloGold Ashanti PLC Ordinary Shares,37897290352.0,Basic Materials,False
+PAYX,Paychex Inc. Common Stock,37862083108.0,Industrials,True
+AIG,American International Group Inc. New Common Stock,37752719096.0,Finance,True
+SYY,Sysco Corporation Common Stock,37575026805.0,Consumer Discretionary,True
+CBRE,CBRE Group Inc Common Stock Class A,37485686758.0,Finance,True
+WEC,WEC Energy Group Inc. Common Stock,37406427807.0,Utilities,True
+INSM,Insmed Incorporated Common Stock,37340722395.0,Health Care,False
+SLF,Sun Life Financial Inc. Common Stock,36868650000.0,Finance,False
+BIP,Brookfield Infrastructure Partners Inc. Class A Subordinate Voting Shares,36840423990.0,Utilities,False
+CCI,Crown Castle Inc. Common Stock,36544579323.0,Real Estate,True
+P,Everpure Inc. Class A common stock,36252207951.0,Technology,True
+ALC,Alcon Inc. Ordinary Shares,36185775500.0,Health Care,False
+OKTA,Okta Inc. Class A Common Stock,36128467924.0,Technology,True
+RKLB,Rocket Lab Corporation Common Stock,36031512364.0,Industrials,False
+DHI,D.R. Horton Inc. Common Stock,35952749267.0,Consumer Discretionary,True
+JD,JD.com Inc. American Depositary Shares,35736960000.0,Consumer Discretionary,False
+STM,STMicroelectronics N.V. Common Stock,35649536140.0,Technology,False
+PEG,Public Service Enterprise Group Incorporated Common Stock,35648837470.0,Utilities,True
+VOD,Vodafone Group Plc American Depositary Shares,35612290000.0,Telecommunications,False
+VMC,Vulcan Materials Company (Holding Company) Common Stock,35527019454.0,Industrials,True
+PRU,Prudential Financial Inc. Common Stock,35495355000.0,Finance,True
+KB,KB Financial Group Inc,35436851504.0,Finance,False
+QSR,Restaurant Brands International Inc. Common Shares,35380117584.0,Consumer Discretionary,False
+UAL,United Airlines Holdings Inc. Common Stock,35098339331.0,Consumer Discretionary,True
+FOX,Fox Corporation Class B Common Stock,35076709583.0,Industrials,True
+CIEN,Ciena Corporation Common Stock,34846677830.0,Utilities,True
+HSY,The Hershey Company Common Stock,34837940629.0,Consumer Staples,True
+GEHC,GE HealthCare Technologies Inc. Common Stock ,34317261373.0,Health Care,True
+SN,SharkNinja Inc. Ordinary Shares,34293631998.0,Consumer Discretionary,True
+IX,ORIX Corporation American Depositary Shares,34115400453.0,Finance,False
+IBKR,Interactive Brokers Group Inc. Class A Common Stock,34055281533.0,Finance,True
+TER,Teradyne Inc. Common Stock,34016460748.0,Industrials,True
+ODFL,Old Dominion Freight Line Inc. Common Stock,33654554979.0,Industrials,True
+RMD,ResMed Inc. Common Stock,33380736090.0,Health Care,True
+GMAB,Genmab A/S ADS,33206155446.0,Health Care,False
+NTAP,NetApp Inc. Common Stock,33166438737.0,Technology,True
+ERIC,Ericsson American Depositary Shares,33005533486.0,Technology,False
+HIG,The Hartford Insurance Group Inc. Common Stock,32957364113.0,Finance,True
+ALAB,Astera Labs Inc. Common Stock,32797856374.0,Technology,False
+GFI,Gold Fields Limited American Depositary Shares,32569932348.0,Basic Materials,False
+ACGL,Arch Capital Group Ltd. Common Stock,32181434717.0,Finance,True
+AXON,Axon Enterprise Inc. Common Stock,31938723974.0,Industrials,True
+ILMN,Illumina Inc. Common Stock,31854816000.0,Health Care,True
+EXR,Extra Space Storage Inc Common Stock,31844384616.0,Real Estate,True
+MTD,Mettler-Toledo International Inc. Common Stock,31824648000.0,Industrials,True
+ZTS,Zoetis Inc. Class A Common Stock,31546385653.0,Health Care,True
+ROIV,Roivant Sciences Ltd. Common Shares,31532914739.0,Health Care,False
+IRM,Iron Mountain Incorporated (Delaware)Common Stock REIT,31434866943.0,Real Estate,True
+SUNB,Sunbelt Rentals Holdings Inc. Common Stock,31380938890.0,Consumer Discretionary,False
+CPNG,Coupang Inc. Class A Common Stock,31150132948.0,Consumer Discretionary,False
+TEAM,Atlassian Corporation Class A Common Stock,31117694203.0,Technology,False
+IR,Ingersoll Rand Inc. Common Stock,31047999051.0,Industrials,True
+WTW,Willis Towers Watson Public Limited Company Ordinary Shares,30969899355.0,Finance,True
+AWK,American Water Works Company Inc. Common Stock,30899052341.0,Utilities,True
+MCHP,Microchip Technology Incorporated Common Stock,30884690832.0,Technology,True
+NTR,Nutrien Ltd. Common Shares,30690479823.0,Industrials,False
+LH,Labcorp Holdings Inc. Common Stock,30384228000.0,Health Care,True
+FTS,Fortis Inc. Common Shares,30349672000.0,Utilities,False
+UMC,United Microelectronics Corporation (NEW) Common Stock,30287104166.0,Technology,False
+RYAAY,Ryanair Holdings plc American Depositary Shares,30258442868.0,Consumer Discretionary,False
+DG,Dollar General Corporation Common Stock,29965127111.0,Consumer Discretionary,True
+TS,Tenaris S.A. American Depositary Shares,29847762410.0,Industrials,False
+TDY,Teledyne Technologies Incorporated Common Stock,29544330974.0,Industrials,True
+STLD,Steel Dynamics Inc.,29239915327.0,Industrials,True
+CNC,Centene Corporation Common Stock,29149603840.0,Health Care,True
+BSP,Bending Spoons S.p.A. Ordinary Shares,29108251172.0,Technology,False
+VRSN,VeriSign Inc. Common Stock,29089710000.0,Technology,True
+ADM,Archer-Daniels-Midland Company Common Stock,29050107480.0,Consumer Staples,True
+EQT,EQT Corporation Common Stock,29012982471.0,Energy,True
+AEE,Ameren Corporation Common Stock,28920582185.0,Utilities,True
+DGX,Quest Diagnostics Incorporated Common Stock,28913012384.0,Health Care,True
+TW,Tradeweb Markets Inc. Class A Common Stock,28821783017.0,Finance,False
+DXCM,DexCom Inc. Common Stock,28620253754.0,Health Care,True
+CPRT,Copart Inc. (DE) Common Stock,28562233598.0,Consumer Discretionary,True
+PUK,Prudential Public Limited Company Common Stock,28296402285.0,Finance,False
+PBA,Pembina Pipeline Corp. Ordinary Shares (Canada),28265225400.0,Energy,False
+CASY,Casey's General Stores Inc. Common Stock,28228238841.0,Consumer Discretionary,True
+RJF,Raymond James Financial Inc. Common Stock,28160826336.0,Finance,True
+KHC,The Kraft Heinz Company Common Stock,27985716283.0,Consumer Staples,True
+EME,EMCOR Group Inc. Common Stock,27951744814.0,Industrials,True
+CCJ,Cameco Corporation Common Stock,27789181661.0,Basic Materials,False
+ATO,Atmos Energy Corporation Common Stock,27699235173.0,Utilities,True
+CPAY,Corpay Inc. Common Stock,27691484753.0,Consumer Discretionary,True
+SHG,Shinhan Financial Group Co Ltd American Depositary Shares,27674091589.0,Finance,False
+VLTO,Veralto Corp Common Stock ,27635499716.0,Industrials,True
+DTE,DTE Energy Company Common Stock,27602424541.0,Utilities,True
+FLEX,Flex Ltd. Ordinary Shares,27580249019.0,Technology,True
+ATI,ATI Inc. Common Stock,27547559406.0,Industrials,False
+ECHO,EchoStar  Corporation Common Stock,27535262808.0,Consumer Discretionary,True
+PHG,Koninklijke Philips N.V. NY Registry Shares,27461800949.0,Health Care,False
+FWONK,Liberty Media Corporation Series C Common Stock,27404889338.0,Industrials,False
+TWLO,Twilio Inc. Class A Common Stock,27338408774.0,Technology,True
+BAP,Credicorp Ltd. Common Stock,27320245048.0,Finance,False
+EXPE,Expedia Group Inc. Common Stock,27120314811.0,Consumer Discretionary,True
+NTRS,Northern Trust Corporation Common Stock,27115146736.0,Finance,True
+WRB,W.R. Berkley Corporation Common Stock,27038918177.0,Finance,True
+TCOM,Trip.com Group Limited American Depositary Shares,27014354024.0,Consumer Discretionary,False
+CINF,Cincinnati Financial Corporation Common Stock,26627900801.0,Finance,True
+VRSK,Verisk Analytics Inc. Common Stock,26606602886.0,Technology,True
+FWONA,Liberty Media Corporation Series A Common Stock,26594806126.0,Industrials,False
+CBRS,Cerebras Systems Inc. Class A Common Stock,26492226743.0,Technology,False
+DLTR,Dollar Tree Inc. Common Stock,26480516664.0,Consumer Discretionary,True
+CTSH,Cognizant Technology Solutions Corporation Class A Common Stock,26459730856.0,Technology,True
+MTB,M&T Bank Corporation Common Stock,26427794280.0,Finance,True
+VICI,VICI Properties Inc. Common Stock,26320129583.0,Real Estate,True
+OTIS,Otis Worldwide Corporation Common Stock ,26232857898.0,Technology,True
+CNP,CenterPoint Energy Inc (Holding Co) Common Stock,25945107779.0,Utilities,True
+CHD,Church & Dwight Company Inc. Common Stock,25871473220.0,Consumer Discretionary,True
+AER,AerCap Holdings N.V. Ordinary Shares,25831516973.0,Consumer Discretionary,False
+BBD,Banco Bradesco Sa American Depositary Shares,25808773320.0,Finance,False
+ES,Eversource Energy (D/B/A) Common Stock,25773603660.0,Utilities,True
+ZM,Zoom Communications Inc. Class A Common Stock,25695089115.0,Technology,False
+DRI,Darden Restaurants Inc. Common Stock,25690300441.0,Consumer Discretionary,True
+CLS,Celestica Inc. Common Stock,25661785584.0,Technology,False
+WST,West Pharmaceutical Services Inc. Common Stock,25603217171.0,Health Care,True
+IHG,Intercontinental Hotels Group American Depositary Shares (Each representing one Ordinary Share),25564127662.0,Consumer Discretionary,False
+VG,Venture Global Inc. Class A common stock,25516373041.0,Utilities,False
+HBAN,Huntington Bancshares Incorporated Common Stock,25484571789.0,Finance,True
+FE,FirstEnergy Corp. Common Stock,25438806239.0,Utilities,True
+PPG,PPG Industries Inc. Common Stock,25211317000.0,Consumer Discretionary,True
+ULTA,Ulta Beauty Inc. Common Stock,25166925364.0,Consumer Discretionary,True
+DOV,Dover Corporation Common Stock,25110521229.0,Industrials,True
+NMR,Nomura Holdings Inc ADR American Depositary Shares,25110013946.0,Finance,False
+NBIS,Nebius Group N.V. Class A Ordinary Shares,25049013676.0,Technology,False
+EC,Ecopetrol S.A. American Depositary Shares,24998950378.0,Energy,False
+EXPD,Expeditors International of Washington Inc. Common Stock,24995825518.0,Industrials,True
+FISV,Fiserv Inc. Common Stock,24910474250.0,Consumer Discretionary,True
+TECK,Teck Resources Ltd Ordinary Shares,24874060000.0,Industrials,False
+BBDO,Banco Bradesco Sa American Depositary Shares (each representing one Common Share),24409165223.0,Finance,False
+JBL,Jabil Inc. Common Stock,24408209339.0,Technology,True
+EIX,Edison International Common Stock,24368574706.0,Utilities,True
+IOT,Samsara Inc. Class A Common Stock,24351865011.0,Technology,False
+PPL,PPL Corporation Common Stock,24317518487.0,Utilities,True
+HPQ,HP Inc. Common Stock,24227001878.0,Technology,True
+STE,STERIS plc (Ireland) Ordinary Shares,24090309522.0,Health Care,True
+BRO,Brown & Brown Inc. Common Stock,24024439174.0,Finance,True
+MSTR,Strategy Inc Common Stock Class A,23960176855.0,Technology,False
+INCY,Incyte Corp. Common Stock,23952356135.0,Health Care,True
+OMC,Omnicom Group Inc. Common Stock,23917809045.0,Consumer Discretionary,True
+COIN,Coinbase Global Inc. Class A Common Stock,23894898475.0,Finance,True
+STZ,Constellation Brands Inc. Common Stock,23814687045.0,Consumer Staples,True
+ON,ON Semiconductor Corporation Common Stock,23590640033.0,Technology,True
+USFD,US Foods Holding Corp. Common Stock,23470103094.0,Consumer Discretionary,False
+UTHR,United Therapeutics Corporation Common Stock,23435298256.0,Health Care,False
+FFIV,F5 Inc. Common Stock,23390484494.0,Telecommunications,True
+CRWV,CoreWeave Inc. Class A Common Stock,23228936115.0,Technology,False
+TPR,Tapestry Inc. Common Stock,23114270260.0,Consumer Discretionary,True
+LVS,Las Vegas Sands Corp. Common Stock,22860020581.0,Consumer Discretionary,True
+ARXS,Arxis Inc. Class A Common Stock,22850657827.0,Industrials,False
+GH,Guardant Health Inc. Common Stock,22626579319.0,Health Care,False
+GPN,Global Payments Inc. Common Stock,22544324654.0,Consumer Discretionary,True
+THC,Tenet Healthcare Corporation Common Stock,22506690520.0,Health Care,False
+AMRZ,Amrize Ltd Ordinary Shares,22504184309.0,Industrials,False
+LSCC,Lattice Semiconductor Corporation Common Stock,22353611854.0,Technology,False
+RBRK,Rubrik Inc. Class A Common Stock,22334528438.0,Technology,False
+HAL,Halliburton Company Common Stock,22315868707.0,Energy,True
+ALNY,Alnylam Pharmaceuticals Inc. Common Stock,22261764507.0,Health Care,False
+FTI,TechnipFMC plc Ordinary Share,22260709059.0,Consumer Discretionary,False
+RL,Ralph Lauren Corporation Common Stock,22233767417.0,Industrials,True
+MKL,Markel Group Inc. Common Stock,22154228459.0,Finance,False
+CFG,Citizens Financial Group Inc. Common Stock,22116729730.0,Finance,True
+TSN,Tyson Foods Inc. Common Stock,21850103128.0,Consumer Staples,True
+VTRS,Viatris Inc. Common Stock,21811301219.0,Health Care,True
+AFRM,Affirm Holdings Inc. Class A Common Stock,21788425795.0,Finance,False
+HUBB,Hubbell Inc Common Stock,21754561486.0,Technology,True
+BR,Broadridge Financial Solutions Inc. Common Stock,21516199274.0,Consumer Discretionary,True
+CMS,CMS Energy Corporation Common Stock,21486177464.0,Utilities,True
+Q,Qnity Electronics Inc. Common Stock,21475023859.0,Technology,True
+XPO,XPO Inc. Common Stock,21443462125.0,Consumer Discretionary,False
+RGLD,Royal Gold Inc. Common Stock,21414253102.0,Industrials,False
+PTC,PTC Inc. Common Stock,21405012932.0,Technology,True
+KGC,Kinross Gold Corporation Common Stock,21389775000.0,Basic Materials,False
+PHM,PulteGroup Inc. Common Stock,21381676477.0,Consumer Discretionary,True
+SYM,Symbotic Inc. Class A Common Stock,21251268433.0,Industrials,False
+CDW,CDW Corporation Common Stock,21248787241.0,Consumer Discretionary,True
+WIT,Wipro Limited Common Stock,21243114315.0,Technology,False
+BIDU,Baidu Inc. ADS,21207948235.0,Technology,False
+NRG,NRG Energy Inc. Common Stock,21199548003.0,Utilities,True
+XYL,Xylem Inc. Common Stock New,21197396339.0,Industrials,True
+U,Unity Software Inc. Common Stock,21179505993.0,Technology,False
+FCNCA,First Citizens BancShares Inc. Class A Common Stock,21062178033.0,Finance,False
+BEKE,KE Holdings Inc American Depositary Shares (each representing three Class A Ordinary Shares),20998074802.0,Finance,False
+BNTX,BioNTech SE American Depositary Share,20937883906.0,Health Care,False
+MDB,MongoDB Inc. Class A Common Stock,20847793638.0,Technology,False
+PKG,Packaging Corporation of America Common Stock,20814294703.0,Consumer Discretionary,True
+LUV,Southwest Airlines Company Common Stock,20729764769.0,Consumer Discretionary,True
+WWD,Woodward Inc. Common Stock,20697515553.0,Energy,False
+WSM,Williams-Sonoma Inc. Common Stock (DE),20665873699.0,Consumer Discretionary,True
+L,Loews Corporation Common Stock,20640118100.0,Finance,True
+ENTG,Entegris Inc. Common Stock,20597440000.0,Industrials,False
+NI,NiSource Inc Common Stock,20069335981.0,Utilities,True
+GFS,GlobalFoundries Inc. Ordinary Shares,20039198778.0,Technology,False
+IFF,International Flavors & Fragrances Inc. Common Stock,19861037361.0,Industrials,True
+CHTR,Charter Communications Inc. Class A Common Stock New,19854373890.0,Telecommunications,True
+RF,Regions Financial Corporation Common Stock,19820585389.0,Finance,True
+ZBH,Zimmer Biomet Holdings Inc. Common Stock,19811096996.0,Health Care,True
+PFG,Principal Financial Group Inc Common Stock,19797734254.0,Finance,True
+RCI,Rogers Communication Inc. Common Stock,19734429405.0,Telecommunications,False
+SW,Smurfit WestRock plc Ordinary Shares,19732704837.0,Consumer Discretionary,True
+DD,DuPont de Nemours Inc. Common Stock,19730089158.0,Industrials,True
+TROW,T. Rowe Price Group Inc. Common Stock,19687849987.0,Finance,True
+JBHT,J.B. Hunt Transport Services Inc. Common Stock,19683133150.0,Industrials,True
+BNJ,Brookfield Finance Inc. 4.50% Perpetual Subordinated Notes,19674036346.0,Real Estate,False
+BCE,BCE Inc. Common Stock,19489789575.0,Telecommunications,False
+EFX,Equifax Inc. Common Stock,19477508612.0,Finance,True
+ITT,ITT Inc. Common Stock ,19439356000.0,Industrials,False
+RS,Reliance Inc. Common Stock,19323794720.0,Industrials,False
+VIV,Telefonica Brasil S.A. American Depositary Shares (Each representing One Common Share),19317440398.0,Telecommunications,False
+AQNB,Algonquin Power & Utilities Corp. 6.20% Fixed-to-Floating Subordinated Notes Series 2019-A due July 1 2079,19185341327.0,Utilities,False
+BBY,Best Buy Co. Inc. Common Stock,18983965586.0,Consumer Discretionary,True
+SBAC,SBA Communications Corporation Class A Common Stock,18936971525.0,Real Estate,True
+EVRG,Evergy Inc. Common Stock,18886360755.0,Utilities,True
+AMCR,Amcor plc Ordinary Shares,18761988100.0,Consumer Discretionary,True
+LPLA,LPL Financial Holdings Inc. Common Stock,18688419120.0,Finance,False
+EXE,Expand Energy Corporation Common Stock,18640567557.0,Energy,True
+BCH,Banco De Chile ADS,18607346357.0,Finance,False
+RDDT,Reddit Inc. Class A Common Stock,18546652863.0,Technology,True
+SYF,Synchrony Financial Common Stock,18486549158.0,Finance,True
+APG,APi Group Corporation Common Stock,18468974614.0,Consumer Discretionary,False
+FTV,Fortive Corporation Common Stock ,18397403825.0,Industrials,True
+KEY,KeyCorp Common Stock,18321248992.0,Finance,True
+GEN,Gen Digital Inc. Common Stock,18172046330.0,Technology,True
+DOW,Dow Inc. Common Stock ,18162197047.0,Industrials,True
+SMMT,Summit Therapeutics Inc. Common Stock ,18058669268.0,Health Care,False
+TOST,Toast Inc. Class A Common Stock,18045860000.0,Technology,False
+FTAI,FTAI Aviation Ltd. Common Stock,18042011618.0,Industrials,False
+SWKS,Skyworks Solutions Inc. Common Stock,17956984245.0,Technology,True
+LNT,Alliant Energy Corporation Common Stock,17933561428.0,Utilities,True
+TSCO,Tractor Supply Company Common Stock,17792263304.0,Consumer Discretionary,True
+MTSI,MACOM Technology Solutions Holdings Inc. Common Stock,17766338220.0,Technology,False
+NDSN,Nordson Corporation Common Stock,17754172913.0,Industrials,True
+BBIO,BridgeBio Pharma Inc. Common Stock,17740507217.0,Health Care,False
+TPL,Texas Pacific Land Corporation Common Stock,17708904987.0,Energy,True
+NVT,nVent Electric plc Ordinary Shares ,17677211783.0,Industrials,False
+YUMC,Yum China Holdings Inc. Common Stock,17664947892.0,Consumer Discretionary,False
+PFGC,Performance Food Group Company Common Stock,17605598081.0,Consumer Discretionary,False
+ESS,Essex Property Trust Inc. Common Stock,17514601436.0,Real Estate,True
+GFL,GFL Environmental Inc. Subordinate voting shares no par value,17472765221.0,Utilities,False
+ROL,Rollins Inc. Common Stock,17458213626.0,Consumer Discretionary,True
+ASND,Ascendis Pharma A/S Ordinary Share,17456650076.0,Health Care,False
+WMG,Warner Music Group Corp. Class A Common Stock,17374325689.0,Consumer Discretionary,False
+FDXF,FedEx Freight Holding Company Inc. Common Stock,17354933345.0,Consumer Discretionary,True
+SSNC,SS&C Technologies Holdings Inc. Common Stock,17338809083.0,Technology,False
+SNX,TD SYNNEX Corporation Common Stock,17335653140.0,Technology,False
+GIB,CGI Inc. Common Stock,17312366935.0,Consumer Discretionary,False
+SNA,Snap-On Incorporated Common Stock,17244637817.0,Consumer Discretionary,True
+CHKP,Check Point Software Technologies Ltd. Ordinary Shares,17233566013.0,Technology,False
+CW,Curtiss-Wright Corporation Common Stock,17211368731.0,Technology,False
+RIVN,Rivian Automotive Inc. Class A Common Stock,17156123402.0,Industrials,False
+H,Hyatt Hotels Corporation Class A Common Stock,17085249649.0,Consumer Discretionary,False
+ONON,On Holding AG Class A Ordinary Shares,17065030660.0,Consumer Discretionary,False
+LEN,Lennar Corporation Class A Common Stock,16992024571.0,Consumer Discretionary,True
+MEDP,Medpace Holdings Inc. Common Stock,16859094586.0,Health Care,False
+SBS,Companhia de saneamento Basico Do Estado De Sao Paulo - Sabesp American Depositary Shares (Each repstg 250 Common Shares),16723913949.0,Utilities,False
+NBIX,Neurocrine Biosciences Inc. Common Stock,16583662469.0,Health Care,False
+BG,Bunge Limited Common Shares,16576244246.0,Consumer Staples,True
+J,Jacobs Solutions Inc. Common Stock,16562657508.0,Industrials,True
+HTHT,H World Group Limited American Depositary Shares,16458674793.0,Consumer Discretionary,False
+HST,Host Hotels & Resorts Inc. Common Stock,16457448633.0,Real Estate,True
+LDOS,Leidos Holdings Inc. Common Stock,16452814811.0,Technology,True
+LEN-B,Lennar Corporation Class B,16443664520.0,Consumer Discretionary,False
+RBC,RBC Bearings Incorporated Common Stock,16429038102.0,Industrials,False
+GIS,General Mills Inc. Common Stock,16420188724.0,Consumer Staples,True
+TPG,TPG Inc. Class A Common Stock,16415912154.0,Finance,False
+RBA,RB Global Inc. Common Stock,16409463000.0,Consumer Discretionary,False
+RVTY,Revvity Inc. Common Stock,16407548116.0,Industrials,True
+IEX,IDEX Corporation Common Stock,16368956703.0,Industrials,True
+BALL,Ball Corporation Common Stock,16265618460.0,Industrials,True
+KIM,Kimco Realty Corporation (HC) Common Stock,16260079280.0,Real Estate,True
+PKX,POSCO HOLDINGS INC. American Depositary Shares (Each representing 1/4th of a share of Common Stock),16257811398.0,Industrials,False
+HAS,Hasbro Inc. Common Stock,16243641086.0,Consumer Discretionary,True
+TLN,Talen Energy Corporation Common Stock,16207033879.0,Utilities,False
+EXEL,Exelixis Inc. Common Stock,16199883319.0,Health Care,False
+AS,Amer Sports Inc. Ordinary Shares,16150047528.0,Consumer Discretionary,False
+EMA,Emera Incorporated Common Shares,15945276000.0,Utilities,False
+CRDO,Credo Technology Group Holding Ltd Ordinary Shares,15940452902.0,Technology,False
+TYL,Tyler Technologies Inc. Common Stock,15840393159.0,Technology,True
+CHRW,C.H. Robinson Worldwide Inc. Common Stock,15803565015.0,Industrials,True
+KSPI,Joint Stock Company Kaspi.kz American Depository Shares,15773370969.0,,False
+ULS,UL Solutions Inc. Class A Common Stock,15762563072.0,Health Care,False
+CACI,CACI International Inc. Class A Common Stock,15748857370.0,Technology,False
+IP,International Paper Company Common Stock,15734491463.0,Basic Materials,True
+AKAM,Akamai Technologies Inc. Common Stock,15713768616.0,Consumer Discretionary,True
+INVH,Invitation Homes Inc. Common Stock,15705973197.0,Finance,True
+PR,Permian Resources Corporation Class A Common Stock,15688366052.0,Energy,False
+GPC,Genuine Parts Company Common Stock,15666942462.0,Consumer Discretionary,True
+RGA,Reinsurance Group of America Incorporated Common Stock,15626939879.0,Finance,False
+SOFI,SoFi Technologies Inc. Common Stock  ,15619509780.0,Finance,False
+NWS,News Corporation Class B Common Stock,15604937643.0,Consumer Discretionary,True
+TU,Telus Corporation Ordinary Shares,15561800000.0,Telecommunications,False
+CF,CF Industries Holdings Inc. Common Stock,15510589113.0,Industrials,True
+CRS,Carpenter Technology Corporation Common Stock,15475038767.0,Industrials,False
+GKOS,Glaukos Corporation Common Stock,15472877881.0,Health Care,False
+WF,Woori Financial Group Inc. American Depositary Shares (each representing three (3) shares of Common Stock),15470061742.0,Finance,False
+JAZZ,Jazz Pharmaceuticals plc Common Stock (Ireland),15454798050.0,Health Care,False
+CRL,Charles River Laboratories International Inc. Common Stock,15392048750.0,Health Care,True
+JLL,Jones Lang LaSalle Incorporated Common Stock,15340029914.0,Finance,False
+BEN,Franklin Templeton Inc. Common Stock,15291246129.0,Finance,True
+CSL,Carlisle Companies Incorporated Common Stock,15237805358.0,Industrials,False
+MGA,Magna International Inc. Common Stock,15207931692.0,Consumer Discretionary,False
+ARMK,Aramark Common Stock,15168067756.0,Consumer Discretionary,False
+LAMR,Lamar Advertising Company Class A Common Stock,15146660303.0,Real Estate,False
+ICLR,ICON plc Ordinary Shares,15105201876.0,Health Care,False
+LTM,LATAM Airlines Group S.A. American Depositary Shares (each representing two thousand (2000) shares of Common Stock),15104751459.0,Consumer Discretionary,False
+ALLE,Allegion plc Ordinary Shares,15085947399.0,Consumer Discretionary,True
+KYMR,Kymera Therapeutics Inc. Common Stock,15051179273.0,Health Care,False
+WPC,W. P. Carey Inc. REIT,15038243452.0,Real Estate,False
+LYB,LyondellBasell Industries NV Ordinary Shares Class A (Netherlands),15004916664.0,Industrials,True
+CLH,Clean Harbors Inc. Common Stock,14879306533.0,Industrials,False
+EWBC,East West Bancorp Inc. Common Stock,14876771568.0,Finance,False
+MAS,Masco Corporation Common Stock,14874063987.0,Industrials,True
+FSLR,First Solar Inc. Common Stock,14843146953.0,Technology,True
+MAIR,Madison Air Solutions Corporation Class A Common Stock,14724320158.0,Industrials,False
+SOLV,Solventum Corporation Common Stock,14684149871.0,Health Care,True
+OHI,Omega Healthcare Investors Inc. Common Stock,14674647940.0,Real Estate,False
+DOCU,DocuSign Inc. Common Stock,14651319566.0,Technology,False
+AIZ,Assurant Inc. Common Stock,14510049178.0,Finance,True
+QNT,Quantinuum Inc. Class A Common Stock,14444444537.0,Technology,False
+BSAC,Banco Santander - Chile ADS,14439684466.0,Finance,False
+JBS,JBS N.V. Class A Common Shares,14405790497.0,Consumer Staples,False
+AHR,American Healthcare REIT Inc. Common Stock,14358073888.0,Real Estate,False
+EG,Everest Group Ltd. Common Stock,14337491602.0,Finance,True
+AEG,Aegon Ltd. New York Registry Shares,14334440877.0,Finance,False
+JHX,James Hardie Industries plc. Ordinary Shares,14320330072.0,Industrials,False
+WSE,Wise Group plc Class A Ordinary Shares,14235718330.0,Industrials,False
+ZBRA,Zebra Technologies Corporation Class A Common Stock,14217585861.0,Industrials,True
+CNH,CNH Industrial N.V. Common Shares,14201080275.0,Industrials,False
+WY,Weyerhaeuser Company Common Stock,14190776800.0,Real Estate,True
+NTSK,Netskope Inc. Class A Common Stock,14180338403.0,Technology,False
+SWK,Stanley Black & Decker Inc. Common Stock,14179672111.0,Consumer Discretionary,True
+SUI,Sun Communities Inc. Common Stock,14144845404.0,Real Estate,False
+WCC,WESCO International Inc. Common Stock,14090888313.0,Consumer Discretionary,False
+OVV,Ovintiv Inc. (DE),14087020203.0,Energy,False
+PAG,Penske Automotive Group Inc. Common Stock,13944581175.0,Consumer Discretionary,False
+SMCI,Super Micro Computer Inc. Common Stock,13943748623.0,Technology,True
+SAIL,SailPoint Inc. Common Stock,13928537413.0,Technology,False
+TSEM,Tower Semiconductor Ltd. Ordinary Shares,13919767650.0,Technology,False
+DT,Dynatrace Inc. Common Stock,13908182127.0,Technology,False
+PAAS,Pan American Silver Corp. Common Stock,13893189790.0,Basic Materials,False
+BURL,Burlington Stores Inc. Common Stock,13829932391.0,Consumer Discretionary,False
+COKE,Coca-Cola Consolidated Inc. Common Stock,13804103290.0,Consumer Staples,False
+IONQ,IonQ Inc. Common Stock,13784622863.0,Technology,False
+TIGO,Millicom International Cellular S.A. Common Stock,13781908594.0,Telecommunications,False
+NWSA,News Corporation Class A Common Stock,13757055182.0,Consumer Discretionary,True
+NLY,Annaly Capital Management Inc. Common Stock,13756087491.0,Real Estate,False
+DINO,HF Sinclair Corporation Common Stock,13731971371.0,Energy,False
+DOC,Healthpeak Properties Inc. Common Stock,13725368384.0,Real Estate,True
+ELAN,Elanco Animal Health Incorporated Common Stock,13710256448.0,Health Care,False
+VNOM,Viper Energy Inc. Class A Common Stock,13700824049.0,Energy,False
+MANH,Manhattan Associates Inc. Common Stock,13700284272.0,Technology,False
+SGI,Somnigroup International Inc. Common Stock,13692963397.0,Consumer Discretionary,False
+SQM,Sociedad Quimica y Minera S.A. Common Stock,13650630844.0,Industrials,False
+CX,Cemex S.A.B. de C.V. Sponsored ADR,13567449229.0,Industrials,False
+MAA,Mid-America Apartment Communities Inc. Common Stock,13535827758.0,Real Estate,True
+MOD,Modexus Solutions Inc. Common Stock,13473715391.0,Consumer Discretionary,False
+LECO,Lincoln Electric Holdings Inc. Common Shares,13461255718.0,Industrials,False
+WTRG,Essential Utilities Inc. Common Stock,13452514385.0,Utilities,False
+YPF,YPF Sociedad Anonima American Depositary Shares,13427698753.0,Energy,False
+SJM,The J.M. Smucker Company Common Stock,13415977469.0,Consumer Staples,True
+SNN,Smith & Nephew SNATS Inc. Common Stock,13402861134.0,Health Care,False
+CLX,Clorox Company (The) Common Stock,13351654513.0,Consumer Discretionary,True
+REG,Regency Centers Corporation Common Stock,13344324434.0,Real Estate,True
+FROG,JFrog Ltd. Ordinary Shares,13307192152.0,Technology,False
+TXT,Textron Inc. Common Stock,13302980351.0,Industrials,True
+MTZ,MasTec Inc. Common Stock,13284969812.0,Industrials,False
+BAX,Baxter International Inc. Common Stock,13254460577.0,Health Care,True
+CART,Maplebear Inc. Common Stock,13253651341.0,Consumer Discretionary,False
+TRU,TransUnion Common Stock,13253650000.0,Finance,False
+CRBG,Corebridge Financial Inc. Common Stock,13233202994.0,Finance,False
+OWL,Blue Owl Capital Inc. Class A Common Stock,13199491285.0,Finance,False
+BEPC,Brookfield Renewable Corporation Brookfield Renewable Corporation Class A Subordinate Voting Shares,13163385248.0,Utilities,False
+PAC,Grupo Aeroportuario Del Pacifico S.A. B. de C.V. Grupo Aeroportuario Del Pacifico S.A. de C.V. (each representing 10 Series B shares),13151687275.0,Consumer Discretionary,False
+NVR,NVR Inc. Common Stock,13084109565.0,Consumer Discretionary,True
+BTSG,BrightSpring Health Services Inc. Common Stock,13081248393.0,Health Care,False
+AVY,Avery Dennison Corporation Common Stock,13055172343.0,Consumer Discretionary,True
+FICO,Fair Isaac Corporation Common Stock,13035738602.0,Consumer Discretionary,True
+KEP,Korea Electric Power Corporation Common Stock,13012611841.0,Utilities,False
+MKSI,MKS Inc. Common Stock,12991921862.0,Industrials,False
+MKC-V,McCormick & Company Incorporated Common Stock,12925857571.0,Consumer Staples,False
+MKC,McCormick & Company Incorporated Common Stock,12920476282.0,Consumer Staples,True
+PEN,Penumbra Inc. Common Stock,12819528721.0,Health Care,False
+RNR,RenaissanceRe Holdings Ltd. Common Stock,12807301039.0,Finance,False
+CCK,Crown Holdings Inc.,12801938521.0,Industrials,False
+RPM,RPM International Inc. Common Stock,12800556465.0,Consumer Discretionary,False
+CHYM,Chime Financial Inc. Class A Common Stock,12791446094.0,Finance,False
+APA,APA Corporation Common Stock,12782231110.0,Energy,True
+BMRN,BioMarin Pharmaceutical Inc. Common Stock,12721870129.0,Health Care,False
+ARCC,Ares Capital Corporation Common Stock,12710631525.0,Finance,False
+RDY,Dr. Reddy's Laboratories Ltd Common Stock,12665919520.0,Health Care,False
+CDE,Coeur Mining Inc. Common Stock,12635836468.0,Basic Materials,False
+SITM,SiTime Corporation Common Stock,12618315211.0,Technology,False
+CG,The Carlyle Group Inc. Common Stock,12608212684.0,Finance,False
+LOGI,Logitech International S.A. Ordinary Shares,12584977595.0,Technology,False
+MICC,The Magnum Ice Cream Company N.V. Ordinary Shares,12581937636.0,Consumer Staples,False
+NTNX,Nutanix Inc. Class A Common Stock,12536444177.0,Technology,False
+PS,Pershing Square Inc. Common Stock,12478000000.0,Finance,False
+CET,Central Securities Corporation Common Stock,12469114101.0,Finance,False
+EQH,Equitable Holdings Inc. Common Stock,12435163105.0,Finance,False
+CR,Crane Company Common Stock,12433550638.0,Industrials,False
+BAH,Booz Allen Hamilton Holding Corporation Common Stock,12320442035.0,Consumer Discretionary,False
+PNFP,Pinnacle Financial Partners Inc. Common stock,12314893317.0,Finance,False
+EHC,Encompass Health Corporation Common Stock,12288020056.0,Health Care,False
+FLUT,Flutter Entertainment plc Ordinary Shares,12277048609.0,Technology,False
+AMH,American Homes 4 Rent Common Shares of Beneficial Interest,12258005712.0,Real Estate,False
+FUTU,Futu Holdings Limited American Depositary Shares,12245043895.0,Finance,False
+WSO,Watsco Inc. Common Stock,12199102667.0,Consumer Discretionary,False
+W,Wayfair Inc. Class A Common Stock,12166439065.0,Consumer Discretionary,False
+BJ,BJ's Wholesale Club Holdings Inc. Common Stock,12163968560.0,Consumer Discretionary,False
+FRHC,Freedom Holding Corp. Common Stock,12111425807.0,Finance,False
+CSGP,CoStar Group Inc. Common Stock,12110353573.0,Finance,True
+GNRC,Generac Holdlings Inc. Common Stock,12103949217.0,Consumer Discretionary,True
+RTO,Rentokil Initial plc American Depositary Shares (each representing five (5) Ordinary Shares),12060204000.0,Consumer Discretionary,False
+CNA,CNA Financial Corporation Common Stock,12058577352.0,Finance,False
+LII,Lennox International Inc. Common Stock,12029394761.0,Industrials,True
+ELS,Equity Lifestyle Properties Inc. Common Stock,12014376795.0,Real Estate,False
+JAN,Janus Living Inc. Class A-1 Common Stock,11909930094.0,Real Estate,False
+TOL,Toll Brothers Inc. Common Stock,11898020640.0,Consumer Discretionary,False
+PNW,Pinnacle West Capital Corporation Common Stock,11895898467.0,Utilities,True
+FIS,Fidelity National Information Services Inc. Common Stock,11879011773.0,Consumer Discretionary,True
+TXRH,Texas Roadhouse Inc. Common Stock,11855880248.0,Consumer Discretionary,False
+DPZ,Domino's Pizza Inc Common Stock,11841922239.0,Consumer Discretionary,True
+AFG,American Financial Group Inc. Common Stock,11840128831.0,Finance,False
+TRMB,Trimble Inc. Common Stock,11828938852.0,Industrials,True
+DTM,DT Midstream Inc. Common Stock ,11807250359.0,Utilities,False
+HII,Huntington Ingalls Industries Inc. Common Stock,11740247456.0,Industrials,True
+BSY,Bentley Systems Incorporated Class B Common Stock,11722505523.0,Technology,False
+UDR,UDR Inc. Common Stock,11697948945.0,Real Estate,True
+FN,Fabrinet Ordinary Shares,11657840047.0,Utilities,False
+ERIE,Erie Indemnity Company Class A Common Stock,11641209552.0,Finance,True
+NYT,New York Times Company (The) Common Stock,11570750837.0,Consumer Discretionary,False
+BWXT,BWX Technologies Inc. Common Stock,11565848617.0,Industrials,False
+IVZ,Invesco Ltd Common Stock,11550820491.0,Finance,True
+LI,Li Auto Inc. American Depositary Shares,11507406920.0,Industrials,False
+SEIC,SEI Investments Company Common Stock,11465074401.0,Finance,False
+AGI,Alamos Gold Inc. Class A Common Shares,11441370675.0,Basic Materials,False
+RYAN,Ryan Specialty Holdings Inc. Class A Common Stock,11439398119.0,Finance,False
+GDDY,GoDaddy Inc. Class A Common Stock,11420819551.0,Technology,True
+SKM,SK Telecom Co. Ltd. Common Stock,11411505000.0,Telecommunications,False
+WTS,Watts Water Technologies Inc. Class A Common Stock,11409364423.0,Industrials,False
+HALO,Halozyme Therapeutics Inc. Common Stock,11404420300.0,Health Care,False
+TLK,PT Telekomunikasi Indonesia Tbk,11293092692.0,Telecommunications,False
+GSAT,Globalstar Inc. Common Stock,11249664168.0,Consumer Discretionary,False
+GRAB,Grab Holdings Limited Class A Ordinary Shares,11214817677.0,Consumer Discretionary,False
+FNF,Fidelity National Financial Inc. Common Stock,11197050527.0,Finance,False
+MOH,Molina Healthcare Inc Common Stock,11171844000.0,Health Care,False
+ENSG,The Ensign Group Inc. Common Stock,11130232259.0,Health Care,False
+FMS,Fresenius Medical Care AG American Depositary Shares (Each representing 1/2 of an Ordinary Share),11112904734.0,Health Care,False
+PINS,Pinterest Inc. Class A Common Stock,11103111782.0,Technology,False
+GGG,Graco Inc. Common Stock,11065884108.0,Industrials,False
+S,SentinelOne Inc. Class A Common Stock,11049293455.0,Technology,False
+MLI,Mueller Industries Inc. Common Stock,11049121373.0,Industrials,False
+QXO,QXO Inc. Common Stock,11044360895.0,Consumer Discretionary,False
+GWRE,Guidewire Software Inc. Common Stock,11038718440.0,Technology,False
+EQX,Equinox Gold Corp. Common Shares,11017371553.0,Basic Materials,False
+PCOR,Procore Technologies Inc. Common Stock,10989525938.0,Technology,False
+UNM,Unum Group Common Stock,10907635271.0,Finance,False
+COO,The Cooper Companies Inc. Common Stock,10902344379.0,Health Care,True
+PRAX,Praxis Precision Medicines Inc. Common Stock,10864209620.0,Health Care,False
+RGEN,Repligen Corporation Common Stock,10807586384.0,Health Care,False
+TEM,Tempus AI Inc. Class A Common Stock,10805788032.0,Technology,False
+GLPI,Gaming and Leisure Properties Inc. Common Stock,10784525285.0,Real Estate,False
+SOLS,Solstice Advanced Materials Inc. Common Stock ,10783104685.0,Industrials,False
+PAYC,Paycom Software Inc. Common Stock,10739896481.0,Technology,False
+KRYS,Krystal Biotech Inc. Common Stock,10738873918.0,Health Care,False
+GL,Globe Life Inc. Common Stock,10712442512.0,Finance,True
+RRX,Regal Rexnord Corporation Common Stock,10710831214.0,Industrials,False
+IT,Gartner Inc. Common Stock,10662640760.0,Consumer Discretionary,True
+MOG-B,Moog Inc. Class B Common Stock,10642913880.0,Industrials,False
+SUZ,Suzano S.A. American Depositary Shares (each representing One Ordinary Share),10631229142.0,Basic Materials,False
+RRC,Range Resources Corporation Common Stock,10621247269.0,Energy,False
+DKS,Dick's Sporting Goods Inc Common Stock,10593949714.0,Consumer Discretionary,False
+NXT,Nextpower Inc. Common Stock,10580942844.0,Technology,False
+MDGL,Madrigal Pharmaceuticals Inc. Common Stock,10578277488.0,Health Care,False
+SIRI,SiriusXM Holdings Inc. Common Stock,10538763914.0,Consumer Discretionary,False
+EGP,EastGroup Properties Inc. Common Stock,10533915209.0,Real Estate,False
+ENLT,Enlight Renewable Energy Ltd. Ordinary Shares,10510702492.0,Utilities,False
+EMBJ,Embraer S.A. Common Stock,10499995578.0,Industrials,False
+ALLY,Ally Financial Inc. Common Stock,10494618691.0,Finance,False
+CRCL,Circle Internet Group Inc. Class A Common Stock,10458387285.0,Finance,False
+ACM,AECOM Common Stock,10458088528.0,Consumer Discretionary,False
+UHS,Universal Health Services Inc. Common Stock,10432727092.0,Health Care,True
+PNR,Pentair plc. Ordinary Share,10425450735.0,Industrials,True
+LLYVK,Liberty Live Holdings Inc. Series C Liberty Live Group Common Stock,10424222017.0,Consumer Discretionary,False
+GME,GameStop Corporation Common Stock,10420829352.0,Consumer Discretionary,False
+KLAR,Klarna Group plc Ordinary Shares,10380030580.0,Finance,False
+HZN,Bright Horizon Energy Corporation Common Stock,10336395182.0,Utilities,False
+HRL,Hormel Foods Corporation Common Stock,10322379001.0,Consumer Staples,True
+GMED,Globus Medical Inc. Class A Common Stock,10318220168.0,Health Care,False
+AIT,Applied Industrial Technologies Inc. Common Stock,10280793182.0,Consumer Discretionary,False
+FDS,FactSet Research Systems Inc. Common Stock,10270586144.0,Technology,True
+LLYVA,Liberty Live Holdings Inc. Series A Liberty Live Group Common Stock,10252171751.0,Consumer Discretionary,False
+R,Ryder System Inc. Common Stock,10244717649.0,Consumer Discretionary,False
+OGE,OGE Energy Corp Common Stock,10199859607.0,Utilities,False
+JKHY,Jack Henry & Associates Inc. Common Stock,10096105759.0,Technology,True
+LTH,Life Time Group Holdings Inc. Common Stock,10088719523.0,Consumer Discretionary,False
+EVR,Evercore Inc. Class A Common Stock,10087702074.0,Finance,False
+PSO,Pearson Plc Common Stock,10082453346.0,Consumer Discretionary,False
+SMTC,Semtech Corporation Common Stock,10051287336.0,Technology,False
+CHWY,Chewy Inc. Class A Common Stock,10039178497.0,Consumer Discretionary,False
+QGEN,Qiagen N.V. Common Shares,10024506360.0,Health Care,False
+UHAL,U-Haul Holding Company Common Stock,10012331175.0,Consumer Discretionary,False
+AGNC,AGNC Investment Corp. Common Stock,10005743318.0,Real Estate,False
+BXP,BXP Inc. Common Stock,9954927745.0,Real Estate,True
+ALGN,Align Technology Inc. Common Stock,9925281933.0,Health Care,True
+DVA,DaVita Inc. Common Stock,9901089000.0,Health Care,True
+AR,Antero Resources Corporation Common Stock,9854458560.0,Energy,False
+PODD,Insulet Corporation Common Stock,9787560457.0,Health Care,True
+CPT,Camden Property Trust Common Stock,9754792504.0,Real Estate,True
+DECK,Deckers Outdoor Corporation Common Stock,9742036851.0,Consumer Discretionary,True
+FLS,Flowserve Corporation Common Stock,9722222767.0,Industrials,False
+TX,Ternium S.A. Ternium S.A. American Depositary Shares (each representing ten shares USD1.00 par value),9558220842.0,Industrials,False
+RIG,Transocean Ltd (Switzerland) Common Stock,9471785236.0,Energy,False
+MTCH,Match Group Inc. Common Stock,9456124524.0,Technology,False
+AM,Antero Midstream Corporation Common Stock,9366621180.0,Utilities,False
+BWA,BorgWarner Inc. Common Stock,9321788665.0,Consumer Discretionary,False
+FRT,Federal Realty Investment Trust Common Stock,9320435918.0,Real Estate,True
+LULU,lululemon athletica inc. Common Stock,9300462109.0,Consumer Discretionary,True
+FHN,First Horizon Corporation Common Stock,9273662344.0,Finance,False
+HSIC,Henry Schein Inc. Common Stock,9243232882.0,Health Care,True
+FRO,Frontline Plc Ordinary Shares,9206569575.0,Consumer Discretionary,False
+BIO,Bio-Rad Laboratories Inc. Class A Common Stock,9160274926.0,Industrials,False
+JEF,Jefferies Financial Group Inc. Common Stock,9067357269.0,Finance,False
+ALB,Albemarle Corporation Common Stock,9060796206.0,Industrials,True
+AMG,Affiliated Managers Group Inc. Common Stock,8975148183.0,Finance,False
+AYI,Acuity Inc. Common Stock,8906990824.0,Consumer Discretionary,False
+AA,Alcoa Corporation Common Stock ,8906105976.0,Industrials,False
+SANM,Sanmina Corporation Common Stock,8485347174.0,Technology,False
+WYNN,Wynn Resorts Limited Common stock,8383594199.0,Consumer Discretionary,True
+AAL,American Airlines Group Inc. Common Stock,8272791148.0,Consumer Discretionary,False
+MGM,MGM Resorts International Common Stock,8260794360.0,Consumer Discretionary,True
+AOS,A.O. Smith Corporation Common Stock,8186006579.0,Consumer Discretionary,True
+SATS,Strive Inc. 15% Series A Perpetual SATS Preferred Stock,8166107686.0,Finance,False
+NCLH,Norwegian Cruise Line Holdings Ltd. Ordinary Shares,8149842772.0,Consumer Discretionary,True
+ZION,Zions Bancorporation N.A. Common Stock,7745187747.0,Finance,False
+RAL,Ralliant Corporation Common Stock,7744986999.0,Industrials,False
+MHK,Mohawk Industries Inc. Common Stock,7667629765.0,Consumer Discretionary,False
+EPAM,EPAM Systems Inc. Common Stock,7543289846.0,Technology,False
+ANF,Abercrombie & Fitch Company Common Stock,7288052650.0,Consumer Discretionary,False
+ADT,ADT Inc. Common Stock,7261479253.0,Consumer Discretionary,False
+POOL,Pool Corporation Common Stock,7228724156.0,Consumer Discretionary,False
+TKR,Timken Company (The) Common Stock,7085741163.0,Industrials,False
+G,Genpact Limited Common Stock,6981727083.0,Consumer Discretionary,False
+VNO,Vornado Realty Trust Common Stock,6947300725.0,Real Estate,False
+APTV,Aptiv PLC Ordinary Shares,6919059929.0,Consumer Discretionary,True
+VFC,V.F. Corporation Common Stock,6874906218.0,Industrials,False
+LW,Lamb Weston Holdings Inc. Common Stock ,6873866501.0,Consumer Staples,False
+GAP,Gap Inc. (The) Common Stock,6863759017.0,Consumer Discretionary,False
+ARE,Alexandria Real Estate Equities Inc. Common Stock,6852350578.0,Real Estate,True
+KMX,CarMax Inc,6821771304.0,Consumer Discretionary,False
+LNC,Lincoln National Corporation Common Stock,6780965380.0,Finance,False
+TAP,Molson Coors Beverage Company Class B Common Stock,6779307920.0,Consumer Staples,False
+TTD,The Trade Desk Inc. Class A Common Stock,6696091390.0,Technology,False
+MOS,Mosaic Company (The) Common Stock,6626701688.0,Industrials,True
+MAC,Macerich Company (The) Common Stock,6502016469.0,Real Estate,False
+TFX,Teleflex Incorporated Common Stock,6492548426.0,Health Care,False
+CAG,ConAgra Brands Inc. Common Stock,6273187333.0,Consumer Staples,False
+Z,Zillow Group Inc. Class C Capital Stock,6228880463.0,Consumer Discretionary,False
+NE,Noble Corporation plc A Ordinary Shares,6191685186.0,Energy,False
+TEX,Terex Corporation Common Stock,6187620000.0,Industrials,False
+ETSY,Etsy Inc. Common Stock,6181824085.0,Consumer Discretionary,False
+EMN,Eastman Chemical Company Common Stock,6158815653.0,Industrials,False
+CPB,The Campbell's Company Common Stock,6094536351.0,Consumer Staples,False
+URBN,Urban Outfitters Inc. Common Stock,6078079732.0,Consumer Discretionary,False
+FLR,Fluor Corporation Common Stock,6056706285.0,Industrials,False
+AMTM,Amentum Holdings Inc. Common Stock,6000677858.0,Consumer Discretionary,False
+CZR,Caesars Entertainment Inc. Common Stock,5993967046.0,Consumer Discretionary,False
+MKTX,MarketAxess Holdings Inc. Common Stock,5840103536.0,Finance,False
+NOV,NOV Inc. Common Stock,5836109478.0,Consumer Discretionary,False
+CLF,Cleveland-Cliffs Inc. Common Stock,5802849104.0,Basic Materials,False
+FCN,FTI Consulting Inc. Common Stock,5660967182.0,Consumer Discretionary,False
+HRB,H&R Block Inc. Common Stock,5645533404.0,Consumer Discretionary,False
+VNT,Vontier Corporation Common Stock ,5528464000.0,Industrials,False
+AN,AutoNation Inc. Common Stock,5506288312.0,Consumer Discretionary,False
+ACT,Enact Holdings Inc. Common Stock,5493291539.0,Finance,False
+LB,LandBridge Corporation Class A Common Stock,5403974774.0,Energy,False
+WH,Wyndham Hotels & Resorts Inc. Common Stock ,5387369268.0,Consumer Discretionary,False
+FBIN,Fortune Brands Innovations Inc. Common Stock,5292307554.0,Basic Materials,False
+INGR,Ingredion Incorporated Common Stock,5266411338.0,Consumer Staples,False
+BLDR,Builders FirstSource Inc. Common Stock,5158646933.0,Consumer Discretionary,False
+CTVA,Corteva Inc. Common Stock ,5098347720.0,Consumer Staples,False
+LPX,Louisiana-Pacific Corporation Common Stock,5030561401.0,Basic Materials,False
+MTG,MGIC Investment Corporation Common Stock,4983679314.0,Finance,False
+ADPT,Adaptive Biotechnologies Corporation Common Stock,4869250956.0,Health Care,False
+GHC,Graham Holdings Company Common Stock,4784786663.0,Real Estate,False
+CNX,CNX Resources Corporation Common Stock,4597271260.0,Energy,False
+ENS,EnerSys Common Stock,4592823245.0,Miscellaneous,False
+LKQ,LKQ Corporation Common Stock,4551999319.0,Consumer Discretionary,False
+M,Macy's Inc Common Stock,4542789026.0,Consumer Discretionary,False
+LUMN,Lumen Technologies Inc. Common Stock,4495346072.0,Telecommunications,False
+MIR,Mirion Technologies Inc. Class A Common Stock,4467956711.0,Industrials,False
+CE,Celanese Corporation Common Stock,4441145110.0,Industrials,False
+ALK,Alaska Air Group Inc. Common Stock,4277609004.0,Consumer Discretionary,False
+BC,Brunswick Corporation Common Stock,4235930315.0,Industrials,False
+MAT,Mattel Inc. Common Stock,3991290000.0,Consumer Discretionary,False
+PVH,PVH Corp. Common Stock,3929943608.0,Industrials,False
+MUR,Murphy Oil Corporation Common Stock,3854084640.0,Energy,False
+SIG,Signet Jewelers Limited Common Shares,3716070186.0,Consumer Discretionary,False
+BNL,Broadstone Net Lease Inc. Common Stock,3488351806.0,Real Estate,False
+DYN,Dyne Therapeutics Inc. Common Stock,3483523642.0,Health Care,False
+SLG,SL Green Realty Corp Common Stock,3458331094.0,Real Estate,False
+ASO,Academy Sports and Outdoors Inc. Common Stock,3456760098.0,Consumer Discretionary,False
+RHI,Robert Half Inc. Common Stock,3442071697.0,Consumer Discretionary,False
+ASH,Ashland Inc. Common Stock,3289927113.0,Consumer Discretionary,False
+CNS,Cohen & Steers Inc Common Stock,3180611896.0,Finance,False
+COTY,Coty Inc. Class A Common Stock,3159614974.0,Consumer Discretionary,False
+HP,Helmerich & Payne Inc. Common Stock,3098485906.0,Energy,False
+BBWI,Bath & Body Works Inc.,2958469271.0,Consumer Discretionary,False
+BEAM,Beam Therapeutics Inc. Common Stock,2903052814.0,Health Care,False
+IPGP,IPG Photonics Corporation Common Stock,2867599124.0,Technology,False
+ECO,Okeanis Eco Tankers Corp. Common Stock,2845184010.0,Consumer Discretionary,False
+TDC,Teradata Corporation Common Stock,2803238000.0,Technology,False
+HOG,Harley-Davidson Inc. Common Stock,2742952226.0,Consumer Discretionary,False
+LIFE,Ethos Technologies Inc. Class A Common Stock,2689678783.0,Finance,False
+WOR,Worthington Enterprises Inc. Common Shares,2670861476.0,Industrials,False
+CHA,Chagee Holdings Limited American Depositary Shares,2651610231.0,Consumer Discretionary,False
+SLM,SLM Corporation Common Stock,2632624891.0,Finance,False
+ENPH,Enphase Energy Inc. Common Stock,2605268114.0,Technology,False
+GNW,Genworth Financial Inc Common Stock,2499382486.0,Finance,False
+FG,F&G Annuities & Life Inc. Common Stock,2495142112.0,Finance,False
+SII,Sprott Inc. Common Shares,2485704000.0,Finance,False
+KBH,KB Home Common Stock,2483980648.0,Consumer Discretionary,False
+PENN,PENN Entertainment Inc. Common Stock,2478325037.0,Consumer Discretionary,False
+FCPT,Four Corners Property Trust Inc. Common Stock,2454427629.0,Real Estate,False
+KSS,Kohl's Corporation Common Stock,2333040134.0,Consumer Discretionary,False
+PEB,Pebblebrook Hotel Trust Common Shares of Beneficial Interest,2293079442.0,Real Estate,False
+MD,Pediatrix Medical Group Inc. Common Stock,2207023227.0,Health Care,False
+BBT,Beacon Financial Corporation Common stock,2193377469.0,Finance,False
+AAP,Advance Auto Parts Inc.,2172286000.0,Consumer Discretionary,False
+DXC,DXC Technology Company Common Stock ,2149382013.0,Technology,False
+PRGO,Perrigo Company plc Ordinary Shares,2119504585.0,Health Care,False
+NWL,Newell Brands Inc. Common Stock,2108700000.0,Industrials,False
+VC,Visteon Corporation Common Stock,2022838720.0,Consumer Discretionary,False
+BCC,Boise Cascade L.L.C. Common Stock,1961658751.0,Consumer Discretionary,False
+PBI,Pitney Bowes Inc. Common Stock,1945207663.0,Miscellaneous,False
+WU,Western Union Company (The) Common Stock,1831766982.0,Consumer Discretionary,False
+WEN,Wendy's Company (The) Common Stock,1807245396.0,Consumer Discretionary,False
+BTU,Peabody Energy Corporation Common Stock ,1772426000.0,Energy,False
+CCU,Compania Cervecerias Unidas S.A. Common Stock,1758833671.0,Consumer Staples,False
+UAA,Under Armour Inc. Class A Common Stock,1678976251.0,Consumer Discretionary,False
+BHF,Brighthouse Financial Inc. Common Stock,1653477303.0,Finance,False
+GIC,Global Industrial Company Common Stock,1653288339.0,Industrials,False
+AMR,Alpha Metallurgical Resources Inc. Common Stock,1647332185.0,Energy,False
+AGL,agilon health inc. Common Stock,1630869655.0,Health Care,False
+UA,Under Armour Inc. Class C Common Stock,1612032179.0,Consumer Discretionary,False
+CC,Chemours Company (The) Common Stock,1597923601.0,Industrials,False
+NSP,Insperity Inc. Common Stock,1556606891.0,Consumer Discretionary,False
+CPRI,Capri Holdings Limited Ordinary Shares,1495986980.0,Consumer Discretionary,False
+XRAY,DENTSPLY SIRONA Inc. Common Stock,1468318754.0,Health Care,False
+WHR,Whirlpool Corporation Common Stock,1319335790.0,Consumer Discretionary,False
+PD,PagerDuty Inc. Common Stock,1291798533.0,Technology,False
+WB,Weibo Corporation American Depositary Share,1249245029.0,Technology,False
+TEN,Tsakos Energy Navigation Ltd Common Shares,1240654692.0,Consumer Discretionary,False
+MNR,Mach Natural Resources LP Common Units representing Limited Partner Interests,1175730930.0,Energy,False
+SEDG,SolarEdge Technologies Inc. Common Stock,1126222954.0,Technology,False
+NBR,Nabors Industries Ltd.,1109034616.0,Energy,False
+MBC,MasterBrand Inc. Common Stock,1011628307.0,Consumer Discretionary,False
+CSR,D/B/A Centerspace Common Stock,972676091.0,Real Estate,False
+SGP,SpyGlass Pharma Inc. Common Stock,952145560.0,Health Care,False
+NKTR,Nektar Therapeutics  Common Stock,934745140.0,Health Care,False
+DLX,Deluxe Corporation Common Stock,934537406.0,Consumer Discretionary,False
+GT,The Goodyear Tire & Rubber Company Common Stock,899851463.0,Consumer Discretionary,False
+DEC,Diversified Energy Company Common Stock,856407090.0,,False
+TRIP,TripAdvisor Inc. Common Stock,847761329.0,Technology,False
+SB,Safe Bulkers Inc Common Stock ($0.001 par value),839699148.0,Consumer Discretionary,False
+TMC,TMC the metals company Inc. Common Stock,829275032.0,Basic Materials,False
+MTW,Manitowoc Company Inc. (The) Common Stock,787493147.0,Industrials,False
+MMI,Marcus & Millichap Inc. Common Stock,774214639.0,Finance,False
+APC,ARKO Petroleum Corp. Class A Common Stock,768373312.0,Energy,False
+LU,Lufax Holding Ltd American Depositary Shares (each representing twenty (20) Ordinary Shares),719343112.0,Finance,False
+ASC,Ardmore Shipping Corporation Common Stock,676915366.0,Consumer Discretionary,False
+SBC,SBC Medical Group Holdings Incorporated Common Stock,647935741.0,Health Care,False
+HDL,SUPER HI INTERNATIONAL HOLDING LTD. American Depositary Shares,645746907.0,Consumer Discretionary,False
+VRTS,Virtus Investment Partners Inc. Common Stock,637235000.0,Finance,False
+ABX,Abacus Global Management Inc. Class A Common Stock,606800905.0,Finance,False
+FMC,FMC Corporation Common Stock,574010492.0,Industrials,False
+OI,O-I Glass Inc. Common Stock,548036507.0,Consumer Discretionary,False
+FOSL,Fossil Group Inc. Common Stock,542150192.0,Consumer Discretionary,False
+CCB,Coastal Financial Corporation Common Stock,533363683.0,Finance,False
+MTC,MMTec Inc. Common Shares,488478213.0,Technology,False
+NAVI,Navient Holdings Inc. Common Stock,483924552.0,Finance,False
+CD,Chaince Digital Holdings Inc. Ordinary Shares,479616568.0,Finance,False
+EGG,Enigmatig Limited Class A Ordinary Shares,364911346.0,Consumer Discretionary,False
+SSP,E.W. Scripps Company (The) Class A Common Stock,352540020.0,Industrials,False
+GTE,Gran Tierra Energy Inc. Common Stock,331527569.0,Energy,False
+TE,T1 Energy Inc. Common Stock,310677557.0,Technology,False
+NB,NioCorp Developments Ltd. Common Stock,306128129.0,Basic Materials,False
+ALT,Altimmune Inc. Common Stock,242263866.0,Health Care,False
+SEG,Seaport Entertainment Group Inc. Common Stock,239665035.0,Consumer Discretionary,False
+REI,Ring Energy Inc. Common Stock,235267265.0,Energy,False
+ADCT,ADC Therapeutics SA Common Shares,225064109.0,Health Care,False
+ACV,Virtus Diversified Income & Convertible Fund Common Shares of Beneficial Interest,222596252.0,Finance,False
+DH,Definitive Healthcare Corp. Class A Common Stock,221163540.0,Technology,False
+NC,NACCO Industries Inc. Common Stock,214703473.0,Energy,False
+MBI,MBIA Inc. Common Stock,201012331.0,Finance,False
+UIS,Unisys Corporation New Common Stock,190357041.0,Technology,False
+AIV,Apartment Investment and Management Company Common Stock,179421613.0,Real Estate,False
+USBC,USBC Inc. Common Stock,140478653.0,Finance,False
+GNT,GAMCO Natural Resources Gold & Income Trust,133946933.0,Finance,False
+OEC,Orion S.A. Common Shares,121806416.0,Industrials,False
+EP,Empire Petroleum Corporation Common Stock,120331915.0,Energy,False
+EQ,Equillium Inc. Common Stock,93438535.0,Health Care,False
+XRX,Xerox Holdings Corporation Common Stock,81494545.0,Technology,False
+CHRS,Coherus Oncology Inc. Common Stock,60285382.0,Health Care,False
+POM,POMDOCTOR LIMITED Class A Ordinary Shares,59344126.0,Consumer Discretionary,False
+OM,Outset Medical Inc. Common Stock,53031998.0,Health Care,False
+SNT,Senstar Technologies Corporation Common Shares,47363256.0,Telecommunications,False
+RML,Resolution Minerals Ltd American Depositary Shares,38633976.0,,False
+CNF,CNFinance Holdings Limited American Depositary Shares each representing two hundred (200) Ordinary Shares,29039029.0,Finance,False
+MI,NFT Limited Class A Ordinary Share,26665110.0,Finance,False
+STI,Solidion Technology Inc. Common Stock,25317992.0,Miscellaneous,False
+KG,Kestrel Group Ltd.,20794386.0,Finance,False
+PMI,Picard Medical Inc. Common Stock,14931430.0,Health Care,False
+MOB,Mobilicom Limited Ordinary Shares,14283095.0,Industrials,False
+UCL,uCloudlink Group Inc. American Depositary Shares,13637026.0,Consumer Discretionary,False
+UPC,Universe Pharmaceuticals Inc. Class A Ordinary Shares,7034146.0,Health Care,False
+GP,GreenPower Motor Company Inc. Common Shares,2293340.0,Consumer Discretionary,False
+PARA,Parabolic Technologies Inc. Class A Common Stock,1511097.0,Technology,False
+UK,Ucommune International Ltd Class A Ordinary Shares,177623.0,Consumer Discretionary,False
+FMY,First Trust Mortgage Income Fund Common Shares of Beneficial Interest,0.0,Finance,False
+SRV,NXG Cushing Midstream Energy Fund Common Shares of Beneficial Interest,0.0,Finance,False
+BF-B,Brown Forman Corporation,,,True
+ABC,,,,
+ABI,,,,
+ABK,,,,
+ABMD,,,,
+ABS,,,,
+ACAS,,,,
+ACCOB,,,,
+ACE,,,,
+ACK,,,,
+ACS,,,,
+ADS,,,,
+AES,,,,
+AET,,,,
+AFS,,,,
+AGC,,,,
+AGN,,,,
+AGREA,,,,
+AHC,,,,
+AHM,,,,
+AHP,,,,
+AKS,,,,
+AL,,,,
+ALD,,,,
+ALTR,,,,
+ALXN,,,,
+AMB,,,,
+AMCC,,,,
+ANDV,,,,
+ANDW,,,,
+ANR,,,,
+ANSS,,,,
+ANTM,,,,
+ANV,,,,
+AOC,,,,
+AOL,,,,
+APCC,,,,
+APOL,,,,
+ARC,,,,
+ARG,,,,
+ARNC,,,,
+ASD,,,,
+ASN,,,,
+AT,,,,
+ATH,,,,
+ATVI,,,,
+AV,,,,
+AVB,,,,
+AVP,,,,
+AW,,,,
+AWE,,,,
+AYE,,,,
+AZA,,,,
+BAY,,,,
+BBBY,,,,
+BBI,,,,
+BBK,,,,
+BCR,,,,
+BDK,,,,
+BEL,,,,
+BEV,,,,
+BFI,,,,
+BFO,,,,
+BGE,,,,
+BGEN,,,,
+BGG,,,,
+BHGE,,,,
+BHI,,,,
+BIG,,,,
+BJS,,,,
+BK,,,,
+BKB,,,,
+BLI,,,,
+BLL,,,,
+BLS,,,,
+BLY,,,,
+BMC,,,,
+BMCS,,,,
+BMET,,,,
+BMG,,,,
+BMS,,,,
+BNI,,,,
+BOAT,,,,
+BOL,,,,
+BRCM,,,,
+BRL,,,,
+BS,,,,
+BSC,,,,
+BT,,,,
+BVSN,,,,
+BXLT,,,,
+CA,,,,
+CAM,,,,
+CBB,,,,
+CBE,,,,
+CBG,,,,
+CBH,,,,
+CBOE,,,,
+CBS,,,,
+CBSS,,,,
+CCE,,,,
+CCR,,,,
+CDAY,,,,
+CEFT,,,,
+CELG,,,,
+CEN,,,,
+CEPH,,,,
+CERN,,,,
+CFC,,,,
+CFL,,,,
+CFN,,,,
+CGP,,,,
+CHIR,,,,
+CHK,,,,
+CHL,,,,
+CHV,,,,
+CIN,,,,
+CIT,,,,
+CMA,,,,
+CMB,,,,
+CMCSK,,,,
+CMVT,,,,
+CMX,,,,
+CMY,,,,
+CNG,,,,
+CNXT,,,,
+COC,,,,
+COC-B,,,,
+COG,,,,
+COH,,,,
+COL,,,,
+COMS,,,,
+COV,,,,
+CPC,,,,
+CPGX,,,,
+CPL,,,,
+CPN,,,,
+CPQ,,,,
+CPWR,,,,
+CRR,,,,
+CS,,,,
+CSC,,,,
+CSE,,,,
+CSRA,,,,
+CTB,,,,
+CTL,,,,
+CTLT,,,,
+CTRA,,,,
+CTX,,,,
+CTXS,,,,
+CU,,,,
+CUM,,,,
+CVC,,,,
+CVG,,,,
+CVH,,,,
+CXO,,,,
+CYM,,,,
+CYR,,,,
+CZN,,,,
+CZT,,,,
+DAY,,,,
+DCN,,,,
+DDR,,,,
+DDS,,,,
+DF,,,,
+DFS,,,,
+DGN,,,,
+DI,,,,
+DIGI,,,,
+DISCA,,,,
+DISCK,,,,
+DISH,,,,
+DJ,,,,
+DL,,,,
+DLPH,,,,
+DNB,,,,
+DNR,,,,
+DO,,,,
+DPH,,,,
+DPS,,,,
+DRE,,,,
+DTV,,,,
+DV,,,,
+DWD,,,,
+DWDP,,,,
+EA,,,,
+ECH,,,,
+EDS,,,,
+EFU,,,,
+EK,,,,
+EMC,,,,
+ENDP,,,,
+ENE,,,,
+EOP,,,,
+EPG,,,,
+EQR,,,,
+ERTS,,,,
+ESRX,,,,
+ESV,,,,
+ET,,,,
+ETFC,,,,
+EVHC,,,,
+FB,,,,
+FBF,,,,
+FBHS,,,,
+FBO,,,,
+FBS,,,,
+FD,,,,
+FDC,,,,
+FDO,,,,
+FI,,,,
+FII,,,,
+FJ,,,,
+FL,,,,
+FLE,,,,
+FLIR,,,,
+FLM,,,,
+FLT,,,,
+FNM,,,,
+FO,,,,
+FON,,,,
+FPC,,,,
+FPL,,,,
+FRC,,,,
+FRE,,,,
+FRX,,,,
+FSH,,,,
+FSL,,,,
+FSR,,,,
+FTL,,,,
+FTN,,,,
+FTR,,,,
+FTU,,,,
+FWC,,,,
+GAS,,,,
+GBLX,,,,
+GCI,,,,
+GDT,,,,
+GDW,,,,
+GENZ,,,,
+GFS-A,,,,
+GGP,,,,
+GIDL,,,,
+GLD,,,,
+GLK,,,,
+GMCR,,,,
+GPS,,,,
+GPU,,,,
+GR,,,,
+GRA,,,,
+GRN,,,,
+GSX,,,,
+GTW,,,,
+GWF,,,,
+GX,,,,
+HAR,,,,
+HBI,,,,
+HBOC,,,,
+HCBK,,,,
+HCN,,,,
+HCP,,,,
+HCR,,,,
+HDI,,,,
+HES,,,,
+HET,,,,
+HFC,,,,
+HFS,,,,
+HI,,,,
+HM,,,,
+HMA,,,,
+HNZ,,,,
+HOLX,,,,
+HOT,,,,
+HOU,,,,
+HPC,,,,
+HPH,,,,
+HRC,,,,
+HRS,,,,
+HSP,,,,
+HWP,,,,
+I,,,,
+IACI,,,,
+IAD,,,,
+IGT,,,,
+IIN,,,,
+IKN,,,,
+IMNX,,,,
+INFO,,,,
+IPG,,,,
+JAVA,,,,
+JCP,,,,
+JDSU,,,,
+JEC,,,,
+JH,,,,
+JHF,,,,
+JNPR,,,,
+JNS,,,,
+JNY,,,,
+JOS,,,,
+JOY,,,,
+JOYG,,,,
+JP,,,,
+JR,,,,
+JWN,,,,
+K,,,,
+KFT,,,,
+KM,,,,
+KMG,,,,
+KORS,,,,
+KRB,,,,
+KRFT,,,,
+KRI,,,,
+KSE,,,,
+KSU,,,,
+KVUE,,,,
+KWP,,,,
+LDG,,,,
+LDW,,,,
+LEG,,,,
+LEH,,,,
+LIZ,,,,
+LLL,,,,
+LLTC,,,,
+LLX,,,,
+LM,,,,
+LO,,,,
+LOR,,,,
+LSI,,,,
+LTD,,,,
+LTR,,,,
+LUB,,,,
+LUK,,,,
+LVLT,,,,
+LXK,,,,
+MAY,,,,
+MCIC,,,,
+MCL,,,,
+MDP,,,,
+MDR,,,,
+MEA,,,,
+MEDI,,,,
+MEE,,,,
+MEL,,,,
+MER,,,,
+MERQ,,,,
+MES,,,,
+MFE,,,,
+MHFI,,,,
+MHP,,,,
+MHS,,,,
+MII,,,,
+MIL,,,,
+MJN,,,,
+MKG,,,,
+MMC,,,,
+MNK,,,,
+MOLX,,,,
+MON,,,,
+MOT,,,,
+MRO,,,,
+MST,,,,
+MTL,,,,
+MWD,,,,
+MWV,,,,
+MWW,,,,
+MXIM,,,,
+MYG,,,,
+MYL,,,,
+MZ,,,,
+N,,,,
+NAE,,,,
+NAV,,,,
+NBL,,,,
+NCC,,,,
+NCE,,,,
+NCR,,,,
+NFB,,,,
+NFX,,,,
+NGH,,,,
+NLC,,,,
+NLOK,,,,
+NLSN,,,,
+NLV,,,,
+NMK,,,,
+NOB,,,,
+NOBE,,,,
+NOVL,,,,
+NSI,,,,
+NSM,,,,
+NT,,,,
+NVLS,,,,
+NWS-A,,,,
+NXTL,,,,
+NYN,,,,
+NYX,,,,
+OAT,,,,
+ODP,,,,
+OG,,,,
+OGN,,,,
+OK,,,,
+OMX,,,,
+ONE,,,,
+ORX,,,,
+OWC,,,,
+PALM,,,,
+PBCT,,,,
+PBG,,,,
+PBY,,,,
+PCCW,,,,
+PCH,,,,
+PCL,,,,
+PCLN,,,,
+PCP,,,,
+PCS,,,,
+PDCO,,,,
+PDG,,,,
+PE,,,,
+PEAK,,,,
+PEL,,,,
+PET,,,,
+PETM,,,,
+PGL,,,,
+PGN,,,,
+PHA,,,,
+PHB,,,,
+PKI,,,,
+PKN,,,,
+PLL,,,,
+PMCS,,,,
+PMTC,,,,
+PNU,,,,
+PPW,,,,
+PRD,,,,
+PSFT,,,,
+PSKY,,,,
+PTV,,,,
+PVN,,,,
+PVT,,,,
+PWER,,,,
+PWJ,,,,
+PX,,,,
+PXD,,,,
+PZE,,,,
+PZL,,,,
+PZS,,,,
+QEP,,,,
+QLGC,,,,
+QRVO,,,,
+QTRN,,,,
+RAD,,,,
+RAI,,,,
+RATL,,,,
+RBD,,,,
+RBK,,,,
+RD,,,,
+RDC,,,,
+RE,,,,
+RGBK,,,,
+RHT,,,,
+RJR,,,,
+RKY,,,,
+RLM,,,,
+RN,,,,
+RNB,,,,
+ROH,,,,
+RRD,,,,
+RSH,,,,
+RTN,,,,
+RTN-B,,,,
+RX,,,,
+RYC,,,,
+SAF,,,,
+SAFC,,,,
+SAI,,,,
+SAPE,,,,
+SBL,,,,
+SBNY,,,,
+SCE,,,,
+SCG,,,,
+SCH,,,,
+SDS,,,,
+SEBL,,,,
+SEE,,,,
+SFA,,,,
+SFR,,,,
+SHLD,,,,
+SHN,,,,
+SIAL,,,,
+SIVB,,,,
+SK,,,,
+SLE,,,,
+SLR,,,,
+SMED,,,,
+SMI,,,,
+SMS,,,,
+SNI,,,,
+SNV,,,,
+SOTR,,,,
+SOV,,,,
+SPC,,,,
+SPLS,,,,
+SRCL,,,,
+SRR,,,,
+STA,,,,
+STJ,,,,
+STO,,,,
+STR,,,,
+SUB,,,,
+SUN,,,,
+SUNW,,,,
+SV,,,,
+SVU,,,,
+SWN,,,,
+SWY,,,,
+SYMC,,,,
+TA,,,,
+TAN,,,,
+TAP-B,,,,
+TCOMA,,,,
+TDM,,,,
+TECH,,,,
+TEG,,,,
+TEK,,,,
+TFCF,,,,
+TFCFA,,,,
+TGNA,,,,
+TIE,,,,
+TIF,,,,
+TIN,,,,
+TLAB,,,,
+TMK,,,,
+TMPW,,,,
+TNB,,,,
+TNV,,,,
+TOS,,,,
+TOY,,,,
+TRB,,,,
+TRW,,,,
+TSG,,,,
+TSO,,,,
+TSS,,,,
+TUP,,,,
+TWC,,,,
+TWTR,,,,
+TWX,,,,
+TXU,,,,
+TYC,,,,
+UA-C,,,,
+UCC,,,,
+UCM,,,,
+UEP,,,,
+UMG,,,,
+UN,,,,
+UPR,,,,
+USH,,,,
+USHC,,,,
+USS,,,,
+UST,,,,
+USW,,,,
+UTX,,,,
+UVN,,,,
+VAR,,,,
+VAT,,,,
+VIA-B,,,,
+VIAB,,,,
+VIAC,,,,
+VO,,,,
+VTSS,,,,
+WAG,,,,
+WAI,,,,
+WAMU,,,,
+WBA,,,,
+WBD,,,,
+WCG,,,,
+WCOM,,,,
+WFM,,,,
+WFMI,,,,
+WFR,,,,
+WFT,,,,
+WIN,,,,
+WLA,,,,
+WLL,,,,
+WLP,,,,
+WLTW,,,,
+WMI,,,,
+WMTT,,,,
+WMX,,,,
+WPI,,,,
+WPO,,,,
+WPX,,,,
+WRK,,,,
+WTHG,,,,
+WWY,,,,
+WX,,,,
+WYE,,,,
+WYN,,,,
+X,,,,
+XEC,,,,
+XL,,,,
+XLNX,,,,
+XON,,,,
+XTO,,,,
+YELL,,,,
+YHOO,,,,
+YNR,,,,
+ZMH,,,,
