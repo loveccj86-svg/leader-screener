@@ -1,0 +1,25 @@
+name: 미국 명단 종목 2008년 이전 최고가 수집
+on:
+  push:
+    branches: [backtest-ema60]
+    paths: ["backtest/usl_prehigh_fetch.py", ".github/workflows/backtest-usl-prehigh.yml"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install yfinance pandas
+      - run: python backtest/usl_prehigh_fetch.py
+      - run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add backtest/results_usl
+          git commit -m "미국 명단 종목 2008년 이전 최고가 수집 결과 [skip ci]" || true
+          git pull --rebase || true
+          git push
