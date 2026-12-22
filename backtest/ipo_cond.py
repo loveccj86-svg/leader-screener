@@ -13,10 +13,10 @@ ev = ev[(ev.surge >= 0.3) & ev.hit]; ev["key"] = ev.code + "_" + ev.peak_date
 OPEN0 = dict(zip(ev.key, ev.open0))
 
 
-def sim2(e, tp=(), trail=None, stop=0.30, tstop=None, astop=None, maxd=504, log=False):
+def sim2(e, tp=(), trail=None, stop=0.30, tstop=None, astop=None, maxd=504, log=False, lv=None, start=None):
     """10분할 매수 + 익절 tp[(수익,비중)] + 트레일 + 고점대비 종가 손절 + 시간손절(첫 매수 뒤 tstop일 종가) ."""
     X = e["S"]; o, h, l, c = X["o"], X["h"], X["l"], X["c"]; n = len(c)
-    pk = e["peak"]; lv = pk * L.LV; i0 = e["i0"]
+    pk = e["peak"]; lv = pk * (L.LV if lv is None else np.asarray(lv)); i0 = e["i0"] if start is None else start
     filled = np.zeros(10, bool); sh = 0.0; cost = 0.0; cin = 0.0; cout = 0.0; sold = 0.0; ti = 0; hi = None; first = None; mk = []
     def fin(i, how, px=None):
         nonlocal cout
