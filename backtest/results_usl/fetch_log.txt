@@ -1,0 +1,351 @@
+$ABMD: possibly delisted; no timezone found
+$ABC: possibly delisted; no timezone found
+$ACE: possibly delisted; no timezone found
+$ACAS: possibly delisted; no timezone found
+$ACS: possibly delisted; no timezone found
+$ADS: possibly delisted; no timezone found
+
+6 Failed downloads:
+['ABMD', 'ABC', 'ACE', 'ACAS', 'ACS', 'ADS']: possibly delisted; no timezone found
+대상 5754 스팩 제외 277
+0 94 못 받음 6
+$AGN: possibly delisted; no timezone found
+$AET: possibly delisted; no timezone found
+
+2 Failed downloads:
+['AGN', 'AET']: possibly delisted; no timezone found
+100 191 못 받음 8
+$AKS: possibly delisted; no timezone found
+$ALTR: possibly delisted; no timezone found
+$ALXN: possibly delisted; no timezone found
+
+3 Failed downloads:
+['AKS', 'ALTR', 'ALXN']: possibly delisted; no timezone found
+200 288 못 받음 11
+$ARNC: possibly delisted; no timezone found
+$ANTM: possibly delisted; no timezone found
+$AOC: possibly delisted; no timezone found
+$ARG: possibly delisted; no timezone found
+$APOL: possibly delisted; no timezone found
+$ANDV: possibly delisted; no timezone found
+$ANR: possibly delisted; no timezone found
+
+7 Failed downloads:
+['ARNC', 'ANTM', 'AOC', 'ARG', 'APOL', 'ANDV', 'ANR']: possibly delisted; no timezone found
+300 379 못 받음 18
+$ATVI: possibly delisted; no timezone found
+
+1 Failed download:
+['ATVI']: possibly delisted; no timezone found
+400 477 못 받음 19
+$AVP: possibly delisted; no timezone found
+$AYE: possibly delisted; no timezone found
+
+2 Failed downloads:
+['AVP', 'AYE']: possibly delisted; no timezone found
+500 574 못 받음 21
+$BHI: possibly delisted; no timezone found
+$BHGE: possibly delisted; no timezone found
+$BDK: possibly delisted; no timezone found
+$BIG: possibly delisted; no timezone found
+$BCR: possibly delisted; no timezone found
+
+5 Failed downloads:
+['BHI', 'BHGE', 'BDK', 'BIG', 'BCR']: possibly delisted; no timezone found
+600 668 못 받음 26
+$BK: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+$BJS: possibly delisted; no timezone found
+$BLL: possibly delisted; no timezone found
+$BMC: possibly delisted; no timezone found
+$BMS: possibly delisted; no timezone found
+$BNI: possibly delisted; no timezone found
+
+6 Failed downloads:
+['BK']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+['BJS', 'BLL', 'BMC', 'BMS', 'BNI']: possibly delisted; no timezone found
+700 762 못 받음 32
+$BRCM: possibly delisted; no timezone found
+$BXLT: possibly delisted; no timezone found
+
+2 Failed downloads:
+['BRCM', 'BXLT']: possibly delisted; no timezone found
+800 860 못 받음 34
+$CA: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+$CBG: possibly delisted; no timezone found
+$CBE: possibly delisted; no timezone found
+$CDAY: possibly delisted; no timezone found
+$CCE: possibly delisted; no timezone found
+$CBS: possibly delisted; no timezone found
+
+6 Failed downloads:
+['CA']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+['CBG', 'CBE', 'CDAY', 'CCE', 'CBS']: possibly delisted; no timezone found
+900 954 못 받음 40
+$CHK: possibly delisted; no timezone found
+$CFN: possibly delisted; no timezone found
+$CEPH: possibly delisted; no timezone found
+$CERN: possibly delisted; no timezone found
+$CELG: possibly delisted; no timezone found
+
+5 Failed downloads:
+['CHK', 'CFN', 'CEPH', 'CERN', 'CELG']: possibly delisted; no timezone found
+1000 1048 못 받음 45
+$CMCSK: possibly delisted; no timezone found
+$CMA: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+$CIT: possibly delisted; no timezone found
+
+3 Failed downloads:
+['CMCSK', 'CIT']: possibly delisted; no timezone found
+['CMA']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+1100 1144 못 받음 48
+$CPGX: possibly delisted; no timezone found
+$COV: possibly delisted; no timezone found
+$COH: possibly delisted; no timezone found
+$COL: possibly delisted; no timezone found
+$COG: possibly delisted; no timezone found
+
+5 Failed downloads:
+['CPGX', 'COV', 'COH', 'COL', 'COG']: possibly delisted; no timezone found
+1200 1239 못 받음 53
+$CTL: possibly delisted; no timezone found
+$CTX: possibly delisted; no timezone found
+$CSC: possibly delisted; no timezone found
+$CTXS: possibly delisted; no timezone found
+$CTLT: possibly delisted; no timezone found
+$CVC: possibly delisted; no timezone found
+$CVG: possibly delisted; no timezone found
+$CTRA: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+$CVH: possibly delisted; no timezone found
+
+9 Failed downloads:
+['CTL', 'CTX', 'CSC', 'CTXS', 'CTLT', 'CVC', 'CVG', 'CVH']: possibly delisted; no timezone found
+['CTRA']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+1300 1330 못 받음 62
+$DFS: possibly delisted; no timezone found
+$CXO: possibly delisted; no timezone found
+$DF: possibly delisted; no timezone found
+$DDR: possibly delisted; no timezone found
+$DAY: possibly delisted; no timezone found
+
+5 Failed downloads:
+['DFS', 'CXO', 'DF', 'DDR', 'DAY']: possibly delisted; no timezone found
+1400 1424 못 받음 67
+$DISH: possibly delisted; no timezone found
+$DNR: possibly delisted; no timezone found
+$DISCA: possibly delisted; no timezone found
+$DWDP: possibly delisted; no timezone found
+$DRE: possibly delisted; no timezone found
+$DISCK: possibly delisted; no timezone found
+$DLPH: possibly delisted; no timezone found
+$DNB: possibly delisted; no timezone found
+$DTV: possibly delisted; no timezone found
+$DPS: possibly delisted; no timezone found
+$DO: possibly delisted; no timezone found
+
+11 Failed downloads:
+['DISH', 'DNR', 'DISCA', 'DWDP', 'DRE', 'DISCK', 'DLPH', 'DNB', 'DTV', 'DPS', 'DO']: possibly delisted; no timezone found
+1500 1511 못 받음 78
+$EK: possibly delisted; no timezone found
+
+1 Failed download:
+['EK']: possibly delisted; no timezone found
+1600 1609 못 받음 79
+$ESRX: possibly delisted; no timezone found
+$ERTS: possibly delisted; no timezone found
+$ENDP: possibly delisted; no timezone found
+
+3 Failed downloads:
+['ESRX', 'ERTS', 'ENDP']: possibly delisted; no timezone found
+1700 1705 못 받음 82
+$EVHC: possibly delisted; no timezone found
+$ETFC: possibly delisted; no timezone found
+$ESV: possibly delisted; no timezone found
+$FBHS: possibly delisted; no timezone found
+
+4 Failed downloads:
+['EVHC', 'ETFC', 'ESV', 'FBHS']: possibly delisted; no timezone found
+1800 1801 못 받음 86
+$FLIR: possibly delisted; no timezone found
+$FL: possibly delisted; no timezone found
+$FDO: possibly delisted; no timezone found
+$FLT: possibly delisted; no timezone found
+$FI: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+
+5 Failed downloads:
+['FLIR', 'FL', 'FDO', 'FLT']: possibly delisted; no timezone found
+['FI']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+1900 1895 못 받음 91
+$FRC: possibly delisted; no timezone found
+$FO: possibly delisted; no timezone found
+$FPL: possibly delisted; no timezone found
+$FRX: possibly delisted; no timezone found
+$FTR: possibly delisted; no timezone found
+
+5 Failed downloads:
+['FRC', 'FO', 'FPL', 'FRX', 'FTR']: possibly delisted; no timezone found
+2000 1989 못 받음 96
+$GCI: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+$GAS: possibly delisted; no timezone found
+$GGP: possibly delisted; no timezone found
+
+34 Failed downloads:
+['GCI']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+['GAS', 'GGP']: possibly delisted; no timezone found
+['GGT', 'GDYN', 'GIX', 'GIXI', 'GEN', 'GIFT', 'GILT', 'GECC', 'GIB', 'GEO', 'GDRX', 'GERN', 'GFI', 'GDS', 'GDTC', 'GATX', 'GBLI', 'GDEV', 'GDDY', 'GIW', 'GIC', 'GENI', 'GDL', 'GIGM', 'GBC', 'GCV', 'GDHG', 'GEG', 'GGAL', 'GHC', 'GIPR']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+2100 2055 못 받음 130
+$GR: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+
+37 Failed downloads:
+['GR']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+['GPS', 'GRML', 'GLXY', 'GROW', 'GL', 'GPI', 'GLW', 'GRAB', 'GNRC', 'GOW', 'GOLD', 'GNS', 'GP', 'GROV', 'GLOB', 'GMEX', 'GRI', 'GNTX', 'GOOG', 'GRO', 'GMCR', 'GRMN', 'GLOO', 'GME', 'GNK', 'GOOGL', 'GRCE', 'GPK', 'GLSI', 'GRBK', 'GPRO', 'GRF', 'GOLF', 'GROY', 'GOAI', 'GLND']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+2200 2118 못 받음 167
+
+75 Failed downloads:
+['HCN', 'GTM', 'GWRE', 'GRWG', 'GXO', 'HCHL', 'GWAV', 'GTEN', 'HBNB', 'HDRN', 'HFBL', 'HES', 'HDB', 'HAWK', 'HAFN', 'GTIM', 'GTX', 'HCIC', 'HDL', 'GURE', 'HBM', 'HBAN', 'GUT', 'GRPN', 'HEQ', 'HCSG', 'HEI', 'HCI', 'HBCP', 'HERZ', 'HCA', 'GRVY', 'GSK', 'HAIN', 'HAR', 'GWRS', 'HCM', 'HCP', 'GUNN', 'GSUN', 'HCC', 'HAPN', 'HCWB', 'GYGY', 'HBIO', 'HAL', 'HELE', 'HBNC', 'GTLB', 'GSBD', 'HELP', 'HCKT', 'HE', 'HEPS', 'HAFC', 'HDSN', 'HCAT', 'HAS', 'HAE', 'GTN', 'GTY', 'GSIW', 'GS', 'HBB', 'GTBP', 'HBI', 'GSAT', 'GSIT', 'GWW', 'HCBK', 'GRSD', 'GTES', 'GXAI', 'GSM', 'GSHD']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+2300 2143 못 받음 242
+
+87 Failed downloads:
+['HFC', 'HSP', 'HLN', 'HOV', 'HIPO', 'HSCS', 'HNVR', 'HPE', 'HSBC', 'HGV', 'HTB', 'HPK', 'HGTY', 'HON', 'HOST', 'HSIC', 'HOS', 'HST', 'HNRG', 'HL', 'HLMN', 'HLIT', 'HSY', 'HIG', 'HIW', 'HSAI', 'HOWL', 'HNZ', 'HLIO', 'HLF', 'HIHO', 'HLT', 'HRZN', 'HNNA', 'HGLB', 'HGBL', 'HPP', 'HTD', 'HOPE', 'HSHP', 'HP', 'HOUR', 'HNST', 'HSDT', 'HKD', 'HIMS', 'HOLX', 'HMC', 'HNGE', 'HQY', 'HQ', 'HQL', 'HIFS', 'HIMX', 'HIVE', 'HII', 'HFFG', 'HR', 'HOT', 'HMH', 'HMN', 'HG', 'HQI', 'HRTG', 'HQH', 'HRI', 'HOLO', 'HROW', 'HOOD', 'HPQ', 'HNI', 'HMR', 'HHS', 'HLLY', 'HIND', 'HLP', 'HRL', 'HIX', 'HTCR', 'HOVR', 'HMY', 'HRTX', 'HLNE', 'HOG', 'HLI', 'HRS', 'HSTM']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+2400 2156 못 받음 329
+
+34 Failed downloads:
+['IGT', 'HXL', 'IIF', 'IFBD', 'HTFL', 'IHS', 'IIIN', 'IDR', 'HUM', 'ICU', 'HURA', 'HTHT', 'HUBC', 'ICL', 'IH', 'HYPD', 'HUMA', 'IFS', 'HYT', 'IE', 'IFF', 'IIIV', 'HWBK', 'HTT', 'IART', 'HY', 'IDA', 'IDYA', 'HYFT', 'HTH', 'IAUX', 'IFRX', 'IEX', 'ICHR']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+2500 2222 못 받음 363
+$IPG: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+
+1 Failed download:
+['IPG']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+2600 2321 못 받음 364
+
+73 Failed downloads:
+['JDSU', 'JANX', 'IRDM', 'JFU', 'IVR', 'IX', 'IVF', 'JBS', 'JACK', 'IRS', 'JCP', 'ISPC', 'ITRN', 'JMSB', 'ITIC', 'JNJ', 'JCE', 'ISPR', 'J', 'JELD', 'JFR', 'JL', 'ISBA', 'JBTM', 'JAKK', 'JLHL', 'JD', 'IRLA', 'JF', 'IQV', 'JHS', 'IRMD', 'IVT', 'JBSS', 'ITRI', 'IQMX', 'IREN', 'JCAP', 'JMM', 'IVA', 'ITP', 'IQI', 'JBGS', 'IPX', 'JEF', 'JJSF', 'ITW', 'IVDA', 'JAZZ', 'JKHY', 'JBHT', 'JCTC', 'JAGX', 'IR', 'IRTC', 'IRIX', 'JMIA', 'ISTR', 'IZEA', 'JHI', 'ITG', 'JKS', 'JCSE', 'IXHL', 'ISD', 'JMKE', 'JBIO', 'JEC', 'JLL', 'JAVA', 'ITRG', 'JLS', 'JBL']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+2700 2348 못 받음 437
+$K: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+
+87 Failed downloads:
+['JNS', 'JXG', 'JYNT', 'KNF', 'KAI', 'KMT', 'JOYG', 'JUNS', 'KFT', 'KARO', 'JOF', 'KNDI', 'KALA', 'KHC', 'JZXN', 'KBH', 'KNSL', 'KBDC', 'JVA', 'KELYB', 'JNY', 'JNPR', 'KBR', 'KLIC', 'KODK', 'KGEI', 'KLTR', 'KE', 'KF', 'KEEL', 'KLC', 'KO', 'KKR', 'KARD', 'KLAC', 'KLRS', 'JWN', 'JZ', 'KIM', 'KMDA', 'KB', 'KOD', 'KDP', 'KGS', 'JRI', 'KDK', 'KIDS', 'KGC', 'KELYA', 'KFRC', 'JOYY', 'JOBY', 'KLXE', 'KMB', 'KOP', 'JSPR', 'KEX', 'KBON', 'JPM', 'KINS', 'KEY', 'JOB', 'JRS', 'JQC', 'KNX', 'KIDZ', 'KEP', 'KD', 'KMX', 'JOY', 'KMTS', 'KLRA', 'KMRK', 'KC', 'KNSA', 'KN', 'KLAR', 'JTAI', 'KITT', 'JXN', 'KMPR', 'JRSH', 'KBSX', 'KEN', 'KOPN', 'KFFB']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+['K']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+2800 2361 못 받음 524
+
+86 Failed downloads:
+['KORS', 'L', 'LAZ', 'LCNB', 'LAWR', 'LEVI', 'LAMR', 'LFCR', 'LASR', 'LADR', 'KRNT', 'LCU', 'KTB', 'LAES', 'KPLT', 'KYMR', 'LEDS', 'LASE', 'KRNY', 'LBRX', 'LEA', 'LBTYK', 'KTTA', 'LDI', 'KRFT', 'LAW', 'KTOS', 'KPET', 'KROS', 'KRG', 'KR', 'KOS', 'LFMD', 'KVUE', 'KRO', 'LCUT', 'LENZ', 'LAR', 'KYIV', 'LANV', 'KYTX', 'KUST', 'LCFY', 'KRC', 'LARK', 'KURA', 'KRUS', 'KZIA', 'LCTX', 'LEG', 'LAND', 'LEN', 'KRRO', 'LEE', 'KPRX', 'KYN', 'KVYO', 'KXIN', 'LAUR', 'KOSS', 'KRSA', 'LE', 'KWY', 'KRKR', 'LCLN', 'LAC', 'KRYS', 'KYNB', 'LDOS', 'LABT', 'KRMD', 'LEGN', 'LEO', 'KTCC', 'LFS', 'KSU', 'LBRT', 'LBGJ', 'LFST', 'KVHI', 'LBTYA', 'LCII', 'LAD', 'LAKE', 'LCID', 'LECO']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+2900 2375 못 받음 610
+
+44 Failed downloads:
+['LLTC', 'LLYVK', 'LM', 'LIVE', 'LONA', 'LODE', 'LHAI', 'LOVE', 'LMNR', 'LNTH', 'LSE', 'LIN', 'LMB', 'LNG', 'LLL', 'LOCO', 'LRE', 'LPL', 'LLYVA', 'LPTH', 'LIEN', 'LHSW', 'LIVN', 'LSAK', 'LSBK', 'LMT', 'LHX', 'LFTO', 'LIFE', 'LII', 'LOAR', 'LQDT', 'LPA', 'LOT', 'LGND', 'LINC', 'LFWD', 'LOBO', 'LIF', 'LGCY', 'LRCX', 'LINE', 'LOAN', 'LGIH']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+3000 2430 못 받음 654
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+
+99 Failed downloads:
+['LVLT', 'LUCY', 'LTRN', 'MAIA', 'MAIN', 'MBX', 'MBBC', 'LXEO', 'LTC', 'LTM', 'MB', 'LZ', 'LSTA', 'LSF', 'LVS', 'LSPD', 'LU', 'MAAS', 'MAYS', 'MATX', 'MCBS', 'LTRX', 'MBOT', 'LUCK', 'MC', 'LYTS', 'LUK', 'MBI', 'MAIR', 'MAN', 'MANE', 'LYCA', 'MAX', 'MCB', 'MBIO', 'LUCD', 'LTGR', 'LZMH', 'MBAI', 'MAKO', 'MATH', 'MAT', 'MCFT', 'MBLY', 'LZM', 'LUNG', 'LXU', 'MCD', 'LYFT', 'MAC', 'MA', 'MASS', 'MBIN', 'LSTR', 'MBUU', 'LWAY', 'LVO', 'LUD', 'LSI', 'MARA', 'LXK', 'MANH', 'MAZE', 'M', 'LWLG', 'MAR', 'LTD', 'LVLU', 'LZB', 'MBGL', 'MBRX', 'LX', 'MAS', 'LYNX', 'LXEH', 'MAMO', 'LXRX', 'LUV', 'LTH', 'LYB', 'LUNR', 'MATW', 'MAGH', 'LYV', 'MBC', 'LUXE', 'LYG', 'MAA', 'MBWM', 'MAGN', 'LTBR', 'LYEL', 'LTGO', 'MASK', 'LVWR', 'LW', 'MAMA', 'LUMN', 'MATV']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+3100 2431 못 받음 753
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+
+91 Failed downloads:
+['MJN', 'MDP', 'MGNX', 'MG', 'MDCX', 'MET', 'MGRX', 'MDBH', 'MGX', 'MGNI', 'MDWD', 'MF', 'MH', 'MENS', 'MDT', 'MIY', 'MCO', 'MFM', 'MHFI', 'MGIH', 'MHK', 'MKDW', 'MIN', 'MFC', 'MCI', 'MFIN', 'MIDD', 'MEE', 'MHO', 'MIST', 'MDRN', 'MFG', 'MDXH', 'MHH', 'MGEE', 'MI', 'MITQ', 'MCHP', 'MCN', 'MFE', 'MITK', 'MGM', 'MCK', 'MICC', 'MFIC', 'METCB', 'MKC', 'MGRC', 'MIRM', 'METC', 'MIL', 'MD', 'MESO', 'MDB', 'MCS', 'MEI', 'MHD', 'MGY', 'MEDP', 'MGTX', 'MHP', 'MDAI', 'MHF', 'MDIA', 'MITT', 'MFP', 'MDRR', 'MCRB', 'MDLZ', 'MGN', 'MED', 'MCRI', 'MGYR', 'MGF', 'MCHB', 'MDU', 'MHS', 'MIR', 'MCY', 'MIND', 'MCRP', 'MGRT', 'MEGL', 'MEC', 'MEOH', 'MFA', 'MDLN', 'MCHX', 'META', 'MFI', 'MELI']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+3200 2440 못 받음 844
+
+54 Failed downloads:
+['MMC', 'MLPB', 'MREO', 'MOBX', 'MKZR', 'MLKN', 'MRM', 'MMS', 'MLAB', 'MOMO', 'MLSS', 'MOT', 'MNY', 'MP', 'MSC', 'MPA', 'MMT', 'MRVI', 'MNTN', 'MPB', 'MNSB', 'MNK', 'MPV', 'MSBI', 'MNDR', 'MKSI', 'MRDN', 'MRKR', 'MLI', 'MLCI', 'MKL', 'MLM', 'MOV', 'MNKD', 'MOBI', 'MRO', 'MON', 'MNDO', 'MMYT', 'MPTI', 'MOD', 'MRSH', 'MOLN', 'MNOV', 'MNRO', 'MRNA', 'MRK', 'MMA', 'MOVE', 'MMU', 'MOLX', 'MLYS', 'MLP', 'MNTK']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+3300 2485 못 받음 898
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+
+59 Failed downloads:
+['MXIM', 'MVST', 'MU', 'MSGK', 'MSDL', 'MWW', 'NAAS', 'NAVI', 'MWYN', 'MWV', 'MVBF', 'MSI', 'NARA', 'MTR', 'MTB', 'MUSA', 'MX', 'MWH', 'MTH', 'MYRG', 'MTN', 'MTRX', 'NAN', 'MWA', 'MXE', 'MZTI', 'MUFG', 'MSGM', 'MUJ', 'MUA', 'MTZ', 'MTDR', 'MTRI', 'MXC', 'MSGE', 'MTD', 'MTNB', 'MTX', 'NAMI', 'MXF', 'NAC', 'MYL', 'NABL', 'MTW', 'NACB', 'NANO', 'MT', 'MYND', 'MYSZ', 'MYGN', 'MSTR', 'MYO', 'MXL', 'NAVN', 'MYPS', 'NAMS', 'MTCH', 'MTEX', 'NAT']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+3400 2526 못 받음 957
+
+93 Failed downloads:
+['NLOK', 'NIPG', 'NB', 'NKLR', 'NEWT', 'NKTX', 'NBP', 'NBH', 'NGS', 'NIVF', 'NDAQ', 'NDLS', 'NCT', 'NIXX', 'NBIS', 'NCMI', 'NG', 'NLSN', 'NBHC', 'NKSH', 'NGEN', 'NKE', 'NEXN', 'NJR', 'NEM', 'NBB', 'NHC', 'NIM', 'NEOG', 'NICM', 'NHI', 'NCTY', 'NLOP', 'NCRA', 'NFGC', 'NCI', 'NC', 'NEGG', 'NEXT', 'NGVC', 'NERV', 'NIE', 'NBXG', 'NBBK', 'NCPL', 'NEPH', 'NGVT', 'NEE', 'NBTB', 'NFJ', 'NL', 'NKX', 'NHS', 'NEUP', 'NCEL', 'NCDL', 'NFE', 'NCNO', 'NCNA', 'NIKI', 'NKTR', 'NBIX', 'NEON', 'NCA', 'NIU', 'NIQ', 'NCV', 'NFG', 'NHIV', 'NIO', 'NBR', 'NBL', 'NEWP', 'NDSN', 'NEO', 'NGNE', 'NE', 'NBTX', 'NGG', 'NHTC', 'NBN', 'NICE', 'NEA', 'NCZ', 'NCLH', 'NI', 'NEXM', 'NEU', 'NEXA', 'NCEW', 'NFLX', 'NEOV', 'NEXR']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+3500 2533 못 받음 1050
+
+96 Failed downloads:
+['NOVL', 'NMAD', 'NSSC', 'NODK', 'NOMD', 'NMAI', 'NSLR', 'NOMA', 'NSIT', 'NPB', 'NTH', 'NOK', 'NTST', 'NMR', 'NNY', 'NNBR', 'NTGR', 'NTRP', 'NLST', 'NOVT', 'NNNN', 'NOW', 'NRG', 'NTB', 'NPKI', 'NOEM', 'NRP', 'NTES', 'NSRX', 'NPWR', 'NSPR', 'NRIX', 'NTRA', 'NUE', 'NTRB', 'NOV', 'NP', 'NORD', 'NN', 'NTCT', 'NMFC', 'NUS', 'NOAH', 'NTRS', 'NPV', 'NMG', 'NNN', 'NNOX', 'NPCE', 'NRK', 'NSM', 'NTNX', 'NRC', 'NPK', 'NNE', 'NLY', 'NTHI', 'NSP', 'NRXP', 'NMI', 'NRO', 'NUCL', 'NRIM', 'NTIP', 'NML', 'NTSK', 'NNDM', 'NRGV', 'NOG', 'NOC', 'NTLA', 'NSYS', 'NTCL', 'NSC', 'NMRA', 'NMT', 'NPT', 'NMS', 'NOA', 'NTIC', 'NPO', 'NTAP', 'NNI', 'NU', 'NRDY', 'NTWK', 'NPCT', 'NUR', 'NMRK', 'NRDS', 'NMAX', 'NMTC', 'NNVC', 'NRT', 'NUAI', 'NRSN']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+3600 2537 못 받음 1146
+
+89 Failed downloads:
+['NVLS', 'NXPI', 'OCSL', 'NVDA', 'OGC', 'NUWE', 'OFRM', 'NVTS', 'NVA', 'NXB', 'NXPL', 'NXG', 'NVCT', 'NVGS', 'OFIX', 'ODP', 'NWBI', 'OGEN', 'O', 'NVRI', 'OBAI', 'OBE', 'NVMI', 'OBDC', 'NX', 'NXRT', 'OFLX', 'NXDT', 'NXH', 'ODTX', 'NWG', 'NYT', 'OCUL', 'NXTS', 'NVT', 'NVX', 'NVEC', 'OCTV', 'OCGN', 'OCC', 'NWGL', 'NXAT', 'OFS', 'OCG', 'OCCI', 'NXDR', 'OGN', 'NYC', 'NZF', 'NUVB', 'NVO', 'OGE', 'NXP', 'NVCR', 'OCFC', 'NVS', 'NXST', 'OBIO', 'NXT', 'ODFL', 'ODYS', 'NVNO', 'NWL', 'NWSA', 'OFG', 'NUW', 'NYAX', 'NYX', 'NVAX', 'NWCL', 'NXGL', 'NYXH', 'NWS', 'OEC', 'NVST', 'ODC', 'OESX', 'NXTT', 'OFAL', 'ODD', 'OGI', 'OGS', 'NVR', 'OBK', 'NWN', 'NUV', 'OC', 'NWPX', 'OBX']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+3700 2548 못 받음 1235
+3800 2648 못 받음 1235
+
+96 Failed downloads:
+['PBG', 'PAYO', 'PDX', 'PACK', 'OVLY', 'PBI', 'OXM', 'PBH', 'PARK', 'PCL', 'PBLS', 'PAL', 'PAMT', 'PAI', 'PATK', 'PAC', 'PARR', 'PCYO', 'PDC', 'PAXS', 'PDCC', 'PAX', 'OXLC', 'PCN', 'PCF', 'OVV', 'PC', 'P', 'PBFS', 'PCM', 'PAAS', 'PCLA', 'PCB', 'PBA', 'OWLS', 'PAGP', 'PANW', 'PDFS', 'OWL', 'PARA', 'PAYS', 'PCTY', 'PCVX', 'PEBO', 'PAVM', 'PBR', 'PDEX', 'PAVS', 'PBM', 'PAYP', 'PAG', 'OWLT', 'PDLB', 'PEBK', 'PDCO', 'PBCT', 'PBF', 'PEB', 'PCP', 'PD', 'PACB', 'PAHC', 'PACS', 'PBT', 'PANL', 'PALI', 'PAR', 'PAGS', 'OXSQ', 'PEAK', 'OXY', 'PDI', 'PBYI', 'PAAI', 'PCLN', 'PDM', 'PCS', 'PDYN', 'PAYX', 'PAYC', 'OVID', 'PDSB', 'PCOR', 'PAM', 'PB', 'PASW', 'PDD', 'PDS', 'PCG', 'PBAM', 'PCAR', 'OXBR', 'PAY', 'PBHC', 'PATH', 'PDT']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+3900 2652 못 받음 1331
+
+79 Failed downloads:
+['PGN', 'PKBK', 'PFGC', 'PLGO', 'PHG', 'PMAX', 'PLBY', 'PHI', 'PHM', 'PETM', 'PFSA', 'PLUT', 'PLAG', 'PECO', 'PHUN', 'PLOW', 'PGR', 'PLSM', 'PED', 'PFX', 'PJT', 'PH', 'PEN', 'PFSI', 'PICS', 'PMA', 'PLAY', 'PLUR', 'PGP', 'PHIN', 'PERI', 'PLG', 'PGEN', 'PINS', 'PLRZ', 'PFS', 'PHVS', 'PLPC', 'PLMR', 'PHIO', 'PG', 'PLL', 'PK', 'PKX', 'PLTK', 'PLYX', 'PFN', 'PKI', 'PENG', 'PHAT', 'PGNY', 'PLSE', 'PMEC', 'PLUS', 'PFL', 'PKG', 'PLTR', 'PKOH', 'PEG', 'PFE', 'PI', 'PFG', 'PFAI', 'PHOS', 'PLRX', 'PLX', 'PENN', 'PEO', 'PL', 'PLUG', 'PIPR', 'PII', 'PLXS', 'PHK', 'PHOE', 'PGZ', 'PMI', 'PETZ', 'PIII']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+4000 2673 못 받음 1410
+4100 2772 못 받음 1410
+
+99 Failed downloads:
+['QEP', 'QMLS', 'PTIV', 'QTEX', 'QUBT', 'PYXS', 'QQQX', 'PTHS', 'PYPL', 'RBA', 'RADX', 'PX', 'RAI', 'RBNE', 'PUSA', 'PUMP', 'PXLW', 'QNST', 'QH', 'QSI', 'QMCO', 'PXED', 'QNTM', 'QUAD', 'PYT', 'RAND', 'RAYA', 'RBCAA', 'QTRX', 'QCOM', 'PYPD', 'PW', 'PTN', 'QURE', 'QGEN', 'PULM', 'RAVE', 'QVCG', 'PWCM', 'RA', 'RBLX', 'RAPP', 'QTTB', 'QXL', 'RBRK', 'PTLO', 'PXD', 'QNT', 'RAL', 'PVH', 'QXO', 'QNC', 'PUK', 'Q', 'QTI', 'PTV', 'PZG', 'PWRL', 'RACC', 'QS', 'RBBN', 'QUIK', 'RAIN', 'RC', 'RANI', 'QCLS', 'RBKB', 'RAIL', 'QDEL', 'QTWO', 'PWP', 'RBC', 'PXS', 'QBTS', 'QNRX', 'PVLA', 'PWR', 'PUBM', 'PTRN', 'PTON', 'RACE', 'QRHC', 'PURR', 'RCAT', 'RBB', 'QRVO', 'QLGC', 'QLYS', 'QNBC', 'RACV', 'R', 'QSR', 'RARE', 'PZZA', 'QUIT', 'QFIN', 'QUCY', 'QCRH', 'QNME']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+4200 2773 못 받음 1509
+
+77 Failed downloads:
+['RE', 'RLGT', 'RDIB', 'RDY', 'RDW', 'RIG', 'RDHL', 'RDC', 'RITR', 'REVB', 'RKLB', 'RCS', 'REXR', 'RDVT', 'RCBC', 'RKDA', 'RLMD', 'REGN', 'RCT', 'REAL', 'RCON', 'RILY', 'RHI', 'RGR', 'RGCO', 'RIGL', 'RDWR', 'RJF', 'RHT', 'RLAY', 'RCI', 'RJET', 'RFM', 'RCG', 'RDCM', 'RIVN', 'REBN', 'RES', 'RCKY', 'RERE', 'REG', 'RCL', 'REAX', 'RFI', 'REF', 'REPX', 'RLI', 'REED', 'RGLD', 'REX', 'RICK', 'RHP', 'RDN', 'RDDT', 'REFI', 'RF', 'RGNX', 'REA', 'REYN', 'RGP', 'RGEN', 'RGS', 'REI', 'RENT', 'RKTO', 'RDZN', 'RCEL', 'RCUS', 'REZI', 'RL', 'RFIL', 'REKR', 'RCMT', 'RELY', 'RFL', 'RDNT', 'RENX']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+4300 2796 못 받음 1586
+
+92 Failed downloads:
+['ROH', 'RVT', 'RXST', 'ROK', 'RX', 'RNW', 'ROL', 'ROIV', 'ROST', 'RYM', 'RTO', 'RPGL', 'RYDE', 'RMMZ', 'RYN', 'RNGR', 'RYZ', 'RSVR', 'RPC', 'RXO', 'RYAAY', 'RPRX', 'RML', 'RNAZ', 'RTSN', 'RMT', 'RMM', 'RMBS', 'RTN', 'RVSB', 'RSSS', 'ROMA', 'RMR', 'RRD', 'RMSG', 'RQI', 'RWAY', 'RUM', 'RYTM', 'RVTY', 'RMTI', 'RNST', 'RRX', 'RRBI', 'RPD', 'RTB', 'RMBI', 'RSF', 'RRR', 'RNA', 'RSG', 'RUSHA', 'RZAI', 'ROCK', 'ROP', 'RVP', 'ROG', 'RMD', 'RNAC', 'RR', 'RVSN', 'RUN', 'RUSHB', 'ROAD', 'RUBI', 'RMNI', 'RPAY', 'RNG', 'RMIX', 'RSKD', 'RYAN', 'RMI', 'RYOJ', 'RMTX', 'RSI', 'RM', 'ROLR', 'RVMD', 'RPM', 'RNTZ', 'ROC', 'RMCO', 'RSH', 'RNR', 'RVII', 'RWT', 'RRC', 'RXRX', 'RNXT', 'RMCF', 'RVLV', 'RNTX']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+4400 2804 못 받음 1678
+
+81 Failed downloads:
+['SCG', 'SBI', 'SAI', 'SAP', 'SCLX', 'SBFG', 'SCTX', 'SANM', 'SCD', 'SCWO', 'SBC', 'SAM', 'SBR', 'SEAT', 'SELF', 'SEI', 'SEER', 'SERA', 'SCNX', 'SDGR', 'SCNI', 'SARO', 'SBAC', 'SER', 'SBUX', 'SENS', 'SDOT', 'S', 'SBH', 'SEG', 'SBSI', 'SCAG', 'SBS', 'SCPQ', 'SBSW', 'SAIA', 'SBLK', 'SEDG', 'SD', 'SFBC', 'SDA', 'SDRL', 'SCYX', 'SACH', 'SANG', 'SENEA', 'SAMG', 'SCI', 'SAIL', 'SEV', 'SEE', 'SERV', 'SEED', 'SABR', 'SCOR', 'SAFT', 'SBCF', 'SABS', 'SEPN', 'SBGI', 'SENEB', 'SCCO', 'SATL', 'SAIC', 'SCHW', 'SCL', 'SAGT', 'SEZL', 'SAR', 'SCHL', 'SAFE', 'RZLT', 'SCM', 'SEIC', 'SDEV', 'SF', 'SB', 'SAEN', 'SCZM', 'SAH', 'SDHC']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+4500 2823 못 받음 1759
+
+64 Failed downloads:
+['SIVB', 'SFD', 'SLNG', 'SKYH', 'SIND', 'SHPH', 'SGU', 'SGRX', 'SKT', 'SITE', 'SGMT', 'SJT', 'SIAL', 'SIGI', 'SKYA', 'SIM', 'SIF', 'SHOP', 'SKIL', 'SHAZ', 'SFHG', 'SLM', 'SHMD', 'SLDP', 'SGLD', 'SFWL', 'SJ', 'SIFY', 'SFIX', 'SJM', 'SLGB', 'SIMO', 'SGC', 'SG', 'SHIM', 'SHG', 'SILC', 'SILO', 'SLI', 'SIEB', 'SHW', 'SIRI', 'SI', 'SKIN', 'SGML', 'SIG', 'SHBI', 'SION', 'SKYQ', 'SLMT', 'SHAK', 'SKYD', 'SHIP', 'SKY', 'SHLS', 'SITM', 'SKYW', 'SLGL', 'SFBS', 'SHLD', 'SGA', 'SKYX', 'SLE', 'SLN']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+4600 2859 못 받음 1823
+
+91 Failed downloads:
+['SNI', 'SMHI', 'SMRT', 'SOLS', 'SPGI', 'SMTI', 'SLVM', 'SOHU', 'SPG', 'SONO', 'SON', 'SMXT', 'SMTC', 'SNOA', 'SMID', 'SM', 'SPAI', 'SNTI', 'SPLS', 'SORA', 'SOLV', 'SNWV', 'SPB', 'SMSI', 'SMC', 'SNGX', 'SOTK', 'SNDA', 'SOR', 'SPHR', 'SOGP', 'SNDK', 'SNAL', 'SNDL', 'SPH', 'SNX', 'SMPL', 'SPRB', 'SOWG', 'SLRC', 'SLSN', 'SMCI', 'SLS', 'SNN', 'SOUN', 'SNES', 'SPNT', 'SONY', 'SPOK', 'SNEX', 'SO', 'SMP', 'SMG', 'SNDX', 'SPMC', 'SMMT', 'SPIR', 'SNOW', 'SOBO', 'SMDS', 'SOPH', 'SPFI', 'SNPS', 'SLSR', 'SNFCA', 'SPHL', 'SOV', 'SMX', 'SOS', 'SMWB', 'SNT', 'SPCB', 'SLXN', 'SNDR', 'SMJF', 'SMA', 'SPRO', 'SMBK', 'SMBC', 'SOFI', 'SMFG', 'SN', 'SND', 'SMR', 'SMHB', 'SONM', 'SMTK', 'SNAP', 'SPPL', 'SPOT', 'SNSC']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+4700 2868 못 받음 1914
+
+77 Failed downloads:
+['SRCL', 'SUNS', 'STRO', 'STFS', 'STT', 'SRG', 'SUPA', 'SUPN', 'SRTM', 'SSB', 'STX', 'STDN', 'SQFT', 'STE', 'STJ', 'SSL', 'ST', 'SQNS', 'SRAD', 'STLD', 'SUPV', 'SRE', 'SUIG', 'SRCE', 'SU', 'SUJA', 'STEM', 'SSYS', 'SRFM', 'STZ', 'SRRK', 'STRR', 'STKS', 'SRXH', 'SSD', 'SRI', 'STI', 'SSP', 'STRL', 'SSNC', 'SRTS', 'STM', 'STXS', 'SUGP', 'STWD', 'SRTA', 'STK', 'SSM', 'STEP', 'STOK', 'SPXC', 'STKE', 'STKH', 'STAG', 'STUB', 'STRZ', 'SPRU', 'STTK', 'STLA', 'SSMR', 'SSII', 'STIM', 'SRPT', 'SPWR', 'SR', 'STG', 'STAK', 'SRZN', 'STR', 'STBA', 'SRL', 'STC', 'SSRM', 'STEW', 'STGW', 'STEX', 'STN']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+4800 2891 못 받음 1991
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+
+99 Failed downloads:
+['SYMC', 'TBCV', 'TBLA', 'SXC', 'TELO', 'TELA', 'TBBB', 'SW', 'TAK', 'SVCO', 'SYPR', 'TDTH', 'SWBI', 'SWVL', 'TDUP', 'TE', 'TEI', 'TATT', 'SYRE', 'TEN', 'TEL', 'TBCH', 'TEAD', 'SVU', 'SVRE', 'SWY', 'TDAY', 'TANH', 'SVV', 'SVRN', 'SVCC', 'TBN', 'TARS', 'SWK', 'SVM', 'TCBK', 'TCBX', 'SYK', 'TDC', 'SURG', 'TDY', 'TDF', 'SXTC', 'TDS', 'SWMR', 'TAOX', 'TBI', 'TCMD', 'SWZ', 'SVC', 'TCPC', 'SXI', 'TAYD', 'TD', 'TDG', 'TAC', 'SY', 'TC', 'SVIA', 'TACT', 'TECK', 'TCRT', 'TAP', 'TDW', 'SXTP', 'SWKS', 'TASK', 'SWN', 'SVA', 'TALO', 'TCOM', 'SYY', 'TEM', 'SYBT', 'TCRX', 'T', 'SWX', 'TAL', 'SYM', 'SUPX', 'TDOC', 'TDIC', 'TEAM', 'TEG', 'TARA', 'SWRD', 'SYNX', 'SWIM', 'SWAG', 'TECH', 'TBBK', 'TECX', 'SUZ', 'TCX', 'SVRA', 'SYF', 'SXT', 'SYNA', 'TAOP']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+4900 2892 못 받음 2090
+$TGNA: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+
+52 Failed downloads:
+['TGNA']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+['TLAB', 'TM', 'TMK', 'TNXP', 'TIPT', 'TENX', 'TOP', 'TFCFA', 'TLNC', 'TFPM', 'TFIN', 'TG', 'THO', 'TOMZ', 'TER', 'TII', 'TLK', 'TNDM', 'TOST', 'TGT', 'TIMB', 'TFX', 'TMC', 'THW', 'THG', 'TGB', 'TNK', 'TGE', 'TGLS', 'TKC', 'TH', 'TFCF', 'TLRY', 'TITN', 'THH', 'TME', 'THRM', 'TIF', 'TNC', 'TNYA', 'TILE', 'TISI', 'TJGC', 'TMO', 'TNGX', 'TOL', 'THRY', 'TIE', 'TLSA', 'TEVA', 'TMS']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+5000 2940 못 받음 2142
+
+59 Failed downloads:
+['TWC', 'TRAX', 'TP', 'TTC', 'TSO', 'TRAW', 'TVRD', 'TTAN', 'TPC', 'TTGT', 'TSEM', 'TSN', 'TOVX', 'TTAM', 'TRDA', 'TV', 'TRI', 'TRT', 'TPB', 'TSI', 'TRIB', 'TRNO', 'TVC', 'TSGB', 'TRN', 'TVE', 'TPR', 'TRMB', 'TOUR', 'TRV', 'TRP', 'TTEK', 'TURB', 'TRIN', 'TSQ', 'TROW', 'TPG', 'TRVG', 'TSBK', 'TRX', 'TRS', 'TRNS', 'TRIP', 'TSS', 'TR', 'TT', 'TSM', 'TPST', 'TPCS', 'TRUG', 'TOYO', 'TPET', 'TRLN', 'TPL', 'TRMK', 'TRTX', 'TRC', 'TUYA', 'TRMD']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+5100 2981 못 받음 2201
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+
+98 Failed downloads:
+['TWTR', 'UL', 'TXCP', 'UPS', 'UGP', 'TWLO', 'UAVS', 'USAS', 'USA', 'TYL', 'UBER', 'ULH', 'UGI', 'UTG', 'UEC', 'TXR', 'TWLV', 'UBS', 'TXNM', 'UCL', 'UNCY', 'ULBI', 'TXMD', 'TZOO', 'TX', 'TYC', 'UFG', 'UP', 'USNA', 'UFPT', 'UONEK', 'UI', 'UPXI', 'UCTT', 'UCIB', 'URGN', 'UPST', 'UHS', 'UTF', 'UA', 'UNH', 'UNP', 'UNF', 'UNB', 'UST', 'TXG', 'TWIN', 'UHAL', 'UA-C', 'URBN', 'ULTA', 'UCFI', 'TYG', 'UPWK', 'USB', 'USAR', 'UEIC', 'UPLD', 'UK', 'TWI', 'URG', 'TWG', 'TWN', 'UMBF', 'TWX', 'TY', 'UPBD', 'UONE', 'UDR', 'UFPI', 'UAA', 'UMAC', 'UNM', 'ULCC', 'UPB', 'UE', 'TXN', 'UAL', 'UCAR', 'USAU', 'USBC', 'USGO', 'TXRH', 'ULS', 'TWST', 'UIS', 'USPH', 'USFD', 'TYGO', 'UHT', 'UFI', 'USCB', 'TYRA', 'UMH', 'UROY', 'UPC', 'TXT', 'USDE']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+5200 2983 못 받음 2299
+
+98 Failed downloads:
+['VAR', 'VCRE', 'VNDA', 'VIST', 'UTSI', 'VFF', 'VERA', 'VGZ', 'VLTO', 'VECO', 'VIVS', 'VC', 'VGNT', 'VBF', 'VIPS', 'VEEE', 'UZX', 'VFS', 'VIA-B', 'VAC', 'VICR', 'VG', 'VINP', 'VIDA', 'VELO', 'VCYT', 'VHUB', 'VALN', 'VIA', 'VLO', 'VANI', 'VCTR', 'UVE', 'VIAV', 'VEEA', 'VMD', 'VIOT', 'VBIO', 'VERU', 'VALE', 'VCX', 'UVV', 'VMET', 'V', 'VET', 'UXIN', 'VCV', 'VKTX', 'VATE', 'VFC', 'VIV', 'VKQ', 'VGI', 'VIRC', 'VMC', 'VIAC', 'VALU', 'VERI', 'VEL', 'VIVK', 'VMRK', 'VEEV', 'VHI', 'UUUU', 'UVSP', 'VENU', 'VIK', 'VITL', 'VIP', 'VLT', 'UTI', 'VMI', 'VISN', 'VKI', 'VIVO', 'VAI', 'VLN', 'VLRS', 'VIAB', 'VESI', 'VICI', 'VGAS', 'VLY', 'VIRT', 'VJET', 'VEON', 'VHCP', 'VMAR', 'VABK', 'VNCE', 'VCEL', 'VHC', 'VERX', 'UWMC', 'VLGEA', 'VGM', 'UTX', 'VCIG']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+5300 2985 못 받음 2397
+
+70 Failed downloads:
+['WBA', 'VYGR', 'WBI', 'VTEX', 'VTS', 'VRTS', 'VWAV', 'VREX', 'VOD', 'VTGN', 'VTMX', 'WDFC', 'WABC', 'WAY', 'VUZI', 'WAVE', 'WATT', 'VRSA', 'WBUY', 'WAG', 'VRRM', 'VTN', 'VRXA', 'WDAY', 'VS', 'WB', 'VOGX', 'VTRS', 'WBD', 'W', 'VZ', 'WCG', 'VST', 'WDS', 'VSTM', 'VVVV', 'WEC', 'VNET', 'VSTS', 'VRSN', 'VSXY', 'WD', 'WAT', 'WATR', 'VYX', 'WAFD', 'VXZ', 'VNOM', 'VPV', 'VTIX', 'VSEC', 'VRA', 'VNO', 'VSNT', 'VTR', 'VYLR', 'VOXR', 'WEA', 'VRSK', 'WCN', 'WAFDP', 'VNTG', 'WCC', 'WCT', 'VRDN', 'VNT', 'VVV', 'VPG', 'WERN', 'VXX']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+5400 3015 못 받음 2467
+
+90 Failed downloads:
+['WFM', 'WRBY', 'WH', 'WRLD', 'WTS', 'WFC', 'WLTW', 'WLCO', 'WVE', 'WSO', 'WNW', 'WPI', 'WRD', 'WTFC', 'WHWK', 'WGS', 'WSBK', 'WRB', 'WLFC', 'WTF', 'WPO', 'WGO', 'WSC', 'WFF', 'WLP', 'WLYB', 'WS', 'WFCF', 'WPC', 'WLDS', 'WHR', 'WIA', 'WPM', 'WKC', 'WPP', 'WSBF', 'WOK', 'WIX', 'WTBA', 'WT', 'WTI', 'WRAP', 'WIT', 'WQEY', 'WOR', 'WMT', 'WMB', 'WKHS', 'WFT', 'WSHP', 'WSE', 'WRN', 'WHK', 'WSFS', 'WMS', 'WM', 'WMG', 'WRK', 'WTRG', 'WHLR', 'WLY', 'WMI', 'WLK', 'WLDN', 'WHG', 'WULF', 'WST', 'WFR', 'WKSP', 'WORX', 'WHF', 'WIMI', 'WTM', 'WING', 'WVVI', 'WNEB', 'WOLF', 'WPX', 'WTW', 'WMK', 'WETO', 'WEX', 'WSM', 'WEYS', 'WINA', 'WHD', 'WIN', 'WFMI', 'WLTH', 'WFRD']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+5500 3025 못 받음 2557
+
+96 Failed downloads:
+['XL', 'WYN', 'XFLH', 'YAAS', 'XXII', 'XPOF', 'XTER', 'XYL', 'XE', 'XPEV', 'WWB', 'XP', 'YFOR', 'XOM', 'WWR', 'XHLD', 'XCH', 'WYY', 'XTLB', 'WXM', 'XYF', 'XYZ', 'YI', 'XENE', 'XRAY', 'XLAB', 'XHG', 'WY', 'YIBO', 'XPEL', 'XBIO', 'XEL', 'YMT', 'XAIR', 'XNET', 'XLO', 'YARW', 'YMAT', 'XRX', 'WYFI', 'X', 'XWEL', 'WYHG', 'XPER', 'YEXT', 'XFOR', 'XEC', 'YHC', 'YORW', 'XZO', 'YMM', 'XMTR', 'XTND', 'XELB', 'YDES', 'XLNX', 'YOU', 'YCBD', 'WWW', 'XOS', 'YRD', 'YQ', 'XRN', 'XPON', 'XRPN', 'XNDU', 'YDKG', 'YETI', 'XNCR', 'WYNN', 'XBP', 'YB', 'YHGJ', 'XHR', 'XPRO', 'XFLT', 'XPL', 'YOUL', 'YHOO', 'XMAX', 'YSG', 'XIII', 'XTNT', 'YICC', 'YALA', 'XCUR', 'XXI', 'XPO', 'XTO', 'XRTX', 'XGPU', 'WYE', 'XBIT', 'XGN', 'XERS', 'YDDL']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+5600 3029 못 받음 2653
+
+3 Failed downloads:
+['ZMH', 'ZJYL', 'ZLAB']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+5700 3079 못 받음 2656
+usl_px.parquet 679 2255346 42.4 MB
+usl_ipo_px.parquet 639 975118 13.2 MB
+못 받은 종목 2656 ABC ABMD ACAS ACE ACS ADS AET AGN AKS ALTR ALXN ANDV ANR ANTM AOC APOL ARG ARNC ATVI AVP AYE BCR BDK BHGE BHI BIG BJS BK BLL BMC BMS BNI BRCM BXLT CA CBE CBG CBS CCE CDAY CELG CEPH CERN CFN CHK CIT CMA CMCSK COG COH COL COV CPGX CSC CTL CTLT CTRA CTX CTXS CVC CVG CVH CXO DAY DDR DF DFS DISCA DISCK DISH DLPH DNB DNR DO DPS DRE DTV DWDP EK ENDP ERTS ESRX ESV ETFC EVHC FBHS FDO FI FL FLIR FLT FO FPL FRC FRX FTR GAS GATX GBC GBLI GCI GCV GDDY GDEV GDHG GDL GDRX GDS GDTC GDYN GECC GEG GEN GENI GEO GERN GFI GGAL GGP GGT GHC GIB GIC GIFT GIGM GILT GIPR GIW GIX GIXI GL GLND GLOB GLOO GLSI GLW GLXY GMCR GME GMEX GNK GNRC GNS GNTX GOAI GOLD GOLF GOOG GOOGL GOW GP GPI GPK GPRO GPS GR GRAB GRBK GRCE GRF GRI GRML GRMN GRO GROV GROW GROY GRPN GRSD GRVY GRWG GS GSAT GSBD GSHD GSIT GSIW GSK GSM GSUN GTBP GTEN GTES GTIM GTLB GTM GTN GTX GTY GUNN GURE GUT GWAV GWRE GWRS GWW GXAI GXO GYGY HAE HAFC HAFN HAIN HAL HAPN HAR HAS HAWK HBAN HBB HBCP HBI HBIO HBM HBNB HBNC HCA HCAT HCBK HCC HCHL HCI HCIC HCKT HCM HCN HCP HCSG HCWB HDB HDL HDRN HDSN HE HEI HELE HELP HEPS HEQ HERZ HES HFBL HFC HFFG HG HGBL HGLB HGTY HGV HHS HIFS HIG HIHO HII HIMS HIMX HIND HIPO HIVE HIW HIX HKD HL HLF HLI HLIO HLIT HLLY HLMN HLN HLNE HLP HLT HMC HMH HMN HMR HMY HNGE HNI HNNA HNRG HNST HNVR HNZ HOG HOLO HOLX HON HOOD HOPE HOS HOST HOT HOUR HOV HOVR HOWL HP HPE HPK HPP HPQ HQ HQH HQI HQL HQY HR HRI HRL HROW HRS HRTG HRTX HRZN HSAI HSBC HSCS HSDT HSHP HSIC HSP HST HSTM HSY HTB HTCR HTD HTFL HTH HTHT HTT HUBC HUM HUMA HURA HWBK HXL HY HYFT HYPD HYT IART IAUX ICHR ICL ICU IDA IDR IDYA IE IEX IFBD IFF IFRX IFS IGT IH IHS IIF IIIN IIIV IPG IPX IQI IQMX IQV IR IRDM IREN IRIX IRLA IRMD IRS IRTC ISBA ISD ISPC ISPR ISTR ITG ITIC ITP ITRG ITRI ITRN ITW IVA IVDA IVF IVR IVT IX IXHL IZEA J JACK JAGX JAKK JANX JAVA JAZZ JBGS JBHT JBIO JBL JBS JBSS JBTM JCAP JCE JCP JCSE JCTC JD JDSU JEC JEF JELD JF JFR JFU JHI JHS JJSF JKHY JKS JL JLHL JLL JLS JMIA JMKE JMM JMSB JNJ JNPR JNS JNY JOB JOBY JOF JOY JOYG JOYY JPM JQC JRI JRS JRSH JSPR JTAI JUNS JVA JWN JXG JXN JYNT JZ JZXN K KAI KALA KARD KARO KB KBDC KBH KBON KBR KBSX KC KD KDK KDP KE KEEL KELYA KELYB KEN KEP KEX KEY KF KFFB KFRC KFT KGC KGEI KGS KHC KIDS KIDZ KIM KINS KITT KKR KLAC KLAR KLC KLIC KLRA KLRS KLTR KLXE KMB KMDA KMPR KMRK KMT KMTS KMX KN KNDI KNF KNSA KNSL KNX KO KOD KODK KOP KOPN KORS KOS KOSS KPET KPLT KPRX KR KRC KRFT KRG KRKR KRMD KRNT KRNY KRO KROS KRRO KRSA KRUS KRYS KSU KTB KTCC KTOS KTTA KURA KUST KVHI KVUE KVYO KWY KXIN KYIV KYMR KYN KYNB KYTX KZIA L LABT LAC LAD LADR LAES LAKE LAMR LAND LANV LAR LARK LASE LASR LAUR LAW LAWR LAZ LBGJ LBRT LBRX LBTYA LBTYK LCFY LCID LCII LCLN LCNB LCTX LCU LCUT LDI LDOS LE LEA LECO LEDS LEE LEG LEGN LEN LENZ LEO LEVI LFCR LFMD LFS LFST LFTO LFWD LGCY LGIH LGND LHAI LHSW LHX LIEN LIF LIFE LII LIN LINC LINE LIVE LIVN LLL LLTC LLYVA LLYVK LM LMB LMNR LMT LNG LNTH LOAN LOAR LOBO LOCO LODE LONA LOT LOVE LPA LPL LPTH LQDT LRCX LRE LSAK LSBK LSE LSF LSI LSPD LSTA LSTR LTBR LTC LTD LTGO LTGR LTH LTM LTRN LTRX LU LUCD LUCK LUCY LUD LUK LUMN LUNG LUNR LUV LUXE LVLT LVLU LVO LVS LVWR LW LWAY LWLG LX LXEH LXEO LXK LXRX LXU LYB LYCA LYEL LYFT LYG LYNX LYTS LYV LZ LZB LZM LZMH M MA MAA MAAS MAC MAGH MAGN MAIA MAIN MAIR MAKO MAMA MAMO MAN MANE MANH MAR MARA MAS MASK MASS MAT MATH MATV MATW MATX MAX MAYS MAZE MB MBAI MBBC MBC MBGL MBI MBIN MBIO MBLY MBOT MBRX MBUU MBWM MBX MC MCB MCBS MCD MCFT MCHB MCHP MCHX MCI MCK MCN MCO MCRB MCRI MCRP MCS MCY MD MDAI MDB MDBH MDCX MDIA MDLN MDLZ MDP MDRN MDRR MDT MDU MDWD MDXH MEC MED MEDP MEE MEGL MEI MELI MENS MEOH MESO MET META METC METCB MF MFA MFC MFE MFG MFI MFIC MFIN MFM MFP MG MGEE MGF MGIH MGM MGN MGNI MGNX MGRC MGRT MGRX MGTX MGX MGY MGYR MH MHD MHF MHFI MHH MHK MHO MHP MHS MI MICC MIDD MIL MIN MIND MIR MIRM MIST MITK MITQ MITT MIY MJN MKC MKDW MKL MKSI MKZR MLAB MLCI MLI MLKN MLM MLP MLPB MLSS MLYS MMA MMC MMS MMT MMU MMYT MNDO MNDR MNK MNKD MNOV MNRO MNSB MNTK MNTN MNY MOBI MOBX MOD MOLN MOLX MOMO MON MOT MOV MOVE MP MPA MPB MPTI MPV MRDN MREO MRK MRKR MRM MRNA MRO MRSH MRVI MSBI MSC MSDL MSGE MSGK MSGM MSI MSTR MT MTB MTCH MTD MTDR MTEX MTH MTN MTNB MTR MTRI MTRX MTW MTX MTZ MU MUA MUFG MUJ MUSA MVBF MVST MWA MWH MWV MWW MWYN MX MXC MXE MXF MXIM MXL MYGN MYL MYND MYO MYPS MYRG MYSZ MZTI NAAS NABL NAC NACB NAMI NAMS NAN NANO NARA NAT NAVI NAVN NB NBB NBBK NBH NBHC NBIS NBIX NBL NBN NBP NBR NBTB NBTX NBXG NC NCA NCDL NCEL NCEW NCI NCLH NCMI NCNA NCNO NCPL NCRA NCT NCTY NCV NCZ NDAQ NDLS NDSN NE NEA NEE NEGG NEM NEO NEOG NEON NEOV NEPH NERV NEU NEUP NEWP NEWT NEXA NEXM NEXN NEXR NEXT NFE NFG NFGC NFJ NFLX NG NGEN NGG NGNE NGS NGVC NGVT NHC NHI NHIV NHS NHTC NI NICE NICM NIE NIKI NIM NIO NIPG NIQ NIU NIVF NIXX NJR NKE NKLR NKSH NKTR NKTX NKX NL NLOK NLOP NLSN NLST NLY NMAD NMAI NMAX NMFC NMG NMI NML NMR NMRA NMRK NMS NMT NMTC NN NNBR NNDM NNE NNI NNN NNNN NNOX NNVC NNY NOA NOAH NOC NODK NOEM NOG NOK NOMA NOMD NORD NOV NOVL NOVT NOW NP NPB NPCE NPCT NPK NPKI NPO NPT NPV NPWR NRC NRDS NRDY NRG NRGV NRIM NRIX NRK NRO NRP NRSN NRT NRXP NSC NSIT NSLR NSM NSP NSPR NSRX NSSC NSYS NTAP NTB NTCL NTCT NTES NTGR NTH NTHI NTIC NTIP NTLA NTNX NTRA NTRB NTRP NTRS NTSK NTST NTWK NU NUAI NUCL NUE NUR NUS NUV NUVB NUW NUWE NVA NVAX NVCR NVCT NVDA NVEC NVGS NVLS NVMI NVNO NVO NVR NVRI NVS NVST NVT NVTS NVX NWBI NWCL NWG NWGL NWL NWN NWPX NWS NWSA NX NXAT NXB NXDR NXDT NXG NXGL NXH NXP NXPI NXPL NXRT NXST NXT NXTS NXTT NYAX NYC NYT NYX NYXH NZF O OBAI OBDC OBE OBIO OBK OBX OC OCC OCCI OCFC OCG OCGN OCSL OCTV OCUL ODC ODD ODFL ODP ODTX ODYS OEC OESX OFAL OFG OFIX OFLX OFRM OFS OGC OGE OGEN OGI OGN OGS OVID OVLY OVV OWL OWLS OWLT OXBR OXLC OXM OXSQ OXY P PAAI PAAS PAC PACB PACK PACS PAG PAGP PAGS PAHC PAI PAL PALI PAM PAMT PANL PANW PAR PARA PARK PARR PASW PATH PATK PAVM PAVS PAX PAXS PAY PAYC PAYO PAYP PAYS PAYX PB PBA PBAM PBCT PBF PBFS PBG PBH PBHC PBI PBLS PBM PBR PBT PBYI PC PCAR PCB PCF PCG PCL PCLA PCLN PCM PCN PCOR PCP PCS PCTY PCVX PCYO PD PDC PDCC PDCO PDD PDEX PDFS PDI PDLB PDM PDS PDSB PDT PDX PDYN PEAK PEB PEBK PEBO PECO PED PEG PEN PENG PENN PEO PERI PETM PETZ PFAI PFE PFG PFGC PFL PFN PFS PFSA PFSI PFX PG PGEN PGN PGNY PGP PGR PGZ PH PHAT PHG PHI PHIN PHIO PHK PHM PHOE PHOS PHUN PHVS PI PICS PII PIII PINS PIPR PJT PK PKBK PKG PKI PKOH PKX PL PLAG PLAY PLBY PLG PLGO PLL PLMR PLOW PLPC PLRX PLRZ PLSE PLSM PLTK PLTR PLUG PLUR PLUS PLUT PLX PLXS PLYX PMA PMAX PMEC PMI PTHS PTIV PTLO PTN PTON PTRN PTV PUBM PUK PULM PUMP PURR PUSA PVH PVLA PW PWCM PWP PWR PWRL PX PXD PXED PXLW PXS PYPD PYPL PYT PYXS PZG PZZA Q QBTS QCLS QCOM QCRH QDEL QEP QFIN QGEN QH QLGC QLYS QMCO QMLS QNBC QNC QNME QNRX QNST QNT QNTM QQQX QRHC QRVO QS QSI QSR QTEX QTI QTRX QTTB QTWO QUAD QUBT QUCY QUIK QUIT QURE QVCG QXL QXO R RA RACC RACE RACV RADX RAI RAIL RAIN RAL RAND RANI RAPP RARE RAVE RAYA RBA RBB RBBN RBC RBCAA RBKB RBLX RBNE RBRK RC RCAT RCBC RCEL RCG RCI RCKY RCL RCMT RCON RCS RCT RCUS RDC RDCM RDDT RDHL RDIB RDN RDNT RDVT RDW RDWR RDY RDZN RE REA REAL REAX REBN REED REF REFI REG REGN REI REKR RELY RENT RENX REPX RERE RES REVB REX REXR REYN REZI RF RFI RFIL RFL RFM RGCO RGEN RGLD RGNX RGP RGR RGS RHI RHP RHT RICK RIG RIGL RILY RITR RIVN RJET RJF RKDA RKLB RKTO RL RLAY RLGT RLI RLMD RM RMBI RMBS RMCF RMCO RMD RMI RMIX RML RMM RMMZ RMNI RMR RMSG RMT RMTI RMTX RNA RNAC RNAZ RNG RNGR RNR RNST RNTX RNTZ RNW RNXT ROAD ROC ROCK ROG ROH ROIV ROK ROL ROLR ROMA ROP ROST RPAY RPC RPD RPGL RPM RPRX RQI RR RRBI RRC RRD RRR RRX RSF RSG RSH RSI RSKD RSSS RSVR RTB RTN RTO RTSN RUBI RUM RUN RUSHA RUSHB RVII RVLV RVMD RVP RVSB RVSN RVT RVTY RWAY RWT RX RXO RXRX RXST RYAAY RYAN RYDE RYM RYN RYOJ RYTM RYZ RZAI RZLT S SABR SABS SACH SAEN SAFE SAFT SAGT SAH SAI SAIA SAIC SAIL SAM SAMG SANG SANM SAP SAR SARO SATL SB SBAC SBC SBCF SBFG SBGI SBH SBI SBLK SBR SBS SBSI SBSW SBUX SCAG SCCO SCD SCG SCHL SCHW SCI SCL SCLX SCM SCNI SCNX SCOR SCPQ SCTX SCWO SCYX SCZM SD SDA SDEV SDGR SDHC SDOT SDRL SEAT SEDG SEE SEED SEER SEG SEI SEIC SELF SENEA SENEB SENS SEPN SER SERA SERV SEV SEZL SF SFBC SFBS SFD SFHG SFIX SFWL SG SGA SGC SGLD SGML SGMT SGRX SGU SHAK SHAZ SHBI SHG SHIM SHIP SHLD SHLS SHMD SHOP SHPH SHW SI SIAL SIEB SIF SIFY SIG SIGI SILC SILO SIM SIMO SIND SION SIRI SITE SITM SIVB SJ SJM SJT SKIL SKIN SKT SKY SKYA SKYD SKYH SKYQ SKYW SKYX SLDP SLE SLGB SLGL SLI SLM SLMT SLN SLNG SLRC SLS SLSN SLSR SLVM SLXN SM SMA SMBC SMBK SMC SMCI SMDS SMFG SMG SMHB SMHI SMID SMJF SMMT SMP SMPL SMR SMRT SMSI SMTC SMTI SMTK SMWB SMX SMXT SN SNAL SNAP SND SNDA SNDK SNDL SNDR SNDX SNES SNEX SNFCA SNGX SNI SNN SNOA SNOW SNPS SNSC SNT SNTI SNWV SNX SO SOBO SOFI SOGP SOHU SOLS SOLV SON SONM SONO SONY SOPH SOR SORA SOS SOTK SOUN SOV SOWG SPAI SPB SPCB SPFI SPG SPGI SPH SPHL SPHR SPIR SPLS SPMC SPNT SPOK SPOT SPPL SPRB SPRO SPRU SPWR SPXC SQFT SQNS SR SRAD SRCE SRCL SRE SRFM SRG SRI SRL SRPT SRRK SRTA SRTM SRTS SRXH SRZN SSB SSD SSII SSL SSM SSMR SSNC SSP SSRM SSYS ST STAG STAK STBA STC STDN STE STEM STEP STEW STEX STFS STG STGW STI STIM STJ STK STKE STKH STKS STLA STLD STM STN STOK STR STRL STRO STRR STRZ STT STTK STUB STWD STX STXS STZ SU SUGP SUIG SUJA SUNS SUPA SUPN SUPV SUPX SURG SUZ SVA SVC SVCC SVCO SVIA SVM SVRA SVRE SVRN SVU SVV SW SWAG SWBI SWIM SWK SWKS SWMR SWN SWRD SWVL SWX SWY SWZ SXC SXI SXT SXTC SXTP SY SYBT SYF SYK SYM SYMC SYNA SYNX SYPR SYRE SYY T TAC TACT TAK TAL TALO TANH TAOP TAOX TAP TARA TARS TASK TATT TAYD TBBB TBBK TBCH TBCV TBI TBLA TBN TC TCBK TCBX TCMD TCOM TCPC TCRT TCRX TCX TD TDAY TDC TDF TDG TDIC TDOC TDS TDTH TDUP TDW TDY TE TEAD TEAM TECH TECK TECX TEG TEI TEL TELA TELO TEM TEN TENX TER TEVA TFCF TFCFA TFIN TFPM TFX TG TGB TGE TGLS TGNA TGT TH THG THH THO THRM THRY THW TIE TIF TII TILE TIMB TIPT TISI TITN TJGC TKC TLAB TLK TLNC TLRY TLSA TM TMC TME TMK TMO TMS TNC TNDM TNGX TNK TNXP TNYA TOL TOMZ TOP TOST TOUR TOVX TOYO TP TPB TPC TPCS TPET TPG TPL TPR TPST TR TRAW TRAX TRC TRDA TRI TRIB TRIN TRIP TRLN TRMB TRMD TRMK TRN TRNO TRNS TROW TRP TRS TRT TRTX TRUG TRV TRVG TRX TSBK TSEM TSGB TSI TSM TSN TSO TSQ TSS TT TTAM TTAN TTC TTEK TTGT TURB TUYA TV TVC TVE TVRD TWC TWG TWI TWIN TWLO TWLV TWN TWST TWTR TWX TX TXCP TXG TXMD TXN TXNM TXR TXRH TXT TY TYC TYG TYGO TYL TYRA TZOO UA UA-C UAA UAL UAVS UBER UBS UCAR UCFI UCIB UCL UCTT UDR UE UEC UEIC UFG UFI UFPI UFPT UGI UGP UHAL UHS UHT UI UIS UK UL ULBI ULCC ULH ULS ULTA UMAC UMBF UMH UNB UNCY UNF UNH UNM UNP UONE UONEK UP UPB UPBD UPC UPLD UPS UPST UPWK UPXI URBN URG URGN UROY USA USAR USAS USAU USB USBC USCB USDE USFD USGO USNA USPH UST UTF UTG UTI UTSI UTX UUUU UVE UVSP UVV UWMC UXIN UZX V VABK VAC VAI VALE VALN VALU VANI VAR VATE VBF VBIO VC VCEL VCIG VCRE VCTR VCV VCX VCYT VECO VEEA VEEE VEEV VEL VELO VENU VEON VERA VERI VERU VERX VESI VET VFC VFF VFS VG VGAS VGI VGM VGNT VGZ VHC VHCP VHI VHUB VIA VIA-B VIAB VIAC VIAV VICI VICR VIDA VIK VINP VIOT VIP VIPS VIRC VIRT VISN VIST VITL VIV VIVK VIVO VIVS VJET VKI VKQ VKTX VLGEA VLN VLO VLRS VLT VLTO VLY VMAR VMC VMD VMET VMI VMRK VNCE VNDA VNET VNO VNOM VNT VNTG VOD VOGX VOXR VPG VPV VRA VRDN VREX VRRM VRSA VRSK VRSN VRTS VRXA VS VSEC VSNT VST VSTM VSTS VSXY VTEX VTGN VTIX VTMX VTN VTR VTRS VTS VUZI VVV VVVV VWAV VXX VXZ VYGR VYLR VYX VZ W WABC WAFD WAFDP WAG WAT WATR WATT WAVE WAY WB WBA WBD WBI WBUY WCC WCG WCN WCT WD WDAY WDFC WDS WEA WEC WERN WETO WEX WEYS WFC WFCF WFF WFM WFMI WFR WFRD WFT WGO WGS WH WHD WHF WHG WHK WHLR WHR WHWK WIA WIMI WIN WINA WING WIT WIX WKC WKHS WKSP WLCO WLDN WLDS WLFC WLK WLP WLTH WLTW WLY WLYB WM WMB WMG WMI WMK WMS WMT WNEB WNW WOK WOLF WOR WORX WPC WPI WPM WPO WPP WPX WQEY WRAP WRB WRBY WRD WRK WRLD WRN WS WSBF WSBK WSC WSE WSFS WSHP WSM WSO WST WT WTBA WTF WTFC WTI WTM WTRG WTS WTW WULF WVE WVVI WWB WWR WWW WXM WY WYE WYFI WYHG WYN WYNN WYY X XAIR XBIO XBIT XBP XCH XCUR XE XEC XEL XELB XENE XERS XFLH XFLT XFOR XGN XGPU XHG XHLD XHR XIII XL XLAB XLNX XLO XMAX XMTR XNCR XNDU XNET XOM XOS XP XPEL XPER XPEV XPL XPO XPOF XPON XPRO XRAY XRN XRPN XRTX XRX XTER XTLB XTND XTNT XTO XWEL XXI XXII XYF XYL XYZ XZO YAAS YALA YARW YB YCBD YDDL YDES YDKG YETI YEXT YFOR YHC YHGJ YHOO YI YIBO YICC YMAT YMM YMT YORW YOU YOUL YQ YRD YSG ZJYL ZLAB ZMH
