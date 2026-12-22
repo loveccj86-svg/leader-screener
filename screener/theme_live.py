@@ -1,7 +1,7 @@
 """진행 중인 테마 종목 일봉 → docs/backtests/live/theme_live.json (연도별 주도주 차트 모아보기 '매일 갱신' 판이 읽음)
 
 python -m screener.theme_live
-- 대상: docs/backtests/live/themes.json (테마가 바뀌면 이 파일만 고친다)
+- 대상: docs/backtests/live/themes.json (직접 정한 테마) + auto_themes.json (theme_detect.py 가 찾은 새 테마)
 - 네이버 일봉(수정주가). 종가는 KRX 정규장 종가로 보정된 값 (prices.krx_close_fix)
 - 고가·저가: 네이버 값에는 NXT 시간외 가격이 섞이는 날이 있어(한 해 20일 안팎) KRX 공식 고가·저가로 바꾼다.
   공식 값은 그날 밤에 올라오므로 16시 실행 때의 오늘 봉은 네이버 값이고, 밤 실행에서 바로잡힌다.
@@ -98,6 +98,9 @@ def fetch_shares(code):
 def run(live=LIVE, fetcher=fetch, sharer=fetch_shares, krxer=official, now=None):
     """반환: 실패한 종목 코드 목록"""
     themes = json.loads((live / "themes.json").read_text(encoding="utf-8"))["themes"]
+    found = live / "auto_themes.json"
+    if found.exists():
+        themes = themes + [{**t, "auto": 1} for t in json.loads(found.read_text(encoding="utf-8"))["themes"]]
     path = live / "theme_live.json"
     try:
         prev = json.loads(path.read_text(encoding="utf-8"))
