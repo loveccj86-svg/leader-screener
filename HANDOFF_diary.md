@@ -17,6 +17,9 @@
 ## 기록 추가
 `notes.json` 배열 끝에 `{date,title,score,mood,summary,keywords,source}` 하나를 더 넣고 커밋. **원문(raw)은 넣지 않는다 — 저장소가 공개다.**
 
+- Jin이 점수를 말하지 않은 날은 `score`를 빼고 넣는다 (목록에 –/10으로 나옴). 유료방·사람 이름은 잠근 원문에만 둔다.
+- 2026-12-23 기록 추가. 다음 할 일: 시황 대화가 있는 날마다 같은 방식으로 추가
+
 ## 원문
 1. 처음 한 번: `diary.html?setup=1` 에서 Jin이 비밀번호를 만들고, 나온 내용을 `docs/diary/lock.json` 으로 저장·커밋
 2. 원문 추가: `python -m screener.diary_raw 2026-12-17 "원문.md"` → `docs/diary/raw/2026-12-17.json` 커밋 (비밀번호 필요 없음)
