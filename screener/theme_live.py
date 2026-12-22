@@ -3,6 +3,8 @@
 python -m screener.theme_live
 - 대상: docs/backtests/live/themes.json (테마가 바뀌면 이 파일만 고친다)
 - 네이버 일봉(수정주가). 종가는 KRX 정규장 종가로 보정된 값 (prices.krx_close_fix)
+- 고가·저가: 네이버 값에는 NXT 시간외 가격이 섞이는 날이 있어(한 해 20일 안팎) KRX 공식 고가·저가로 바꾼다.
+  공식 값은 그날 밤에 올라오므로 16시 실행 때의 오늘 봉은 네이버 값이고, 밤 실행에서 바로잡힌다.
 - 장이 안 끝난 오늘 봉은 넣지 않는다 (15:45 KST 이후에만 오늘 봉을 확정으로 봄)
 - 받기에 실패한 종목은 기존 값을 그대로 두고 종료 코드 1
 """
@@ -18,6 +20,9 @@ BARS = 1000          # 화면에 싣는 봉 수 (3년 보기 + 240일선 준비 
 FETCH = 6000         # 역사적 최고가 계산용으로 상장 이후 전체를 받는다
 CLOSED = time(15, 45)
 KST = ZoneInfo("Asia/Seoul")
+NXT_START = "2025-03-04"
+KRX_DAY = "https://raw.githubusercontent.com/FinanceData/fdr_krx_data_cache/refs/heads/master/data/listing/krx/{}.csv"
+KRX_YEAR = "https://raw.githubusercontent.com/Horororong/quant-marcap-runner/HEAD/data/krx_equities/yearly/marcap-{}.parquet"
 
 
 def last_closed_day(now=None):
@@ -38,6 +43,45 @@ def pack(d, last):
     return out
 
 
+def official(codes, new, today):
+    """KRX 공식 일별 시세 {(코드, 날짜): (고, 저, 종)} — 원주가. 최근 며칠은 하루치 csv, 처음 넣는 종목은 연도별 묶음도 읽는다.
+    받지 못한 날은 빠질 뿐이고 실행은 계속된다."""
+    import pandas as pd
+
+    parts = []
+    if new:
+        for y in range(2025, today.year + 1):               # NXT 개장(2025-03) 이후만 필요
+            try:
+                x = pd.read_parquet(KRX_YEAR.format(y), columns=["Date", "Code", "High", "Low", "Close"])
+                parts.append(x[x["Code"].astype(str).isin(new)])
+            except Exception as e:  # noqa: BLE001
+                print(f"  KRX {y}년 묶음 없음: {type(e).__name__}")
+    for i in range(14 if new else 7):
+        day = today - timedelta(days=i)
+        if day.weekday() > 4:
+            continue
+        try:
+            x = pd.read_csv(KRX_DAY.format(day.isoformat()), dtype={"Code": str})
+            parts.append(x[x["Code"].isin(codes)].assign(Date=pd.Timestamp(day)))
+        except Exception as e:  # noqa: BLE001
+            print(f"  KRX {day} 하루치 없음: {type(e).__name__}")
+    return {(str(r.Code), pd.Timestamp(r.Date).strftime("%Y-%m-%d")): (r.High, r.Low, r.Close)
+            for x in parts for r in x.itertuples() if r.High > 0 and r.Close > 0}
+
+
+def fix_hl(code, s, old, krx):
+    """고가·저가를 ① KRX 공식 값 ② 예전에 바로잡아 둔 값 순서로 바꾼다. 종가 비율로 수정주가 단위를 맞춘다."""
+    kept = {t: (old["h"][i], old["l"][i], old["c"][i]) for i, t in enumerate(old["t"])} if old else {}
+    for i, t in enumerate(s["t"]):
+        x = krx.get((code, t)) or (kept.get(t) if t >= NXT_START else None)
+        if not x:
+            continue
+        h, l, c = x
+        k = s["c"][i] / c
+        s["h"][i] = max(int(round(h * k)), s["o"][i], s["c"][i])
+        s["l"][i] = min(int(round(l * k)), s["o"][i], s["c"][i])
+
+
 def fetch(code):
     from .prices import naver_daily
 
@@ -50,7 +94,7 @@ def fetch_shares(code):
     return _shares_one(code, False)
 
 
-def run(live=LIVE, fetcher=fetch, sharer=fetch_shares, now=None):
+def run(live=LIVE, fetcher=fetch, sharer=fetch_shares, krxer=official, now=None):
     """반환: 실패한 종목 코드 목록"""
     themes = json.loads((live / "themes.json").read_text(encoding="utf-8"))["themes"]
     path = live / "theme_live.json"
@@ -60,12 +104,14 @@ def run(live=LIVE, fetcher=fetch, sharer=fetch_shares, now=None):
         prev = {"stocks": {}}
     last, stocks, failed = last_closed_day(now), {}, []
     names = {c: n for t in themes for c, n in t["stocks"]}
+    krx = krxer(set(names), {c for c in names if c not in prev["stocks"]}, datetime.fromisoformat(last).date())
     for code, name in names.items():
         old = prev["stocks"].get(code)
         try:
             s = pack(fetcher(code), last)
             if old and s["t"][-1] < old["t"][-1]:
                 raise ValueError(f"받은 마지막 날 {s['t'][-1]} 이 기존 {old['t'][-1]} 보다 이전")
+            fix_hl(code, s, old, krx)
         except Exception as e:  # noqa: BLE001
             failed.append(code)
             print(f"{name} 받기 실패 → 기존 값 유지: {type(e).__name__} {str(e)[:120]}")

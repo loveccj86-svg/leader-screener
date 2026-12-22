@@ -20,6 +20,9 @@ def at(s):
     return datetime.fromisoformat(s).replace(tzinfo=tl.KST)
 
 
+NO = lambda codes, new, today: {}  # noqa: E731
+
+
 def setup():
     p = Path(tempfile.mkdtemp())
     (p / "themes.json").write_text(json.dumps({"themes": [{"name": "가", "kind": "정책", "stocks": [["000001", "하나"], ["000002", "둘"]]}]}), encoding="utf-8")
@@ -29,24 +32,24 @@ def setup():
 def test_today_only_after_close():
     p, rd = setup()
     f = lambda c: bars("2026-12-22")  # noqa: E731
-    assert tl.run(p, f, lambda c: 100, at("2026-12-22T15:20")) == []
+    assert tl.run(p, f, lambda c: 100, NO, at("2026-12-22T15:20")) == []
     assert rd()["asof"] == "2026-12-21"
-    tl.run(p, f, lambda c: 100, at("2026-12-22T16:07"))
+    tl.run(p, f, lambda c: 100, NO, at("2026-12-22T16:07"))
     assert rd()["asof"] == "2026-12-22"
 
 
 def test_failure_keeps_old_and_holiday_no_write():
     p, rd = setup()
-    tl.run(p, lambda c: bars("2026-12-22"), lambda c: 1000, at("2026-12-22T16:07"))
+    tl.run(p, lambda c: bars("2026-12-22"), lambda c: 1000, NO, at("2026-12-22T16:07"))
     a = rd()
-    tl.run(p, lambda c: bars("2026-12-22"), lambda c: 1002, at("2026-12-25T16:07"))     # 휴장일 + 주식수 흔들림
+    tl.run(p, lambda c: bars("2026-12-22"), lambda c: 1002, NO, at("2026-12-25T16:07"))     # 휴장일 + 주식수 흔들림
     assert rd() == a
 
     def f(c):
         if c == "000002":
             raise OSError("막힘")
         return bars("2026-12-28", c=1100)
-    assert tl.run(p, f, lambda c: 1000, at("2026-12-28T16:07")) == ["000002"]
+    assert tl.run(p, f, lambda c: 1000, NO, at("2026-12-28T16:07")) == ["000002"]
     b = rd()
     assert b["stocks"]["000002"] == a["stocks"]["000002"] and b["stocks"]["000001"]["t"][-1] == "2026-12-28"
 
@@ -57,6 +60,17 @@ def test_halt_and_ath():
     d.iloc[-2] = [1000, 1000, 1000, 1000, 0]
     s = tl.pack(d, "2026-12-22")
     assert s["ath"] == 9999 and len(s["t"]) == tl.BARS and d.index[-2].strftime("%Y-%m-%d") not in s["t"]
+
+
+def test_official_high_low_stays():
+    p, rd = setup()
+    k = lambda codes, new, today: {("000001", "2026-12-22"): (2040, 1980, 2000)}  # noqa: E731  원주가 2배 단위
+    tl.run(p, lambda c: bars("2026-12-22"), lambda c: 1000, k, at("2026-12-22T22:30"))
+    s = rd()["stocks"]
+    assert (s["000001"]["h"][-1], s["000001"]["l"][-1]) == (1020, 990) and s["000002"]["h"][-1] == 1050
+    tl.run(p, lambda c: bars("2026-12-23", n=6), lambda c: 1000, NO, at("2026-12-23T16:07"))     # 다음 날에도 유지
+    s = rd()["stocks"]["000001"]
+    assert s["h"][-2:] == [1020, 1050] and s["l"][-2:] == [990, 950]
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@ name: 진행 중인 테마 일봉 갱신
 on:
   schedule:
     - cron: "7 7 * * 1-5"      # 국장 마감 후 16:07 KST (월~금)
-    - cron: "23 11 * * 1-5"    # 20:23 KST 한 번 더 (앞 실행이 빠지거나 실패했을 때 대비. 바뀐 게 없으면 저장하지 않음)
+    - cron: "23 13 * * 1-5"    # 22:23 KST 한 번 더: KRX 공식 고가·저가로 바로잡기 + 앞 실행이 빠졌을 때 대비
   push:                        # 테마 목록을 고치면 바로 다시 받는다
     paths:
       - docs/backtests/live/themes.json
@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt pyarrow
       - name: 일봉 받기
         run: python -m screener.theme_live
       - name: 커밋
