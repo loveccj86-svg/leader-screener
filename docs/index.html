@@ -231,7 +231,7 @@ html.embed aside{width:100%;transform:none;transition:none;border-left:0}
   <section class="markets" id="markets"></section>
   <div class="vrow">
     <nav class="views" id="views"><button data-v="list" aria-pressed="true">주도주 후보</button><button data-v="sv" aria-pressed="false">생존 보드</button><button data-v="rk" aria-pressed="false">순위 추이</button></nav>
-    <nav class="views" id="views2"><button data-v="sw" aria-pressed="false">연속하락 감시</button><button data-v="br" aria-pressed="false">신고가 후 첫 이탈</button><button data-v="kj" aria-pressed="false">기준선 120</button><button data-v="dd" aria-pressed="false">고점대비 급락</button><button data-v="ip" aria-pressed="false">신규 상장 급등</button></nav><a class="btn" id="toCharts" href="charts.html" style="text-decoration:none;margin-left:8px">차트로 보기 ↗</a>
+    <nav class="views" id="views2"><button data-v="sw" aria-pressed="false">연속하락 감시</button><button data-v="br" aria-pressed="false">신고가 후 첫 이탈</button><button data-v="kj" aria-pressed="false">기준선 120</button><button data-v="en" aria-pressed="false">엔벨·반토막</button><button data-v="dd" aria-pressed="false">고점대비 급락</button><button data-v="ip" aria-pressed="false">신규 상장 급등</button></nav><a class="btn" id="toCharts" href="charts.html" style="text-decoration:none;margin-left:8px">차트로 보기 ↗</a>
   </div>
   <nav class="tabs" id="tabs" role="tablist"></nav>
   <div class="filters" id="filtersBar">
@@ -263,6 +263,7 @@ html.embed aside{width:100%;transform:none;transition:none;border-left:0}
   <div class="db" id="dBody"></div>
 </aside>
 
+<script src="entry.js"></script>
 <script>
 const EMBED=new URLSearchParams(location.search).get('embed');
 function aiVerdict(ai){
@@ -312,7 +313,7 @@ async function load(){
     document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected', t.dataset.k===S.idx)); rkHide();
     SV.view==='sv'?renderSurvival():SV.view==='rk'?renderRanks():SV.view==='sw'?renderStreak():render(); };
   let sv0=null; try{sv0=localStorage.getItem('view')}catch(e){}
-  setView(['sv','rk','sw','pl','br','kj','dd','ip'].includes(sv0)?sv0:'list');
+  setView(['sv','rk','sw','pl','br','kj','en','dd','ip'].includes(sv0)?sv0:'list');
   loadRanks();
 }
 
@@ -689,13 +690,14 @@ const rkHide=()=>{$('#rkPop').hidden=true};
 function setView(v){
   SV.view=v; try{localStorage.setItem('view',v)}catch(e){}
   document.querySelectorAll('button[data-v]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v));
-  const sv=v==='sv', rk=v==='rk', sw=v==='sw', pl=v==='pl', wv=['br','kj','dd'].includes(v), ip=v==='ip';
+  const sv=v==='sv', rk=v==='rk', sw=v==='sw', pl=v==='pl', wv=['br','kj','en','dd'].includes(v), ip=v==='ip';
   $('#svWrap').hidden=!sv; $('#rkWrap').hidden=!rk; $('#swWrap').hidden=!sw; $('#plWrap').hidden=!pl; $('#wWrap').hidden=!wv; $('#ipWrap').hidden=!ip;
   $('#listWrap').hidden=sv||rk||sw||pl||wv||ip;
   $('#filtersBar').style.display=(sv||rk||sw||pl||wv||ip)?'none':'';
   $('#tabs').style.display=(pl||wv||ip)?'none':'';
   rkHide();
   if(ip) loadIpo().then(renderIpo);
+  else if(v==='en') Promise.all([loadWatch(),loadEntry()]).then(renderEntry);
   else if(wv) loadWatch().then(renderWatch);
   else if(pl) loadPast().then(renderPast);
   else if(sv) renderSurvival();
@@ -750,6 +752,35 @@ function sortKey(td){
   const em=t.match(/EMA(\d+)/); if(em) return +em[1];
   if(t==='회복 못함') return 0;
   return t;
+}
+// ---------- 엔벨로프·반토막 (screener/entry_watch.py → data/entry.json · 규칙은 entry.js · 주문 연결 없음) ----------
+const EW={data:null};
+async function loadEntry(){ if(EW.data) return EW.data;
+  try{ const r=await fetch('data/entry.json',{cache:'no-store'}); if(!r.ok) throw 0; EW.data=await r.json(); }catch(e){ EW.data={}; }
+  return EW.data; }
+const wamt=v=>v==null?'–':W.m==='US'?(v>=1e9?`$${(v/1e9).toFixed(1)}B`:`$${Math.round(v/1e6)}M`):(v>=1e12?(v/1e12).toFixed(1)+'조':Math.round(v/1e8).toLocaleString()+'억');
+function renderEntry(){
+  const box=$('#wWrap'), b=(EW.data||{})[W.m], S=EN.S;
+  const btn=(at,on,t)=>`<button ${at} aria-pressed="${on}">${t}</button>`;
+  let html=`<div class="svchips" style="margin-bottom:8px">${btn('data-wm="KR"',W.m==='KR','국장')}${btn('data-wm="US"',W.m==='US','미장')}
+    <span class="sub" style="margin-left:8px">${b?`기준일 ${esc(b.asof)}${b.live?` · <b class="pos">장중 갱신 ${esc(b.live.at)}</b>`:''} · 감시 ${b.universe}종목`:''}</span></div>`;
+  if(!b){ box.innerHTML=html+'<div class="tablewrap"><div class="empty">엔벨·반토막 데이터가 아직 없습니다. 다음 스크리닝 실행부터 표시됩니다.</div></div>'; wbind(); return; }
+  const c=b.conf||{}, k=S.line, L=EN.LINES.find(l=>l[0]===k), half=EN.half(k), o=EN.split(b.rows,k,c), near=Math.round((c.near??0.05)*100), grp=W.m==='KR'?'테마':'업종';
+  html+=`<div class="svchips">${EN.bar(b.rows,c,btn)}</div>
+    <div class="svchips"><span class="sub">대장주 기준</span>${EN.keyBar(btn)}<span class="sub">${S.keys.length>1?`켠 기준이 같은 ${grp} 안에서 모두 1~3등인 종목`:S.keys?`${grp} 안에서 1~3등`:'기준을 켜면 대장주를 따로 묶습니다'}</span>
+      <span style="flex:1"></span>${btn('data-eno',S.old,`${S.old?'✓ ':''}오래된 이탈도 보기`)}</div>
+    <div class="wdef"><b>${L[1]}</b> (${L[2]}) — <b>역사적 신고가</b>를 새로 쓴 뒤 이 가격에 <b>처음</b> 닿는 자리만. <b>근접</b> = 아직 안 닿았고 가격이 선 위 ${near}% 안 · <b>이탈</b> = 장중 저가가 선에 닿음(최근 ${c.broke_days??20}거래일). 종가가 선 위로 올라오면 다음 날부터 빠지고, 신고가를 다시 쓰면 새로 셉니다.
+      ${half?`매수 구간은 첫 도달 가격부터 그 가격의 -10%까지. <b>음봉 주의</b> = 신고가 뒤 하루 음봉으로 고점의 ${Math.round((c.bear??0.4)*100)}% 이상 떨어진 종목(매수 제외 대상).`:'<b>걸 가격</b>은 전날 종가까지의 이동평균으로 정해져 장 시작 전에 미리 걸 수 있습니다. 매일 바뀝니다.'}</div>`;
+  const th=r=>{ const l=EN.lead(r); if(!S.keys) return '–'; if(!l.length) return ''; return `<span title="${esc(l.map(t=>EN.leadTxt(t)).join('\n'))}">${esc(EN.leadTxt(l[0]))}${l.length>1?` <span class="sub">외 ${l.length-1}</span>`:''}</span>`; };
+  const head=(bk,ld)=>`<th>#</th><th class="l">종목</th><th>시총</th><th>${half?'매수 구간':'걸 가격'}</th><th>${bk?'선 대비':'남은 거리'}</th><th>현재가</th>${bk?'<th>닿은 날</th><th>닿은 가격</th>':''}<th>신고가 날</th><th>신고가</th><th>고점대비</th><th>1년 상승</th><th>평균 거래대금</th>${ld?`<th class="l">대장주 ${grp}</th>`:''}<th class="l">출처</th>`;
+  const row=(bk,ld)=>(r,i)=>{ const x=r.ln[k];
+    return `<tr><td>${i+1}</td><td class="l">${wname(r)}${half&&r.bear?` <span class="tag bad" title="신고가 뒤 하루 음봉으로 고점의 ${Math.round(r.bear*100)}% 하락">음봉 주의</span>`:''}</td><td class="mono">${wcap(r.cap)}</td>
+      <td class="mono"><b>${wn(x.lv)}</b>${half?` ~ ${wn(x.lv*0.9)}`:''}</td><td class="mono">${bk?wp(x.dist):`<b>${wp(-x.dist)}</b>`}</td><td class="mono">${wn(r.close)}</td>
+      ${bk?`<td class="mono">${esc(x.hit)} <span class="sub">${x.ago?x.ago+'일 전':'당일'}</span>${x.rec?' <span class="tag good" title="종가가 선 위로 올라옴 · 다음 날부터 목록에서 빠짐">회복</span>':''}</td><td class="mono">${wn(x.entry)}</td>`:''}
+      <td class="mono">${esc(r.ath.d)}</td><td class="mono">${wn(r.ath.p)}</td><td class="mono">${wp(r.close/r.ath.p-1)}</td><td class="mono">${wp(r.ret,0)}</td><td class="mono">${wamt(r.amt)}</td>${ld?`<td class="l">${th(r)}</td>`:''}<td class="l">${wsrc(r)}</td></tr>`; };
+  for(const [g,t,rows] of EN.blocks(o)){ const bk=g[1]==='b', ld=g[0]==='l';
+    html+=`<div class="wh"><h3>${t}</h3><span class="sub">${rows.length}종목 · 시가총액 큰 순</span></div>`+wtable(head(bk,ld),rows.map(row(bk,ld)).join(''),'지금 해당 종목이 없습니다.'); }
+  box.innerHTML=html; wbind(); bindSort(box); EN.bind(box,renderEntry);
 }
 function bindSort(root){
   root.querySelectorAll('table').forEach(tb=>{
@@ -878,7 +909,7 @@ function renderWatch(){
   html+=`<p class="note" style="margin-top:10px">매 스크리닝 실행마다 최근 ${c.log_days??500}거래일 신호와 이후 성과를 다시 계산합니다 (국장 장 마감 후 · 미장 장 마감 후). 감시 대상은 현재 지수 구성 종목 + 과거 주도주라 상장폐지 종목은 빠져 있습니다. 종목명을 누르면 TradingView 차트가 열립니다.</p>`;
   box.innerHTML=html; wbind(); bindSort(box);
 }
-function wbind(){ $('#wWrap').querySelectorAll('button[data-wm]').forEach(b=>b.onclick=()=>{W.m=b.dataset.wm; try{localStorage.setItem('wm',W.m)}catch(e){} renderWatch();}); const z=$('#z240'); if(z) z.onchange=e=>{W.z240=e.target.checked; try{localStorage.setItem('z240',W.z240?'1':'0')}catch(e){} renderWatch();}; const lv=$('#ddLive'); if(lv) lv.onchange=e=>{W.live=e.target.checked; renderWatch();}; }
+function wbind(){ $('#wWrap').querySelectorAll('button[data-wm]').forEach(b=>b.onclick=()=>{W.m=b.dataset.wm; try{localStorage.setItem('wm',W.m)}catch(e){} SV.view==='en'?renderEntry():renderWatch();}); const z=$('#z240'); if(z) z.onchange=e=>{W.z240=e.target.checked; try{localStorage.setItem('z240',W.z240?'1':'0')}catch(e){} renderWatch();}; const lv=$('#ddLive'); if(lv) lv.onchange=e=>{W.live=e.target.checked; renderWatch();}; }
 
 // ---------- 과거 주도주 (리서치 2026-12-02 · 연도별 지수 장세 · 테마 장세) ----------
 const PL={data:null,m:'ALL',by:'trough',reg:'',cyc:'',all:false,q:''};
@@ -1013,7 +1044,7 @@ function renderStreak(){
 }
 $('#views').onclick=e=>{const b=e.target.closest('button[data-v]'); if(b) setView(b.dataset.v);};
 $('#views2').onclick=e=>{const b=e.target.closest('button[data-v]'); if(b) setView(b.dataset.v);};
-$('#toCharts').onclick=e=>{const v=SV.view; const t=['sw','br','kj','dd','ip'].includes(v)?v:'all'; e.currentTarget.href='charts.html?tab='+t+(typeof W!=='undefined'&&W.m?'&m='+W.m:'');};
+$('#toCharts').onclick=e=>{const v=SV.view; const t=['sw','br','kj','en','dd','ip'].includes(v)?v:'all'; e.currentTarget.href='charts.html?tab='+t+(typeof W!=='undefined'&&W.m?'&m='+W.m:'');};
 document.querySelectorAll('header button[data-v]').forEach(b=>b.onclick=()=>setView(b.dataset.v));
 function ddChart(s, d, ib){
   if(!ib||!d.dd||!ib.series) return '';

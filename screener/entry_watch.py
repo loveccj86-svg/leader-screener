@@ -12,6 +12,7 @@
 가격: 분할만 반영하고 배당은 되돌리지 않은 값 (배당 수정주가를 쓰면 옛 고점이 낮아져 신고가를 잘못 센다)
 출력: docs/data/entry.json  — 주문 기능 없음
 """
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 import numpy as np
@@ -137,16 +138,23 @@ def history(mkt, syms, download, freshen=None, naver=None):
         for s in px:
             if s in old and px[s] is not old[s]:
                 px[s] = splice(px[s], old[s])
-    bad = [s for s in px if broken_kr(px[s])]
-    fixed = 0
-    for s in bad if naver else []:
-        try:
-            d = naver(s.split(".")[0], 8000)
+    bad = [s for s in px if broken_kr(px[s])] if naver else []
+
+    def one(s):
+        try:                                    # 종가 보정(krx)은 조회가 많아 끄고, 최근 1년은 이미 받은 값을 쓴다
+            d = naver(s.split(".")[0], 8000, krx=False)
         except Exception:  # noqa: BLE001
-            d = None
-        if d is not None and len(d) >= 60 and d.index[0] <= px[s].index[0] + timedelta(days=400) and not broken_kr(d):
-            px[s] = d
-            fixed += 1
+            return s, None
+        if d is None or len(d) < 60 or d.index[0] > px[s].index[0] + timedelta(days=400):
+            return s, None
+        return s, next((x for x in (splice(px[s].iloc[-250:], d), d) if not broken_kr(x)), None)
+
+    fixed = 0
+    with ThreadPoolExecutor(8) as ex:
+        for s, d in ex.map(one, bad):
+            if d is not None:
+                px[s] = d
+                fixed += 1
     if bad:
         print(f"  하루 32% 넘게 변한 국장 자료 {len(bad)}종목 · 네이버로 교체 {fixed}")
     return px
