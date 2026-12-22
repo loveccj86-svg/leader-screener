@@ -4,6 +4,7 @@
 - results_trend_us/universe.csv : 종목, 이름, 시가총액(달러), 업종
 - results_trend_us/w.parquet    : 주봉(금요일 마감 기준, 상장 이후 전체)
 - results_trend_us/d.parquet    : 일봉(2021-01-01부터)
+- results_trend_us/m.parquet    : 월봉(상장 이후 전체)
 가격은 액면분할만 반영하고 배당은 반영하지 않는다(auto_adjust=False).
 """
 import io
@@ -38,7 +39,7 @@ def universe():
     return q[["symbol", "name", "mc", "sector", "sp"]].sort_values("mc", ascending=False)
 
 
-def grab(syms, W, D, pause):
+def grab(syms, W, D, M, pause):
     miss = []
     for i in range(0, len(syms), 40):
         part = syms[i:i + 40]
@@ -63,7 +64,9 @@ def grab(syms, W, D, pause):
             x["High"] = x[["Open", "High", "Close"]].max(axis=1)
             x["Low"] = x[["Open", "Low", "Close"]].min(axis=1)
             x["Amount"] = x.Close * x.Volume
-            w = x.resample("W-FRI").agg({"Open": "first", "High": "max", "Low": "min", "Close": "last", "Amount": "sum"}).dropna()
+            how = {"Open": "first", "High": "max", "Low": "min", "Close": "last", "Amount": "sum"}
+            w = x.resample("W-FRI").agg(how).dropna()
+            M[t] = x.resample("ME").agg(how).dropna()
             W[t], D[t] = w, x[x.index >= "2021-01-01"].drop(columns="Amount")
         print(i, len(W), "못 받음", len(miss), flush=True)
         time.sleep(pause)
@@ -80,14 +83,15 @@ def dump(P, f):
 if __name__ == "__main__":
     U = universe()
     U.to_csv(OUT / "universe.csv", index=False)
-    W, D = {}, {}
-    miss = grab(list(U.symbol), W, D, 8)
+    W, D, M = {}, {}, {}
+    miss = grab(list(U.symbol), W, D, M, 8)
     for _ in range(3):                                  # 접속 제한에 걸린 종목은 쉬었다가 다시
         if not miss:
             break
         time.sleep(90)
-        miss = grab(miss, W, D, 20)
+        miss = grab(miss, W, D, M, 20)
     dump(W, "w.parquet")
     dump(D, "d.parquet")
+    dump(M, "m.parquet")
     print("못 받은 종목", miss)
     sys.exit(0 if len(W) > 500 else 1)
