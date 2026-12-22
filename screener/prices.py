@@ -221,8 +221,9 @@ def _naver_code(sym):
     return None
 
 
-def kr_freshen(px, symbols, workers=8):
-    """국장 심볼 중 최근 거래일이 빠진 것만 네이버 일봉으로 교체. 바뀐 개수 반환"""
+def kr_freshen(px, symbols, workers=8, count=800):
+    """국장 심볼 중 최근 거래일이 빠진 것만 네이버 일봉으로 교체. 바뀐 개수 반환
+    count: 받을 봉 수 (부르는 쪽이 옛 봉을 이어 붙일 때는 짧게 — 종가 보정 조회가 봉 수만큼 늘어난다)"""
     from concurrent.futures import ThreadPoolExecutor
 
     try:
@@ -239,7 +240,7 @@ def kr_freshen(px, symbols, workers=8):
 
     def one(s):
         try:
-            d = naver_daily(_naver_code(s))
+            d = naver_daily(_naver_code(s), count if s in px else 800)
             return s, d if d is not None and len(d) >= 60 else None
         except Exception:  # noqa: BLE001
             return s, None

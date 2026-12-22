@@ -102,7 +102,7 @@ def metrics(d, cap, amt_days):
 
 
 def splice(new, old):
-    """네이버로 바꾼 일봉은 최근 800봉뿐 → 그 앞을 야후로 이어 붙인다 (안 그러면 옛 고점이 사라져 신고가를 잘못 센다)"""
+    """네이버로 바꾼 일봉은 최근 봉뿐 → 그 앞을 야후로 이어 붙인다 (안 그러면 옛 고점이 사라져 신고가를 잘못 센다)"""
     import pandas as pd
 
     if old is None or new is None or not len(old) or old.index[0] >= new.index[0]:
@@ -134,7 +134,7 @@ def history(mkt, syms, download, freshen=None, naver=None):
         return px
     old = dict(px)
     if freshen:
-        freshen(px, syms)
+        freshen(px, syms, count=60)            # 최근 봉만 받아 아래에서 이어 붙인다
         for s in px:
             if s in old and px[s] is not old[s]:
                 px[s] = splice(px[s], old[s])
