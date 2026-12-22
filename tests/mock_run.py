@@ -5,7 +5,7 @@ import random
 import numpy as np
 import pandas as pd
 
-from screener import fundamentals, ipo_watch, main, prices, universe
+from screener import fundamentals, ipo_watch, main, prices, themes, universe
 
 rng = np.random.default_rng(7)
 random.seed(7)
@@ -82,7 +82,7 @@ def fake_ipo_list():
     ])
 
 
-def fake_naver(code, count=800):
+def fake_naver(code, count=800, krx=True):
     if not str(code).startswith("9900"):   # 그 밖의 네이버 조회(기준일 보정 등)는 네트워크 없이 '없음'
         return None
     if code == "990001":     # 4일 연속 상승 +150% → 고점 대비 -60% 근처까지 하락
@@ -98,6 +98,16 @@ def fake_naver(code, count=800):
         pd.DataFrame({"Open": c * 1.02, "High": c * 1.03, "Low": c * 0.98, "Close": c, "Volume": np.full(len(c), 1e6)}, index=idx)
 
 
+def fake_themes():
+    """지수 종목 10개 + 지수 밖 1개씩 묶은 테마 20개"""
+    code = [f"{b + i:06d}" for b in (0, 300000) for i in range(100)]
+    th = {f"샘플테마{k}": code[k::20] + [f"70{k:03d}0"] for k in range(20)}
+    all_ = [c for v in th.values() for c in v]
+    return {"asof": "2026-11-06", "themes": th, "names": {c: f"샘플{c}" for c in all_},
+            "suf": {c: ".KQ" if c >= "300000" else ".KS" for c in all_}, "cap": {c: float(rng.integers(1e11, 1e13)) for c in all_}}
+
+
+themes.fetch_kr = fake_themes
 universe.get_constituents = fake_constituents
 ipo_watch.fetch_kind = fake_ipo_list
 prices.naver_daily = fake_naver

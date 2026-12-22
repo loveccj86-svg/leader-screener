@@ -4,6 +4,7 @@
   sw  연속하락 감시   : 고정 감시 + 순위 감시 + 거래대금 급증·신고가 (streak.json)   선: EMA20·EMA60   타점: 3·4일+ 연속하락
   br  신고가 후 첫 이탈: EMA20·EMA60 첫 이탈 대기 (watch.json br.wait / wait60)       선: EMA20·EMA60   타점: 신고가, 첫 이탈
   kj  기준선 120      : 첫 이탈 근접 + 최근 첫 이탈 (watch.json kj.near / below)       선: 기준선120      타점: 신고가, 첫 이탈
+  en  엔벨·반토막    : 역사적 신고가 뒤 첫 이탈 근접·이탈 (entry.json)            선: SMA10·SMA20 엔벨로프, 고점 -50/-55%   타점: 신고가, 첫 이탈
   dd  고점대비 급락   : -50%/-55% 근접 + 첫 도달 진행중 (watch.json dd)               선: -50/-55/-60%·손절·EMA240  타점: 첫 도달
   ld  주도주 후보·관찰 : 판정 '주도주 후보'·'관찰' (latest.json, 지수별, 점수 높은 순)                       선: EMA5·10·20·60 + 엔벨로프(SMA10 -10%, SMA20 -6%, SMA20 -20%)
 타점 규칙은 스크리너와 같다: 52주 신고가(고가가 직전 250봉 최고가 이상)가 나면 다시 '첫'으로 센다.
@@ -17,6 +18,7 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
+from . import entry_watch
 from .common import DOCS_DATA
 
 BARS2 = 520         # 2년 보기용. BARS 이전 봉은 charts_{시장}_old.json 에 따로 (화면에서 2년을 눌렀을 때만 받음)
@@ -24,6 +26,8 @@ OLD_LAP = 20        # 두 파일이 겹치는 봉 수 (장중 갱신으로 앞 �
 BARS = 260          # 화면에 줄 최대 봉 수(약 1년)
 SW_RECENT = 60      # 연속하락 타점은 최근 60봉만
 STREAK_IDX = {"KR": ("KOSPI200", "KOSDAQ150"), "US": ("NASDAQ100", "SP500")}
+EN_KEYS = ("sym", "name", "src", "cap", "close", "ath", "ln", "bear", "th")
+EN_NAME = {"e206": "20-6", "e1010": "10-10", "e2020": "20-20", "m50": "-50%", "m55": "-55%"}
 STOP_DD = {"실적": 0.34, "테마": 0.36}
 
 
@@ -44,7 +48,7 @@ def _read(name):
 
 def collect(mkt):
     """섹션별 종목 목록 [(sec, item)]"""
-    out = {"ld": [], "sw": [], "br": [], "kj": [], "dd": []}
+    out = {"ld": [], "en": [], "sw": [], "br": [], "kj": [], "dd": []}
     # 주도주 후보 (판정 결과, 지수별 · 두 지수에 다 있으면 출처를 합침)
     lat = _read("latest.json")
     cand = {}
@@ -61,6 +65,11 @@ def collect(mkt):
                                  "score": t.get("score"), "rank": t.get("rank"), "rs": t.get("rs"),
                                  "from_hi52": t.get("from_hi52"), "chg": t.get("chg1d")}
     out["ld"] = sorted(cand.values(), key=lambda x: -(x.get("score") or 0))     # 등급과 무관하게 점수 높은 순
+    # 엔벨로프·반토막: 기본 화면에 보이는 종목만 (시가총액 큰 순 그대로)
+    eb = (_read("entry.json") or {}).get(mkt) or {}
+    for r in eb.get("rows") or []:
+        if entry_watch.visible(r, eb["conf"]):
+            out["en"].append({k: r.get(k) for k in EN_KEYS})
     st = _read("streak.json")
     seen = set()
     us = mkt == "US"
@@ -132,7 +141,7 @@ def series(d, us, secs, extra):
     n = len(c)
     s0 = max(0, n - BARS)
     dates = [x.strftime("%Y-%m-%d") for x in d.index]
-    mk = {"ld": [], "sw": [], "br": [], "kj": [], "dd": []}
+    mk = {"ld": [], "en": [], "sw": [], "br": [], "kj": [], "dd": []}
     # 신고가 재무장 루프 (첫 이탈 / 첫 도달)
     armed, peak = False, None
     first = {}
@@ -195,6 +204,18 @@ def series(d, us, secs, extra):
         out["e20"], out["e60"] = ln("e20", e20), ln("e60", e60)
         out["s10"] = ln("s10", cs.rolling(10).mean().to_numpy())
         out["s20"] = ln("s20", cs.rolling(20).mean().to_numpy())
+    if "en" in secs:
+        out["s10"] = ln("s10", cs.rolling(10).mean().to_numpy())
+        out["s20"] = ln("s20", cs.rolling(20).mean().to_numpy())
+        en = extra.get("en") or {}
+        out["en"] = {"peak": _rd(en["ath"]["p"], us)} if en else None
+        shown = set(out["t"])
+        if en and en["ath"]["d"] in shown:
+            out["mk"]["en"].append({"t": en["ath"]["d"], "p": "aboveBar", "s": "arrowDown", "x": "역사적 신고가", "c": "hi"})
+        for k, x in (en.get("ln") or {}).items():
+            if x["st"] == "broke" and x["hit"] in shown:
+                out["mk"]["en"].append({"t": x["hit"], "p": "belowBar", "s": "arrowUp", "x": EN_NAME[k], "c": k})
+        out["mk"]["en"].sort(key=lambda m: m["t"])
     if "dd" in secs:
         out["e240"] = ln("e240", e240)
         pk = extra.get("peak") or (float(h[last_hi]) if last_hi is not None else None)
@@ -282,7 +303,9 @@ def build(mkt, download, freshen=None):
         for r in rows:
             member.setdefault(r["sym"], set()).add(sec)
             if sec == "dd":
-                extra.setdefault(r["sym"], r)
+                extra[r["sym"]] = {**r, "en": (extra.get(r["sym"]) or {}).get("en")}
+            if sec == "en":
+                extra.setdefault(r["sym"], {})["en"] = r
     charts, olds = {}, {}
     for s in syms:
         if s not in px:

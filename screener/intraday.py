@@ -11,7 +11,9 @@ from datetime import datetime, timedelta, timezone
 
 import numpy as np
 
-from .common import DOCS_DATA
+from . import entry_watch
+from .charts import EN_KEYS, EN_NAME
+from .common import DOCS_DATA, read_json
 
 KST = timezone(timedelta(hours=9))
 SPAN = {"e5": 5, "e10": 10, "e20": 20, "e60": 60, "e240": 240}
@@ -103,16 +105,34 @@ def add_mark(ch, sec, mk):
     lst.append(mk)
 
 
+def refresh_entry(mkt, secs, charts, qs):
+    """엔벨로프·반토막: entry.json 의 거리·이탈을 현재가로 바꾸고 차트 모아보기 구역도 맞춘다"""
+    n = entry_watch.refresh_live(mkt, qs)
+    if not n:
+        return
+    b = read_json(entry_watch.OUT, {})[mkt]
+    now = {r["sym"]: r for r in b["rows"]}
+    old = {r["sym"] for r in secs.get("en", [])}
+    secs["en"] = [{k: r.get(k) for k in EN_KEYS} for r in b["rows"]
+                  if r["sym"] in charts and charts[r["sym"]].get("en") and r["sym"] in old and entry_watch.visible(r, b["conf"])]
+    for r in secs["en"]:
+        for k, x in now[r["sym"]]["ln"].items():
+            if x["st"] == "broke" and x["hit"] > b["asof"]:
+                add_mark(charts[r["sym"]], "en", {"t": x["hit"], "p": "belowBar", "s": "arrowUp", "x": EN_NAME[k], "c": k})
+    print(f"  엔벨·반토막 {mkt}: {n}종목 현재가 반영")
+
+
 def refresh(mkt):
     p = DOCS_DATA / f"charts_{mkt}.json"
     data = json.loads(p.read_text(encoding="utf-8"))
     us = mkt == "US"
     charts, secs = data.get("charts") or {}, data.get("sections") or {}
-    syms = list(charts)
+    en_doc = (read_json(entry_watch.OUT, {}).get(mkt) or {}).get("rows") or []
+    syms = list(dict.fromkeys([*charts, *(r["sym"] for r in en_doc)]))      # 엔벨·반토막은 아직 멀어 차트가 없는 종목도 현재가를 받음
     if not syms:
         return {"updated": 0}
     qs = quotes_us(syms) if us else quotes_kr(syms)
-    changed = [s for s in syms if s in qs and update_chart(charts[s], qs[s], us)]
+    changed = [s for s in charts if s in qs and update_chart(charts[s], qs[s], us)]
     today = max((q[0] for q in qs.values()), default=None)
     # 섹션 정보 다시 계산
     for r in secs.get("sw", []):
@@ -168,6 +188,10 @@ def refresh(mkt):
                 add_mark(ch, "dd", {"t": ch["t"][-1], "p": "belowBar", "s": "circle", "x": "MDD -50%" if r.get("cls") != "테마" else "MDD -55%", "c": "dd"})
         if ch["l"][-1] <= ch["dd"]["stop"]:
             r["stop_hit"] = True
+    try:
+        refresh_entry(mkt, secs, charts, qs)
+    except Exception as e:  # noqa: BLE001
+        print(f"!!! 엔벨·반토막 장중 갱신 실패: {e}")
     data["live"] = {"at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "bar": today, "updated": len(changed)}
     p.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return data["live"]

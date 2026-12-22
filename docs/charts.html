@@ -174,12 +174,13 @@ kbd{font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--line);border-
   <div class="mchart" id="mChart"><div class="ohlc mono" id="mOhlc"></div></div>
 </div></div>
 <script src="lwc-4.1.3.js"></script>
+<script src="entry.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SEC=[['ld','주도주 후보·관찰'],['sw','연속하락 감시'],['br','신고가 후 첫 이탈'],['kj','기준선 120'],['dd','고점대비 급락'],['ip','신규 상장 급등']];
+const SEC=[['ld','주도주 후보·관찰'],['sw','연속하락 감시'],['br','신고가 후 첫 이탈'],['kj','기준선 120'],['en','엔벨·반토막'],['dd','고점대비 급락'],['ip','신규 상장 급등']];
 const DESC={ld:'판정 주도주 후보·관찰 · 점수 높은 순 · 등급 뱃지를 누르면 그 등급만 · 선: EMA5·10·20·60, 점선: SMA10 -10% · SMA20 -6% · SMA20 -20%',sw:'고정 감시 · 순위 감시 · 거래대금 급증 신고가 · 연속하락 많은 순',br:'52주 신고가 후 3년 런업 2배+ 종목 · 앞: 아직 EMA20/60에 안 닿은 종목(선에 가까운 순) · 뒤: 최근 첫 이탈한 종목(최근 순, 이탈 후 수익률)',
-  kj:'52주 신고가 후 기준선 120 첫 이탈 근접 + 최근 첫 이탈',dd:'고점대비 -50%(실적) / -55%(테마) 근접 + 첫 도달 진행중',
+  kj:'52주 신고가 후 기준선 120 첫 이탈 근접 + 최근 첫 이탈',en:'역사적 신고가 뒤 첫 이탈 · 근접 = 선 위 5% 안, 이탈 = 장중에 닿음 · 시가총액 큰 순 · 주문 연결 없음',dd:'고점대비 -50%(실적) / -55%(테마) 근접 + 첫 도달 진행중',
   ip:'상장 직후 3일+ 연속 급등(+30%↑) 신규 상장주 · 고점 대비 -50(굵게)/-55/-60% 선 감시 · 다음 선까지 가까운 순 · 주문 연결 없음'};
 const def={m:'KR',tab:'all',ix:'',grade:'',amt:true,big:true,cols:4,per:126,lw:2,ms:1,ht:200,wheel:false,ipS:'',ipC:'',ipN:''};
 let P={...def}; try{ P={...def,...JSON.parse(localStorage.getItem('chartsP')||'{}')}; }catch(e){}
@@ -285,6 +286,10 @@ function tagOf(sec,r){
     const t2=(r.broke||[]).length?' '+bfT('br:broke:'+r.broke.map(b=>b.line).join('·'),`${r.broke.map(b=>b.line).join('·')} 이탈함`,'hot'):'';
     return [t1+t2, `${[...a,...bk].join(' · ')} · 3년 ${r.runup3?r.runup3.toFixed(1)+'배':'–'} · 신고가 후 ${r.dfh}일`]; }
   if(sec==='kj') return [r.hit?bfT('kj:hit','오늘 첫 이탈','hot'):bfT('kj:'+r.tag,r.tag,r.tag==='최근 첫 이탈'?'hot':'warm'), r.tag==='최근 첫 이탈'?`기준선 대비 ${pct(r.dist)} · 이탈 ${r.ago}일 전`:`기준선까지 ${pct(-r.dist)} · 신고가 후 ${r.dfh}일`];
+  if(sec==='en'){ const k=EN.S.line, x=(r.ln||{})[k]; if(!x) return ['','']; const L=EN.LINES.find(l=>l[0]===k), ld=EN.lead(r), h=EN.half(k);
+    const f=v=>P.m==='KR'?Math.round(v).toLocaleString():v.toFixed(2);
+    return [`<span class="tag ${x.st==='near'?'warm':'hot'}">${x.st==='near'?'근접':x.ago?x.ago+'일 전 이탈':'오늘 이탈'}</span>${h&&r.bear?' <span class="tag" style="background:#1c6fd1;color:#fff" title="신고가 뒤 하루 음봉으로 고점의 40% 이상 하락 · 매수 제외 대상">음봉 주의</span>':''}`,
+      `${h?'매수 구간':'걸 가격'} <b>${f(x.lv)}${h?' ~ '+f(x.lv*0.9):''}</b> · ${x.st==='near'?'남은 거리 '+pct(-x.dist):'선 대비 '+pct(x.dist)} · 신고가 ${esc(r.ath.d)}${ld.length?` · ${esc(EN.leadTxt(ld[0]))}${ld.length>1?` 외 ${ld.length-1}`:''}`:''}`]; }
   return [`${r.hit?bfT('dd:hit','오늘 첫 도달','hot')+' ':''}${bfT('dd:'+r.tag,r.tag,r.tag.includes('진행중')?'hot':'warm')}${r.e240_zone?' '+bfT('dd:e240','240 겹침','ok'):''}${r.stop_hit?' '+bfT('dd:stop','손절가 이탈','','background:#1c6fd1;color:#fff'):''}`, `고점대비 ${pct(r.dd_now)}${r.left!=null?` · 1차까지 ${pct(r.left)}`:''}`];
 }
 const charts=[];
@@ -374,7 +379,8 @@ function mkChart(el,sec,ch,big,sym){
     timeScale:{borderVisible:false,rightOffset:big?10:5,timeVisible:false},...(big?chartOn(true):CH_OFF),
     localization:{priceFormatter:v=>P.m==='KR'?Math.round(v).toLocaleString():v.toFixed(2)}});
   const up=css('--up'), dn=css('--down');
-  const lo=sec==='dd'&&ch.dd?Math.min(ch.dd.stop,...ch.dd.lv)*0.97:sec==='ip'&&ch.ip?Math.min(...ch.ip.lv)*0.97:null, ex=sec==='od'?{lo:null,hi:null}:null;
+  const enk=EN.S.line, enh=sec==='en'&&ch.en&&EN.half(enk);
+  const lo=enh?ch.en.peak*(enk==='m50'?0.45:0.405)*0.97:sec==='dd'&&ch.dd?Math.min(ch.dd.stop,...ch.dd.lv)*0.97:sec==='ip'&&ch.ip?Math.min(...ch.ip.lv)*0.97:null, ex=sec==='od'?{lo:null,hi:null}:null;
   const cs=c.addCandlestickSeries({upColor:up,downColor:dn,borderUpColor:up,borderDownColor:dn,wickUpColor:up,wickDownColor:dn,priceLineVisible:false,lastValueVisible:false,
     priceFormat:P.m==='KR'?{type:'price',precision:0,minMove:1}:{type:'price',precision:2,minMove:0.01},
     autoscaleInfoProvider:o=>{const r=o(); if(!r) return r;
@@ -411,13 +417,18 @@ function mkChart(el,sec,ch,big,sym){
     const env=(a,f)=>a?a.map(v=>v==null?null:v*f):null;
     L(env(ch.s10,0.90),'#1f6fe0',lw,1); L(env(ch.s20,0.94),'#12a150',lw,1); L(env(ch.s20,0.80),'#d6271c',lw,1);
   }
+  if(sec==='en'){ const E=EN.LINES.find(l=>l[0]===enk), env=(a,f)=>a?a.map((v,i)=>i&&a[i-1]!=null?a[i-1]*f:null):null;   // 그날 걸 수 있던 가격 = 전날까지의 이평
+    if(!enh) L(env(enk==='e1010'?ch.s10:ch.s20,{e206:.94,e1010:.90,e2020:.80}[enk]),E[3],lw);
+    if(ch.en){ cs.createPriceLine({price:ch.en.peak,color:ink2,lineWidth:1,lineStyle:2,axisLabelVisible:true,title:'역사적 신고가'});
+      if(enh){ const f=enk==='m50'?0.5:0.45; cs.createPriceLine({price:ch.en.peak*f,color:E[3],lineWidth:lw+1,lineStyle:0,axisLabelVisible:true,title:enk==='m50'?'-50%':'-55%'});
+        cs.createPriceLine({price:ch.en.peak*f*0.9,color:E[3],lineWidth:lw,lineStyle:2,axisLabelVisible:true,title:'구간 끝'}); } } }
   if(sec==='dd'){
     L(ch.e240,'#8d8b84',Math.max(1,lw-1));
     if(ch.dd){ ch.dd.lv.forEach((v,j)=>cs.createPriceLine({price:v,color:lvl,lineWidth:j===0?lw+1:lw,lineStyle:j===1?2:0,axisLabelVisible:true,title:['-50%','-55%','-60%'][j]}));
       cs.createPriceLine({price:ch.dd.stop,color:'#d6271c',lineWidth:Math.max(1,lw-1),lineStyle:2,axisLabelVisible:true,title:'손절'}); }
   }
-  const col={rb:'#7048e8',rbs:'#e03131',s3:'#f08c00',s4:'#d6271c',e20:'#D4A000',e60:'#12a150',kj:'#1f6fe0',dd:'#e64980',hi:ink2};
-  const mk=((ch.mk||{})[sec]||[]).map(m=>({time:m.t,position:m.p,shape:m.s,color:col[m.c]||ink2,text:m.x,size:P.ms===0?0.6:P.ms}));
+  const col={rb:'#7048e8',rbs:'#e03131',s3:'#f08c00',s4:'#d6271c',e20:'#D4A000',e60:'#12a150',kj:'#1f6fe0',dd:'#e64980',hi:ink2,...Object.fromEntries(EN.LINES.map(l=>[l[0],l[3]]))};
+  const mk=((ch.mk||{})[sec]||[]).filter(m=>sec!=='en'||m.c==='hi'||m.c===enk).map(m=>({time:m.t,position:m.p,shape:m.s,color:col[m.c]||ink2,text:m.x,size:P.ms===0?0.6:P.ms}));
   cs.setMarkers(P.ms===0?mk.map(m=>({...m,text:''})):mk);
   const reset=()=>{ cs.priceScale().applyOptions({autoScale:true}); c.timeScale().setVisibleLogicalRange({from:Math.max(0,n-P.per),to:n-1+(big?10:5)}); };
   reset();
@@ -597,6 +608,11 @@ async function render(){
     const gchips=k==='ld'?`<span style="margin-left:auto;display:flex;gap:6px">${[['','전체',ldAll.length],['주도주 후보','주도주 후보',ldAll.filter(r=>r.grade==='주도주 후보').length],['관찰','관찰',ldAll.filter(r=>r.grade==='관찰').length]].map(([v,t,n])=>`<button class="chip" data-gsel="${v}" aria-pressed="${P.grade===v}">${t}<span class="n">${n}</span></button>`).join('')}</span>`:'';
     if(k==='ip'){ html+=ipHtml(d,rows,l); continue; }
     html+=`<div class="sec"><h2>${l}</h2><span>${rows.length}종목 · ${DESC[k]}</span>${gchips}</div>`;
+    if(k==='en'&&rows.length){ const c={}, btn=(at,on,t)=>`<button class="chip" ${at} aria-pressed="${on}">${t}</button>`;
+      html+=`<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 2px 8px">${EN.bar(rows,c,btn)}<span style="font-size:12px;color:var(--ink2);margin-left:10px">대장주 기준</span>${EN.keyBar(btn)}</div>`;
+      const bl=EN.blocks(EN.split(rows,EN.S.line,c)).filter(x=>x[2].length);
+      html+=bl.map(([,t,a])=>`<div class="subh"><b>${t}</b> <span>${a.length}종목</span></div><div class="grid">${a.map(r=>cardHtml(k,r,P.m)).join('')}</div>`).join('')||'<div class="empty">이 선에는 지금 해당 종목이 없습니다.</div>';
+      continue; }
     if(!rows.length){ html+=`<div class="empty">지금 조건에 맞는 종목이 없습니다.</div>`; continue; }
     if(k==='br'){ for(const [g,t,dsc] of BRG){ const gs=rows.filter(r=>brGroup(r)===g); if(!gs.length) continue;
         html+=`<div class="subh"><b>${t}</b> <span>${gs.length}종목 · ${dsc}</span></div><div class="grid">`+gs.map(r=>cardHtml(k,r,P.m)).join('')+`</div>`; }
@@ -605,7 +621,7 @@ async function render(){
   }
   if(P.tab!=='od'&&(!d.charts||!Object.keys(d.charts).length)) html=`<div class="empty" style="margin-top:16px">차트 데이터가 아직 없습니다. 다음 스크리닝 실행부터 표시됩니다.</div>`;
   const fa=document.activeElement, fk=fa&&fa.dataset&&fa.dataset.cnote, fs=fk?[fa.selectionStart,fa.selectionEnd]:null;
-  $('#root').innerHTML=html;
+  $('#root').innerHTML=html; EN.bind($('#root'),render);
   if(fk){ const t=document.querySelector(`[data-cnote="${CSS.escape(fk)}"]`); if(t){ t.focus({preventScroll:true}); t.setSelectionRange(...fs); } }
   io=new IntersectionObserver(ents=>ents.forEach(e=>{ if(!e.isIntersecting) return; const el=e.target; io.unobserve(el);
     const ch=chOf(el.dataset.sym); if(ch) mkChart(el,el.dataset.sec,ch,false,el.dataset.sym); }),{rootMargin:'400px'});
