@@ -8,6 +8,7 @@ on:
     paths:
       - docs/backtests/live/themes.json
       - screener/theme_live.py
+      - .github/workflows/theme_live.yml
   workflow_dispatch:
 
 permissions:
@@ -39,5 +40,5 @@ jobs:
           git add docs/backtests/live/theme_live.json
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "진행 중인 테마 일봉 $(TZ=Asia/Seoul date +'%F %H:%M')"
-          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          for i in 1 2 3; do git push && exit 0; git pull --rebase; sleep 5; done
           exit 1
