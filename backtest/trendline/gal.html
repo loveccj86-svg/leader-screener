@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>추세선 하단 뒤 20월선 돌파 전략, __MK__ 전체 자리</title>
+<meta name="claude:search" content="장기 추세선 하단에 닿은 뒤 월봉 종가가 20개월 이동평균선을 돌파하면 사고, 돌파한 월봉의 저점을 깨면 파는 전략의 과거 매매 자리를 월봉 차트로 모두 모아 보는 화면. 매수, 매도, 손절선, 수익률이 표시되고 정렬과 필터가 있다.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#141414,#f2f2f2);--sub:light-dark(#5c5c5c,#adadad);--line:light-dark(#dcdcdc,#3a3a3a);--red:light-dark(#d3202a,#ff6b6b);--blue:light-dark(#1f5fbf,#7fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",sans-serif;overflow-x:clip}
+main{padding:24px max(16px,1.6vw) 60px}h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px;font-weight:900}h2{font-size:22px;margin:40px 0 6px}p{margin:0 0 10px;max-width:75ch}ul{max-width:85ch;padding-left:20px;font-size:15px}
+#ctl{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line);padding:6px 0;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:14px 0}
+.g{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:14px;color:var(--sub)}
+button,a.b,select,input[type=search]{font:500 14px/1 "Noto Sans KR",sans-serif;min-height:36px;padding:0 11px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}input[type=search]{width:130px;cursor:text}
+#mkt button,#tf button{font-size:16px;font-weight:700;min-height:42px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+#root{display:grid;gap:12px;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+.card,dialog{background:#fff;color:#141414;color-scheme:light}.card{border:1px solid light-dark(#d9d9d9,#444);border-radius:8px;padding:10px}
+.hd{display:flex;justify-content:space-between;gap:8px;align-items:center}.hd b{font-size:18px}.hd small{color:#5c5c5c;font-size:13px;font-weight:400}.hd span{display:flex;gap:4px;flex:none}.card .b,.card button,dialog button{min-height:32px;font-size:13px;padding:0 9px;background:#fff;color:#141414;border-color:#d0d0d0}
+.m{font-size:14px;color:#444;display:flex;flex-wrap:wrap;gap:0 12px;margin:4px 0}.m b{color:#141414}.m .r{color:#d3202a}.m .u{color:#1f5fbf}
+.row{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.pane{border-top:1px solid #e6e6e6}.pane>div:first-child{font-size:13px;color:#444;min-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}.cv{height:var(--h)}
+dialog{border:0;border-radius:10px;padding:12px;width:98vw;max-width:none;height:95vh;max-height:none;overflow:auto}dialog::backdrop{background:rgba(0,0,0,.55)}dialog .cv{height:max(300px,calc(95vh - 170px))}
+@media(max-width:700px){#ctl{position:static}}
+</style></head><body><main><h1>추세선 하단 뒤 20월선 돌파 전략, __MK__ 전체 자리</h1>
+<p>장기 추세선 하단에 닿은 뒤 월 종가가 20월선(지수이동평균)을 돌파하면 그 종가에 사고, 돌파한 월봉의 저점이 장중에 깨지면 팝니다. 백테스트에 들어간 자리를 모두 실었습니다.</p>
+<p><span style="color:#e00000">━</span> 추세선 <span style="color:#fbc02d">━</span> 20월선 <span style="color:#8e24aa">┅</span> 손절선(돌파 월봉 저점) · 파란 화살표는 선에 닿은 달, 초록 화살표는 매수, 보라 화살표는 매도</p>
+<div id="ctl"><label class="g">정렬 <select id="sort"><option value="d">최근 순</option><option value="o">오래된 순</option><option value="r">수익률 높은 순</option><option value="l">수익률 낮은 순</option><option value="f">벌었다 놓친 폭 큰 순</option></select></label>
+<label class="g">결과 <select id="res"><option value="">전체</option><option value="w">이익</option><option value="x">손실</option><option value="h">보유 중</option></select></label>
+<label class="g">매수한 해 <select id="yr"></select></label><label class="g">닿은 횟수 <select id="era"><option value="2">2번 이상</option><option value="3">3번 이상</option><option value="4">4번 이상</option></select></label>
+<div class="g">기간 <span class="g" id="per"></span></div><div class="g">열 <span class="g" id="cols"></span></div><label class="g">높이 <input type="range" id="ht" min="180" max="900" step="20"></label><button id="log" aria-pressed="true">로그 눈금</button><input type="search" id="q" placeholder="종목 찾기" aria-label="종목 찾기"></div>
+<p class="g" id="cnt" aria-live="polite"></p><div id="root">차트 자료를 푸는 중입니다.</div></main>
+<script>__LWC__</script><script type="module">
+const J=await new Response(new Blob([Uint8Array.from(atob("__DATA__"),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).json(),W=LightweightCharts,$=i=>document.getElementById(i),kr=J.u==='kr';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nf=(v,d)=>v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d}),pr=v=>kr?nf(v,0)+'원':'$'+nf(v,2),pc=v=>(v>=0?'+':'−')+nf(Math.abs(v),Math.abs(v)<100?1:0)+'%';
+const K='c mi xi ti ep st xp r mfe era why x a la lz yrs'.split(' '),L=J.L.map((v,i)=>({id:i,...Object.fromEntries(K.map((k,j)=>[k,v[j]]))}));
+const cum=a=>{let s=0;return a.map(v=>s+=v)},iso=n=>new Date(n*864e5).toISOString().slice(0,10);
+function bars(c){const s=J.S[c];if(s.b)return s.b;const[d,cl,o,h,l]=s.M,t=cum(d),C=cum(cl),p=10**s.k;let e;s.b=t.map((q,i)=>{const O=C[i]+o[i];e=i?e+(C[i]/p-e)*2/21:C[i]/p;return{time:iso(q),open:O/p,high:(Math.max(O,C[i])+h[i])/p,low:(Math.min(O,C[i])-l[i])/p,close:C[i]/p,m:i>=19?e:null}});return s.b}
+for(const x of L){x.d=bars(x.c)[x.mi].time;x.n=J.S[x.c].n}
+const st={per:0,cols:innerWidth<700?1:3,log:true},live=new Map();
+const range=o=>{const x=o.x,n=o.n;const[a,b]=st.per===1?[-2,n+3]:st.per===2?[x.mi-24,x.mi+12]:[Math.min(x.mi-120,x.ti-6),Math.min(n+3,Math.max(x.xi+12,x.mi+36))];o.ch.timeScale().setVisibleLogicalRange({from:Math.max(-2,a),to:b})};
+function make(el,x){const b=bars(x.c),lg=el.previousElementSibling,fm=v=>kr?nf(v,0):nf(v,v<10?2:v<1000?1:0),ch=W.createChart(el,{autoSize:true,layout:{background:{color:'#fff'},textColor:'#333',fontFamily:'Noto Sans KR'},grid:{vertLines:{color:'#f3f3f3'},horzLines:{color:'#f3f3f3'}},rightPriceScale:{mode:st.log?1:0,scaleMargins:{top:.05,bottom:.1}},timeScale:{minBarSpacing:.05},handleScroll:{mouseWheel:false,vertTouchDrag:false},handleScale:{mouseWheel:false},localization:{locale:'ko-KR',priceFormatter:fm}});
+ const off={priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false},bg=ch.addHistogramSeries({...off,priceScaleId:'z',color:x.r>=0?'rgba(242,54,69,.09)':'rgba(41,98,255,.09)'});ch.priceScale('z').applyOptions({visible:false,scaleMargins:{top:0,bottom:0}});bg.setData(b.slice(x.mi,x.xi+1).map(v=>({time:v.time,value:1})));
+ const s=ch.addCandlestickSeries({upColor:'#f23645',borderUpColor:'#f23645',wickUpColor:'#f23645',downColor:'#2962ff',borderDownColor:'#2962ff',wickDownColor:'#2962ff',priceLineVisible:false});s.setData(b);
+ ch.addLineSeries({color:'#fbc02d',lineWidth:2,...off}).setData(b.filter(v=>v.m!=null).map(v=>({time:v.time,value:v.m})));
+ const g=(x.lz-x.la)/(x.mi-x.a);ch.addLineSeries({color:'#e00000',lineWidth:2,...off}).setData(b.slice(x.a,x.mi+1).map((v,i)=>({time:v.time,value:Math.exp(x.la+g*i)})));
+ ch.addLineSeries({color:'#8e24aa',lineWidth:2,lineStyle:2,...off}).setData(b.slice(x.mi,x.xi+1).map(v=>({time:v.time,value:x.st})));
+ const mk=[{time:b[x.ti].time,position:'belowBar',shape:'arrowUp',color:'#0b3fd1',text:''},{time:b[x.mi].time,position:'belowBar',shape:'arrowUp',color:'#0a8f3c',text:'매수 '+x.d.slice(0,7)}];if(x.why!=='보유')mk.push({time:b[x.xi].time,position:'aboveBar',shape:'arrowDown',color:'#8e24aa',text:(x.why==='상폐'?'거래 종료 ':'매도 ')+x.x.slice(0,7)});s.setMarkers(mk.sort((p,q)=>p.time<q.time?-1:p.time>q.time?1:0));
+ const B=new Map(b.map(v=>[v.time,v]));lg.innerHTML='&nbsp;';ch.subscribeCrosshairMove(e=>{const v=e.time&&B.get(e.time);lg.innerHTML=v?`${v.time.slice(0,7)} 종가 ${pr(v.close)} · 저가 ${pr(v.low)}`+(v.m?` · 20월선 ${pr(v.m)}`:''):'&nbsp;'});const o={ch,x,n:b.length};range(o);return o}
+const io=new IntersectionObserver(es=>{for(const e of es){const el=e.target;if(e.isIntersecting&&!live.has(el))live.set(el,make(el,L[+el.dataset.i]));else if(!e.isIntersecting&&live.has(el)){live.get(el).ch.remove();live.delete(el)}}},{rootMargin:'500px'});
+$('yr').innerHTML='<option value="">전체</option>'+[...new Set(L.map(x=>x.d.slice(0,4)))].sort().reverse().map(y=>`<option>${y}</option>`).join('');
+const SO={d:(a,b)=>a.d<b.d?1:-1,o:(a,b)=>a.d<b.d?-1:1,r:(a,b)=>b.r-a.r,l:(a,b)=>a.r-b.r,f:(a,b)=>(b.mfe-b.r)-(a.mfe-a.r)};
+function draw(){io.disconnect();for(const o of live.values())o.ch.remove();live.clear();const r=$('res').value,y=$('yr').value,n=+$('era').value,q=$('q').value.trim().toLowerCase();
+ const A=L.filter(x=>x.era>=n&&(!y||x.d.startsWith(y))&&(!q||(x.n+x.c).toLowerCase().includes(q))&&(!r||(r==='w'?x.r>0:r==='x'?x.r<=0:x.why==='보유'))).sort(SO[$('sort').value]);
+ const w=A.filter(x=>x.r>0),g=w.reduce((s,x)=>s+x.r,0),l=-A.filter(x=>x.r<=0).reduce((s,x)=>s+x.r,0);$('cnt').textContent=A.length?`${A.length}건 · 승률 ${nf(w.length/A.length*100,0)}% · 평균 ${pc(A.reduce((s,x)=>s+x.r,0)/A.length)}`+(l&&g?` · PF ${nf(g/l,2)}`:''):'';
+ document.documentElement.style.setProperty('--cols',st.cols);
+ $('root').innerHTML=A.map(x=>`<article class="card"><div class="hd"><b>${esc(x.n)} <small>${esc(x.c)} · ${x.d.slice(0,4)}년 ${+x.d.slice(5,7)}월 매수</small></b><b class="m"><b class="${x.r>=0?'r':'u'}">${pc(x.r)}</b></b></div><div class="m"><span>매수 ${pr(x.ep)}</span><span>손절선 ${pr(x.st)} (${pc((x.st/x.ep-1)*100)})</span><span>${x.why==='보유'?'보유 중':x.why==='상폐'?'거래 종료':'매도'} ${pr(x.xp)} (${x.x})</span><span>보유 ${x.yrs}년</span><span>한때 최고 ${pc(x.mfe)}</span><span>닿은 횟수 ${x.era}번</span></div><div class="pane"><div></div><div class="cv" data-i="${x.id}"></div></div></article>`).join('')||'<p>조건에 맞는 자리가 없습니다.</p>';document.querySelectorAll('#root .cv').forEach(e=>io.observe(e))}
+const btn=(id,a,key,fn)=>{const p=()=>{$(id).innerHTML=a.map(([v,l])=>`<button aria-pressed="${st[key]===v}">${l}</button>`).join('')};$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b){st[key]=a[[...$(id).children].indexOf(b)][0];p();fn()}});p()};
+btn('cols',[1,2,3,4,5,6].map(v=>[v,v]),'cols',draw);btn('per',[[0,'매매 구간'],[1,'전체'],[2,'2년 전~1년 뒤']],'per',()=>live.forEach(range));const H=v=>document.documentElement.style.setProperty('--h',v+'px');H($('ht').value=300);$('ht').oninput=e=>H(e.target.value);for(const i of['sort','res','yr','era'])$(i).onchange=draw;$('q').oninput=draw;
+$('log').onclick=e=>{st.log=!st.log;e.target.setAttribute('aria-pressed',st.log);live.forEach(o=>o.ch.priceScale('right').applyOptions({mode:st.log?1:0}))};draw();
+</script></body></html>
