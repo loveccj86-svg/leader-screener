@@ -44,7 +44,7 @@ def pack(d, last):
 
 
 def official(codes, new, today):
-    """KRX 공식 일별 시세 {(코드, 날짜): (고, 저, 종)} — 원주가. 최근 며칠은 하루치 csv, 처음 넣는 종목은 연도별 묶음도 읽는다.
+    """KRX 공식 일별 시세 {(코드, 날짜): (고, 저, 시)} — 원주가. 최근 며칠은 하루치 csv, 처음 넣는 종목은 연도별 묶음도 읽는다.
     받지 못한 날은 빠질 뿐이고 실행은 계속된다."""
     import pandas as pd
 
@@ -52,7 +52,7 @@ def official(codes, new, today):
     if new:
         for y in range(2025, today.year + 1):               # NXT 개장(2025-03) 이후만 필요
             try:
-                x = pd.read_parquet(KRX_YEAR.format(y), columns=["Date", "Code", "High", "Low", "Close"])
+                x = pd.read_parquet(KRX_YEAR.format(y), columns=["Date", "Code", "Open", "High", "Low"])
                 parts.append(x[x["Code"].astype(str).isin(new)])
             except Exception as e:  # noqa: BLE001
                 print(f"  KRX {y}년 묶음 없음: {type(e).__name__}")
@@ -65,19 +65,20 @@ def official(codes, new, today):
             parts.append(x[x["Code"].isin(codes)].assign(Date=pd.Timestamp(day)))
         except Exception as e:  # noqa: BLE001
             print(f"  KRX {day} 하루치 없음: {type(e).__name__}")
-    return {(str(r.Code), pd.Timestamp(r.Date).strftime("%Y-%m-%d")): (r.High, r.Low, r.Close)
-            for x in parts for r in x.itertuples() if r.High > 0 and r.Close > 0}
+    return {(str(r.Code), pd.Timestamp(r.Date).strftime("%Y-%m-%d")): (r.High, r.Low, r.Open)
+            for x in parts for r in x.itertuples() if r.High > 0 and r.Open > 0}
 
 
 def fix_hl(code, s, old, krx):
-    """고가·저가를 ① KRX 공식 값 ② 예전에 바로잡아 둔 값 순서로 바꾼다. 종가 비율로 수정주가 단위를 맞춘다."""
-    kept = {t: (old["h"][i], old["l"][i], old["c"][i]) for i, t in enumerate(old["t"])} if old else {}
+    """고가·저가를 ① KRX 공식 값 ② 예전에 바로잡아 둔 값 순서로 바꾼다. 시가 비율로 수정주가 단위를 맞춘다
+    (하루치 csv 의 종가는 받은 시각에 따라 시간외 가격일 때가 있어 쓰지 않는다)."""
+    kept = {t: (old["h"][i], old["l"][i], old["o"][i]) for i, t in enumerate(old["t"])} if old else {}
     for i, t in enumerate(s["t"]):
         x = krx.get((code, t)) or (kept.get(t) if t >= NXT_START else None)
         if not x:
             continue
-        h, l, c = x
-        k = s["c"][i] / c
+        h, l, o = x
+        k = s["o"][i] / o
         s["h"][i] = max(int(round(h * k)), s["o"][i], s["c"][i])
         s["l"][i] = min(int(round(l * k)), s["o"][i], s["c"][i])
 
