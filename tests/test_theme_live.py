@@ -73,6 +73,14 @@ def test_official_high_low_stays():
     assert s["h"][-2:] == [1020, 1050] and s["l"][-2:] == [990, 950]
 
 
+def test_auto_theme_added():
+    p, rd = setup()
+    (p / "auto_themes.json").write_text(json.dumps({"themes": [{"name": "새", "since": "2026-12-22", "stocks": [["000003", "셋"], ["000001", "하나"]]}]}), encoding="utf-8")
+    tl.run(p, lambda c: bars("2026-12-22"), lambda c: 1000, NO, at("2026-12-22T22:30"))
+    d = rd()
+    assert set(d["stocks"]) == {"000001", "000002", "000003"} and d["themes"][1]["auto"] == 1 and "auto" not in d["themes"][0]
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

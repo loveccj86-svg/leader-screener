@@ -3,11 +3,12 @@ name: 진행 중인 테마 일봉 갱신
 on:
   schedule:
     - cron: "7 7 * * 1-5"      # 국장 마감 후 16:07 KST (월~금)
-    - cron: "23 13 * * 1-5"    # 22:23 KST 한 번 더: KRX 공식 고가·저가로 바로잡기 + 앞 실행이 빠졌을 때 대비
+    - cron: "23 13 * * 1-5"    # 22:23 KST 한 번 더: KRX 공식 고가·저가로 바로잡기 + 새 테마 찾기 + 앞 실행이 빠졌을 때 대비
   push:                        # 테마 목록을 고치면 바로 다시 받는다
     paths:
       - docs/backtests/live/themes.json
       - screener/theme_live.py
+      - screener/theme_detect.py
       - .github/workflows/theme_live.yml
   workflow_dispatch:
 
@@ -21,7 +22,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,6 +30,9 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt pyarrow
+      - name: 새로 도는 테마 찾기
+        continue-on-error: true      # 찾기에 실패해도 감시 중인 종목의 일봉은 받는다
+        run: python -m screener.theme_detect
       - name: 일봉 받기
         run: python -m screener.theme_live
       - name: 커밋
@@ -37,8 +41,9 @@ jobs:
           git config user.name "screener-bot"
           git config user.email "screener-bot@users.noreply.github.com"
           [ -f docs/backtests/live/theme_live.json ] || exit 0
-          git add docs/backtests/live/theme_live.json
+          [ -f docs/backtests/live/auto_themes.json ] || echo '{"themes":[]}' > docs/backtests/live/auto_themes.json
+          git add docs/backtests/live/theme_live.json docs/backtests/live/auto_themes.json
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "진행 중인 테마 일봉 $(TZ=Asia/Seoul date +'%F %H:%M')"
-          for i in 1 2 3; do git push && exit 0; git pull --rebase; sleep 5; done
+          for i in 1 2 3; do git push && exit 0; git pull --rebase --depth=50; sleep 5; done
           exit 1
