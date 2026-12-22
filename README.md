@@ -68,6 +68,7 @@ M(시장 방향)은 점수에 넣지 않고 상단 배너로 표시한다. M이 
 ```
 pip install -r requirements.txt
 python -m screener.main --markets KR        # 실제 데이터
+python -m tests.test_entry_watch             # 엔벨·반토막 첫 이탈 판정 테스트 (설명: HANDOFF_entry.md)
 python -m tests.mock_run                     # 네트워크 없이 합성 데이터 (docs/data 덮어씀, 확인 후 삭제)
 cd docs && python -m http.server 8000        # http://localhost:8000
 ```
