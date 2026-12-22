@@ -86,6 +86,11 @@ code{font-size:14px;background:var(--soft);padding:1px 5px;border-radius:4px;ove
 .shots a{display:block;background:var(--soft);border-radius:8px;padding:6px;text-decoration:none;color:var(--mute);font-size:13px}
 .shots img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
 .shots span{display:block;padding:4px 2px 0}
+.refs{padding:18px 0 20px;border-bottom:1px solid var(--line)}
+.refs h2{font-size:16px;margin:0 0 10px}
+.refgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.ref{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.ref b{font-size:16px}.ref p{margin:0;font-size:14px;color:var(--mute)}
 .empty{color:var(--mute);padding:30px 0}
 @media(prefers-reduced-motion:no-preference){article{transition:border-color .15s}article:hover{border-color:var(--slate)}}
 </style>
@@ -105,6 +110,11 @@ code{font-size:14px;background:var(--soft);padding:1px 5px;border-radius:4px;ove
   <div class="legend" id="legend"></div>
   <div class="marks"><span><i style="color:#e03131">▲</i> 매수</span><span><i style="color:#2f6bff">▼</i> 매도</span><span><i style="color:#8a939c">✕</i> 손절·실패</span><span><i style="color:#7048e8">▼</i> 숏(하락에 걸기)</span><span style="color:var(--mute)">그림은 규칙을 보여주는 예시이고 실제 차트가 아닙니다</span></div>
 </div></header>
+
+<section class="refs" aria-label="자주 보는 참고 자료"><div class="w">
+  <h2>자주 보는 참고 자료</h2>
+  <div class="refgrid" id="refs"></div>
+</div></section>
 
 <div class="tools"><div class="w">
   <div class="chips" id="vchips" role="group" aria-label="판정"></div>
@@ -135,6 +145,12 @@ const V={use:{t:"쓴다",c:"v-use"},cond:{t:"조건부",c:"v-cond"},no:{t:"안 �
 const BASE="reports/";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
+// 자주 보는 참고 자료: 백테스트 카드와 따로 위쪽에 고정. 하나 더 넣으려면 여기에 한 줄 추가하고 파일은 reports/ 에 넣는다.
+const REFS=[
+{t:"연도별 핵심 주도주 차트 모아보기",d:"2010~2026년 국내 주도주·테마주 차트. 같은 테마 차트에 날짜를 함께 표시하고, 위쪽 메뉴는 고정됩니다.",f:[["2019~2026년 차트","20261222_연도별_핵심주도주_차트모아보기_날짜동시표시_메뉴고정_2019_2026.html","4.7MB"],["2010~2018년 차트","20261222_연도별_핵심주도주_차트모아보기_날짜동시표시_메뉴고정_2010_2018.html","3.9MB"]]},
+{t:"연도별 핵심 주도주 리스트",d:"해마다 가장 많이 오른 종목과 테마, 몇 년 동안 오른 종목, 테마 성격별 특징.",f:[["리스트 보기","20261222_연도별_핵심주도주_리스트_2010_2026.html","0.2MB"],["받기","20261222_연도별_핵심주도주_리스트_2010_2026.md",".md"]]}
+];
+$("refs").innerHTML=REFS.map(r=>`<div class="ref"><b>${esc(r.t)}</b><p>${esc(r.d)}</p><div class="files">${r.f.map(([l,n,m])=>`<a href="${BASE+encodeURIComponent(n)}" ${n.endsWith(".md")?"download":'target="_blank" rel="noopener"'}>${esc(l)}<small>${m}</small></a>`).join("")}</div></div>`).join("");
 let D=[],vf="";
 const SK={
 env10:{p:[72,73,71,68,63,57,50,44,46,52,57,60,63,61,64],ln:[{ys:[66,67,68,68,67,65,62,58,55,54,54,55,57,58,59],t:"10일선",c:"ma"},{ys:[54,55,56,56,55,53,50,46,43,42,42,43,45,46,47],t:"엔벨 하단 −10%",c:"band"}],m:[{i:7,k:"buy",t:"하단 닿으면 매수"},{i:12,k:"sell",t:"며칠 뒤 반등에 매도"}]},
