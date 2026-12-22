@@ -1,0 +1,54 @@
+name: 엔벨 감시 실데이터 확인 (일회용)
+on:
+  push:
+    branches: [entry-test]
+permissions:
+  contents: write
+jobs:
+  t:
+    strategy:
+      matrix: {m: [KR]}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: |
+          cat > /tmp/r.py <<'P'
+          import sys,time,json,functools; print=functools.partial(print,flush=True)
+          sys.path.insert(0,'.')
+          from screener import entry_watch,charts,prices,universe
+          from screener.common import load_config
+          m=sys.argv[1]; cfg=load_config(); t=time.time()
+          unis={n:universe.get_constituents(n) for n in cfg["markets"][m]["indexes"]}
+          keep={}
+          h0=entry_watch.history
+          def h(*a,**k):
+              r=h0(*a,**k); keep.update(r); return r
+          entry_watch.history=h
+          def tm(o,n):
+              f=getattr(o,n)
+              def w(*a,**k):
+                  t0=time.time(); r=f(*a,**k); print('시간',n,len(a[0]) if a and hasattr(a[0],'__len__') else '',round(time.time()-t0,1)); return r
+              setattr(o,n,w)
+          tm(entry_watch.themes,'load_kr'); tm(prices,'download'); tm(prices,'kr_freshen'); tm(entry_watch,'history')
+          print(entry_watch.run(m,cfg,unis,prices.download,prices.kr_freshen,prices.naver_daily)); print('감시 초',time.time()-t)
+          import pandas as pd
+          doc=json.load(open('docs/data/entry.json'))[m]
+          pd.concat({r["sym"]:keep[r["sym"]].iloc[-400:][["Open","High","Low","Close","Volume"]] for r in doc["rows"]}).to_csv(f'probe_{m}.csv.gz')
+          pd.Series({s:[d.index[0].date(),d.index[-1].date(),float(d.High.max()),str(d.High.idxmax().date()),entry_watch.broken_kr(d)] for s,d in keep.items()}).to_json(f'probe_{m}.json')
+          t=time.time(); print(charts.build(m,prices.download,prices.kr_freshen)); print('차트 초',time.time()-t)
+          P
+          timeout 420 python -u /tmp/r.py ${{ matrix.m }} 2>&1 | tee log_${{ matrix.m }}.txt || true
+          [ -f docs/data/entry.json ] || echo '{"KR":null}' > docs/data/entry.json
+      - run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          python - <<'P'
+          import json
+          m="${{ matrix.m }}"; d=json.load(open("docs/data/entry.json")); json.dump(d[m],open(f"entry_{m}.json","w"),ensure_ascii=False)
+          P
+          rm docs/data/entry.json; git add -A; git commit -qm "실데이터 결과 ${{ matrix.m }} [skip ci]"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
