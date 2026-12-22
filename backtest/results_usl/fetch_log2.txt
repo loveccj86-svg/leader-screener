@@ -1,0 +1,497 @@
+$ACE: possibly delisted; no timezone found
+$ATVI: possibly delisted; no timezone found
+$APOL: possibly delisted; no timezone found
+$ACAS: possibly delisted; no timezone found
+$AVP: possibly delisted; no timezone found
+$ARG: possibly delisted; no timezone found
+$BMC: possibly delisted; no timezone found
+$CBS: possibly delisted; no timezone found
+$BK: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+$CBG: possibly delisted; no timezone found
+$BNI: possibly delisted; no timezone found
+$CDAY: possibly delisted; no timezone found
+$ALXN: possibly delisted; no timezone found
+$ABMD: possibly delisted; no timezone found
+$ALTR: possibly delisted; no timezone found
+$BHI: possibly delisted; no timezone found
+$BJS: possibly delisted; no timezone found
+$BIG: possibly delisted; no timezone found
+$ACS: possibly delisted; no timezone found
+$ADS: possibly delisted; no timezone found
+$BMS: possibly delisted; no timezone found
+$AET: possibly delisted; no timezone found
+$ANR: possibly delisted; no timezone found
+$BCR: possibly delisted; no timezone found
+$CA: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+$ABC: possibly delisted; no timezone found
+$ANDV: possibly delisted; no timezone found
+$CBE: possibly delisted; no timezone found
+$BHGE: possibly delisted; no timezone found
+$BXLT: possibly delisted; no timezone found
+$AYE: possibly delisted; no timezone found
+$CCE: possibly delisted; no timezone found
+$AGN: possibly delisted; no timezone found
+$BLL: possibly delisted; no timezone found
+$AKS: possibly delisted; no timezone found
+$AOC: possibly delisted; no timezone found
+$BDK: possibly delisted; no timezone found
+$ARNC: possibly delisted; no timezone found
+$BRCM: possibly delisted; no timezone found
+$ANTM: possibly delisted; no timezone found
+
+40 Failed downloads:
+['ACE', 'ATVI', 'APOL', 'ACAS', 'AVP', 'ARG', 'BMC', 'CBS', 'CBG', 'BNI', 'CDAY', 'ALXN', 'ABMD', 'ALTR', 'BHI', 'BJS', 'BIG', 'ACS', 'ADS', 'BMS', 'AET', 'ANR', 'BCR', 'ABC', 'ANDV', 'CBE', 'BHGE', 'BXLT', 'AYE', 'CCE', 'AGN', 'BLL', 'AKS', 'AOC', 'BDK', 'ARNC', 'BRCM', 'ANTM']: possibly delisted; no timezone found
+['BK', 'CA']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+대상 5754 스팩 제외 277
+다시 받을 종목 2656
+0 0 못 받음 40
+$COL: possibly delisted; no timezone found
+$COV: possibly delisted; no timezone found
+$CMA: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+$CVH: possibly delisted; no timezone found
+$DAY: possibly delisted; no timezone found
+$DTV: possibly delisted; no timezone found
+$CTXS: possibly delisted; no timezone found
+$DPS: possibly delisted; no timezone found
+$CXO: possibly delisted; no timezone found
+$CSC: possibly delisted; no timezone found
+$DDR: possibly delisted; no timezone found
+$DISH: possibly delisted; no timezone found
+$DNB: possibly delisted; no timezone found
+$CTLT: possibly delisted; no timezone found
+$CPGX: possibly delisted; no timezone found
+$COG: possibly delisted; no timezone found
+$DNR: possibly delisted; no timezone found
+$CVC: possibly delisted; no timezone found
+$CEPH: possibly delisted; no timezone found
+$DF: possibly delisted; no timezone found
+$COH: possibly delisted; no timezone found
+$CELG: possibly delisted; no timezone found
+$CFN: possibly delisted; no timezone found
+$DFS: possibly delisted; no timezone found
+$DISCK: possibly delisted; no timezone found
+$CMCSK: possibly delisted; no timezone found
+$CIT: possibly delisted; no timezone found
+$ENDP: possibly delisted; no timezone found
+$CTX: possibly delisted; no timezone found
+$DISCA: possibly delisted; no timezone found
+$CTRA: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+$DWDP: possibly delisted; no timezone found
+$DO: possibly delisted; no timezone found
+$CTL: possibly delisted; no timezone found
+$DLPH: possibly delisted; no timezone found
+$DRE: possibly delisted; no timezone found
+$CERN: possibly delisted; no timezone found
+$CHK: possibly delisted; no timezone found
+$EK: possibly delisted; no timezone found
+$CVG: possibly delisted; no timezone found
+
+40 Failed downloads:
+['COL', 'COV', 'CVH', 'DAY', 'DTV', 'CTXS', 'DPS', 'CXO', 'CSC', 'DDR', 'DISH', 'DNB', 'CTLT', 'CPGX', 'COG', 'DNR', 'CVC', 'CEPH', 'DF', 'COH', 'CELG', 'CFN', 'DFS', 'DISCK', 'CMCSK', 'CIT', 'ENDP', 'CTX', 'DISCA', 'DWDP', 'DO', 'CTL', 'DLPH', 'DRE', 'CERN', 'CHK', 'EK', 'CVG']: possibly delisted; no timezone found
+['CMA', 'CTRA']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+40 0 못 받음 80
+$GAS: possibly delisted; no timezone found
+$FLT: possibly delisted; no timezone found
+$ERTS: possibly delisted; no timezone found
+$FRC: possibly delisted; no timezone found
+$FLIR: possibly delisted; no timezone found
+$ETFC: possibly delisted; no timezone found
+$FRX: possibly delisted; no timezone found
+$FL: possibly delisted; no timezone found
+$ESV: possibly delisted; no timezone found
+$ESRX: possibly delisted; no timezone found
+$FTR: possibly delisted; no timezone found
+$FI: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+$FDO: possibly delisted; no timezone found
+$FO: possibly delisted; no timezone found
+$GCI: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+$EVHC: possibly delisted; no timezone found
+$FPL: possibly delisted; no timezone found
+$FBHS: possibly delisted; no timezone found
+$GGP: possibly delisted; no timezone found
+
+19 Failed downloads:
+['GAS', 'FLT', 'ERTS', 'FRC', 'FLIR', 'ETFC', 'FRX', 'FL', 'ESV', 'ESRX', 'FTR', 'FDO', 'FO', 'EVHC', 'FPL', 'FBHS', 'GGP']: possibly delisted; no timezone found
+['FI', 'GCI']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+80 21 못 받음 99
+$GMCR: possibly delisted; no timezone found
+$GPS: possibly delisted; no timezone found
+$GR: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+
+3 Failed downloads:
+['GMCR', 'GPS']: possibly delisted; no timezone found
+['GR']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+120 58 못 받음 102
+160 98 못 받음 102
+$HCN: possibly delisted; no timezone found
+$HCP: possibly delisted; no timezone found
+$HCBK: possibly delisted; no timezone found
+$HBI: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+$HAR: possibly delisted; no timezone found
+
+5 Failed downloads:
+['HCN', 'HCP', 'HCBK', 'HAR']: possibly delisted; no timezone found
+['HBI']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+200 133 못 받음 107
+$HFC: possibly delisted; no timezone found
+$HES: possibly delisted; no timezone found
+
+2 Failed downloads:
+['HFC', 'HES']: possibly delisted; no timezone found
+240 171 못 받음 109
+$HRS: possibly delisted; no timezone found
+$HOT: possibly delisted; no timezone found
+$HOLX: possibly delisted; no timezone found
+$HNZ: possibly delisted; no timezone found
+
+4 Failed downloads:
+['HRS', 'HOT', 'HOLX', 'HNZ']: possibly delisted; no timezone found
+280 207 못 받음 113
+$HSP: possibly delisted; no timezone found
+$IGT: possibly delisted; no timezone found
+
+2 Failed downloads:
+['HSP', 'IGT']: possibly delisted; no timezone found
+320 245 못 받음 115
+$IPG: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+
+1 Failed download:
+['IPG']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+360 283 못 받음 116
+$JNS: possibly delisted; no timezone found
+$JNY: possibly delisted; no timezone found
+$JNPR: possibly delisted; no timezone found
+$JDSU: possibly delisted; no timezone found
+$JCP: possibly delisted; no timezone found
+$JEC: possibly delisted; no timezone found
+
+6 Failed downloads:
+['JNS', 'JNY', 'JNPR', 'JDSU', 'JCP', 'JEC']: possibly delisted; no timezone found
+400 317 못 받음 122
+$JWN: possibly delisted; no timezone found
+$JOY: possibly delisted; no timezone found
+$K: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+$JOYG: possibly delisted; no timezone found
+
+4 Failed downloads:
+['JWN', 'JOY', 'JOYG']: possibly delisted; no timezone found
+['K']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+440 353 못 받음 126
+$KFT: possibly delisted; no timezone found
+
+1 Failed download:
+['KFT']: possibly delisted; no timezone found
+480 392 못 받음 127
+$KSU: possibly delisted; no timezone found
+$KORS: possibly delisted; no timezone found
+$KRFT: possibly delisted; no timezone found
+
+3 Failed downloads:
+['KSU', 'KORS', 'KRFT']: possibly delisted; no timezone found
+520 428 못 받음 130
+560 468 못 받음 130
+$LM: possibly delisted; no timezone found
+$LLTC: possibly delisted; no timezone found
+$LLL: possibly delisted; no timezone found
+
+3 Failed downloads:
+['LM', 'LLTC', 'LLL']: possibly delisted; no timezone found
+600 504 못 받음 133
+$LVLT: possibly delisted; no timezone found
+$LTD: possibly delisted; no timezone found
+$LSI: possibly delisted; no timezone found
+$LUK: possibly delisted; no timezone found
+
+4 Failed downloads:
+['LVLT', 'LTD', 'LSI', 'LUK']: possibly delisted; no timezone found
+640 540 못 받음 137
+$LXK: possibly delisted; no timezone found
+
+1 Failed download:
+['LXK']: possibly delisted; no timezone found
+680 579 못 받음 138
+720 619 못 받음 138
+$MDP: possibly delisted; no timezone found
+$MEE: possibly delisted; no timezone found
+$MFE: possibly delisted; no timezone found
+
+3 Failed downloads:
+['MDP', 'MEE', 'MFE']: possibly delisted; no timezone found
+760 656 못 받음 141
+$MHFI: possibly delisted; no timezone found
+$MHP: possibly delisted; no timezone found
+$MHS: possibly delisted; no timezone found
+$MIL: possibly delisted; no timezone found
+
+4 Failed downloads:
+['MHFI', 'MHP', 'MHS', 'MIL']: possibly delisted; no timezone found
+800 692 못 받음 145
+$MOLX: possibly delisted; no timezone found
+$MON: possibly delisted; no timezone found
+$MNK: possibly delisted; no timezone found
+$MMC: possibly delisted; no timezone found
+$MJN: possibly delisted; no timezone found
+
+5 Failed downloads:
+['MOLX', 'MON', 'MNK', 'MMC', 'MJN']: possibly delisted; no timezone found
+840 726 못 받음 150
+$MRO: possibly delisted; no timezone found
+
+1 Failed download:
+['MRO']: possibly delisted; no timezone found
+880 765 못 받음 151
+$MYL: possibly delisted; no timezone found
+$MWV: possibly delisted; no timezone found
+$MWW: possibly delisted; no timezone found
+$MXIM: possibly delisted; no timezone found
+
+4 Failed downloads:
+['MYL', 'MWV', 'MWW', 'MXIM']: possibly delisted; no timezone found
+920 800 못 받음 155
+$NBL: possibly delisted; no timezone found
+
+1 Failed download:
+['NBL']: possibly delisted; no timezone found
+960 839 못 받음 156
+1000 879 못 받음 156
+$NLOK: possibly delisted; no timezone found
+$NLSN: possibly delisted; no timezone found
+
+2 Failed downloads:
+['NLOK', 'NLSN']: possibly delisted; no timezone found
+1040 917 못 받음 158
+$NSM: possibly delisted; no timezone found
+$NOVL: possibly delisted; no timezone found
+
+2 Failed downloads:
+['NSM', 'NOVL']: possibly delisted; no timezone found
+1080 955 못 받음 160
+$NVLS: possibly delisted; no timezone found
+
+1 Failed download:
+['NVLS']: possibly delisted; no timezone found
+1120 993 못 받음 161
+$NYX: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+
+1 Failed download:
+['NYX']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+1160 1032 못 받음 162
+$ODP: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+
+1 Failed download:
+['ODP']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+1200 1070 못 받음 163
+1240 1110 못 받음 163
+$PBG: possibly delisted; no timezone found
+$PCP: possibly delisted; no timezone found
+$PDCO: possibly delisted; no timezone found
+$PBCT: possibly delisted; no timezone found
+
+4 Failed downloads:
+['PBG', 'PCP', 'PDCO', 'PBCT']: possibly delisted; no timezone found
+1280 1146 못 받음 167
+$PEAK: possibly delisted; no timezone found
+$PETM: possibly delisted; no timezone found
+$PGN: possibly delisted; no timezone found
+
+3 Failed downloads:
+['PEAK', 'PETM', 'PGN']: possibly delisted; no timezone found
+1320 1183 못 받음 170
+$PLL: possibly delisted; no timezone found
+$PKI: possibly delisted; no timezone found
+
+2 Failed downloads:
+['PLL', 'PKI']: possibly delisted; no timezone found
+1360 1221 못 받음 172
+$PXD: possibly delisted; no timezone found
+$PTV: possibly delisted; no timezone found
+$PX: possibly delisted; no timezone found
+
+3 Failed downloads:
+['PXD', 'PTV', 'PX']: possibly delisted; no timezone found
+1400 1258 못 받음 175
+$QLGC: possibly delisted; no timezone found
+$QEP: possibly delisted; no timezone found
+
+2 Failed downloads:
+['QLGC', 'QEP']: possibly delisted; no timezone found
+1440 1295 못 받음 177
+$RAI: possibly delisted; no timezone found
+
+1 Failed download:
+['RAI']: possibly delisted; no timezone found
+1480 1333 못 받음 178
+$RDC: possibly delisted; no timezone found
+$RE: possibly delisted; no timezone found
+
+2 Failed downloads:
+['RDC', 'RE']: possibly delisted; no timezone found
+1520 1371 못 받음 180
+$RHT: possibly delisted; no timezone found
+
+1 Failed download:
+['RHT']: possibly delisted; no timezone found
+1560 1409 못 받음 181
+$ROH: possibly delisted; no timezone found
+$RRD: possibly delisted; no timezone found
+
+2 Failed downloads:
+['ROH', 'RRD']: possibly delisted; no timezone found
+1600 1447 못 받음 183
+$RSH: possibly delisted; no timezone found
+$RTN: possibly delisted; no timezone found
+$RX: possibly delisted; no timezone found
+
+3 Failed downloads:
+['RSH', 'RTN', 'RX']: possibly delisted; no timezone found
+1640 1484 못 받음 186
+$SCG: possibly delisted; no timezone found
+$SAI: possibly delisted; no timezone found
+
+2 Failed downloads:
+['SCG', 'SAI']: possibly delisted; no timezone found
+1680 1522 못 받음 188
+$SEE: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+
+1 Failed download:
+['SEE']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+1720 1560 못 받음 189
+$SIAL: possibly delisted; no timezone found
+
+1 Failed download:
+['SIAL']: possibly delisted; no timezone found
+1760 1599 못 받음 190
+$SIVB: possibly delisted; no timezone found
+
+1 Failed download:
+['SIVB']: possibly delisted; no timezone found
+1800 1635 못 받음 191
+$SNI: possibly delisted; no timezone found
+
+1 Failed download:
+['SNI']: possibly delisted; no timezone found
+1840 1673 못 받음 192
+$SOV: possibly delisted; no timezone found
+
+1 Failed download:
+['SOV']: possibly delisted; no timezone found
+1880 1711 못 받음 193
+$SRCL: possibly delisted; no timezone found
+
+1 Failed download:
+['SRCL']: possibly delisted; no timezone found
+1920 1750 못 받음 194
+$STR: possibly delisted; no timezone found
+$STJ: possibly delisted; no timezone found
+
+2 Failed downloads:
+['STR', 'STJ']: possibly delisted; no timezone found
+1960 1787 못 받음 196
+$SYMC: possibly delisted; no timezone found
+$SWY: possibly delisted; no timezone found
+$SVU: possibly delisted; no timezone found
+$SWN: possibly delisted; no timezone found
+
+4 Failed downloads:
+['SYMC', 'SWY', 'SVU', 'SWN']: possibly delisted; no timezone found
+2000 1823 못 받음 200
+2040 1863 못 받음 200
+$TIE: possibly delisted; no timezone found
+$TIF: possibly delisted; no timezone found
+$TFCF: possibly delisted; no timezone found
+$TGNA: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+$TEG: possibly delisted; no timezone found
+$TFCFA: possibly delisted; no timezone found
+
+6 Failed downloads:
+['TIE', 'TIF', 'TFCF', 'TEG', 'TFCFA']: possibly delisted; no timezone found
+['TGNA']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+2080 1896 못 받음 206
+$TMK: possibly delisted; no timezone found
+$TLAB: possibly delisted; no timezone found
+
+2 Failed downloads:
+['TMK', 'TLAB']: possibly delisted; no timezone found
+2120 1934 못 받음 208
+$TSS: possibly delisted; no timezone found
+$TSO: possibly delisted; no timezone found
+
+2 Failed downloads:
+['TSS', 'TSO']: possibly delisted; no timezone found
+2160 1971 못 받음 210
+$UA-C: possibly delisted; no timezone found
+$TWC: possibly delisted; no timezone found
+$TWTR: possibly delisted; no timezone found
+$TYC: possibly delisted; no timezone found
+$TWX: possibly delisted; no timezone found
+
+5 Failed downloads:
+['UA-C', 'TWC', 'TWTR', 'TYC', 'TWX']: possibly delisted; no timezone found
+2200 2005 못 받음 215
+2240 2045 못 받음 215
+$UTX: possibly delisted; no timezone found
+$VAR: possibly delisted; no timezone found
+
+2 Failed downloads:
+['UTX', 'VAR']: possibly delisted; no timezone found
+2280 2083 못 받음 217
+$VIAC: possibly delisted; no timezone found
+$VIAB: possibly delisted; no timezone found
+$VIA-B: possibly delisted; no timezone found
+
+3 Failed downloads:
+['VIAC', 'VIAB', 'VIA-B']: possibly delisted; no timezone found
+2320 2120 못 받음 220
+2360 2160 못 받음 220
+2400 2200 못 받음 220
+$WFMI: possibly delisted; no timezone found
+$WFM: possibly delisted; no timezone found
+$WBA: possibly delisted; no timezone found
+$WAG: possibly delisted; no timezone found
+$WFT: possibly delisted; no timezone found
+$WCG: possibly delisted; no timezone found
+$WFR: possibly delisted; no timezone found
+
+7 Failed downloads:
+['WFMI', 'WFM', 'WBA', 'WAG', 'WFT', 'WCG', 'WFR']: possibly delisted; no timezone found
+2440 2232 못 받음 227
+$WIN: possibly delisted; no timezone found
+$WLP: possibly delisted; no timezone found
+$WLTW: possibly delisted; no timezone found
+$WMI: possibly delisted; no timezone found
+
+4 Failed downloads:
+['WIN', 'WLP', 'WLTW', 'WMI']: possibly delisted; no timezone found
+2480 2268 못 받음 231
+$WPI: possibly delisted; no timezone found
+$WPX: possibly delisted; no timezone found
+$WRK: possibly delisted; no timezone found
+$WPO: possibly delisted; no timezone found
+
+4 Failed downloads:
+['WPI', 'WPX', 'WRK', 'WPO']: possibly delisted; no timezone found
+2520 2304 못 받음 235
+$WYE: possibly delisted; no timezone found
+$XLNX: possibly delisted; no timezone found
+$XEC: possibly delisted; no timezone found
+$XL: possibly delisted; no timezone found
+$WYN: possibly delisted; no timezone found
+$X: possibly delisted; no timezone found
+
+6 Failed downloads:
+['WYE', 'XLNX', 'XEC', 'XL', 'WYN', 'X']: possibly delisted; no timezone found
+2560 2338 못 받음 241
+$XTO: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+
+1 Failed download:
+['XTO']: possibly delisted; no price data found  (1d 2008-01-01 -> 2026-12-22)
+2600 2375 못 받음 242
+$YHOO: possibly delisted; no timezone found
+$ZMH: possibly delisted; no timezone found
+
+2 Failed downloads:
+['YHOO', 'ZMH']: possibly delisted; no timezone found
+2640 2389 못 받음 244
+usl_px2.parquet 329 1102637 21.4 MB
+usl_ipo_px2.parquet 470 696666 9.6 MB
+못 받은 종목 244 ABC ABMD ACAS ACE ACS ADS AET AGN AKS ALTR ALXN ANDV ANR ANTM AOC APOL ARG ARNC ATVI AVP AYE BCR BDK BHGE BHI BIG BJS BK BLL BMC BMS BNI BRCM BXLT CA CBE CBG CBS CCE CDAY CELG CEPH CERN CFN CHK CIT CMA CMCSK COG COH COL COV CPGX CSC CTL CTLT CTRA CTX CTXS CVC CVG CVH CXO DAY DDR DF DFS DISCA DISCK DISH DLPH DNB DNR DO DPS DRE DTV DWDP EK ENDP ERTS ESRX ESV ETFC EVHC FBHS FDO FI FL FLIR FLT FO FPL FRC FRX FTR GAS GCI GGP GMCR GPS GR HAR HBI HCBK HCN HCP HES HFC HNZ HOLX HOT HRS HSP IGT IPG JCP JDSU JEC JNPR JNS JNY JOY JOYG JWN K KFT KORS KRFT KSU LLL LLTC LM LSI LTD LUK LVLT LXK MDP MEE MFE MHFI MHP MHS MIL MJN MMC MNK MOLX MON MRO MWV MWW MXIM MYL NBL NLOK NLSN NOVL NSM NVLS NYX ODP PBCT PBG PCP PDCO PEAK PETM PGN PKI PLL PTV PX PXD QEP QLGC RAI RDC RE RHT ROH RRD RSH RTN RX SAI SCG SEE SIAL SIVB SNI SOV SRCL STJ STR SVU SWN SWY SYMC TEG TFCF TFCFA TGNA TIE TIF TLAB TMK TSO TSS TWC TWTR TWX TYC UA-C UTX VAR VIA-B VIAB VIAC WAG WBA WCG WFM WFMI WFR WFT WIN WLP WLTW WMI WPI WPO WPX WRK WYE WYN X XEC XL XLNX XTO YHOO ZMH
