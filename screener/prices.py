@@ -16,7 +16,8 @@ def _norm(d):
     return d[~d.index.duplicated(keep="last")]
 
 
-def download(symbols, period="3y", chunk=80, pause=2.0):
+def download(symbols, period="3y", chunk=80, pause=2.0, adjust=True):
+    """adjust=False → 분할만 반영하고 배당은 되돌리지 않은 가격 (역사적 신고가·주문 가격처럼 실제 호가와 맞아야 할 때)"""
     import yfinance as yf
 
     out = {}
@@ -27,7 +28,7 @@ def download(symbols, period="3y", chunk=80, pause=2.0):
         for attempt in range(3):
             try:
                 df = yf.download(
-                    part, period=period, interval="1d", auto_adjust=True,
+                    part, period=period, interval="1d", auto_adjust=adjust,
                     group_by="ticker", threads=True, progress=False,
                 )
                 break
@@ -55,7 +56,7 @@ def download(symbols, period="3y", chunk=80, pause=2.0):
     missing = [x for x in symbols if x not in out]
     if missing and chunk > 10:
         print(f"  1차 누락 {len(missing)}종목 재시도: {', '.join(missing[:8])}{' 외' if len(missing) > 8 else ''}")
-        retry = download(missing, period=period, chunk=10, pause=1.0)
+        retry = download(missing, period=period, chunk=10, pause=1.0, adjust=adjust)
         out.update(retry)
         still = [x for x in missing if x not in out]
         if still:

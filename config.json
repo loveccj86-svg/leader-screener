@@ -110,6 +110,16 @@
     "br_lookback": 750,
     "kj_break_days": 10
   },
+  "entry_watch": {
+    "_comment": "엔벨로프(20-6·10-10·20-20)·반토막(-50·-55%) 감시 (screener/entry_watch.py). 역사적 신고가 뒤 첫 이탈만. near = 근접 거리, broke_days = 이탈 후 화면에 두는 거래일, amt_days = 평균 거래대금 기간, min_group_* = 등수를 매길 최소 테마 종목 수, min_amt_kr = 지수 밖 테마 대장주의 최소 평균 거래대금, bear = 하루 음봉 낙폭 주의 표시(고점 대비)",
+    "near": 0.05,
+    "broke_days": 20,
+    "amt_days": 60,
+    "min_group_kr": 5,
+    "min_group_us": 4,
+    "min_amt_kr": 1000000000,
+    "bear": 0.4
+  },
   "ipo_watch": {
     "_comment": "신규 상장 급등 → 반토막 감시 (주문 없음). 사양: backtest-ema60 브랜치 backtest/HANDOFF_ipo_watch.md. exclude = 분할 재상장·이전상장 등 신규 상장이 아닌 종목 이름 또는 코드",
     "run_min": 3,

@@ -40,7 +40,7 @@ jobs:
         run: |
           git config user.name "screener-bot"
           git config user.email "screener-bot@users.noreply.github.com"
-          git add docs/data/charts_*.json
+          git add docs/data/charts_*.json docs/data/entry.json
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "장중 갱신 ${{ steps.m.outputs.market }} $(TZ=Asia/Seoul date +%H:%M)"
           for i in 1 2 3; do git pull --rebase -X ours && git push && break; sleep 5; done
