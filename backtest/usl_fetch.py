@@ -28,6 +28,11 @@ for t in hist[hist.date >= "2009-01-01"].tickers:
 spac = set(S[S.name.str.contains(r"Acquisition|SPAC|Merger Corp|Blank Check", case=False)].symbol)
 syms = sorted((set(S.symbol) | sp) - spac)
 print("대상", len(syms), "스팩 제외", len(spac))
+# 2차: 첫 실행에서 야후 접속 제한에 걸린 종목만, 한 실행기에서 천천히(40개마다 25초 쉼) 다시 받는다
+OLD = pd.read_csv(OUT / "usl_yr.csv.gz")
+have = set(OLD.t)
+syms = [t for t in (OUT / "missing.txt").read_text().split() if t not in have]
+print("다시 받을 종목", len(syms))
 
 yr, px, ipo, ipx = [], {}, [], {}
 fail = []
@@ -74,12 +79,12 @@ def work(t, x):
                 return
 
 
-for i in range(0, len(syms), 100):
-    part = syms[i:i + 100]
+for i in range(0, len(syms), 40):
+    part = syms[i:i + 40]
     d = None
     for k in range(3):
         try:
-            d = yf.download(part, start="2008-01-01", auto_adjust=True, group_by="ticker", threads=8, progress=False)
+            d = yf.download(part, start="2008-01-01", auto_adjust=True, group_by="ticker", threads=2, progress=False)
             break
         except Exception as e:  # noqa: BLE001
             print("실패", i, e); time.sleep(10)
@@ -96,9 +101,10 @@ for i in range(0, len(syms), 100):
             continue
         work(t, x)
     print(i, len(px), "못 받음", len(fail), flush=True)
-    time.sleep(1)
+    time.sleep(25)
 
 Y = pd.DataFrame(yr, columns="Y t run lo hi ret amt mx new".split())
+Y = pd.concat([OLD, Y], ignore_index=True)
 Y.to_csv(OUT / "usl_yr.csv.gz", index=False)
 Y["ark"] = Y.groupby("Y").amt.rank(ascending=False)
 Y["N"] = Y.groupby("Y").t.transform("count")
@@ -116,8 +122,8 @@ def dump(P, f):
     print(f, a.t.nunique(), len(a), round((OUT / f).stat().st_size / 1e6, 1), "MB")
 
 
-dump({k: px[k] for k in sorted(keep)}, "usl_px.parquet")
-pd.DataFrame(ipo, columns="t first peak hit50 hit85".split()).to_csv(OUT / "usl_ipo.csv", index=False)
-dump(ipx, "usl_ipo_px.parquet")
+dump({k: px[k] for k in sorted(keep & set(px))}, "usl_px2.parquet")
+pd.DataFrame(ipo, columns="t first peak hit50 hit85".split()).to_csv(OUT / "usl_ipo2.csv", index=False)
+dump(ipx, "usl_ipo_px2.parquet")
 print("못 받은 종목", len(fail), " ".join(fail))
-sys.exit(0 if len(px) > 3000 else 1)
+sys.exit(0 if len(px) > 500 else 1)

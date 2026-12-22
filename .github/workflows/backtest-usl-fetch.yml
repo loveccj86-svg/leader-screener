@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install yfinance pandas pyarrow requests
-      - run: mkdir -p backtest/results_usl && python backtest/usl_fetch.py 2>&1 | tee backtest/results_usl/fetch_log.txt
+      - run: mkdir -p backtest/results_usl && python backtest/usl_fetch.py 2>&1 | tee backtest/results_usl/fetch_log2.txt
       - if: always()
         run: |
           git config user.name "screener-bot"
