@@ -220,7 +220,7 @@ function card(o){
   return `<article${o.pin?' class="pinned"':""}>
   ${sketch(o)}
   <div class="col">
-  <div class="top"><span>${o.pin?'<span class="pinbadge">운용 중</span>':""}${fdate(o.date)} · ${esc(o.source)}</span><span class="pill ${v.c}">${v.t}</span></div>
+  <div class="top"><span>${o.pin?`<span class="pinbadge">${esc(o.badge||"운용 중")}</span>`:""}${fdate(o.date)} · ${esc(o.source)}</span><span class="pill ${v.c}">${v.t}</span></div>
   <h2>${esc(o.title)}</h2>
   <p class="idea"><small>그때 낸 아이디어</small>${esc(o.idea)}</p>
   <p class="concl">${esc(o.conclusion)}</p>
@@ -241,7 +241,7 @@ function chartName(o,n){
 function draw(){
   const mk=$("mk").value,it=$("it").value,q=$("q").value.trim().toLowerCase();
   const r=D.filter(o=>(!vf||o.verdict===vf)&&(!mk||o.markets.includes(mk))&&(!it||o.intuition===it)&&(!q||(o.title+o.idea+o.conclusion+o.markets.join()).toLowerCase().includes(q)));
-  $("count").textContent=`${r.length}건 표시 · 운용 중 전략 먼저, 그다음 최신순`;
+  $("count").textContent=`${r.length}건 표시 · 운용 중·사용 확정 전략 먼저, 그다음 최신순`;
   $("list").innerHTML=r.length?r.map(card).join(""):`<p class="empty">조건에 맞는 백테스트가 없습니다.</p>`;
 }
 function setV(v){vf=vf===v?"":v;document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===vf)));draw()}
