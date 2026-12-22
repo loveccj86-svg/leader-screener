@@ -1,0 +1,18 @@
+name: 테마 출처 확인 (일회용)
+on:
+  push:
+    branches: [probe-theme-source]
+    paths: ["probe/theme.py"]
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests && python probe/theme.py
+      - run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add probe && git commit -m "테마 출처 확인 결과 [skip ci]" && git push
