@@ -1,0 +1,66 @@
+"""진행 중인 테마 일봉 저장 검사 (네트워크 없음): python tests/test_theme_live.py"""
+import json
+import sys
+import tempfile
+from datetime import datetime
+from pathlib import Path
+
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from screener import theme_live as tl  # noqa: E402
+
+
+def bars(end, n=5, c=1000):
+    i = pd.bdate_range(end=end, periods=n)
+    return pd.DataFrame({"Open": c, "High": c + 50, "Low": c - 50, "Close": c, "Volume": 10}, index=i, dtype=float)
+
+
+def at(s):
+    return datetime.fromisoformat(s).replace(tzinfo=tl.KST)
+
+
+def setup():
+    p = Path(tempfile.mkdtemp())
+    (p / "themes.json").write_text(json.dumps({"themes": [{"name": "가", "kind": "정책", "stocks": [["000001", "하나"], ["000002", "둘"]]}]}), encoding="utf-8")
+    return p, lambda: json.loads((p / "theme_live.json").read_text(encoding="utf-8"))
+
+
+def test_today_only_after_close():
+    p, rd = setup()
+    f = lambda c: bars("2026-12-22")  # noqa: E731
+    assert tl.run(p, f, lambda c: 100, at("2026-12-22T15:20")) == []
+    assert rd()["asof"] == "2026-12-21"
+    tl.run(p, f, lambda c: 100, at("2026-12-22T16:07"))
+    assert rd()["asof"] == "2026-12-22"
+
+
+def test_failure_keeps_old_and_holiday_no_write():
+    p, rd = setup()
+    tl.run(p, lambda c: bars("2026-12-22"), lambda c: 1000, at("2026-12-22T16:07"))
+    a = rd()
+    tl.run(p, lambda c: bars("2026-12-22"), lambda c: 1002, at("2026-12-25T16:07"))     # 휴장일 + 주식수 흔들림
+    assert rd() == a
+
+    def f(c):
+        if c == "000002":
+            raise OSError("막힘")
+        return bars("2026-12-28", c=1100)
+    assert tl.run(p, f, lambda c: 1000, at("2026-12-28T16:07")) == ["000002"]
+    b = rd()
+    assert b["stocks"]["000002"] == a["stocks"]["000002"] and b["stocks"]["000001"]["t"][-1] == "2026-12-28"
+
+
+def test_halt_and_ath():
+    d = bars("2026-12-22", n=tl.BARS + 3)
+    d.iloc[0, 1] = 9999
+    d.iloc[-2] = [1000, 1000, 1000, 1000, 0]
+    s = tl.pack(d, "2026-12-22")
+    assert s["ath"] == 9999 and len(s["t"]) == tl.BARS and d.index[-2].strftime("%Y-%m-%d") not in s["t"]
+
+
+if __name__ == "__main__":
+    for k, v in list(globals().items()):
+        if k.startswith("test_"):
+            v()
+            print("ok", k)
