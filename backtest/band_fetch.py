@@ -5,6 +5,8 @@
 - results_band/sp500_hist.csv : 날짜별 S&P 500 구성 종목 (fja05680/sp500, 생존편향 줄이기용)"""
 import re
 import subprocess
+import sys
+import time
 from pathlib import Path
 import pandas as pd
 import yfinance as yf
@@ -32,11 +34,23 @@ def members():
     return s
 
 
-def grab(tks, name, chunk=60, **kw):
+def topup():
+    """60분봉이 야후 접속 제한으로 빠진 종목만 다시 받아 h_x*.parquet 로 저장 (천천히)"""
+    import glob
+    have = lambda k: {t for f in glob.glob(str(OUT / f"{k}_*.parquet")) for t in pd.read_parquet(f, columns=["tk"]).tk.unique()}
+    last = pd.concat([pd.read_parquet(f, columns=["tk", "t"]) for f in glob.glob(str(OUT / "d_*.parquet"))]).groupby("tk", observed=True).t.max()
+    live = set(last[last >= last.max() - pd.Timedelta(days=5)].index)
+    tks = sorted(live - have("h"))
+    print("topup", len(tks))
+    grab(tks, "hx", chunk=20, pause=25, period="730d", interval="60m", auto_adjust=False, prepost=False)
+
+
+def grab(tks, name, chunk=60, pause=0, **kw):
     fr, miss = [], []
     for i in range(0, len(tks), chunk):
         part = tks[i:i + chunk]
-        d = yf.download(part, group_by="ticker", threads=8, progress=False, **kw)
+        d = yf.download(part, group_by="ticker", threads=4, progress=False, **kw)
+        time.sleep(pause)
         for t in part:
             try:
                 x = d[t].dropna(subset=["Close"])
@@ -70,4 +84,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    topup() if (OUT / "h_0.parquet").exists() and "all" not in sys.argv else main()
