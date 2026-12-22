@@ -1,0 +1,26 @@
+name: 밴드매매 미국 일봉·60분봉 수집
+on:
+  push:
+    branches: [backtest-ema60]
+    paths: ["backtest/band_fetch.py", ".github/workflows/backtest-band-fetch.yml"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install yfinance pandas requests pyarrow
+      - run: mkdir -p backtest/results_band && python backtest/band_fetch.py 2>&1 | tee backtest/results_band/fetch_log.txt
+      - if: always()
+        run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add backtest/results_band
+          git commit -m "밴드매매 미국 일봉·60분봉 수집 결과 [skip ci]" || true
+          git pull --rebase || true
+          git push
