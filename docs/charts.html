@@ -69,6 +69,17 @@ input[type=range]{width:90px;vertical-align:middle}
 .ptable th{font-size:12px;color:var(--ink2);font-weight:600}.ptable td.l,.ptable th.l{text-align:left}
 .ptable input{width:100%;min-width:160px;border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--bg);color:var(--ink);font:inherit;font-size:12px}
 .pwrap{overflow-x:auto;margin-bottom:10px}
+/* 매매 예정: 제목줄+표를 상단 메뉴 아래에 고정. 표는 안에서만 스크롤(머리글·종목 칸 고정)해서 차트를 가리지 않게 */
+.pfix{position:sticky;top:var(--bh,0px);z-index:8;background:var(--bg);margin-bottom:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.pfix .sec{margin:0}.pfix .pwrap{margin:8px 0 0;max-height:38vh;overflow:auto;border:1px solid var(--line);border-radius:10px}.pfix.fold .pwrap{display:none}
+.pfix~.fbar{position:static}.pfix~.grid{overflow-anchor:none}
+.pfix .ptable{border:0;border-radius:0;overflow:visible}
+.pfix th{position:sticky;top:0;z-index:2;background:var(--panel);box-shadow:inset 0 -1px 0 var(--line)}
+.pfix .nm{position:sticky;left:0;z-index:1;background:var(--panel)}.pfix th.nm{z-index:3}
+.ptable input[type=checkbox]{width:auto;min-width:0}.pfix .ck{width:36px;text-align:center}
+.pfix tr[data-goc]{cursor:pointer}.pfix tr[data-goc]:hover td{background:var(--line2)}
+@keyframes cflash{0%,60%{outline-color:#f08c00}100%{outline-color:transparent}}
+.card.flash{outline:3px solid transparent;outline-offset:1px;animation:cflash 1.8s}
 .ath{font-size:10px;font-weight:700;border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap;background:#d4a000;color:#111}
 .ix{font-size:10px;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--ink2);margin-left:4px;white-space:nowrap}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
@@ -125,6 +136,7 @@ kbd{font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--line);border-
   .rblink{grid-column:1/-1!important}.rbli{grid-template-columns:1fr!important;gap:20px}
   .rbli>.card:first-child::after{content:'⬇';right:50%;top:auto;bottom:-21px;transform:translateX(50%)}
   .ch{flex-wrap:wrap;row-gap:4px}.ch>span:first-child{max-width:100%!important}
+  .pfix .sec>span:not(:last-child){display:none}.pfix .pwrap{max-height:30vh}
   .sec{flex-wrap:wrap;gap:6px 10px}.sec span{white-space:normal}
   .sec>span:last-child:has(button){margin-left:0!important}
   .rbbox input{width:100%;min-width:0}
@@ -182,7 +194,7 @@ const SEC=[['ld','주도주 후보·관찰'],['sw','연속하락 감시'],['br',
 const DESC={ld:'판정 주도주 후보·관찰 · 점수 높은 순 · 등급 뱃지를 누르면 그 등급만 · 선: EMA5·10·20·60, 점선: SMA10 -10% · SMA20 -6% · SMA20 -20%',sw:'고정 감시 · 순위 감시 · 거래대금 급증 신고가 · 연속하락 많은 순',br:'52주 신고가 후 3년 런업 2배+ 종목 · 앞: 아직 EMA20/60에 안 닿은 종목(선에 가까운 순) · 뒤: 최근 첫 이탈한 종목(최근 순, 이탈 후 수익률)',
   kj:'52주 신고가 후 기준선 120 첫 이탈 근접 + 최근 첫 이탈',en:'역사적 신고가 뒤 첫 이탈 · 근접 = 선 위 5% 안, 이탈 = 장중에 닿음 · 시가총액 큰 순 · 주문 연결 없음',dd:'고점대비 -50%(실적) / -55%(테마) 근접 + 첫 도달 진행중',
   ip:'상장 직후 3일+ 연속 급등(+30%↑) 신규 상장주 · 고점 대비 -50(굵게)/-55/-60% 선 감시 · 다음 선까지 가까운 순 · 주문 연결 없음'};
-const def={m:'KR',tab:'all',ix:'',grade:'',amt:true,big:true,cols:4,per:126,lw:2,ms:1,ht:200,wheel:false,ipS:'',ipC:'',ipN:''};
+const def={m:'KR',tab:'all',ix:'',grade:'',amt:true,big:true,cols:4,per:126,lw:2,ms:1,ht:200,wheel:false,ipS:'',ipC:'',ipN:'',plFold:false};
 let P={...def}; try{ P={...def,...JSON.parse(localStorage.getItem('chartsP')||'{}')}; }catch(e){}
 P.grade='';   // 등급 필터는 저장하지 않음 — 열 때마다 후보·관찰 전체부터
 const q=new URLSearchParams(location.search); if(q.get('tab')) P.tab=q.get('tab'); if(q.get('m')) P.m=q.get('m');
@@ -581,18 +593,18 @@ async function render(){
   let html='';
   if(P.tab==='plan'){
     const pr=v=>v==null?'–':fmtP(v);
-    html+=`<div class="sec"><h2>★ 매매 예정</h2><span>${plan.length}종목 · 카드의 ＋ 예정으로 등록 · 이 브라우저에 저장돼요(주문 서버 연결 후 서버로 옮김)</span>
+    html+=`<div class="pfix${P.plFold?' fold':''}"><div class="sec"><h2>★ 매매 예정</h2>${plan.length?`<button class="chip" id="plFold" aria-expanded="${!P.plFold}">${P.plFold?'▸ 펼치기':'▾ 접기'}</button>`:''}<span>${plan.length}종목 · 줄의 빈칸을 누르면 그 종목 차트로 이동 · 카드의 ＋ 예정으로 등록 · 이 브라우저에 저장돼요(주문 서버 연결 후 서버로 옮김)</span>
       <span style="margin-left:auto;display:flex;gap:6px">${P.m==='KR'?'<button class="chip" id="plSend" style="background:#7048e8;color:#fff;border-color:#7048e8">☑ 고른 종목 서버로 보내기</button>':''}<button class="chip" id="plExp">내보내기</button><label class="chip" style="cursor:pointer">가져오기<input type="file" id="plImp" accept=".json" hidden></label></span></div>`;
-    if(!plan.length) html+=`<div class="empty">아직 등록한 종목이 없어요. 다른 탭의 카드에서 ＋ 예정을 누르면 여기에 모여요.</div>`;
+    if(!plan.length) html+=`<div class="empty">아직 등록한 종목이 없어요. 다른 탭의 카드에서 ＋ 예정을 누르면 여기에 모여요.</div></div>`;
     else{
-      html+=`<div class="pwrap"><table class="ptable"><thead><tr>${P.m==='KR'?'<th><input type="checkbox" id="plAll" title="전체 선택"></th>':''}<th class="l">종목</th><th class="l">감시 항목</th><th class="l">지수</th><th>등록</th><th>등록가</th><th>현재가</th><th>등록 후</th><th class="l">메모 (매수 계획)${P.m==='KR'?(RB.cfg?' <span class="sub" style="font-weight:400">· 규칙봇 차트 메모와 동기화 <span id="memoSt" class="mono"></span></span>':' <span class="sub" style="font-weight:400">· 🟣 주문 현황에서 서버를 설정하면 규칙봇 메모와 동기화</span>'):''}</th><th></th></tr></thead><tbody>`+
+      html+=`<div class="pwrap"><table class="ptable"><thead><tr>${P.m==='KR'?'<th class="ck"><input type="checkbox" id="plAll" title="전체 선택"></th>':''}<th class="l nm">종목</th><th class="l">감시 항목</th><th class="l">지수</th><th>등록</th><th>등록가</th><th>현재가</th><th>등록 후</th><th class="l">메모 (매수 계획)${P.m==='KR'?(RB.cfg?' <span class="sub" style="font-weight:400">· 규칙봇 차트 메모와 동기화 <span id="memoSt" class="mono"></span></span>':' <span class="sub" style="font-weight:400">· 🟣 주문 현황에서 서버를 설정하면 규칙봇 메모와 동기화</span>'):''}</th><th></th></tr></thead><tbody>`+
         plan.map(p=>{ const ch=d.charts[p.sym], now=ch?ch.c[ch.c.length-1]:null, r=p.p0&&now?now/p.p0-1:null;
-          return `<tr data-sym="${esc(p.sym)}">${P.m==='KR'?`<td><input type="checkbox" data-pick="${esc(p.sym)}"></td>`:''}<td class="l"><a href="${tvUrl(p.sym,P.m)}" target="_blank" rel="noopener">${esc(p.name)}</a></td>
+          return `<tr data-sym="${esc(p.sym)}"${ch?' data-goc title="누르면 아래 차트로 이동"':''}>${P.m==='KR'?`<td class="ck"><input type="checkbox" data-pick="${esc(p.sym)}"></td>`:''}<td class="l nm"><a href="${tvUrl(p.sym,P.m)}" target="_blank" rel="noopener">${esc(p.name)}</a></td>
           <td class="l">${esc((SEC.find(s=>s[0]===p.sec)||['',''])[1])}${ch?'':' <span class="tag">감시 목록에서 빠짐</span>'}</td><td class="l">${ixOf(p,P.m).map(i=>IXN[i]).join('·')}</td>
           <td class="mono">${esc(p.at)}</td><td class="mono">${pr(p.p0)}</td><td class="mono">${pr(now)}</td>
           <td class="mono" style="color:${r==null?'':r>=0?'var(--up)':'var(--down)'}">${r==null?'–':(r>=0?'+':'')+(r*100).toFixed(1)+'%'}</td>
           <td class="l"><input data-note value="${esc(oneLine(p.note))}" placeholder="예: EMA20 닿으면 계좌 3%, 5분할 피라미드"></td>
-          <td><button class="ibtn" data-del title="빼기">✕</button></td></tr>`; }).join('')+`</tbody></table></div>`;
+          <td><button class="ibtn" data-del title="빼기">✕</button></td></tr>`; }).join('')+`</tbody></table></div></div>`;
       const live=plan.filter(p=>d.charts[p.sym]);
       if(live.length) html+=`<div class="grid">`+live.map(p=>{ const r=(d.sections[p.sec]||[]).find(x=>x.sym===p.sym)||{sym:p.sym,name:p.name,src:p.src,tag:p.src}; return cardHtml(p.sec,r,P.m); }).join('')+`</div>`;
     }
@@ -621,7 +633,8 @@ async function render(){
   }
   if(P.tab!=='od'&&(!d.charts||!Object.keys(d.charts).length)) html=`<div class="empty" style="margin-top:16px">차트 데이터가 아직 없습니다. 다음 스크리닝 실행부터 표시됩니다.</div>`;
   const fa=document.activeElement, fk=fa&&fa.dataset&&fa.dataset.cnote, fs=fk?[fa.selectionStart,fa.selectionEnd]:null;
-  $('#root').innerHTML=html; EN.bind($('#root'),render);
+  const pw=$('.pfix .pwrap'), pwAt=pw&&[pw.scrollLeft,pw.scrollTop];   // 다시 그려도 표 안의 스크롤 위치 유지
+  $('#root').innerHTML=html; if(pwAt&&$('.pfix .pwrap')) $('.pfix .pwrap').scrollTo(...pwAt); EN.bind($('#root'),render);
   if(fk){ const t=document.querySelector(`[data-cnote="${CSS.escape(fk)}"]`); if(t){ t.focus({preventScroll:true}); t.setSelectionRange(...fs); } }
   io=new IntersectionObserver(ents=>ents.forEach(e=>{ if(!e.isIntersecting) return; const el=e.target; io.unobserve(el);
     const ch=chOf(el.dataset.sym); if(ch) mkChart(el,el.dataset.sec,ch,false,el.dataset.sym); }),{rootMargin:'400px'});
@@ -845,6 +858,14 @@ let rbTick=0;
 setInterval(()=>{ if(document.hidden||!RB.cfg||RB.demo) return; const k=kst(), open=k.wd>0&&k.wd<6&&k.hm>=850&&k.hm<=1540;
   rbTick++; if(open||rbTick%10===0) rbLoad(false); },30000);
 
+// ★ 매매 예정 표: 접기·펼치기(다시 그리지 않아 체크·입력이 남음), 줄의 빈칸 → 그 종목 차트 카드로 이동
+$('#root').addEventListener('click',e=>{
+  if(e.target.closest('#plFold')){ P.plFold=!P.plFold; save(); $('.pfix').classList.toggle('fold',P.plFold);
+    const b=$('#plFold'); b.textContent=P.plFold?'▸ 펼치기':'▾ 접기'; b.setAttribute('aria-expanded',String(!P.plFold)); return; }
+  const tr=e.target.closest('.pfix tr[data-goc]'); if(!tr||e.target.closest('a,input,button,label')||String(getSelection())) return;
+  const c=document.querySelector(`.card[data-sym="${CSS.escape(tr.dataset.sym)}"]`); if(!c) return;
+  scrollTo({top:c.getBoundingClientRect().top+scrollY-(parseFloat(css('--bh'))||0)-$('.pfix').offsetHeight-8,behavior:'smooth'});
+  document.querySelectorAll('.card.flash').forEach(x=>x.classList.remove('flash')); void c.offsetWidth; c.classList.add('flash'); });
 // ★ 매매 예정 → 고른 종목만 서버(가비아 주문 화면의 '예정')로 보냄
 $('#root').addEventListener('click',async e=>{
   if(e.target.id==='plAll'){ document.querySelectorAll('[data-pick]').forEach(c=>c.checked=e.target.checked); return; }
