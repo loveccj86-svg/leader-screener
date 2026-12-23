@@ -71,7 +71,7 @@ input[type=range]{width:90px;vertical-align:middle}
 .pwrap{overflow-x:auto;margin-bottom:10px}
 /* 매매 예정: 제목줄+표를 상단 메뉴 아래에 고정. 표는 안에서만 스크롤(머리글·종목 칸 고정)해서 차트를 가리지 않게 */
 .pfix{position:sticky;top:var(--bh,0px);z-index:8;background:var(--bg);margin-bottom:8px;padding:8px 0;border-bottom:1px solid var(--line)}
-.pfix .sec{margin:0}.pfix .pwrap{margin:8px 0 0;max-height:38vh;overflow:auto;border:1px solid var(--line);border-radius:10px}.pfix.fold .pwrap{display:none}
+.pfix .sec{margin:0}.pfix .pwrap{margin:8px 0 0;max-height:var(--pmax,38vh);overflow:auto;border:1px solid var(--line);border-radius:10px}.pfix.fold .pwrap{display:none}
 .pfix~.fbar{position:static}.pfix~.grid{overflow-anchor:none}
 .pfix .ptable{border:0;border-radius:0;overflow:visible}
 .pfix th{position:sticky;top:0;z-index:2;background:var(--panel);box-shadow:inset 0 -1px 0 var(--line)}
@@ -136,7 +136,7 @@ kbd{font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--line);border-
   .rblink{grid-column:1/-1!important}.rbli{grid-template-columns:1fr!important;gap:20px}
   .rbli>.card:first-child::after{content:'⬇';right:50%;top:auto;bottom:-21px;transform:translateX(50%)}
   .ch{flex-wrap:wrap;row-gap:4px}.ch>span:first-child{max-width:100%!important}
-  .pfix .sec>span:not(:last-child){display:none}.pfix .pwrap{max-height:30vh}
+  .pfix .sec>span:not(:last-child){display:none}
   .sec{flex-wrap:wrap;gap:6px 10px}.sec span{white-space:normal}
   .sec>span:last-child:has(button){margin-left:0!important}
   .rbbox input{width:100%;min-width:0}
@@ -634,7 +634,7 @@ async function render(){
   if(P.tab!=='od'&&(!d.charts||!Object.keys(d.charts).length)) html=`<div class="empty" style="margin-top:16px">차트 데이터가 아직 없습니다. 다음 스크리닝 실행부터 표시됩니다.</div>`;
   const fa=document.activeElement, fk=fa&&fa.dataset&&fa.dataset.cnote, fs=fk?[fa.selectionStart,fa.selectionEnd]:null;
   const pw=$('.pfix .pwrap'), pwAt=pw&&[pw.scrollLeft,pw.scrollTop];   // 다시 그려도 표 안의 스크롤 위치 유지
-  $('#root').innerHTML=html; if(pwAt&&$('.pfix .pwrap')) $('.pfix .pwrap').scrollTo(...pwAt); EN.bind($('#root'),render);
+  $('#root').innerHTML=html; planFit(); if(pwAt&&$('.pfix .pwrap')) $('.pfix .pwrap').scrollTo(...pwAt); EN.bind($('#root'),render);
   if(fk){ const t=document.querySelector(`[data-cnote="${CSS.escape(fk)}"]`); if(t){ t.focus({preventScroll:true}); t.setSelectionRange(...fs); } }
   io=new IntersectionObserver(ents=>ents.forEach(e=>{ if(!e.isIntersecting) return; const el=e.target; io.unobserve(el);
     const ch=chOf(el.dataset.sym); if(ch) mkChart(el,el.dataset.sec,ch,false,el.dataset.sym); }),{rootMargin:'400px'});
@@ -858,12 +858,26 @@ let rbTick=0;
 setInterval(()=>{ if(document.hidden||!RB.cfg||RB.demo) return; const k=kst(), open=k.wd>0&&k.wd<6&&k.hm>=850&&k.hm<=1540;
   rbTick++; if(open||rbTick%10===0) rbLoad(false); },30000);
 
+// ★ 매매 예정: 종목 카드(차트+메모) 전체가 고정된 표 아래 한 화면에 들어오게 맞춤.
+// 표를 먼저 줄이고(최소 약 2줄), 그래도 모자라면 차트 높이를 '차트 높이' 설정보다 낮춤(최소 140px)
+function planFit(){ const f=$('.pfix'), g=$('.pfix~.grid'); if(!f||!g) return;
+  const w=f.querySelector('.pwrap'), fold=f.classList.contains('fold');
+  const extra=Math.max(...[...g.children].map(c=>c.offsetHeight-c.querySelector('.cv').offsetHeight));   // 카드에서 차트를 뺀 높이 (제목·메모)
+  const room=innerHeight-(parseFloat(css('--bh'))||0)-(f.offsetHeight-(fold?0:w.offsetHeight))-extra-16;   // 표 + 차트가 나눠 쓸 높이
+  const cap=innerHeight*(innerWidth<=700?.3:.38), t=fold?0:Math.min(w.scrollHeight+2,Math.max(110,Math.min(cap,room-P.ht)));
+  f.style.setProperty('--pmax',Math.max(110,t)+'px'); g.style.setProperty('--h',Math.max(140,Math.min(P.ht,Math.floor(room-t)))+'px'); }
+const planTop=c=>c.getBoundingClientRect().top-$('.pfix').getBoundingClientRect().bottom;
+// 높이가 바뀌어도 보고 있던 카드가 그대로 표 바로 아래에 있게 함
+function planKeep(fn){ const f=$('.pfix'); if(!f) return fn(); const stuck=scrollY>0&&f.getBoundingClientRect().top<=(parseFloat(css('--bh'))||0)+1;
+  const c=stuck&&[...document.querySelectorAll('.pfix~.grid>.card')].find(x=>planTop(x)>-x.offsetHeight/2), d=c?planTop(c):0;
+  fn(); if(c) scrollBy(0,planTop(c)-d); }
+addEventListener('resize',()=>planKeep(planFit));
 // ★ 매매 예정 표: 접기·펼치기(다시 그리지 않아 체크·입력이 남음), 줄의 빈칸 → 그 종목 차트 카드로 이동
 $('#root').addEventListener('click',e=>{
-  if(e.target.closest('#plFold')){ P.plFold=!P.plFold; save(); $('.pfix').classList.toggle('fold',P.plFold);
+  if(e.target.closest('#plFold')){ P.plFold=!P.plFold; save(); planKeep(()=>{ $('.pfix').classList.toggle('fold',P.plFold); planFit(); });
     const b=$('#plFold'); b.textContent=P.plFold?'▸ 펼치기':'▾ 접기'; b.setAttribute('aria-expanded',String(!P.plFold)); return; }
   const tr=e.target.closest('.pfix tr[data-goc]'); if(!tr||e.target.closest('a,input,button,label')||String(getSelection())) return;
-  const c=document.querySelector(`.card[data-sym="${CSS.escape(tr.dataset.sym)}"]`); if(!c) return;
+  const c=document.querySelector(`.card[data-sym="${CSS.escape(tr.dataset.sym)}"]`); if(!c) return; planFit();
   scrollTo({top:c.getBoundingClientRect().top+scrollY-(parseFloat(css('--bh'))||0)-$('.pfix').offsetHeight-8,behavior:'smooth'});
   document.querySelectorAll('.card.flash').forEach(x=>x.classList.remove('flash')); void c.offsetWidth; c.classList.add('flash'); });
 // ★ 매매 예정 → 고른 종목만 서버(가비아 주문 화면의 '예정')로 보냄
