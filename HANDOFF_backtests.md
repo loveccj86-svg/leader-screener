@@ -221,3 +221,14 @@ PR 병합 커밋을 `git revert -m 1 <커밋>` 하고 push
 - `screener/theme_detect.py`(찾기, 기준값은 파일 맨 위), `screener/theme_live.py`, `.github/workflows/theme_live.yml`, `tests/test_theme_detect.py`
 - `docs/backtests/live/auto_themes.json`(찾은 테마와 넣고 뺀 기록), `themes.json`(`covers` = 같은 테마로 볼 네이버 이름, `skip` = 넣지 않을 테마 이름)
 - `docs/backtests/reports/20261223_*_진행중테마_매일갱신_2019_2026.html`: 새 테마 표시와 기준 설명
+
+---
+# 진행 중인 테마 갱신 시각 고치기 (2026-12-23)
+
+## 한 일
+- 첫날 16:07 예약이 16:52까지 돌지 않았다. 이 저장소의 GitHub 예약 실행은 4~8시간 늦는 날이 많다
+- 매일 제시각(16:40, 06:40 KST)에 시작되는 "주도주 스크리너"를 따라 함께 돌도록 `.github/workflows/theme_live.yml`에 `workflow_run`을 넣었다. 기존 예약 2개는 예비로 남긴다
+- 16:40 = 오늘 일봉, 다음 날 06:40 = KRX 공식 고가·저가 보정과 새 테마 찾기
+
+## 다음 할 일
+- 더 이른 시각(16:05 등)을 원하면 스크리너를 제시각에 부르는 쪽에 이 워크플로도 추가한다
