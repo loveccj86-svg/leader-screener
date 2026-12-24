@@ -1,11 +1,11 @@
-"""CME 나스닥100 E-mini 선물(NQ=F 연속), 최근 월물, 나스닥100 지수 일봉 수집 (120주 기준선 백테스트용)"""
+"""CME 나스닥100·S&P 500 E-mini 선물(NQ=F·ES=F 연속), 최근 월물, 두 지수 일봉 수집 (120주 기준선 백테스트용)"""
 import time
 
 import pandas as pd
 import yfinance as yf
 
 out = []
-for tk in ("NQ=F", "NQH27.CME", "NQZ26.CME", "ES=F", "^NDX"):
+for tk in ("NQ=F", "NQH27.CME", "NQZ26.CME", "ES=F", "ESH27.CME", "^NDX", "^GSPC"):
     for k in range(3):
         try:
             d = yf.Ticker(tk).history(period="max", interval="1d", auto_adjust=False)
