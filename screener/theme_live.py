@@ -7,6 +7,8 @@ python -m screener.theme_live
   공식 값은 그날 밤에 올라오므로 16시 실행 때의 오늘 봉은 네이버 값이고, 밤 실행에서 바로잡힌다.
 - 거래대금(a, 백만원): KRX 공식 실제 체결금액 (넥스트레이드 거래분은 들어 있지 않음). 공식 값이 아직 없는 날은
   (고가+저가+종가)/3 × 거래량 어림값을 넣고 그 날짜를 ae 에 적는다. 다음 실행에서 공식 값으로 바뀐다.
+- KRX 하루치 csv 는 장중에 찍힌 값일 때가 있어(12/24 16:40 실행에서 확인) 거래량이 네이버보다 적으면 공식 값으로 쓰지 않는다 (finished).
+  그런 날은 며칠 뒤 연도별 묶음이 올라오면 바뀐다
 - 장이 안 끝난 오늘 봉은 넣지 않는다 (15:45 KST 이후에만 오늘 봉을 확정으로 봄)
 - 받기에 실패한 종목은 기존 값을 그대로 두고 종료 코드 1
 """
@@ -46,18 +48,17 @@ def pack(d, last):
 
 
 def official(codes, new, today):
-    """KRX 공식 일별 시세 {(코드, 날짜): (고, 저, 시, 거래대금 원)} — 원주가. 최근 며칠은 하루치 csv, 처음 넣는 종목은 연도별 묶음도 읽는다.
+    """KRX 공식 일별 시세 {(코드, 날짜): (고, 저, 시, 거래대금 원, 거래량)} — 원주가. 며칠 늦게 올라오는 연도별 묶음이 확정 값이라 먼저 쓰고, 그 뒤 날짜는 하루치 csv.
     받지 못한 날은 빠질 뿐이고 실행은 계속된다."""
     import pandas as pd
 
-    parts = []
-    if new:
-        for y in range(today.year - 5, today.year + 1):      # 싣는 봉(약 4년) 전체의 거래대금이 필요
-            try:
-                x = pd.read_parquet(KRX_YEAR.format(y), columns=["Date", "Code", "Open", "High", "Low", "Amount"])
-                parts.append(x[x["Code"].astype(str).isin(new)])
-            except Exception as e:  # noqa: BLE001
-                print(f"  KRX {y}년 묶음 없음: {type(e).__name__}")
+    parts, years = [], []
+    for y in range(today.year - (5 if new else 0), today.year + 1):   # 싣는 봉(약 4년) 전체의 거래대금이 필요
+        try:
+            x = pd.read_parquet(KRX_YEAR.format(y), columns=["Date", "Code", "Open", "High", "Low", "Amount", "Volume"])
+            years.append(x[x["Code"].astype(str).isin(codes)])
+        except Exception as e:  # noqa: BLE001
+            print(f"  KRX {y}년 묶음 없음: {type(e).__name__}")
     for i in range(14 if new else 7):
         day = today - timedelta(days=i)
         if day.weekday() > 4:
@@ -67,16 +68,27 @@ def official(codes, new, today):
             parts.append(x[x["Code"].isin(codes)].assign(Date=pd.Timestamp(day)))
         except Exception as e:  # noqa: BLE001
             print(f"  KRX {day} 하루치 없음: {type(e).__name__}")
-    return {(str(r.Code), pd.Timestamp(r.Date).strftime("%Y-%m-%d")): (r.High, r.Low, r.Open, r.Amount)
-            for x in parts for r in x.itertuples() if r.High > 0 and r.Open > 0}
+    return {(str(r.Code), pd.Timestamp(r.Date).strftime("%Y-%m-%d")): (r.High, r.Low, r.Open, r.Amount, r.Volume)
+            for x in parts + years for r in x.itertuples() if r.High > 0 and r.Open > 0}
 
 
-def fix_hl(code, s, old, krx):
+def finished(code, s, krx):
+    """이 종목의 공식 값 가운데 장이 끝난 뒤의 것만 {날짜: 값}. 장중에 찍힌 날은 None (예전에 잘못 받아 둔 값도 쓰지 않게)."""
+    out = {}
+    for i, t in enumerate(s["t"]):
+        x = krx.get((code, t))
+        if x:
+            unit = x[2] / s["o"][i] if s["o"][i] else 1      # 수정주가 단위 (분할 전 거래량은 그만큼 늘려 비교)
+            out[t] = x if x[4] * unit >= s["v"][i] * 0.999 else None
+    return out
+
+
+def fix_hl(s, old, krx):
     """고가·저가를 ① KRX 공식 값 ② 예전에 바로잡아 둔 값 순서로 바꾼다. 시가 비율로 수정주가 단위를 맞춘다
     (하루치 csv 의 종가는 받은 시각에 따라 시간외 가격일 때가 있어 쓰지 않는다)."""
     kept = {t: (old["h"][i], old["l"][i], old["o"][i]) for i, t in enumerate(old["t"])} if old else {}
     for i, t in enumerate(s["t"]):
-        x = (krx.get((code, t)) or kept.get(t)) if t >= NXT_START else None
+        x = krx.get(t, kept.get(t)) if t >= NXT_START else None
         if not x:
             continue
         h, l, o = x[:3]
@@ -85,16 +97,16 @@ def fix_hl(code, s, old, krx):
         s["l"][i] = min(int(round(l * k)), s["o"][i], s["c"][i])
 
 
-def add_amount(code, s, old, krx):
+def add_amount(s, old, krx):
     """거래대금(백만원)을 ① KRX 공식 값 ② 예전에 받아 둔 공식 값 ③ 어림값 순서로 넣는다. 어림값인 날짜는 ae 에 남긴다."""
     guess = set((old or {}).get("ae", []))
     kept = {t: a for t, a in zip(old["t"], old["a"]) if t not in guess} if old and "a" in old else {}
     s["a"], s["ae"] = [], []
     for i, t in enumerate(s["t"]):
-        x = krx.get((code, t))
+        x = krx.get(t)
         if x and x[3] > 0:
             a = x[3] / 1e6
-        elif t in kept:
+        elif t in kept and t not in krx:
             a = kept[t]
         else:
             a = (s["h"][i] + s["l"][i] + s["c"][i]) / 3 * s["v"][i] / 1e6
@@ -134,8 +146,9 @@ def run(live=LIVE, fetcher=fetch, sharer=fetch_shares, krxer=official, now=None)
             s = pack(fetcher(code), last)
             if old and s["t"][-1] < old["t"][-1]:
                 raise ValueError(f"받은 마지막 날 {s['t'][-1]} 이 기존 {old['t'][-1]} 보다 이전")
-            fix_hl(code, s, old, krx)
-            add_amount(code, s, old, krx)
+            done = finished(code, s, krx)
+            fix_hl(s, old, done)
+            add_amount(s, old, done)
         except Exception as e:  # noqa: BLE001
             failed.append(code)
             print(f"{name} 받기 실패 → 기존 값 유지: {type(e).__name__} {str(e)[:120]}")
