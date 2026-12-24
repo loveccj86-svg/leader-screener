@@ -1,0 +1,794 @@
+대상 6011 예전 S&P500 추가 367
+$ACHR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ADSE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACRE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ADAC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACIU: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACCS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ADUS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ADGM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ABCL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ADIG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ADAG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ABBV: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACIC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ABTC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ABX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ABLV: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACCL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AAUC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACB: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ABUS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ADNT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ABVX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ADPT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AAMI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AAT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACOG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ABSI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ABNB: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACMR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACXP: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AAPG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ADXN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AAOI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ADUR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ADMA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AACG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ADCT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACP: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACET: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACEL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACTU: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACDC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACRV: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ADBT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ADT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ABOS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AADX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ADRX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACCV: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACON: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ADVB: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ABTS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACRS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ACV: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ADV: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AARD: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ABAT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+
+60 Failed downloads:
+['ACHR', 'ADSE', 'ACRE', 'ADAC', 'ACIU', 'ACCS', 'ADUS', 'ADGM', 'ABCL', 'ADIG', 'ADAG', 'ABBV', 'ACIC', 'ABTC', 'ABX', 'ABLV', 'ACI', 'ACCL', 'AAUC', 'ACM', 'ACB', 'ABUS', 'ADNT', 'ABVX', 'ADPT', 'AAMI', 'AAT', 'ACOG', 'ABSI', 'ABNB', 'ACMR', 'ACXP', 'AAPG', 'ADXN', 'AAOI', 'ADUR', 'ADMA', 'AACG', 'ADCT', 'ACP', 'ACET', 'ACEL', 'ACT', 'ACTU', 'ACDC', 'ACRV', 'ADBT', 'ADT', 'ABOS', 'AADX', 'ADRX', 'ACCV', 'ACON', 'ADVB', 'ABTS', 'ACRS', 'ACV', 'ADV', 'AARD', 'ABAT']: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+0 25
+$AFRI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AEVA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AHRT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AIFU: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AGIO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AENT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AIO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AIBZ: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AFYA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AGCC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AIXI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AFCG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AHCO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AEI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AGNC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AEBI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AEC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AIMD: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AGRO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AKAN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AIOS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AIRJ: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AIIO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AGXI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AERO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AIFA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AGL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AKBA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AEYE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AIP: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AGRZ: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AIIR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AIDX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AIRO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AGMH: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AII: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AERT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AGBK: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AISP: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AHG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AFRM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AIB: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AESI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AKA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AHMA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AETR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AEHL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AGNT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AHR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AIRS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AIRG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AGPU: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AGMB: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AIOK: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AGLT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AIAI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AEON: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AESP: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AIRE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+
+60 Failed downloads:
+['AFRI', 'AEVA', 'AHRT', 'AIFU', 'AGIO', 'AENT', 'AIO', 'AIBZ', 'AFYA', 'AGCC', 'AIXI', 'AFCG', 'AHCO', 'AEI', 'AGNC', 'AI', 'AEBI', 'AEC', 'AIMD', 'AGRO', 'AKAN', 'AIOS', 'AIRJ', 'AIIO', 'AGXI', 'AERO', 'AIFA', 'AGL', 'AKBA', 'AEYE', 'AIP', 'AGRZ', 'AIIR', 'AIDX', 'AIRO', 'AGMH', 'AII', 'AERT', 'AGBK', 'AISP', 'AHG', 'AFRM', 'AIB', 'AESI', 'AKA', 'AHMA', 'AETR', 'AEHL', 'AGNT', 'AHR', 'AIRS', 'AIRG', 'AGPU', 'AGMB', 'AIOK', 'AGLT', 'AIAI', 'AEON', 'AESP', 'AIRE']: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALAB: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALSN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALMS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMPG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMPL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALZN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALH: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALEC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALIT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMPH: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMOD: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ANET: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALMR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMRC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMBP: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALLO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMTM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALTG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMAL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALKT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALVO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALLY: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALXO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ANDG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALGS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALTI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMST: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMCX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMBR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALMU: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMWL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALHC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMTD: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AKTS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMSS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMBA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMPX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMRZ: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AKTX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMPY: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ANAB: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALGM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMTB: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALOY: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMLX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMH: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALOV: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALDX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMCI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMRO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALRM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALPS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALLR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMRX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALAR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMBQ: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMBO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMIX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ALLE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AMCR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+
+66 Failed downloads:
+['ALAB', 'ALSN', 'ALMS', 'AMPG', 'ALC', 'AMPL', 'AM', 'ALZN', 'ALH', 'ALEC', 'ALIT', 'AMPH', 'AMOD', 'ANET', 'ALMR', 'AMRC', 'AMBP', 'ALLO', 'AMTM', 'ALTG', 'AMAL', 'ALKT', 'ALVO', 'ALLY', 'ALXO', 'ANDG', 'ALGS', 'ALTI', 'AMST', 'AMCX', 'AMBR', 'ALMU', 'AMWL', 'ALHC', 'AMTD', 'AKTS', 'AMC', 'AMSS', 'AMBA', 'ALT', 'AMPX', 'AMRZ', 'AKTX', 'AMPY', 'ANAB', 'ALGM', 'AMTB', 'ALOY', 'AMLX', 'AMH', 'ALOV', 'ALDX', 'AMCI', 'AMRO', 'ALRM', 'ALPS', 'ALM', 'ALLR', 'AMRX', 'ALAR', 'AMBQ', 'AMBO', 'AMR', 'AMIX', 'ALLE', 'AMCR']: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARVN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARTL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARQQ: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APXT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARQT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARBK: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARAI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARBB: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APLE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APMD: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APEI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARCT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARDC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARCL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ANGH: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ANRO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ANTA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APRE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARLO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ANVS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APUR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARDT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ANGI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AREC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARCO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$API: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AOMR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ANTX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ANNX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARTV: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AROC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARHS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APXC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARDX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APPN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARAY: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AQNB: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ANPA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARCI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARRY: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APPF: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APVO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ANT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AOD: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ANGX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AQN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARBE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APLM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AOUT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AOSL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AQB: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APP: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APAM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ANL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AQMS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APAC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARIS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APYX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APTV: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARES: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APLD: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APUS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AQST: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ANNA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARKO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARGX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARMK: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$APMC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+
+74 Failed downloads:
+['ARVN', 'ARTL', 'ARQQ', 'APXT', 'ARQT', 'ARBK', 'ARAI', 'ARBB', 'APLE', 'APMD', 'APEI', 'APG', 'ARCT', 'ARDC', 'ARCL', 'ANGH', 'ANRO', 'ANTA', 'APRE', 'ARLO', 'ANVS', 'APUR', 'ARDT', 'ANGI', 'AREC', 'ARCO', 'API', 'AOMR', 'ANNX', 'ANTX', 'ARTV', 'AROC', 'ARHS', 'APXC', 'ARR', 'ARM', 'ARDX', 'APPN', 'ARAY', 'AQNB', 'ANPA', 'APC', 'ARCI', 'ARRY', 'APPF', 'APVO', 'ANT', 'AOD', 'ANGX', 'AQN', 'ARBE', 'APLM', 'AOUT', 'AOSL', 'AQB', 'APP', 'APAM', 'AR', 'ANL', 'AQMS', 'APAC', 'ARIS', 'APYX', 'APTV', 'ARES', 'APLD', 'APUS', 'AQST', 'ANNA', 'APO', 'ARKO', 'ARGX', 'ARMK', 'APMC']: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASAN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATOM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASST: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AUST: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AVAH: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATCX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AURE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AVAV: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AURA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATXG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AUR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATRA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATYR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AVEX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AVIR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AVBC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATEX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AVO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARXS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATLX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATOS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATTO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATHM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASIC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASPI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AUXX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASMB: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASTH: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASLE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AUUD: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASTI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASTL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATGL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATER: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATHR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATNM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASIX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASPS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATEN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AVGO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASBP: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASTS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATMU: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASPE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AUC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AUNA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASND: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ARX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASGI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AVAT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AUID: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASBH: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATAT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AUGO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AVBP: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ASPN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AVLN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATPC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AUPH: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AUTL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$ATTT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+
+65 Failed downloads:
+['ASAN', 'ATOM', 'ASST', 'AUST', 'AVAH', 'ATCX', 'AURE', 'AVAV', 'AURA', 'ATXG', 'AUR', 'ATRA', 'ATYR', 'AVEX', 'AVIR', 'AVBC', 'ATEX', 'AVO', 'ARXS', 'ATLX', 'ATOS', 'ATTO', 'ATHM', 'ASIC', 'ASC', 'ASPI', 'AUXX', 'ASMB', 'ASTH', 'ASLE', 'AUUD', 'ASTI', 'ASTL', 'ASO', 'ATGL', 'ATER', 'ATHR', 'ATNM', 'ASIX', 'ASPS', 'ATEN', 'AS', 'AVGO', 'ASBP', 'ASTS', 'ATMU', 'ASPE', 'AUC', 'AUNA', 'ATS', 'ASND', 'ARX', 'ASGI', 'AVAT', 'AUID', 'ASBH', 'ATAT', 'AUGO', 'AVBP', 'ASPN', 'AVLN', 'ATPC', 'AUPH', 'AUTL', 'ATTT']: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BBIO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BBLG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AYTU: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BBOT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AZIO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AXIL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AZUL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BAH: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AZ: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BBNX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AVPT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BABA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AVR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AZI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BAFN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BANX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BALY: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BCHT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BBDO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BBUC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AXG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AVX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BCAX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AWK: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BARK: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BAM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BATRA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BATL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BCG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BAND: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AWP: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AXTA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AVTR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BANL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AVTX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BAER: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BBTX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AVRX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AZR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AYA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BATRK: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BBAI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BBCP: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AZTR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BCC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AXSM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AXNX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BBDC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BCAT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BBCI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BBN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BAOS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$AVZO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+
+53 Failed downloads:
+['BBIO', 'BBLG', 'AYTU', 'BBOT', 'AZIO', 'AXIL', 'AZUL', 'BAH', 'AZ', 'BBNX', 'AVPT', 'BABA', 'AVR', 'AZI', 'BAFN', 'BANX', 'BALY', 'BCHT', 'BBDO', 'BBUC', 'AXG', 'AVX', 'BCAX', 'AWK', 'BARK', 'BAM', 'BATRA', 'BATL', 'BCG', 'BAND', 'AWP', 'AXTA', 'AVTR', 'BANL', 'AVTX', 'BAER', 'BBTX', 'AVRX', 'AZR', 'AYA', 'BATRK', 'BBAI', 'BBCP', 'AZTR', 'BCC', 'AXSM', 'AXNX', 'BBDC', 'BCAT', 'BBCI', 'BBN', 'BAOS', 'AVZO']: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BGLC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BEEP: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BIOT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BENF: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BIPI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BDRX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BETA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BGY: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BIII: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BCTX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BGSI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BHF: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BEEM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BEPJ: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BDCI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BEAT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BEPI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BIT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BHR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BCSS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BFRI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BJDX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BILI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BDSX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BIRD: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BCSF: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BHST: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BHM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BFRG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BJ: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BIVI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BEPC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BIP: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BCYC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BGM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BGS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BILL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BGH: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BDMD: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BFLY: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BGX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BIAF: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BGIN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BCX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BETR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BGB: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BIYA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BEAM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BGL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BFAM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BEKE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BIOX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BDTX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BIRK: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BIOA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BHVN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BGDE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BFST: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BDAI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BEBE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BGSF: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BEPH: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+
+63 Failed downloads:
+['BGLC', 'BEEP', 'BIOT', 'BENF', 'BIPI', 'BDRX', 'BETA', 'BGY', 'BIII', 'BCTX', 'BGSI', 'BHF', 'BEEM', 'BEPJ', 'BDCI', 'BEAT', 'BEPI', 'BIT', 'BHR', 'BCSS', 'BFRI', 'BJDX', 'BILI', 'BDSX', 'BIRD', 'BCSF', 'BHST', 'BHM', 'BFRG', 'BJ', 'BIVI', 'BEPC', 'BIP', 'BCYC', 'BGM', 'BGS', 'BILL', 'BGH', 'BDMD', 'BFLY', 'BGX', 'BIAF', 'BGIN', 'BCX', 'BE', 'BETR', 'BGB', 'BIYA', 'BEAM', 'BGL', 'BFAM', 'BEKE', 'BIOX', 'BDTX', 'BIRK', 'BIOA', 'BHVN', 'BGDE', 'BFST', 'BDAI', 'BEBE', 'BGSF', 'BEPH']: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BOF: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BLMN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BRAG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BOX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BNTC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BNJ: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BMN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BQ: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BLSH: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BRCB: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BLRX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BNGO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BOLD: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BNKK: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BMMX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BNL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BLNE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BOBS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BNR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BLZE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BON: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BOLT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BMEZ: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BLTE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BRIA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BLLN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BKKT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BKSY: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BPAC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BMNR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BLBD: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BLNK: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BOXL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BLIN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BMGL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BORR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BODI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BLSM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BMHL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BPRE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BKU: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BMEA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BOT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BOOT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BPRN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BNED: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BRBS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BMM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BRAI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BNAI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BNTX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BMR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BRBR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BRBI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BRCC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BLND: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BRFH: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BMBL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BKV: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BLIV: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BLCO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BOC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BNC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+
+65 Failed downloads:
+['BOF', 'BLMN', 'BRAG', 'BOX', 'BNTC', 'BNJ', 'BMN', 'BQ', 'BLSH', 'BRCB', 'BLRX', 'BNGO', 'BOLD', 'BNKK', 'BMMX', 'BNL', 'BLNE', 'BOBS', 'BNR', 'BLZE', 'BON', 'BOLT', 'BL', 'BMEZ', 'BLTE', 'BRIA', 'BLLN', 'BKKT', 'BKSY', 'BPAC', 'BMNR', 'BLBD', 'BLNK', 'BOXL', 'BLIN', 'BMGL', 'BORR', 'BODI', 'BLSM', 'BMHL', 'BPRE', 'BKU', 'BMEA', 'BOT', 'BOOT', 'BPRN', 'BNED', 'BRBS', 'BMM', 'BRAI', 'BNAI', 'BNTX', 'BMR', 'BRBR', 'BR', 'BRBI', 'BRCC', 'BLND', 'BRFH', 'BMBL', 'BKV', 'BLIV', 'BLCO', 'BOC', 'BNC']: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CABR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BXBL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BSTZ: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BWFG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BTMD: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BRSP: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BTCS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BY: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BYSI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CABO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BROS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BWXT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BUUU: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BWG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BXSL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BSP: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BTQ: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BTCT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BUDA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BXDC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BTX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BYND: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BVS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CAAP: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BUI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BTG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BSVN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BRLS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BSBK: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BRLT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BRNX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BTGO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BWIN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BTSG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BWB: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BRTM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BRUN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BZUN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BWAY: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CABA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BTDR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BSL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BRX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BW: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BTT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BTBD: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BUR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BSY: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BSEM: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BZ: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BULL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BZFD: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BTLN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BYAH: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BTTC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BWMX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BWLP: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BTOC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BRTX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BVC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BST: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BRVE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BTU: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BTBT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BUD: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BURL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BZAI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BV: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$BRZE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+
+70 Failed downloads:
+['CABR', 'BXBL', 'BSTZ', 'BWFG', 'BTMD', 'BRSP', 'BX', 'BTCS', 'BY', 'BYSI', 'CABO', 'BROS', 'BWXT', 'BUUU', 'BWG', 'BXSL', 'BSP', 'BTQ', 'BTCT', 'BUDA', 'BXDC', 'BTX', 'BYND', 'BVS', 'CAAP', 'BUI', 'BTG', 'BSVN', 'BRLS', 'BSBK', 'BRLT', 'BRNX', 'BTGO', 'BWIN', 'BTSG', 'BWB', 'BRTM', 'BRUN', 'BZUN', 'BWAY', 'CABA', 'BTDR', 'BSL', 'BRX', 'BW', 'BTT', 'BTBD', 'BUR', 'BSY', 'BSEM', 'BZ', 'BULL', 'BZFD', 'BTLN', 'BYAH', 'BTTC', 'BWMX', 'BWLP', 'BTOC', 'BRTX', 'BVC', 'BST', 'BRVE', 'BTU', 'BTBT', 'BUD', 'BURL', 'BZAI', 'BV', 'BRZE']: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CCD: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CALX: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CART: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CBC: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CCCT: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CDRO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CANG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CARG: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CBNA: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CBIO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CCB: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CARS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CDIO: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CARE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CAN: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CCSI: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CDRE: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CD: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CARL: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CARR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CCAP: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CDLR: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CCIF: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CCLD: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+$CDXS: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+
+72 Failed downloads:
+['CCD', 'CALX', 'CART', 'CBC', 'CCCT', 'CDRO', 'CANG', 'CARG', 'CBNA', 'CBIO', 'CCB', 'CARS', 'CDIO', 'CARE', 'CAN', 'CCSI', 'CDRE', 'CD', 'CARL', 'CARR', 'CCAP', 'CDLR', 'CCIF', 'CCLD', 'CDXS']: Data doesn't exist for startDate = 883630800, endDate = 1167627600
+['CAKE', 'CDW', 'CAST', 'CANF', 'CAF', 'CAC', 'CBRL', 'CDNA', 'CCC', 'CBRS', 'CCCC', 'CBL', 'CBK', 'CCS', 'CC', 'CBU', 'CATY', 'CCG', 'CCJ', 'CDT', 'CCI', 'CCZ', 'CCEC', 'CALM', 'CDTG', 'CDLX', 'CCOI', 'CATX', 'CAMT', 'CDNS', 'CBAT', 'CCL', 'CALC', 'CAI', 'CACI', 'CAMP', 'CBUS', 'CDE', 'CAVA', 'CCTG', 'CDNL', 'CBNK', 'CAES', 'CCM', 'CADL', 'CAPR', 'CBLL']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+98 Failed downloads:
+['CELZ', 'CHTR', 'CION', 'CG', 'CEE', 'CETY', 'CEVA', 'CENN', 'CIM', 'CGNX', 'CGEM', 'CIK', 'CHEF', 'CJMB', 'CGTL', 'CHE', 'CHA', 'CHPT', 'CHAI', 'CHW', 'CHCT', 'CENX', 'CHCO', 'CHWY', 'CHNR', 'CETX', 'CHR', 'CEPU', 'CELU', 'CEG', 'CHRN', 'CHH', 'CEPF', 'CI', 'CELC', 'CGEN', 'CENT', 'CHRW', 'CHT', 'CFFN', 'CIG-C', 'CGTX', 'CHGA', 'CGNT', 'CISS', 'CHMI', 'CEV', 'CHMG', 'CEPO', 'CIRC', 'CHD', 'CIEN', 'CEPL', 'CING', 'CIVB', 'CHWM', 'CGBD', 'CET', 'CIG', 'CIFR', 'CIGL', 'CFBK', 'CGCF', 'CEPS', 'CGC', 'CELH', 'CE', 'CHGG', 'CHSN', 'CHY', 'CIA', 'CFFI', 'CINT', 'CHRS', 'CGO', 'CERT', 'CHKP', 'CII', 'CHCI', 'CGON', 'CFG', 'CFND', 'CIX', 'CHOW', 'CIGI', 'CHI', 'CDZIP', 'CEPV', 'CHEC', 'CISO', 'CF', 'CHDN', 'CHYM', 'CIIT', 'CHRD', 'CENTA', 'CGAU', 'CITR']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+1000 246
+
+96 Failed downloads:
+['CNDT', 'CMS', 'CLX', 'CMTG', 'CNTY', 'CNS', 'CNH', 'CODI', 'CLF', 'CNSY', 'CLSK', 'CMTV', 'CNC', 'CMG', 'CLIR', 'CLPS', 'CNP', 'CNA', 'COCH', 'CMC', 'CNVS', 'CLAR', 'CNNE', 'CNEY', 'CMI', 'CLPR', 'CNET', 'CNXC', 'CNL', 'CLYD', 'CLDT', 'CNMD', 'CNM', 'CME', 'CMPS', 'CMT', 'COCO', 'CKX', 'CNTN', 'CLNE', 'CLB', 'CMDB', 'CNXU', 'CLFD', 'CNK', 'CMCM', 'COCP', 'CLBT', 'CLRB', 'CMND', 'CNQ', 'CLLS', 'CLDX', 'CNF', 'CNTB', 'CLBK', 'CLM', 'CMTL', 'CLWT', 'CLIK', 'CLS', 'CMCT', 'CLYM', 'CNXN', 'COE', 'CLNN', 'COF', 'CNI', 'CNCK', 'COAG', 'CMRE', 'CLST', 'CODA', 'CMBT', 'CLW', 'CM', 'CLVT', 'CMPX', 'CMCSA', 'CLDI', 'CLOV', 'CMCL', 'CMMB', 'CODX', 'CLH', 'CMCO', 'CMP', 'CMPR', 'CLPT', 'CNX', 'CNSP', 'CNR', 'CNTX', 'CMRC', 'CNOB', 'CL']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+97 Failed downloads:
+['CRON', 'CRCT', 'COP', 'CRD-B', 'CPAC', 'CPNG', 'CRML', 'CPK', 'COLD', 'COKE', 'CPHC', 'CRSP', 'COMP', 'COPR', 'COIN', 'CPRT', 'COSM', 'CRT', 'CPHI', 'CRF', 'CORZ', 'COGT', 'CPIX', 'CSQ', 'COTY', 'CRESY', 'CRVL', 'CRI', 'COOT', 'CRGO', 'CPOP', 'CPZ', 'COHU', 'CRVO', 'COHN', 'CRBP', 'CSBR', 'COSO', 'CPB', 'CSL', 'CRH', 'CRBU', 'CRD-A', 'COOK', 'COLM', 'COLB', 'COST', 'CRDL', 'CRMD', 'CRWV', 'CSCO', 'CRS', 'CRNC', 'COYA', 'CPAY', 'CSGP', 'CRM', 'CRNT', 'CRWS', 'CRGY', 'CRTO', 'CSIQ', 'CSPI', 'CREX', 'CSHR', 'CROX', 'CRE', 'CPSS', 'CPSH', 'CRVS', 'CRBG', 'CPT', 'CPBI', 'CON', 'CRDO', 'CP', 'COLL', 'CRC', 'CORT', 'CR', 'COR', 'CRIS', 'CSAI', 'CRSR', 'CPF', 'CRMN', 'CPA', 'CPS', 'CRUS', 'CRCL', 'CRWD', 'CRL', 'COFS', 'CPRI', 'COO', 'CRDF', 'COUR']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+98 Failed downloads:
+['DAN', 'CTRE', 'CVEO', 'CTEV', 'CULP', 'CTMX', 'CYN', 'CYD', 'DAL', 'CYRX', 'CYAB', 'CXII', 'CTBI', 'CTGO', 'CTW', 'CYTK', 'CTM', 'CUBE', 'CURI', 'CSWC', 'CSTM', 'CYCU', 'CWST', 'CWK', 'CTRN', 'CVS', 'CUZ', 'CYH', 'CTRM', 'CXT', 'CUB', 'CWH', 'CWCO', 'CSR', 'CTSH', 'CVRX', 'CVU', 'CTSO', 'CTVA', 'CXAI', 'CWBC', 'CVE', 'CTRI', 'CURV', 'CXW', 'CVV', 'CZR', 'CZFS', 'CVLT', 'CVR', 'CSTL', 'CSW', 'CURB', 'CXM', 'CSTE', 'CVI', 'CTOS', 'CZNC', 'DAC', 'CX', 'CTKB', 'CW', 'CTS', 'CTXR', 'CTNT', 'CUPR', 'CUVL', 'CTAS', 'CVLG', 'CVKD', 'D', 'DAIO', 'CSX', 'CTNM', 'CZWI', 'CTY', 'CVBF', 'CUE', 'CWEN', 'CTOR', 'DAKT', 'CXDO', 'CVCO', 'CYPH', 'CVNA', 'CURR', 'CWD', 'CVSA', 'DAIC', 'CVX', 'CSQR', 'CUBI', 'CZZL', 'CURX', 'CV', 'CVM', 'CWT', 'CVGI']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+97 Failed downloads:
+['DDOG', 'DCBO', 'DH', 'DFLI', 'DHR', 'DHX', 'DNLI', 'DCBG', 'DGNX', 'DAVI', 'DBI', 'DECK', 'DE', 'DCM', 'DINO', 'DKNG', 'DLX', 'DAR', 'DBVT', 'DIOD', 'DLR', 'DBX', 'DEFT', 'DEC', 'DAVA', 'DNMX', 'DASH', 'DG', 'DLTH', 'DETX', 'DLPN', 'DFSC', 'DGICB', 'DJT', 'DHY', 'DEI', 'DCI', 'DBCA', 'DBGI', 'DDI', 'DD', 'DMAC', 'DELL', 'DDC', 'DGII', 'DLXY', 'DHF', 'DMRA', 'DIN', 'DDD', 'DCOY', 'DIS', 'DFNS', 'DLO', 'DLHC', 'DERM', 'DK', 'DFTX', 'DCH', 'DDL', 'DCO', 'DMRC', 'DEA', 'DIBS', 'DMB', 'DMC', 'DBL', 'DB', 'DNOW', 'DGX', 'DAVE', 'DLB', 'DLTR', 'DGXX', 'DFDV', 'DCX', 'DBD', 'DEO', 'DMA', 'DCGO', 'DNA', 'DFIN', 'DARE', 'DMII', 'DCOM', 'DAO', 'DIT', 'DMO', 'DC', 'DCTH', 'DHT', 'DKI', 'DFH', 'DGICA', 'DHC', 'DKS', 'DLY']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+99 Failed downloads:
+['ECAT', 'DOCU', 'DRD', 'DWSN', 'DTCX', 'EBAY', 'DSS', 'DXF', 'DXLG', 'DPG', 'DRI', 'DTE', 'DOYU', 'DVN', 'EAF', 'ECOR', 'DNP', 'DYN', 'DUOT', 'EAT', 'DT', 'DXYZ', 'DOX', 'DOC', 'EAD', 'DOGZ', 'E', 'DTF', 'DTIL', 'DPZ', 'DXST', 'ECG', 'DOLE', 'DOW', 'ECO', 'DRK', 'DRH', 'EARN', 'DSU', 'DWTX', 'DPU', 'DYAI', 'EBF', 'DUKR', 'DNTH', 'DOV', 'ECC', 'DSX', 'DOUG', 'DXC', 'DSL', 'DRS', 'DRIO', 'DRVN', 'DSP', 'ECBK', 'EBON', 'DSM', 'DNUT', 'EBC', 'DYOR', 'DUO', 'EBS', 'DSGX', 'DORM', 'DOCN', 'DX', 'DOMH', 'DXPE', 'ECHO', 'DUOL', 'DTST', 'DXR', 'ECVT', 'DRUG', 'DOCS', 'ECPG', 'ECL', 'DTSS', 'ECX', 'DSY', 'DSWL', 'DRTS', 'EAI', 'DQ', 'DSC', 'DY', 'EC', 'DPC', 'DVA', 'DXCM', 'DOO', 'ED', 'DSGN', 'EDBL', 'DUK', 'DPRO', 'DTM', 'DTI']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+98 Failed downloads:
+['ENPH', 'EMO', 'EMA', 'EIM', 'EHI', 'ENR', 'EDHL', 'ELPC', 'EDTK', 'EFSI', 'EFXT', 'EDVA', 'ELVR', 'ELLO', 'ENSC', 'ENS', 'EEFT', 'ELVN', 'ENLV', 'EIX', 'ELOX', 'ENGN', 'EMN', 'ENO', 'ELAN', 'ELF', 'ELBM', 'ENSG', 'ELTX', 'EDIT', 'EDRY', 'EFT', 'ENLT', 'EGP', 'EJH', 'EEA', 'ELOG', 'ELWT', 'EHC', 'EDU', 'ELV', 'EHTH', 'ELTK', 'ENOV', 'ELE', 'EMAT', 'EHLD', 'EMR', 'ELUT', 'EFX', 'EMF', 'EIKN', 'EME', 'EL', 'EGG', 'EDUC', 'ELAB', 'EGBN', 'EDSA', 'ENJ', 'ELS', 'EG', 'ELMT', 'EFOR', 'EMD', 'EIC', 'EMPD', 'EGY', 'EFC', 'ELDN', 'EMBJ', 'EDD', 'ENIC', 'EFOI', 'EMP', 'EFSC', 'ENTA', 'EEIQ', 'ELVA', 'EGAN', 'EDN', 'ELC', 'ELPW', 'ENRD', 'EGHT', 'EHGO', 'ENB', 'EMBC', 'ENHA', 'ELMD', 'ENGS', 'ELRY', 'EFR', 'EE', 'EML', 'EH', 'EDF', 'EIG']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+96 Failed downloads:
+['EPOW', 'EQ', 'ETRA', 'ENVA', 'ESLA', 'EVRG', 'ETY', 'EQBK', 'EVGO', 'ESAB', 'ERII', 'ERIC', 'ENTG', 'ESOA', 'ERH', 'EVG', 'EVN', 'ERAS', 'EVER', 'ETJ', 'EVH', 'ENTX', 'EVF', 'ENVX', 'ERIE', 'EOSE', 'ETV', 'EOCN', 'ESCA', 'ESTA', 'ERC', 'ESS', 'ES', 'EPC', 'ESNT', 'EQT', 'ESYN', 'EOD', 'EVMN', 'EPRT', 'EVAX', 'ETSY', 'EPRX', 'EPAC', 'ETG', 'ETO', 'EVRL', 'EQIX', 'ERO', 'ERNA', 'EVCM', 'EROC', 'ETW', 'ESQ', 'EPD', 'EOS', 'ETS', 'EVC', 'ESRT', 'EVLV', 'EPM', 'ESI', 'ESEA', 'EOT', 'EPR', 'EU', 'EONR', 'EQX', 'EOG', 'EVO', 'ETON', 'ETX', 'EUDA', 'ETSS', 'EPSN', 'ENVB', 'ETN', 'EOLS', 'ETR', 'EQPT', 'EQS', 'EPSM', 'ESLT', 'EROK', 'ETD', 'ETOR', 'EQH', 'EVT', 'EVEX', 'EPAM', 'EVR', 'EVGN', 'ESTC', 'EOI', 'EVI', 'EQNR']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+99 Failed downloads:
+['EXFY', 'FENG', 'EXG', 'F', 'EXOZ', 'EVTL', 'FBLG', 'EVTC', 'FCDH', 'FDUS', 'FET', 'FC', 'FCF', 'FCUV', 'EXC', 'FBNC', 'EXK', 'FEAM', 'FFTT', 'FAX', 'FHB', 'FGC', 'FERG', 'EWBC', 'EYPT', 'FDSB', 'FABC', 'EZPW', 'FCFS', 'EXPE', 'FCAP', 'FCBC', 'FGI', 'FFR', 'FCX', 'FCCO', 'EXOD', 'FBDT', 'FCN', 'FELE', 'FFIV', 'FBRT', 'FG', 'FAF', 'FAC', 'FDBC', 'FBK', 'FFAI', 'EXP', 'FATN', 'FEIM', 'FA', 'EW', 'FCBM', 'FENC', 'EXYN', 'EXR', 'FBIO', 'EXPO', 'FFBC', 'FATE', 'FEBO', 'FDS', 'FCNCA', 'FDMT', 'EVV', 'EXLS', 'FDXF', 'FCHL', 'FCEL', 'FEDU', 'EXE', 'FEMY', 'EXTR', 'FGBI', 'FER', 'FGL', 'FF', 'FCNCP', 'FFIN', 'FCPT', 'FAST', 'EYE', 'FBIN', 'EXPD', 'EXEL', 'FFA', 'EWTX', 'FDX', 'FANG', 'FBLA', 'FBYD', 'FDVS', 'FBP', 'FAMI', 'EZGO', 'FBGL', 'FE', 'FBLL']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+99 Failed downloads:
+['FMST', 'FINV', 'FLX', 'FLNT', 'FIGR', 'FMBM', 'FPH', 'FRA', 'FRBT', 'FLS', 'FPI', 'FLNG', 'FN', 'FLD', 'FOXF', 'FOIL', 'FMFC', 'FINS', 'FLOC', 'FIX', 'FJDI', 'FJET', 'FLUT', 'FMX', 'FMN', 'FNLC', 'FOSL', 'FMAO', 'FINW', 'FRAF', 'FLGT', 'FORR', 'FOUR', 'FLWS', 'FOCL', 'FIVE', 'FNWB', 'FLYX', 'FOF', 'FNV', 'FIEE', 'FRD', 'FLC', 'FND', 'FRGT', 'FISV', 'FHI', 'FIBK', 'FR', 'FLR', 'FIRY', 'FRHC', 'FIG', 'FNB', 'FLXS', 'FMNB', 'FLEX', 'FIGS', 'FITB', 'FLYE', 'FMBH', 'FHTX', 'FKWL', 'FLL', 'FLNC', 'FIZZ', 'FMS', 'FORTY', 'FIS', 'FMND', 'FRME', 'FIP', 'FNF', 'FOR', 'FOFO', 'FNRN', 'FNUC', 'FISN', 'FLUX', 'FOX', 'FOXA', 'FNKO', 'FIVN', 'FMY', 'FLY', 'FRMEP', 'FLNA', 'FNWD', 'FLYW', 'FICO', 'FLG', 'FOA', 'FISI', 'FORM', 'FMC', 'FRBA', 'FPS', 'FLO', 'FOXX']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+98 Failed downloads:
+['GCT', 'FSCO', 'GDEV', 'FUSE', 'FVR', 'FSM', 'FUTU', 'FTDR', 'FSLR', 'GAP', 'FSLY', 'GCBC', 'FUND', 'FWRD', 'GDDY', 'FRPT', 'GBFH', 'FSUN', 'FTHY', 'GAIA', 'FTEK', 'FTF', 'FSS', 'GALT', 'GD', 'FSK', 'GBC', 'FRMM', 'FT', 'FSTR', 'FRVO', 'FRTT', 'FTAI', 'GCO', 'GAUZ', 'FRSH', 'GATX', 'FSBW', 'FTRE', 'GAM', 'GAU', 'GCMG', 'FWRG', 'GBCI', 'FTS', 'FXHO', 'FTRA', 'FRT', 'GBX', 'FUFU', 'FTNT', 'FXNC', 'FRNM', 'GAB', 'FUBO', 'FVRR', 'FRST', 'GCV', 'GCTS', 'GCGR', 'FWONK', 'FWDI', 'GBAB', 'FSP', 'GCL', 'FSBC', 'FURY', 'FTV', 'G', 'FTH', 'GDC', 'FSV', 'GBLI', 'FUNC', 'FRSX', 'FUL', 'FULT', 'FRMI', 'GABC', 'FRPH', 'GAME', 'GBDC', 'FTCI', 'FTW', 'FTLF', 'FUN', 'GAIN', 'FTK', 'FROG', 'FSSL', 'GASS', 'GBR', 'FVCB', 'FRO', 'FTFT', 'FTI', 'FWONA', 'GANX']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+2000 261
+
+98 Failed downloads:
+['GLE', 'GHRS', 'GLOB', 'GJR', 'GLBE', 'GLUE', 'GDOT', 'GLAD', 'GHC', 'GLSI', 'GEF-B', 'GEHC', 'GFL', 'GLQ', 'GGT', 'GGB', 'GLDI', 'GLNG', 'GLBS', 'GEOS', 'GLDG', 'GENB', 'GIBO', 'GJT', 'GJP', 'GIB', 'GILD', 'GDTC', 'GLO', 'GENK', 'GEVO', 'GGG', 'GECC', 'GEO', 'GIII', 'GIGM', 'GEV', 'GERN', 'GFF', 'GIFT', 'GITS', 'GLIBK', 'GDRX', 'GDS', 'GIC', 'GFI', 'GGN', 'GMED', 'GLAS', 'GLND', 'GGAL', 'GM', 'GILT', 'GJO', 'GLPI', 'GGR', 'GLU', 'GEF', 'GFUZ', 'GHXI', 'GLXY', 'GGZ', 'GLOO', 'GL', 'GKOS', 'GLV', 'GIXI', 'GEMI', 'GFS', 'GIX', 'GLIBA', 'GELS', 'GH', 'GHY', 'GIL', 'GENC', 'GIW', 'GF', 'GLRE', 'GLXG', 'GJH', 'GENI', 'GE', 'GDHG', 'GDYN', 'GMAB', 'GEG', 'GIS', 'GFAI', 'GFR', 'GDV', 'GDL', 'GDO', 'GHG', 'GIPR', 'GLW', 'GME', 'GEN']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+100 Failed downloads:
+['GNL', 'GNK', 'GRX', 'GUER', 'GSUN', 'GPK', 'GRAL', 'GOVX', 'GNTX', 'GNSS', 'GS', 'GSAT', 'GTEN', 'GOOGL', 'GTEC', 'GTIM', 'GOSS', 'GMRS', 'GTN', 'GO', 'GORO', 'GNE', 'GOAI', 'GOF', 'GNS', 'GRRR', 'GTBP', 'GUNN', 'GURE', 'GOTU', 'GRAB', 'GTX', 'GRDN', 'GROY', 'GSHD', 'GNPX', 'GRBK', 'GROW', 'GMHS', 'GPRE', 'GMM', 'GPGI', 'GRML', 'GRI', 'GSK', 'GRNT', 'GNW', 'GUG', 'GTM', 'GP', 'GTLB', 'GSIT', 'GUTS', 'GRCE', 'GOOG', 'GPRK', 'GMTL', 'GSBD', 'GNLX', 'GTY', 'GNLN', 'GRNQ', 'GRVY', 'GPCR', 'GRDX', 'GUT', 'GMEX', 'GRWG', 'GT', 'GRC', 'GRO', 'GTE', 'GTES', 'GRMN', 'GRND', 'GOLD', 'GPRO', 'GOOS', 'GRPN', 'GOOD', 'GPI', 'GSL', 'GRF', 'GNRC', 'GPOR', 'GRFS', 'GRAN', 'GSIW', 'GOW', 'GSM', 'GNT', 'GSBC', 'GOLF', 'GPN', 'GPUS', 'GPC', 'GVA', 'GRSD', 'GROV', 'GOGO']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+99 Failed downloads:
+['HHH', 'HLNE', 'GYGY', 'HCIC', 'HHS', 'HKPD', 'HIX', 'HIT', 'HCWB', 'HBT', 'HESM', 'GWRS', 'HGBL', 'HDSN', 'GXO', 'HBIO', 'HCKT', 'HEQ', 'HDB', 'HE', 'HAE', 'HBB', 'HLN', 'HFRO', 'HIO', 'GWW', 'HFFG', 'HAL', 'HELP', 'HLF', 'GVH', 'HMC', 'HD', 'HERE', 'HITI', 'HGV', 'HCA', 'HERZ', 'HALO', 'HIG', 'GVAI', 'HCSG', 'HIMS', 'GWAV', 'HAWK', 'HLIT', 'HELE', 'HEPS', 'GYRE', 'GWRE', 'HMY', 'HIND', 'HGTY', 'HKD', 'HAYW', 'HIVE', 'HFWA', 'HAFC', 'HLLY', 'HBNB', 'HDL', 'HCAI', 'HEI-A', 'HAO', 'HLIO', 'HAFN', 'HCC', 'HMN', 'HIPO', 'HIMX', 'HMH', 'HAPN', 'HLI', 'HIHO', 'HEI', 'HCI', 'HDRN', 'HLP', 'HAS', 'HIFS', 'HL', 'H', 'HCAT', 'HMR', 'HGLB', 'HBCP', 'HII', 'HCM', 'HFBL', 'GXAI', 'HAIN', 'HLT', 'HLMN', 'HBM', 'HBAN', 'HG', 'HBNC', 'HIW', 'HASI']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+100 Failed downloads:
+['HYFM', 'HY', 'HTHT', 'HTB', 'HOG', 'HOOD', 'HYPD', 'HWBK', 'HUHU', 'HQL', 'HRB', 'HNRG', 'HRTX', 'HTFL', 'HSTM', 'HOUR', 'HTLD', 'HQY', 'HOWL', 'HVT', 'HUBG', 'HVT-A', 'HOMB', 'HSHP', 'HWKN', 'HPE', 'HUBB', 'HOLO', 'HOVR', 'HNST', 'HUBS', 'HURA', 'HYMC', 'HNGE', 'HSLV', 'HYNE', 'HUYA', 'HTLM', 'HWM', 'HPQ', 'HYI', 'HPAI', 'HR', 'HSY', 'HNVR', 'HSAI', 'HUBC', 'HOFT', 'HSIC', 'HXL', 'HSBC', 'HUDI', 'HNI', 'HYFT', 'HPK', 'HUN', 'HOPE', 'HPF', 'HTCO', 'HRI', 'HNNA', 'HUMA', 'HOS', 'HTT', 'HRL', 'HONA', 'HSDT', 'HQH', 'HUCK', 'HON', 'HTGC', 'HRTG', 'HWC', 'HTO', 'HQI', 'HXHX', 'HRZN', 'HTZ', 'HUIZ', 'HYLN', 'HTCR', 'HOVNP', 'HP', 'HUT', 'HQ', 'HTH', 'HSCS', 'HURN', 'HROW', 'HTD', 'HPP', 'HVMC', 'HST', 'HOV', 'HTOO', 'HURC', 'HOST', 'HYPR', 'HUM', 'HRMY']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+100 Failed downloads:
+['INAB', 'IMCR', 'IGI', 'IEX', 'IDE', 'IFS', 'IEP', 'IBRX', 'IDAI', 'IDXX', 'IAUX', 'IKT', 'IMDX', 'ILMN', 'IMTE', 'ILAG', 'IDXG', 'IMMP', 'ICMB', 'IHS', 'IFBD', 'IGD', 'IFF', 'INCY', 'IDYA', 'IMA', 'IMAX', 'IMC', 'IMUX', 'INBK', 'IGIC', 'IMNM', 'IMO', 'IBKR', 'IDA', 'IBTA', 'IDAC', 'IDT', 'IHG', 'IMCC', 'IMTX', 'IART', 'IHRT', 'IMVT', 'ICCC', 'ICU', 'IDR', 'IBP', 'ICUI', 'IBG', 'IMMX', 'IAG', 'IFRX', 'IESC', 'IBIO', 'IDN', 'IIIN', 'IBEX', 'IGA', 'IMXI', 'IA', 'ICE', 'IIPR', 'ICCM', 'IBM', 'IMKTA', 'ICL', 'IMNN', 'IMSR', 'IE', 'INBX', 'IMPP', 'IAF', 'HZN', 'ICFI', 'IIIV', 'IBN', 'IDCC', 'IMMR', 'IGR', 'HYT', 'IFN', 'III', 'IH', 'ILPT', 'ICON', 'IMOS', 'IGC', 'IBCP', 'IIM', 'IMRX', 'IHT', 'IMRN', 'ICHR', 'INCR', 'ICLR', 'IAM', 'ICG', 'INBS', 'IIF']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+97 Failed downloads:
+['IRMD', 'INLF', 'IPAR', 'INGR', 'IQI', 'ISPC', 'ITRN', 'INKT', 'IOSP', 'IQMX', 'INDB', 'ING', 'INVA', 'IRIX', 'IQV', 'IRLA', 'INTS', 'ITOC', 'INMB', 'ISD', 'ISBA', 'IPSC', 'INSE', 'IOND', 'INEO', 'IPX', 'INGN', 'IRDM', 'INDP', 'IOR', 'INIO', 'INDO', 'INSW', 'INN', 'ISTR', 'INTZ', 'ISPR', 'INO', 'IQST', 'INR', 'INMD', 'INTG', 'INVH', 'INGM', 'IRM', 'INTU', 'INHD', 'IOT', 'ISRG', 'IPWR', 'ITP', 'INVZ', 'INLX', 'IONR', 'IQ', 'IPM', 'IRHO', 'INTR', 'INSP', 'IPHA', 'IREN', 'INSM', 'INFY', 'IPW', 'INTA', 'IRD', 'IPST', 'INUV', 'INTT', 'IONQ', 'INFU', 'INNV', 'ITIC', 'IOTR', 'INOD', 'INTJ', 'IPGP', 'INTC', 'IPDN', 'IT', 'ITG', 'INFQ', 'ITRG', 'ISOU', 'IRT', 'IR', 'IOVA', 'INDI', 'IRS', 'IRTC', 'INVX', 'ITRI', 'IONS', 'IRON', 'IRWD', 'IPVV', 'IPI']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+98 Failed downloads:
+['JMKE', 'JAGU', 'JKHY', 'JBL', 'JLS', 'JBIO', 'KBON', 'IVAI', 'JBSS', 'JZXN', 'JYD', 'JHS', 'JYNT', 'JKS', 'JBI', 'JRSH', 'KARD', 'JHI', 'JAN', 'JONE', 'JL', 'ITT', 'KALA', 'JBGS', 'KAI', 'JRI', 'JRS', 'KBH', 'JXG', 'JAZZ', 'IVF', 'JD', 'JCAP', 'KBDC', 'JXN', 'JILL', 'KBR', 'KALU', 'JUNS', 'JHX', 'ITW', 'KARO', 'JBTM', 'JANX', 'JBK', 'IVVD', 'JAGX', 'JOB', 'KBSX', 'IVT', 'JGH', 'JBHT', 'JOUT', 'KB', 'JOF', 'JNJ', 'JEM', 'JDZG', 'JTAI', 'JG', 'IZEA', 'JBLU', 'JELD', 'JEF', 'JPM', 'JZ', 'IVA', 'JFU', 'JAKK', 'IVR', 'JCE', 'JBS', 'JOYY', 'JF', 'IVDA', 'JMIA', 'JFR', 'KAPA', 'IZM', 'JRVR', 'JFIN', 'JSPR', 'JCI', 'JWEL', 'JLHL', 'IVZ', 'JMSB', 'IXHL', 'JCTC', 'JCSE', 'JJSF', 'JOE', 'JQC', 'JMM', 'JACK', 'JLL', 'JOBY', 'IX']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+98 Failed downloads:
+['KNDI', 'KXIN', 'KMRK', 'KLAC', 'KMT', 'KNSA', 'KMPR', 'KRNT', 'KPLT', 'KKR', 'KEY', 'KIDS', 'KTCC', 'KTTA', 'KLTR', 'KGC', 'KTB', 'KNSL', 'KWY', 'KPET', 'KLIC', 'KF', 'KT', 'KNF', 'KLXE', 'KRRO', 'KSS', 'KITT', 'KHC', 'KPRX', 'KMDA', 'KLRA', 'KSCP', 'KODK', 'KRC', 'KLAR', 'KRT', 'KOSS', 'KVYO', 'KEQU', 'KINS', 'KDP', 'KR', 'KGS', 'KRNY', 'KRUS', 'KSPI', 'KGEI', 'KLC', 'KELYB', 'KEP', 'KC', 'KE', 'KOP', 'KROS', 'KFFB', 'KRSA', 'KTOS', 'KRMN', 'KO', 'KEYS', 'KDK', 'KIM', 'KOS', 'KOPN', 'KMB', 'KRO', 'KTN', 'KWR', 'KULR', 'KFY', 'KIO', 'KYN', 'KEX', 'KURA', 'KNTK', 'KRG', 'KEN', 'KYMR', 'KRKR', 'KREF', 'KIDZ', 'KMX', 'KRYS', 'KRMD', 'KYNB', 'KELYA', 'KYIV', 'KD', 'KMI', 'KEEL', 'KNX', 'KMTS', 'KLRS', 'KOD', 'KG', 'KUST', 'KN']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+97 Failed downloads:
+['LAND', 'LCCC', 'LEXX', 'LCID', 'LAES', 'LBRT', 'LFT', 'LFTO', 'LFVN', 'LASR', 'LITS', 'LION', 'LBGJ', 'LABT', 'LINE', 'LI', 'LIF', 'LII', 'LGND', 'LEN-B', 'LGIH', 'LILAP', 'LIVN', 'LIME', 'LEA', 'LCU', 'LCFY', 'LEGO', 'LIMN', 'LITE', 'LHSW', 'LILAK', 'LECO', 'LBTYA', 'LFST', 'LCUT', 'LCLN', 'KYTX', 'LE', 'LEE', 'LIND', 'LDI', 'LAUR', 'LCNB', 'LDOS', 'LAKE', 'LGL', 'LFMD', 'LBTYK', 'LIVE', 'LEVI', 'LB', 'LGCL', 'LENZ', 'LASE', 'LH', 'LAC', 'KZIA', 'LADR', 'LINK', 'LFUS', 'LAD', 'LAR', 'LCTX', 'LICN', 'LBTYB', 'LIFE', 'LGVN', 'LFS', 'LHX', 'LGN', 'LGI', 'LEGH', 'LIQT', 'LITB', 'LIDR', 'LEU', 'LFCR', 'LIEN', 'LHAI', 'LBRX', 'LIN', 'LGPS', 'LFWD', 'LEO', 'LGHL', 'LCII', 'LILA', 'LAW', 'LGCY', 'LEDS', 'LGO', 'LEGN', 'LARK', 'LANV', 'L', 'LAZ']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+99 Failed downloads:
+['LXEO', 'LYNX', 'LULU', 'LSPD', 'LOCO', 'LONA', 'LSTR', 'LPA', 'LSCC', 'LNSR', 'LNG', 'LTGO', 'LPTH', 'LLYVK', 'LYV', 'LLY', 'LUMN', 'LWAY', 'LNTH', 'LOT', 'LVLU', 'LW', 'LKQ', 'LQDT', 'LMT', 'LMB', 'LPCN', 'LOGI', 'LPG', 'LOAN', 'LTC', 'LYCA', 'LOAR', 'LYG', 'LMAT', 'LMND', 'LTRX', 'LNZA', 'LU', 'LTH', 'LVO', 'LND', 'LTGR', 'LUNR', 'LRN', 'LQDA', 'LNN', 'LSTA', 'LOOP', 'LYFT', 'LPX', 'LXU', 'LX', 'LYTS', 'LKFT', 'LNKS', 'LVS', 'LYEL', 'LZB', 'LUCD', 'LUCK', 'LZ', 'LLYVA', 'LOB', 'LUD', 'LXEH', 'LZMH', 'LYB', 'LSF', 'LNC', 'LOCL', 'LPLA', 'LTBR', 'LSAK', 'LPL', 'LTM', 'LSE', 'LOBO', 'LOMA', 'LTRN', 'LNT', 'LZM', 'LUNG', 'LUXE', 'LSBK', 'LVWR', 'LUCY', 'LMNR', 'LMRI', 'LXRX', 'LOPE', 'LODE', 'LRE', 'LRCX', 'LOVE', 'LRMR', 'LOW', 'LWLG', 'LKFN']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+3000 271
+
+98 Failed downloads:
+['MBUU', 'META', 'MB', 'MA', 'MENS', 'MESO', 'MCD', 'MF', 'MFC', 'MAX', 'MBLY', 'MDCX', 'MBX', 'MCRI', 'MANE', 'MET', 'MBVI', 'MFG', 'MDRN', 'MCHP', 'MAIN', 'MAMO', 'MAMA', 'MEDS', 'MCBS', 'MAAS', 'MDXG', 'MDIA', 'MELI', 'MCI', 'MCHB', 'MATW', 'MANU', 'MASS', 'MBGL', 'MEOH', 'MBOT', 'MFI', 'MCN', 'MEGL', 'MDA', 'MDB', 'MDLN', 'MAKO', 'MAIR', 'MAYS', 'MBAI', 'MDAI', 'MCS', 'MAC', 'MAA', 'MBBC', 'MBC', 'MDGL', 'MASK', 'MBRX', 'MARA', 'MDBH', 'MATV', 'MBI', 'MDRR', 'MCB', 'MBIN', 'MCO', 'M', 'MAZE', 'METC', 'MD', 'MCAH', 'MAN', 'MAIA', 'MFIC', 'MAR', 'MCRP', 'MCHX', 'MATH', 'MC', 'MCY', 'MBWM', 'MDLZ', 'MCRB', 'MDU', 'MEDP', 'MEGI', 'MDWD', 'MCFT', 'MEI', 'MED', 'MATX', 'MAT', 'MCK', 'MFA', 'MDXH', 'MBIO', 'MEC', 'MDT', 'METCB', 'MANH']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+98 Failed downloads:
+['MI', 'MLYS', 'MLCO', 'MNSB', 'MMSI', 'MIST', 'MGLD', 'MOG-B', 'MKSI', 'MNSO', 'MNOV', 'MLAB', 'MOS', 'MGRT', 'MLTX', 'MHK', 'MHD', 'MOH', 'MOGU', 'MLM', 'MFP', 'MICC', 'MLKN', 'MORN', 'MIR', 'MOB', 'MLP', 'MGX', 'MHF', 'MKDW', 'MLSS', 'MG', 'MGNX', 'MNDO', 'MMLP', 'MMA', 'MGN', 'MMYT', 'MINE', 'MOLN', 'MODD', 'MMI', 'MGRX', 'MMED', 'MOBI', 'MNSBP', 'MHH', 'MNTN', 'MIN', 'MH', 'MGTX', 'MKC', 'MKZR', 'MGM', 'MGEE', 'MIDD', 'MMD', 'MGNI', 'MKL', 'MKTW', 'MNDR', 'MKC-V', 'MGA', 'MIY', 'MNST', 'MLR', 'MKTX', 'MGY', 'MOD', 'MFIN', 'MNRO', 'MOBX', 'MGIH', 'MGRC', 'MMM', 'MO', 'MGYR', 'MITK', 'MNPR', 'MLGO', 'MNDY', 'MNTS', 'MNTK', 'MITQ', 'MLI', 'MMU', 'MMT', 'MHO', 'MIAX', 'MGF', 'MLCI', 'MNKD', 'MITT', 'MIRM', 'MNY', 'MIRA', 'MOMO', 'MMS']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+99 Failed downloads:
+['MSGR', 'MSDL', 'MPV', 'MRT', 'MRX', 'MTCH', 'MSA', 'MTW', 'MSGE', 'MSBI', 'MOVE', 'MTA', 'MUJ', 'MWC', 'MTX', 'MRVI', 'MRCY', 'MUR', 'MRKR', 'MPWR', 'MWYN', 'MUX', 'MXC', 'MPT', 'MS', 'MTEN', 'MPB', 'MRDN', 'MSD', 'MTB', 'MTZ', 'MTEX', 'MUC', 'MTD', 'MRNO', 'MTRI', 'MPA', 'MWH', 'MRAM', 'MRSH', 'MPTI', 'MRBK', 'MSN', 'MSEX', 'MUA', 'MRTN', 'MSB', 'MWG', 'MVIS', 'MX', 'MSFT', 'MTC', 'MPAA', 'MQ', 'MRM', 'MTLS', 'MTRN', 'MSM', 'MTSI', 'MPU', 'MRNA', 'MTR', 'MTRX', 'MSC', 'MTUS', 'MTVA', 'MQY', 'MT', 'MTH', 'MSIF', 'MRK', 'MVBF', 'MVST', 'MSLE', 'MUSA', 'MSI', 'MOV', 'MSCI', 'MTDR', 'MTNB', 'MRP', 'MTEK', 'MTG', 'MXCT', 'MSS', 'MSTR', 'MSGM', 'MP', 'MPLT', 'MRLN', 'MPC', 'MUFG', 'MTN', 'MSGK', 'MRVL', 'MWA', 'MSAI', 'MTNE', 'MREO']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+98 Failed downloads:
+['NBXG', 'NCLH', 'NCO', 'NEE', 'NEXT', 'NAVI', 'NEOV', 'NDMO', 'NCT', 'NATL', 'NCI', 'NEU', 'NB', 'NBTX', 'MZTI', 'NET', 'NCDL', 'NCEL', 'NECB', 'NEGG', 'NEXM', 'NEXN', 'NBTB', 'MXL', 'NEXR', 'NCRA', 'NFE', 'NEXA', 'NAMM', 'NAGE', 'MYND', 'MXE', 'NAN', 'NBB', 'MYRG', 'NAUT', 'NAZ', 'MYI', 'NCV', 'NA', 'NAMI', 'NCNA', 'NARA', 'NBIS', 'NC', 'NATR', 'NAK', 'NEUP', 'NANO', 'NCTY', 'NAKA', 'NCEW', 'NBIX', 'MYE', 'MYGN', 'NFGC', 'NDLS', 'NEON', 'NAII', 'NEWT', 'NBHC', 'MYO', 'MYPS', 'NBBK', 'MYFW', 'NCZ', 'NEA', 'NAT', 'NEPH', 'NBR', 'NAD', 'NDRA', 'NEM', 'NAVN', 'NERV', 'NBP', 'MYSZ', 'NBN', 'NACB', 'NE', 'MYN', 'NDAQ', 'NFG', 'MYSE', 'NEWP', 'NESR', 'NAMS', 'MXF', 'NCMI', 'NBRG', 'NDSN', 'NEO', 'NCA', 'NAC', 'NAAS', 'NABL', 'NCNO', 'NCPL']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+99 Failed downloads:
+['NIU', 'NGNE', 'NPO', 'NHI', 'NMCO', 'NNBR', 'NMAD', 'NNN', 'NOA', 'NRO', 'NOAH', 'NMAI', 'NOEM', 'NGVT', 'NMR', 'NGEN', 'NIVF', 'NHS', 'NIC', 'NML', 'NP', 'NGS', 'NGVC', 'NFLX', 'NMRA', 'NREF', 'NPWR', 'NPT', 'NOK', 'NGG', 'NKTX', 'NMI', 'NNI', 'NIO', 'NLY', 'NMZ', 'NLOP', 'NN', 'NOC', 'NPCE', 'NG', 'NHC', 'NNDM', 'NRP', 'NMT', 'NOMD', 'NICE', 'NFJ', 'NJR', 'NNE', 'NMFC', 'NOMA', 'NRK', 'NPV', 'NRGV', 'NOG', 'NKTR', 'NIXX', 'NRIM', 'NOV', 'NNNN', 'NRIX', 'NPB', 'NLST', 'NNY', 'NHIV', 'NKSH', 'NRDY', 'NICM', 'NPK', 'NOVT', 'NHP', 'NMTC', 'NMRK', 'NIM', 'NMAX', 'NINE', 'NI', 'NIQ', 'NMIH', 'NIPG', 'NL', 'NKLR', 'NNVC', 'NIE', 'NNOX', 'NMG', 'NOW', 'NRDS', 'NMS', 'NIKI', 'NPCT', 'NKX', 'NODK', 'NKE', 'NHTC', 'NPKI', 'NRG', 'NRC']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+99 Failed downloads:
+['NTCL', 'NVTS', 'NSLR', 'NXB', 'NWAX', 'NTHI', 'NTR', 'NUAI', 'NWPX', 'NXDT', 'NVRI', 'NTWK', 'NXTS', 'NXPI', 'NVX', 'NWCL', 'NTH', 'NTNX', 'NVNO', 'NX', 'NU', 'NUTX', 'NTIC', 'NYAX', 'NUW', 'NVCT', 'NTGR', 'NVO', 'NTIP', 'NTST', 'NVS', 'NXG', 'NVDA', 'NWN', 'NYXH', 'NTSK', 'NVR', 'NVA', 'NSPR', 'NWBI', 'NYC', 'NSC', 'NXE', 'NRXP', 'NSP', 'NXT', 'NXST', 'NXP', 'NVST', 'NYT', 'NTRP', 'NSIT', 'NVEC', 'NVCR', 'NTCT', 'NWG', 'NXTT', 'NRT', 'NUS', 'NVAX', 'NUVB', 'NTRS', 'NSYS', 'OABI', 'O', 'NUV', 'NZF', 'NRSN', 'NUR', 'NUCL', 'NWS', 'NTRB', 'NTAP', 'NWGL', 'NXAT', 'NXL', 'NXPL', 'NTRA', 'NVG', 'NRXS', 'NUE', 'NXRT', 'NWFL', 'NXGL', 'NUWE', 'NWSA', 'OBA', 'NVMI', 'NTES', 'NSTR', 'NTLA', 'NTB', 'NSRX', 'NWTG', 'NWL', 'NXDR', 'NXH', 'NVT', 'NVGS']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+99 Failed downloads:
+['OBIO', 'ONEG', 'ONIT', 'OBDC', 'ONON', 'OPHC', 'OPEN', 'OLOX', 'OPFI', 'OCG', 'OCGN', 'OII', 'OCSL', 'ODFL', 'OIS', 'ONEW', 'OLED', 'OCS', 'ONL', 'OGC', 'OLN', 'OKE', 'OCC', 'OPTT', 'OMAB', 'ONC', 'OCUL', 'OPAL', 'ONTO', 'OPBK', 'OGEN', 'OFG', 'OPK', 'OKLO', 'OPTU', 'OGG', 'OKUR', 'ONFO', 'OFS', 'OMDA', 'OHI', 'OMF', 'OMSW', 'OPAD', 'OMCL', 'OBE', 'OBAI', 'OMER', 'OOMA', 'OMC', 'ONDS', 'OGI', 'OBT', 'ODYS', 'OLMA', 'OEC', 'ONCO', 'OPHI', 'OPCH', 'ODD', 'OPRT', 'ON', 'OCFC', 'OPLN', 'ONT', 'OLP', 'ONCY', 'OGS', 'OPTH', 'OESX', 'OM', 'OPP', 'OKTA', 'OMSE', 'OBX', 'OFIX', 'ODC', 'OPI', 'ONEN', 'OFRM', 'OPRX', 'OPRA', 'ONMD', 'ONB', 'OIO', 'OIA', 'OFLX', 'OFAL', 'OIG', 'ODTX', 'OLLI', 'OC', 'OLB', 'OCCI', 'OI', 'OKYO', 'OBMT', 'OCTV', 'OPNW']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+97 Failed downloads:
+['OUT', 'OSUR', 'ORMP', 'OUST', 'OTF', 'PCB', 'OSTX', 'OSK', 'PATH', 'PACS', 'OWLS', 'OSS', 'OSG', 'PAYS', 'OPXS', 'PARA', 'ORIO', 'PAGS', 'PAVM', 'OTIS', 'PACH', 'ORIC', 'ORRF', 'PACB', 'OVBC', 'PASW', 'ORGO', 'OXLC', 'PARK', 'ORC', 'OTLY', 'PAYC', 'OVV', 'ORIQ', 'PBAM', 'PBF', 'OPTX', 'PAG', 'OXY', 'PAL', 'PBR', 'PAAS', 'OR', 'PALI', 'PAX', 'PBI', 'PAC', 'ORN', 'PANL', 'PBT', 'PBYI', 'OWLT', 'PAR', 'OXBR', 'PAI', 'PBM', 'PAYO', 'OXSQ', 'PBHC', 'OSPN', 'PAVS', 'PAY', 'PBA', 'OSW', 'PAYP', 'PATK', 'PB', 'PBH', 'ORI', 'OVID', 'ORKA', 'ORBS', 'OVLY', 'PBFS', 'PBLS', 'OSBC', 'ORA', 'OZK', 'PAYX', 'PAAI', 'ORCL', 'PANW', 'ORLY', 'PACK', 'OWL', 'OSCR', 'PAM', 'PCAR', 'OTEX', 'PARR', 'OXM', 'ORKT', 'OTTR', 'OTLK', 'PAHC', 'P', 'PAXS']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+100 Failed downloads:
+['PECO', 'PLAG', 'PINE', 'PJT', 'PCM', 'PEW', 'PCLA', 'PLAY', 'PCOR', 'PHIO', 'PED', 'PFS', 'PDX', 'PDI', 'PKX', 'PLBL', 'PKOH', 'PEB', 'PHOE', 'PHM', 'PDC', 'PKG', 'PFSI', 'PEP', 'PKE', 'PDEX', 'PHUN', 'PIM', 'PKBK', 'PEG', 'PIPR', 'PHI', 'PHG', 'PCVX', 'PDLB', 'PLBC', 'PIII', 'PDS', 'PHAR', 'PFL', 'PEPG', 'PEN', 'PERI', 'PHOS', 'PDD', 'PFLT', 'PFGC', 'PFAI', 'PGY', 'PCQ', 'PCTY', 'PLAB', 'PFX', 'PINS', 'PHVS', 'PDM', 'PGP', 'PDT', 'PFN', 'PFG', 'PG', 'PHR', 'PESI', 'PEBK', 'PDFS', 'PEBO', 'PH', 'PETS', 'PHIN', 'PI', 'PCN', 'PCG', 'PEGA', 'PCF', 'PDCC', 'PK', 'PHAT', 'PETZ', 'PENN', 'PEO', 'PFIS', 'PFE', 'PDSB', 'PFSA', 'PGC', 'PGNY', 'PCT', 'PGZ', 'PII', 'PENG', 'PGR', 'PICS', 'PD', 'PDYN', 'PCYO', 'PHK', 'PGEN', 'PL', 'PCSA', 'PDO']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+99 Failed downloads:
+['PRM', 'PLYX', 'POET', 'PLGO', 'PNTG', 'PLX', 'PLUT', 'PRK', 'POWB', 'PPBT', 'POWI', 'PRCT', 'PN', 'PPL', 'PLOW', 'PNC', 'PLRX', 'PPLI', 'PRGO', 'PNFP', 'PRI', 'PLTK', 'PRME', 'PMA', 'PONY', 'PPHC', 'PPC', 'PMN', 'PLSM', 'PRHI', 'POR', 'PPCB', 'PRLB', 'PRE', 'PPIH', 'PRIM', 'PLCI', 'PMT', 'PRLD', 'PRPL', 'PLXS', 'POAS', 'PLSE', 'PROK', 'PR', 'PNRG', 'PRG', 'PMI', 'PLPC', 'PPG', 'POWL', 'PROF', 'PRCH', 'PM', 'POOL', 'PLMR', 'PRMB', 'PLUR', 'PRAA', 'PLBY', 'PRPO', 'PLD', 'PMO', 'PRGS', 'POM', 'PMM', 'PRKS', 'PPT', 'PROP', 'PLRZ', 'PRAX', 'PRFX', 'PNW', 'PLTR', 'POST', 'POCI', 'PMAX', 'PLNT', 'POLA', 'PNR', 'PNNT', 'PLUG', 'PODD', 'PMTS', 'PONO', 'PPTA', 'PLUS', 'PMEC', 'PPSI', 'PRQR', 'PRDO', 'PML', 'PMVP', 'PODC', 'POWW', 'PROV', 'PLG', 'PNBK', 'PMCB']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+4000 283
+
+98 Failed downloads:
+['PSHG', 'QXL', 'QGEN', 'PTIV', 'PUBM', 'QVCG', 'PULM', 'PTHS', 'PSIG', 'QCOM', 'PRZO', 'PYPL', 'PRTA', 'QNRX', 'PYT', 'PW', 'PTCT', 'RA', 'QLYS', 'PSNYW', 'PSIX', 'PXS', 'PWCM', 'PTGX', 'PSFE', 'PSQL', 'QNT', 'QURE', 'PWRL', 'QUIT', 'QNBC', 'QMCO', 'PSX', 'PZZA', 'QUAD', 'PS', 'QS', 'PSBD', 'PYXS', 'PURR', 'PRTH', 'PXLW', 'PSN', 'QNTM', 'R', 'PSA', 'PSTL', 'QUBT', 'PSUS', 'QDEL', 'QNST', 'QCLS', 'PTLO', 'QTTB', 'PZG', 'QSPC', 'PXED', 'PYPD', 'PSMT', 'QFIN', 'QRHC', 'PUSA', 'QTRX', 'Q', 'QMLS', 'PUK', 'PSO', 'QTWO', 'QSR', 'PSNY', 'QXO', 'PRU', 'QUIK', 'RACC', 'QNME', 'PRSO', 'PSEC', 'PUMP', 'PRTS', 'QTEX', 'PWR', 'QH', 'PTY', 'PTON', 'PTC', 'QSI', 'PWP', 'PRSU', 'QUCY', 'PTEN', 'QNC', 'PVH', 'QTI', 'PVLA', 'QBTS', 'PRVA', 'QQQX', 'PTRN']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+98 Failed downloads:
+['REA', 'RAIN', 'RGTI', 'RBRK', 'RENT', 'RHP', 'REX', 'RGS', 'RDI', 'RENX', 'REF', 'RACD', 'REAL', 'RBNE', 'RCON', 'RADX', 'RACE', 'RFI', 'RDCM', 'RES', 'REXR', 'RDY', 'RGNX', 'RF', 'RBA', 'RAL', 'REGN', 'RCAT', 'REYN', 'RGR', 'RDW', 'RFM', 'RDDT', 'RAIL', 'RDGT', 'RAVE', 'REAX', 'RCUS', 'RDWR', 'RCKT', 'RGP', 'RGCO', 'RBBN', 'RBKB', 'RDVT', 'RELL', 'RDN', 'RETO', 'RECT', 'RCG', 'RFL', 'RHLD', 'RCT', 'REKR', 'RAPP', 'REFI', 'RFIL', 'RBC', 'RGLD', 'RCI', 'REBN', 'RC', 'RELY', 'RHI', 'REPL', 'RGT', 'RDAG', 'RBB', 'RBLX', 'REI', 'RDNW', 'RGNT', 'RDNT', 'RDHL', 'RERE', 'RH', 'RAYA', 'RGA', 'RARE', 'RCS', 'RCL', 'REED', 'RAND', 'RBCAA', 'REG', 'RACV', 'RCMT', 'REZI', 'RCBC', 'RCEL', 'RDIB', 'RGC', 'REPX', 'RGEN', 'RANI', 'REVB', 'RDZN', 'RFMZ']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+100 Failed downloads:
+['RUN', 'RMBI', 'RPD', 'RNGR', 'RMT', 'RVP', 'RLGT', 'RSG', 'RRGB', 'RVI', 'RTX', 'RMCF', 'RTB', 'RMBS', 'ROAD', 'RMNI', 'RJET', 'RNTX', 'RUM', 'RMI', 'RIOT', 'RR', 'RLJ', 'RITM', 'RUSHB', 'RL', 'RQI', 'RUBI', 'RM', 'RKTO', 'RTSN', 'RMCO', 'ROK', 'RSSS', 'RIME', 'RMMZ', 'RRBI', 'ROOT', 'RLTY', 'RNXT', 'RMTX', 'ROCK', 'RPAY', 'RKDA', 'RSI', 'RIGL', 'RNAZ', 'RNW', 'ROG', 'RUSHA', 'RMSG', 'RKLB', 'RPT', 'RIO', 'RVII', 'RNR', 'RLI', 'RLAY', 'RS', 'RILY', 'RRX', 'RMR', 'RVMD', 'ROIV', 'RVLV', 'RIG', 'RSVR', 'ROP', 'RPRX', 'RJF', 'RITR', 'RMD', 'RMTI', 'RTO', 'RPC', 'RSKD', 'RRC', 'ROST', 'ROL', 'RLMD', 'RNAC', 'RNG', 'ROC', 'RML', 'RMM', 'RPGL', 'ROLR', 'RNTZ', 'ROMA', 'RKT', 'RICK', 'RIV', 'RRR', 'RSF', 'RMIX', 'RVSB', 'RNA', 'RPM', 'RNST', 'RIVN']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+99 Failed downloads:
+['SCNI', 'SAMG', 'SCAT', 'SCHL', 'RWT', 'SAIL', 'RWAY', 'RXT', 'SCYX', 'RXST', 'SCM', 'SBSW', 'SABA', 'SCHW', 'SBMT', 'SD', 'SAFT', 'SDHY', 'SBRA', 'SBSI', 'SBFM', 'SA', 'SECZ', 'SANA', 'SAGU', 'SCLX', 'RZLT', 'SDOT', 'SBGI', 'SATL', 'RYN', 'RZLV', 'SAH', 'SARO', 'RVSN', 'SCD', 'SBFG', 'SE', 'SEDG', 'SBAC', 'SDRL', 'S', 'SCL', 'SAIC', 'SAM', 'SAIH', 'SBR', 'SCTX', 'SBXE', 'SEB', 'SCOR', 'RYAAY', 'RY', 'RYTM', 'SBC', 'SCNX', 'RVT', 'SAFE', 'RYAM', 'SAR', 'SABR', 'SBH', 'SBUX', 'RVTY', 'SDHC', 'SAN', 'RXO', 'SAIA', 'SAEN', 'RYOJ', 'SAP', 'SDGR', 'SCCO', 'SAIQ', 'SBET', 'SCI', 'SCZM', 'SBCF', 'SCAG', 'SBI', 'SCPQ', 'RYDE', 'RYZ', 'SANM', 'SB', 'RZAI', 'RYM', 'SBLK', 'SBS', 'SDA', 'RYAN', 'SDEV', 'SAGT', 'SCWO', 'RXRX', 'SANG', 'SACH', 'SEAT', 'SABS']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+100 Failed downloads:
+['SGRX', 'SHIP', 'SKIN', 'SKWD', 'SJM', 'SHOE', 'SFST', 'SHOO', 'SFWL', 'SELF', 'SKT', 'SINT', 'SEI', 'SG', 'SIEB', 'SHEL', 'SGP', 'SKHY', 'SIDU', 'SITM', 'SII', 'SHLS', 'SFIX', 'SFBC', 'SHAZ', 'SHMD', 'SEER', 'SIFY', 'SHAK', 'SIG', 'SGRY', 'SGC', 'SGML', 'SIND', 'SIBN', 'SENEA', 'SHW', 'SFNC', 'SGU', 'SJT', 'SEPN', 'SHOP', 'SJ', 'SEGG', 'SEV', 'SION', 'SKYX', 'SENEB', 'SKYQ', 'SFL', 'SER', 'SGI', 'SGLD', 'SEZL', 'SHBI', 'SI', 'SEED', 'SHIM', 'SIGA', 'SIF', 'SKYW', 'SIMO', 'SFD', 'SGHC', 'SERV', 'SGA', 'SKIL', 'SFBS', 'SITE', 'SFHG', 'SHG', 'SID', 'SEG', 'SKE', 'SKYD', 'SIGI', 'SHOT', 'SEIC', 'SHPH', 'SHEN', 'SILC', 'SIM', 'SKYE', 'SFM', 'SEVN', 'SHC', 'SIRI', 'SKYH', 'SKM', 'SENS', 'SGLY', 'SES', 'SGMT', 'SILO', 'SHO', 'SKY', 'SF', 'SGHT', 'SERA', 'SKYA']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+98 Failed downloads:
+['SLMT', 'SOLV', 'SLS', 'SLM', 'SOGP', 'SMTK', 'SMA', 'SOFI', 'SLRC', 'SMC', 'SLF', 'SNES', 'SLBT', 'SMXT', 'SNSC', 'SMPL', 'SLSN', 'SLNH', 'SMTC', 'SO', 'SN', 'SMP', 'SOLS', 'SNT', 'SLVO', 'SNWV', 'SORA', 'SOUN', 'SLGB', 'SLQT', 'SNOW', 'SMMT', 'SMSI', 'SLXN', 'SNN', 'SNOA', 'SMX', 'SPAI', 'SNTI', 'SMR', 'SNAL', 'SLNG', 'SMRT', 'SMWB', 'SLTE', 'SMCI', 'SPCE', 'SOHU', 'SMTI', 'SOR', 'SNDA', 'SMDS', 'SOBO', 'SOAR', 'SNTG', 'SLDP', 'SLDE', 'SLG', 'SOC', 'SNY', 'SNDL', 'SLI', 'SLVM', 'SMJF', 'SNEX', 'SOWG', 'SNPS', 'SLND', 'SLN', 'SLGL', 'SLDB', 'SNGX', 'SND', 'SONO', 'SLAB', 'SNX', 'SPB', 'SONY', 'SMHI', 'SNDK', 'SM', 'SNDR', 'SOTK', 'SLSR', 'SMBC', 'SNFCA', 'SOPH', 'SNA', 'SMG', 'SOS', 'SMFG', 'SNDX', 'SONM', 'SPCB', 'SMBK', 'SNAP', 'SMID', 'SLB']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+97 Failed downloads:
+['STHO', 'STC', 'SRE', 'SRFM', 'SPGI', 'STKE', 'SPCX', 'SPWH', 'STRL', 'SPTX', 'STM', 'STKH', 'STVN', 'SRTA', 'STRT', 'SRTS', 'SSII', 'SSL', 'STDN', 'SRXH', 'SPWR', 'SPRB', 'STE', 'STAG', 'STKS', 'STNG', 'SPHR', 'SSB', 'STUB', 'SPSC', 'SR', 'SSBI', 'SPE', 'STX', 'STG', 'SSM', 'SQNS', 'SSRM', 'SSNC', 'SRV', 'SPFI', 'STRR', 'SSMR', 'SPNT', 'SRAD', 'STRW', 'SSTK', 'SRL', 'SPOK', 'SQFT', 'ST', 'STEW', 'SRRK', 'SRG', 'STI', 'SPT', 'STBA', 'SPXX', 'SPRC', 'STT', 'SPOT', 'SPRY', 'SSP', 'STRO', 'STEX', 'SRTM', 'STRZ', 'SRCE', 'SRPT', 'SPG', 'STWD', 'STK', 'SPHL', 'STLN', 'STAK', 'SPMC', 'SPRU', 'STNE', 'STLD', 'STOK', 'STLA', 'STTK', 'STN', 'SRZN', 'SRBK', 'STGW', 'SPRO', 'SSYS', 'SPXC', 'SPH', 'STFS', 'STEP', 'SPPL', 'STIM', 'SSD', 'SPIR', 'SRI']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+98 Failed downloads:
+['TDUP', 'TALO', 'TD', 'TDTH', 'TCX', 'TAYD', 'SUI', 'TAC', 'SVV', 'TCRX', 'SWZ', 'TBI', 'TCMD', 'TBLD', 'SWIM', 'SYF', 'TAOX', 'TBBB', 'TARS', 'TACT', 'TCBK', 'TDG', 'SUIG', 'SWK', 'TDOC', 'SYPR', 'TBBK', 'SW', 'TAP', 'SYNA', 'TDIC', 'STXS', 'TCRT', 'SXC', 'TAOP', 'TARA', 'SYK', 'TDF', 'SWKS', 'TANH', 'TAK', 'SVC', 'TDAY', 'TCI', 'SVCC', 'SUPN', 'SYM', 'TCPC', 'SYY', 'SYRE', 'SVRN', 'TE', 'SWAG', 'TDS', 'TCBS', 'TATT', 'SYNX', 'SXTC', 'SWVL', 'SUPV', 'SUNE', 'SURG', 'SU', 'SVIA', 'TEAM', 'TASK', 'SWRD', 'SWBI', 'TBCV', 'STZ', 'SVM', 'SUPA', 'TBN', 'SUNB', 'TBLA', 'SUPX', 'SVCO', 'TCOM', 'T', 'SWMR', 'TDC', 'TDW', 'TCBX', 'SVRA', 'SUJA', 'SUGP', 'SXI', 'SUNS', 'TBCH', 'TC', 'SXTP', 'TAL', 'TEAD', 'SXT', 'SVRE', 'SY', 'TDY', 'SUZ']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+98 Failed downloads:
+['TLX', 'TNDM', 'TFPM', 'TNK', 'TKLF', 'TGB', 'TER', 'THRM', 'TLN', 'THM', 'TITN', 'TLYS', 'TIPT', 'TOPP', 'TIGO', 'TKO', 'TKR', 'TNYA', 'TMUS', 'TFX', 'TECK', 'TILE', 'THH', 'TMCR', 'TLSI', 'TFC', 'TECX', 'TGEN', 'TLSA', 'TENX', 'TKC', 'TMC', 'TFSL', 'TGLS', 'TKNO', 'TENB', 'TMDX', 'TMP', 'TEN', 'TNXP', 'TEM', 'TGE', 'TLRY', 'TFII', 'TLF', 'TGT', 'THQ', 'THRY', 'TIMB', 'TOON', 'TOMZ', 'THO', 'TELO', 'TNET', 'TELA', 'TEVA', 'TMCI', 'TMS', 'TNL', 'TNC', 'TEX', 'TJX', 'TEI', 'TNMG', 'TII', 'TNGX', 'TK', 'TLS', 'TONT', 'TMDE', 'TMQ', 'TLWR', 'THCH', 'TH', 'TIC', 'TIGR', 'THC', 'TGTX', 'TISI', 'TOP', 'TFIN', 'THW', 'TGS', 'THFF', 'TONX', 'TOPS', 'TLPH', 'TLIH', 'TLNC', 'TME', 'TLK', 'TEL', 'TM', 'TIL', 'TOL', 'THG', 'TNON', 'TMO']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+98 Failed downloads:
+['TRGP', 'TRAW', 'TULP', 'TVIV', 'TRMD', 'TOST', 'TRLV', 'TT', 'TSHA', 'TPG', 'TVA', 'TOWN', 'TUYA', 'TOUR', 'TRN', 'TTC', 'TRS', 'TREE', 'TVC', 'TORO', 'TPCS', 'TRNS', 'TPET', 'TV', 'TPB', 'TPC', 'TSLA', 'TRVG', 'TTRX', 'TREO', 'TOYO', 'TRTX', 'TRV', 'TTEK', 'TSSI', 'TRC', 'TRAK', 'TRDA', 'TR', 'TRGS', 'TTEC', 'TTD', 'TRU', 'TPL', 'TOVX', 'TTE', 'TVRD', 'TRAX', 'TRNO', 'TTAM', 'TREX', 'TROX', 'TVE', 'TPR', 'TVTX', 'TSQ', 'TSEM', 'TRLN', 'TRXB', 'TPST', 'TRMK', 'TRSG', 'TRAD', 'TRUG', 'TTMI', 'TRIN', 'TTGT', 'TS', 'TTWO', 'TURB', 'TRP', 'TRBG', 'TRT', 'TSI', 'TUSK', 'TSLX', 'TRX', 'TRST', 'TRVI', 'TROO', 'TSGB', 'TRIP', 'TRMB', 'TTAN', 'TTI', 'TSBK', 'TVGN', 'TSM', 'TRNR', 'TPVG', 'TRON', 'TP', 'TRI', 'TROW', 'TSCO', 'TRIB', 'TU', 'TRUP']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+5000 298
+
+98 Failed downloads:
+['TXR', 'TWLO', 'ULBI', 'UAL', 'UNIT', 'UI', 'TX', 'UDR', 'TXNM', 'UCAR', 'UL', 'UBCP', 'USDE', 'TWLV', 'URI', 'UIS', 'TWIN', 'USAU', 'UA', 'UNP', 'UCL', 'UNCY', 'UPC', 'UGI', 'TXG', 'UONEK', 'UFI', 'TXN', 'TXMD', 'TWI', 'TYL', 'ULS', 'UPB', 'UAA', 'UMAC', 'USB', 'TYRA', 'UEC', 'UBSI', 'USCB', 'TYG', 'UPS', 'USAS', 'TXT', 'UNF', 'UP', 'UHT', 'UGP', 'TWG', 'TYGO', 'UPBD', 'UBER', 'ULCC', 'URG', 'URBN', 'URGN', 'UK', 'TWFG', 'UNH', 'UPLD', 'TXRH', 'UNM', 'UAMY', 'UE', 'UMBF', 'TZOO', 'UNTY', 'ULH', 'UFPI', 'UMC', 'UONE', 'TWN', 'UMH', 'U', 'TY', 'TWAV', 'UPXI', 'TW', 'TWST', 'UEIC', 'UPST', 'UHS', 'UCB', 'UNFI', 'UFG', 'USA', 'UG', 'UCTT', 'USBC', 'UHAL-B', 'UNB', 'USAR', 'UPWK', 'UFPT', 'UROY', 'UBS', 'ULTA', 'UAVS']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+100 Failed downloads:
+['VEEE', 'VITL', 'VEEA', 'VIRT', 'VFC', 'VCRE', 'UVE', 'VBIO', 'VLRS', 'UTF', 'VEON', 'V', 'VLT', 'VIDA', 'VICR', 'UTSI', 'VCYT', 'VIVK', 'VIST', 'VGAS', 'USOI', 'VLY', 'VCIG', 'VLN', 'VATE', 'VINP', 'VLO', 'VIP', 'UZX', 'USFD', 'VELO', 'VIVS', 'VLOS', 'VC', 'VAI', 'VG', 'VFF', 'VIV', 'VICI', 'UXIN', 'VERA', 'VET', 'VENU', 'VGM', 'VEL', 'VLGEA', 'VHC', 'VIPS', 'VIOT', 'UVSP', 'VECO', 'VISN', 'VHI', 'UTMD', 'UWMC', 'USIO', 'VERI', 'VGI', 'VBF', 'VERU', 'USPH', 'USLM', 'VIR', 'UTG', 'VIA', 'VKTX', 'VHCP', 'VKQ', 'UVV', 'VCX', 'VESI', 'VCEL', 'VCTR', 'VFS', 'USEA', 'VCV', 'VIVO', 'VALN', 'VJET', 'VHUB', 'VIK', 'VIRC', 'VKI', 'VGZ', 'VEEV', 'USNA', 'VGNT', 'VIAV', 'VALE', 'VALU', 'UTL', 'VAC', 'VABK', 'VANI', 'VLTO', 'USGO', 'UUUU', 'UTI', 'VERX', 'UTHR']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+98 Failed downloads:
+['VRM', 'VRAX', 'WAVE', 'WAFD', 'VNOM', 'WAFU', 'VNET', 'WDAY', 'VTSI', 'VYX', 'WDI', 'VTS', 'W', 'VVV', 'VOYG', 'WAL', 'VMET', 'VTOL', 'VSAT', 'VTVT', 'WABC', 'VRNS', 'VMI', 'VRSK', 'VTMX', 'VRSA', 'WBI', 'VREX', 'VRXA', 'VPG', 'VSEC', 'VUZI', 'VRSN', 'WCCB', 'WDS', 'VOGX', 'VRDN', 'VRA', 'WCT', 'VSXY', 'WAY', 'VRTS', 'VSNT', 'VMC', 'VOD', 'VZLA', 'VVX', 'WDC', 'WBUY', 'VOXR', 'WAFDP', 'WBX', 'WDFC', 'WEA', 'VNO', 'VPV', 'VRRM', 'WCC', 'VNT', 'VSA', 'VTRS', 'WATR', 'WATT', 'VYGR', 'VSH', 'WEC', 'WBTN', 'VNRX', 'VMD', 'VST', 'WAT', 'VOYA', 'WD', 'VTEX', 'VNCE', 'VZ', 'VRT', 'WB', 'VWAV', 'VNTG', 'VMO', 'VTGN', 'VOR', 'VVR', 'VSTS', 'VTN', 'VSTM', 'VMAR', 'WASH', 'VMRK', 'VTIX', 'VNDA', 'WCN', 'VRCA', 'VYLR', 'VVVV', 'VS', 'VRTX']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+97 Failed downloads:
+['WLCO', 'WLDN', 'WKC', 'WVVI', 'WSBF', 'WST', 'WKHS', 'WIX', 'WWR', 'WT', 'WINA', 'WGS', 'WM', 'WWW', 'WRBY', 'WHLR', 'WRAP', 'WQEY', 'WING', 'WSBK', 'WPC', 'WETO', 'WWB', 'WGO', 'WPP', 'WLTH', 'WTTR', 'WHR', 'WWD', 'WNEB', 'WFG', 'WTBA', 'WH', 'WK', 'WOK', 'WSC', 'WLYB', 'WIMI', 'WHD', 'WF', 'WHG', 'WTF', 'WMS', 'WORX', 'WSBC', 'WTFC', 'WTI', 'WMG', 'WW', 'WXM', 'WTW', 'WOR', 'WU', 'WPM', 'WOLF', 'WSM', 'WEYS', 'WLFC', 'WULF', 'WIA', 'WMT', 'WVE', 'WHWK', 'WSO', 'WLK', 'WFC', 'WERN', 'WKSP', 'WENC', 'WSO-B', 'WIT', 'WHK', 'WMB', 'WFRD', 'WFF', 'WEST', 'WELL', 'WETH', 'WRN', 'WOOF', 'WSHP', 'WRB', 'WRD', 'WTRG', 'WEN', 'WS', 'WTS', 'WLDS', 'WSE', 'WRLD', 'WHF', 'WEX', 'WSFS', 'WLY', 'WNW', 'WTM', 'WNC']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+99 Failed downloads:
+['XIII', 'YI', 'XHLD', 'YALA', 'YMM', 'YDDL', 'YELP', 'YDKG', 'YUM', 'XP', 'XLAB', 'WYFI', 'XPEL', 'XRTX', 'XNCR', 'XPOF', 'XFLT', 'XPO', 'XHG', 'ZBAO', 'YETI', 'YDES', 'XXII', 'YB', 'XTER', 'XMAX', 'XOM', 'XHR', 'XGPU', 'YICC', 'YQ', 'XPER', 'XBIO', 'XGN', 'YYAI', 'YXT', 'XZO', 'XELLL', 'XMTR', 'YEXT', 'XXI', 'Z', 'XNET', 'XPEV', 'XOS', 'XEL', 'XRN', 'XRX', 'WY', 'XTLB', 'YHGJ', 'XBIT', 'WYHG', 'WYY', 'YTRA', 'XSLL', 'XYL', 'XPRO', 'XCH', 'XAIR', 'XPL', 'XWEL', 'YAAS', 'XNDU', 'YSXT', 'XYZ', 'XELB', 'XRAY', 'XFLH', 'XLO', 'YMT', 'YCBD', 'XENE', 'XPON', 'YPF', 'YIBO', 'XTNT', 'XTIA', 'XCUR', 'XBP', 'YOUL', 'XE', 'YRD', 'XYF', 'YSG', 'XRPN', 'YFOR', 'YHC', 'XTND', 'YARW', 'YMAT', 'YUMC', 'YSS', 'YORW', 'XFOR', 'YJ', 'YOU', 'XERS', 'YSWY']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+100 Failed downloads:
+['ABK', 'APOL', 'BGE', 'ZDGE', 'ZETA', 'ATH', 'AGC', 'ZYMX', 'ZOOZ', 'ZNTL', 'AMCC', 'ZEO', 'BLI', 'ZYN', 'AGN', 'AFS', 'ZWS', 'ZEPP', 'ZG', 'BFI', 'ZUMZ', 'ANV', 'BMCS', 'AT', 'ZYBT', 'BLS', 'ABC', 'ZD', 'BJS', 'ACE', 'ZVRA', 'ACK', 'APCC', 'ZLAB', 'AHP', 'AOL', 'ZIP', 'BEL', 'AET', 'ZENA', 'ZDAI', 'ARC', 'AW', 'ZOAR', 'BCR', 'ZM', 'ZJYL', 'BMS', 'ABI', 'ZBRA', 'BKB', 'ALD', 'ZION', 'ZTG', 'BGEN', 'ZONE', 'BMG', 'ZBH', 'BDK', 'ZS', 'BFO', 'ZH', 'ANDW', 'ZCMD', 'BMET', 'BK', 'ACCOB', 'ZTS', 'ZNB', 'ASD', 'BBBY', 'ZKIN', 'ZTO', 'BBK', 'ZURA', 'AOC', 'ZTR', 'AVP', 'ZJK', 'ZGN', 'BHI', 'AES', 'AZA', 'AYE', 'AWE', 'ZSQR', 'ZVIA', 'ZBIO', 'BLL', 'ZSTK', 'ALTR', 'ZIM', 'BMC', 'AL', 'ZKH', 'AHC', 'BGG', 'ZYME', 'ABS', 'AV']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+99 Failed downloads:
+['GAS', 'CNXT', 'EK', 'EOP', 'ESRX', 'CBE', 'CZN', 'FRX', 'GPS', 'CMVT', 'EFU', 'EMC', 'CMCSK', 'CFC', 'CPQ', 'CTXS', 'CTX', 'FNM', 'BRCM', 'FTU', 'HI', 'CMA', 'HM', 'FRE', 'GX', 'BOL', 'DPH', 'FPL', 'HCR', 'BVSN', 'CUM', 'HBOC', 'COL', 'CSC', 'EQR', 'CBS', 'CSE', 'EDS', 'CCE', 'GENZ', 'GLK', 'FTN', 'COC-B', 'FLE', 'EPG', 'DNB', 'FPC', 'DGN', 'CTB', 'GBLX', 'CYM', 'FJ', 'GCI', 'CIT', 'CHV', 'CPN', 'CS', 'GDT', 'CPWR', 'ENE', 'COC', 'CIN', 'CGP', 'DCN', 'BNI', 'FLT', 'FTL', 'CEN', 'CNG', 'CEFT', 'CCR', 'BS', 'GPU', 'COMS', 'CMB', 'FII', 'DJ', 'CTL', 'HET', 'BSC', 'CA', 'FON', 'FO', 'ERTS', 'FDO', 'HDI', 'GRA', 'GTW', 'BT', 'FDC', 'FWC', 'CVG', 'FD', 'FSR', 'CPL', 'CHIR', 'GR', 'GDW', 'FBF']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+100 Failed downloads:
+['NCE', 'MHP', 'LXK', 'IPG', 'PHB', 'PBG', 'NOVL', 'HMA', 'KWP', 'MAY', 'HPH', 'PE', 'LTD', 'K', 'KSU', 'MHS', 'MMC', 'MEDI', 'MER', 'MDR', 'MEE', 'NLC', 'LLTC', 'NVLS', 'NCC', 'MII', 'ONE', 'HPC', 'JDSU', 'PALM', 'LDG', 'JWN', 'OWC', 'NT', 'KRI', 'LSI', 'JNY', 'NCR', 'HRS', 'LEG', 'MWV', 'KRB', 'MCL', 'MOLX', 'HRC', 'MEL', 'MZ', 'NSM', 'IGT', 'HOU', 'IIN', 'KMG', 'KM', 'PHA', 'PBY', 'PDG', 'NXTL', 'MON', 'MKG', 'OAT', 'JP', 'PGL', 'ODP', 'KSE', 'NFB', 'JCP', 'IMNX', 'NGH', 'NOBE', 'MERQ', 'NSI', 'PCS', 'MYG', 'PCL', 'JHF', 'OK', 'MDP', 'MOT', 'ORX', 'PCH', 'JNS', 'MEA', 'NAV', 'MWD', 'IKN', 'LTR', 'MIL', 'LEH', 'MTL', 'HWP', 'MRO', 'JOS', 'PGN', 'LIZ', 'HNZ', 'HOT', 'N', 'NMK', 'LDW', 'MXIM']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+100 Failed downloads:
+['TCOMA', 'RBK', 'SLE', 'SFA', 'RSH', 'PLL', 'SUB', 'TAP-B', 'PKN', 'SMS', 'UTX', 'RYC', 'RX', 'RN', 'SCH', 'PX', 'PRD', 'UST', 'SPLS', 'WMI', 'USW', 'SDS', 'TNB', 'PMCS', 'WAG', 'TIN', 'SUN', 'SWY', 'RTN-B', 'PSFT', 'TWX', 'WLL', 'SBL', 'RBD', 'TRW', 'RTN', 'UN', 'SNV', 'UCC', 'SMI', 'PVN', 'RD', 'RATL', 'SOTR', 'TXU', 'PKI', 'RLM', 'RGBK', 'SLR', 'TOS', 'TYC', 'TLAB', 'ROH', 'SV', 'RJR', 'WCOM', 'QLGC', 'SVU', 'SAFC', 'SAPE', 'TMPW', 'PMTC', 'UCM', 'PNU', 'SPC', 'WLP', 'RDC', 'SIAL', 'RKY', 'PTV', 'TSG', 'RAD', 'RRD', 'WLA', 'STJ', 'SUNW', 'PPW', 'TEK', 'TMK', 'VO', 'TOY', 'UMG', 'PWJ', 'VIA-B', 'VTSS', 'UVN', 'UPR', 'SEBL', 'PWER', 'WIN', 'QTRN', 'TAN', 'SEE', 'RNB', 'TRB', 'SYMC', 'TIF', 'PVT', 'TUP', 'TA']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+
+11 Failed downloads:
+['XLNX', 'YHOO', 'XON', 'X', 'XL', 'ZMH', 'YNR', 'WPI', 'WYE', 'WWY', 'WTHG']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+6000 304
+완료 304 (684278, 6)
