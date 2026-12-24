@@ -1,0 +1,28 @@
+name: 닷컴버블 비교용 미국 일봉 수집
+on:
+  push:
+    branches: [backtest-ema60]
+    paths: ["backtest/dotcom_fetch.py", ".github/workflows/backtest-dotcom-fetch.yml"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: backtest-ema60
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install yfinance pandas pyarrow
+      - run: mkdir -p backtest/results_dotcom && python backtest/dotcom_fetch.py 2>&1 | tee backtest/results_dotcom/fetch_log.txt
+      - if: always()
+        run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add backtest/results_dotcom
+          git commit -m "닷컴버블 비교용 미국 일봉 수집 결과 [skip ci]" || true
+          git pull --rebase || true
+          git push origin HEAD:backtest-ema60
