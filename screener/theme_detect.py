@@ -13,13 +13,13 @@ import json
 import os
 import re
 import sys
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from .theme_live import KRX_DAY, KRX_YEAR, LIVE, last_closed_day
+from .theme_live import KRX_DAY, KRX_YEAR, KST, LIVE
 
 DAYS, KEEP, TOP = 5, 60, 7                 # 연속 일수, 벗어난 뒤 남겨 두는 일수, 테마마다 싣는 종목 수
 RISE, REST, SHARE, MIN_UP = 0.20, 0.05, 0.6, 5
@@ -135,7 +135,8 @@ def run(live=LIVE, now=None):
     path = live / "auto_themes.json"
     auto = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     manual = json.loads((live / "themes.json").read_text(encoding="utf-8"))
-    last = last_closed_day(now)
+    # 오늘 하루치 파일은 장중 값일 때가 있어 어제까지만 본다
+    last = ((now or datetime.now(KST)).astimezone(KST).date() - timedelta(days=1)).isoformat()
     if auto.get("asof", "") >= last:
         print("이미 확인한 날")
         return

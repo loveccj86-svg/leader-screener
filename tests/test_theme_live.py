@@ -64,7 +64,7 @@ def test_halt_and_ath():
 
 def test_official_high_low_stays():
     p, rd = setup()
-    k = lambda codes, new, today: {("000001", "2026-12-22"): (2040, 1980, 2000, 7_000_000)}  # noqa: E731  원주가 2배 단위
+    k = lambda codes, new, today: {("000001", "2026-12-22"): (2040, 1980, 2000, 7_000_000, 10)}  # noqa: E731  원주가 2배 단위
     tl.run(p, lambda c: bars("2026-12-22"), lambda c: 1000, k, at("2026-12-22T22:30"))
     s = rd()["stocks"]
     assert (s["000001"]["h"][-1], s["000001"]["l"][-1]) == (1020, 990) and s["000002"]["h"][-1] == 1050
@@ -79,13 +79,28 @@ def test_amount_official_then_kept():
     tl.run(p, lambda c: big(5, "2026-12-22"), lambda c: 1000, NO, at("2026-12-22T16:07"))
     s = rd()["stocks"]["000001"]
     assert s["a"] == [100] * 5 and len(s["ae"]) == 5                         # 공식 값 전에는 어림값
-    k = lambda codes, new, today: {("000001", "2026-12-22"): (1050, 950, 1000, 123_000_000)}  # noqa: E731
+    k = lambda codes, new, today: {("000001", "2026-12-22"): (1050, 950, 1000, 123_000_000, 100_000)}  # noqa: E731
     tl.run(p, lambda c: big(5, "2026-12-22"), lambda c: 1000, k, at("2026-12-23T06:40"))
     s = rd()["stocks"]["000001"]
     assert s["a"][-1] == 123 and "2026-12-22" not in s["ae"]
     tl.run(p, lambda c: big(6, "2026-12-23"), lambda c: 1000, NO, at("2026-12-23T16:40"))
     s = rd()["stocks"]["000001"]
     assert s["a"][-2:] == [123, 100] and s["ae"][-1] == "2026-12-23" and "2026-12-22" not in s["ae"]
+
+
+def test_intraday_snapshot_not_official():
+    p, rd = setup()
+    f = lambda c: bars("2026-12-22").assign(Volume=100_000)  # noqa: E731
+    part = lambda codes, new, today: {("000001", "2026-12-22"): (1010, 990, 1000, 60_000_000, 60_000)}  # noqa: E731
+    tl.run(p, f, lambda c: 1000, part, at("2026-12-22T16:40"))
+    s = rd()["stocks"]["000001"]
+    assert (s["h"][-1], s["l"][-1], s["a"][-1], s["ae"][-1]) == (1050, 950, 100, "2026-12-22")
+    d = rd()                                                                  # 장중 값이 공식 값으로 저장돼 있던 경우도 바로잡힌다
+    d["stocks"]["000001"].update(a=[100] * 4 + [60], ae=[], h=[1050] * 4 + [1010])
+    (p / "theme_live.json").write_text(json.dumps(d), encoding="utf-8")
+    tl.run(p, f, lambda c: 1000, part, at("2026-12-22T17:00"))
+    s = rd()["stocks"]["000001"]
+    assert (s["h"][-1], s["a"][-1], s["ae"]) == (1050, 100, ["2026-12-22"])
 
 
 def test_auto_theme_added():
