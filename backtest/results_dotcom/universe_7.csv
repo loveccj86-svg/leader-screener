@@ -1,0 +1,183 @@
+symbol,name,ex,sector,industry,marketCap
+ACHC,Acadia Healthcare Company Inc. Common Stock,nasdaq,Health Care,Medical Specialities,3105087279.00
+AEIS,Advanced Energy Industries Inc. Common Stock,nasdaq,Technology,Industrial Machinery/Components,8442519223.00
+AIFC,AI Financial Corporation Common Stock,nasdaq,Finance,Investment Bankers/Brokers/Service,5778500.00
+AMAT,Applied Materials Inc. Common Stock,nasdaq,Technology,Semiconductors,228337837071.00
+AMKR,Amkor Technology Inc. Common Stock,nasdaq,Technology,Semiconductors,7174104972.00
+ANDE,Andersons Inc. (The) Common Stock,nasdaq,Industrials,Farming/Seeds/Milling,1368382129.00
+ASTC,Astrotech Corporation (DE) Common Stock,nasdaq,Industrials,Biotechnology: Laboratory Analytical Instruments,5983781.00
+AVNW,Aviat Networks Inc. Common Stock,nasdaq,Technology,Radio And Television Broadcasting And Communications Equipment,220567909.00
+BELFB,Bel Fuse Inc. Class B Common Stock,nasdaq,,,2864483034.00
+BKYI,BIO-key International Inc. Common Stock,nasdaq,Technology,Computer Software: Prepackaged Software,4172055.00
+BOSC,B.O.S. Better Online Solutions Common Stock,nasdaq,Telecommunications,Computer Communications Equipment,27392063.00
+CACC,Credit Acceptance Corporation Common Stock,nasdaq,Finance,Finance: Consumer Services,4459470854.00
+CASS,Cass Information Systems Inc Common Stock,nasdaq,Consumer Discretionary,Business Services,593329190.00
+CLWT,Euro Tech Holdings Company Limited Common Stock,nasdaq,Consumer Discretionary,Professional and commerical equipment,8152610.00
+CMCT,Creative Media & Community Trust Corporation Common stock,nasdaq,Real Estate,Real Estate Investment Trusts,15918362.00
+CPSH,CPS Technologies Corp. Common Stock,nasdaq,Consumer Discretionary,Building Materials,61481078.00
+CSPI,CSP Inc. Common Stock,nasdaq,Technology,EDP Services,74294354.00
+CULP,Culp Inc. Common Stock,nasdaq,Consumer Discretionary,Textiles,46793039.00
+CWCO,Consolidated Water Co. Ltd. Ordinary Shares,nasdaq,Utilities,Water Supply,395104186.00
+DXR,Daxor Corporation Common Stock,nasdaq,Health Care,Medical/Dental Instruments,40867568.00
+ERNA,Ernexa Therapeutics Inc. Common Stock,nasdaq,Health Care,Biotechnology: Pharmaceutical Preparations,2135321.00
+FCCO,First Community Corporation Common Stock,nasdaq,Finance,Major Banks,269976645.00
+FIZZ,National Beverage Corp. Common Stock,nasdaq,Consumer Staples,Beverages (Production/Distribution),3386065473.00
+FMNB,Farmers National Banc Corp. Common Stock,nasdaq,Finance,Major Banks,748713004.00
+FNWD,Finward Bancorp Common Stock,nasdaq,Finance,Savings Institutions,151833781.00
+FRPH,FRP Holdings Inc. Common Stock,nasdaq,Finance,Real Estate,330035297.00
+FSTR,L.B. Foster Company Common Stock,nasdaq,Industrials,Metal Fabrications,386410288.00
+GNTX,Gentex Corporation Common Stock,nasdaq,Consumer Discretionary,Auto Parts:O.E.M.,3936109312.00
+GTIM,Good Times Restaurants Inc. Common Stock,nasdaq,Consumer Discretionary,Restaurants,14464318.00
+HCKT,Hackett Group Inc (The). Common Stock,nasdaq,Consumer Discretionary,Professional Services,311667324.00
+HERZ,Herzfeld Credit Income Fund Inc. Common Stock,nasdaq,Finance,Investment Managers,0.00
+IDCC,InterDigital Inc. Common Stock,nasdaq,Miscellaneous,Multi-Sector Companies,6542611130.00
+IMNN,Imunon Inc. Common Stock,nasdaq,Health Care,Biotechnology: Pharmaceutical Preparations,1945537.00
+JAKK,JAKKS Pacific Inc. Common Stock,nasdaq,Consumer Discretionary,Recreational Games/Products/Toys,371378750.00
+KELYB,Kelly Services Inc. Class B Common Stock,nasdaq,Consumer Discretionary,Professional Services,549982057.00
+LNT,Alliant Energy Corporation Common Stock,nasdaq,Utilities,Power Generation,17933561428.00
+LPTH,LightPath Technologies Inc. Class A Common Stock,nasdaq,Technology,Semiconductors,404057470.00
+LSTR,Landstar System Inc. Common Stock,nasdaq,Industrials,Trucking Freight/Courier Services,4901954491.00
+MCRI,Monarch Casino & Resort Inc. Common Stock,nasdaq,Consumer Discretionary,Hotels/Resorts,1853894743.00
+MKSI,MKS Inc. Common Stock,nasdaq,Industrials,Industrial Machinery/Components,12991921862.00
+MSEX,Middlesex Water Company Common Stock,nasdaq,Utilities,Water Supply,1107799711.00
+NBN,Northeast Bank Common Stock,nasdaq,Finance,Major Banks,1015364268.00
+NTIC,Northern Technologies International Corporation Common Stock,nasdaq,Industrials,Industrial Specialties,66559062.00
+NVEC,NVE Corporation Common Stock,nasdaq,Technology,Semiconductors,364226300.00
+NWL,Newell Brands Inc. Common Stock,nasdaq,Industrials,Plastic Products,2108700000.00
+ORRF,Orrstown Financial Services Inc. Common Stock,nasdaq,Finance,Major Banks,722499632.00
+OTEX,Open Text Corporation Common Shares,nasdaq,Technology,EDP Services,4910506289.00
+PCAR,PACCAR Inc. Common Stock,nasdaq,Industrials,Auto Manufacturing,54519626818.00
+PEGA,Pegasystems Inc. Common Stock,nasdaq,Technology,EDP Services,4438555340.00
+POCI,Precision Optics Corporation Inc. Common stock,nasdaq,Health Care,Biotechnology: Electromedical & Electrotherapeutic Apparatus,44362525.00
+RAND,Rand Capital Corporation Common Stock,nasdaq,Finance,Finance: Consumer Services,27055006.00
+RGCO,RGC Resources Inc. Common Stock,nasdaq,Utilities,Oil & Gas Production,237616948.00
+RYAAY,Ryanair Holdings plc American Depositary Shares,nasdaq,Consumer Discretionary,Air Freight/Delivery Services,30258442868.00
+SENEB,Seneca Foods Corp. Class B Common Stock,nasdaq,Consumer Staples,Packaged Foods,1220918461.00
+SHOE,Shoe Station Group Inc. Common Stock,nasdaq,Consumer Discretionary,Clothing/Shoe/Accessory Stores,272099201.00
+SYPR,Sypris Solutions Inc. Common Stock,nasdaq,Industrials,Industrial Machinery/Components,26250134.00
+THRM,Gentherm Inc Common Stock,nasdaq,Consumer Discretionary,Auto Parts:O.E.M.,1378505963.00
+TRNS,Transcat Inc. Common Stock,nasdaq,Industrials,Electrical Products,948854913.00
+TXN,Texas Instruments Incorporated Common Stock,nasdaq,Technology,Semiconductors,236611685625.00
+UTHR,United Therapeutics Corporation Common Stock,nasdaq,Health Care,Biotechnology: Pharmaceutical Preparations,23435298256.00
+VCEL,Vericel Corporation Common Stock,nasdaq,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),3141902939.00
+VIAV,Viavi Solutions Inc. Common Stock,nasdaq,Technology,Semiconductors,7709658525.00
+VRTX,Vertex Pharmaceuticals Incorporated Common Stock,nasdaq,Health Care,Biotechnology: Pharmaceutical Preparations,131847196610.00
+WASH,Washington Trust Bancorp Inc. Common Stock,nasdaq,Finance,Major Banks,613659401.00
+WDC,Western Digital Corporation Common Stock,nasdaq,Technology,Electronic Components,117208101989.00
+WLFC,Willis Lease Finance Corporation Common Stock,nasdaq,Consumer Discretionary,Industrial Specialties,852292335.00
+WRLD,World Acceptance Corporation Common Stock,nasdaq,Finance,Finance: Consumer Services,560869759.00
+WULF,TeraWulf Inc. Common Stock,nasdaq,Finance,Finance: Consumer Services,4606475942.00
+ADM,Archer-Daniels-Midland Company Common Stock,nyse,Consumer Staples,Packaged Foods,29050107480.00
+AJG,Arthur J. Gallagher & Co. Common Stock,nyse,Finance,Specialty Insurers,70625380000.00
+ALG,Alamo Group Inc. Common Stock,nyse,Industrials,Industrial Machinery/Components,1737152861.00
+APD,Air Products and Chemicals Inc. Common Stock,nyse,Basic Materials,Major Chemicals,63120219847.00
+ASB,Associated Banc-Corp Common Stock,nyse,Finance,Major Banks,4636144373.00
+BAC,Bank of America Corporation Common Stock,nyse,Finance,Major Banks,305023739110.00
+BBVA,Banco Bilbao Vizcaya Argentaria S.A. Common Stock,nyse,Finance,Commercial Banks,125137962210.00
+BHP,BHP Group Limited American Depositary Shares (Each representing two Ordinary Shares),nyse,Energy,Coal Mining,179954636402.00
+BMI,Badger Meter Inc. Common Stock,nyse,Industrials,Industrial Machinery/Components,4319681092.00
+BN,Brookfield Corporation Ltd. Class A Limited Voting Shares,nyse,Real Estate,Building operators,70912708729.00
+BSAC,Banco Santander - Chile ADS,nyse,Finance,Commercial Banks,14439684466.00
+BXP,BXP Inc. Common Stock,nyse,Real Estate,Real Estate Investment Trusts,9954927745.00
+CALY,Callaway Golf Company Common Stock,nyse,Consumer Discretionary,Recreational Games/Products/Toys,2990255327.00
+CBAN,Colony Bankcorp Inc. Common Stock,nyse,Finance,Major Banks,456056942.00
+CBU,Community Financial System Inc. Common Stock,nyse,Finance,Major Banks,2793648685.00
+CCJ,Cameco Corporation Common Stock,nyse,Basic Materials,Other Metals and Minerals,27789181661.00
+CDE,Coeur Mining Inc. Common Stock,nyse,Basic Materials,Precious Metals,12635836468.00
+CHH,Choice Hotels International Inc. Common Stock,nyse,Consumer Discretionary,Hotels/Resorts,5110471252.00
+CL,Colgate-Palmolive Company Common Stock,nyse,Consumer Discretionary,Package Goods/Cosmetics,75310769402.00
+CNA,CNA Financial Corporation Common Stock,nyse,Finance,Property-Casualty Insurers,12058577352.00
+CNMD,CONMED Corporation Common Stock,nyse,Health Care,Biotechnology: Electromedical & Electrotherapeutic Apparatus,1256508098.00
+CNX,CNX Resources Corporation Common Stock,nyse,Energy,Oil & Gas Production,4597271260.00
+CTO,CTO Realty Growth Inc. Common Stock,nyse,Real Estate,Real Estate Investment Trusts,736832010.00
+CYD,China Yuchai International Limited Common Stock,nyse,Industrials,Industrial Machinery/Components,716599950.00
+DCOM,Dime Commercial Bancshares Inc. Common Stock,nyse,Finance,Major Banks,1443075117.00
+DIS,Walt Disney Company (The) Common Stock,nyse,Consumer Discretionary,Services-Misc. Amusement & Recreation,221548528236.00
+DOV,Dover Corporation Common Stock,nyse,Industrials,Industrial Machinery/Components,25110521229.00
+DVA,DaVita Inc. Common Stock,nyse,Health Care,Misc Health and Biotechnology Services,9901089000.00
+EFX,Equifax Inc. Common Stock,nyse,Finance,Finance: Consumer Services,19477508612.00
+EHC,Encompass Health Corporation Common Stock,nyse,Health Care,Hospital/Nursing Management,12288020056.00
+ENB,Enbridge Inc Common Stock,nyse,Energy,Natural Gas Distribution,102138796633.00
+EOG,EOG Resources Inc. Common Stock,nyse,Energy,Oil & Gas Production,70332384986.00
+ESS,Essex Property Trust Inc. Common Stock,nyse,Real Estate,Real Estate Investment Trusts,17514601436.00
+F,Ford Motor Company Common Stock,nyse,Industrials,Auto Manufacturing,45342984326.00
+FCX,Freeport-McMoRan Inc. Common Stock,nyse,Basic Materials,Metal Mining,68554069024.00
+FICO,Fair Isaac Corporation Common Stock,nyse,Consumer Discretionary,Business Services,13035738602.00
+FR,First Industrial Realty Trust Inc. Common Stock,nyse,Real Estate,Real Estate Investment Trusts,7362043124.00
+FUN,Six Flags Entertainment Corporation Common Stock New,nyse,Consumer Discretionary,Services-Misc. Amusement & Recreation,880877328.00
+GIB,CGI Inc. Common Stock,nyse,Consumer Discretionary,Professional Services,17312366935.00
+GRC,Gorman-Rupp Company (The) Common Stock,nyse,Industrials,Fluid Controls,1721947844.00
+HP,Helmerich & Payne Inc. Common Stock,nyse,Energy,Oil & Gas Production,3098485906.00
+HR,Healthcare Realty Trust Incorporated Common Stock,nyse,Real Estate,Real Estate Investment Trusts,6934989995.00
+HVT,Haverty Furniture Companies Inc. Common Stock,nyse,Consumer Discretionary,Other Specialty Stores,335262959.00
+IBM,International Business Machines Corporation Common Stock,nyse,Technology,Computer Manufacturing,251071341848.00
+IFF,International Flavors & Fragrances Inc. Common Stock,nyse,Industrials,Major Chemicals,19861037361.00
+IIIN,Insteel Industries Inc. Common Stock,nyse,Industrials,Steel/Iron Ore,460035975.00
+INGR,Ingredion Incorporated Common Stock,nyse,Consumer Staples,Packaged Foods,5266411338.00
+ITW,Illinois Tool Works Inc. Common Stock,nyse,Industrials,Industrial Machinery/Components,75787614000.00
+JEF,Jefferies Financial Group Inc. Common Stock,nyse,Finance,Investment Bankers/Brokers/Service,9067357269.00
+JNJ,Johnson & Johnson Common Stock,nyse,Health Care,Biotechnology: Pharmaceutical Preparations,615573308119.00
+LAD,Lithia Motors Inc. Common Stock,nyse,Consumer Discretionary,Retail-Auto Dealers and Gas Stations,5988821992.00
+LHX,L3Harris Technologies Inc. Common Stock,nyse,Industrials,Industrial Machinery/Components,48820901189.00
+MAA,Mid-America Apartment Communities Inc. Common Stock,nyse,Real Estate,Real Estate Investment Trusts,13535827758.00
+MAS,Masco Corporation Common Stock,nyse,Industrials,Industrial Specialties,14874063987.00
+MDU,MDU Resources Group Inc. Common Stock (Holding Company),nyse,Industrials,Mining & Quarrying of Nonmetallic Minerals (No Fuels),3761313480.00
+MIN,Aberdeen Intermediate Income Fund Common Shares of Beneficial Interest,nyse,Finance,Trusts Except Educational Religious and Charitable,1598354382.00
+MLP,Maui Land & Pineapple Company Inc. Common Stock,nyse,Finance,Real Estate,279349634.00
+MTR,Mesa Royalty Trust Common Stock,nyse,Energy,Oil & Gas Production,4753832.00
+MUA,Blackrock MuniAssets Fund Inc Common Stock,nyse,Finance,Investment Bankers/Brokers/Service,1351507049.00
+MXE,Mexico Equity and Income Fund Inc. (The) Common Stock,nyse,Finance,Finance Companies,0.00
+NAC,Nuveen California Quality Municipal Income Fund,nyse,Finance,Investment Managers,0.00
+NAN,Nuveen New York Quality Municipal Income Fund Common Stock,nyse,Finance,Investment Managers,2751073780.00
+NIM,Nuveen Select Maturities Municipal Fund Common Stock,nyse,Finance,Trusts Except Educational Religious and Charitable,0.00
+NL,NLI Holdings Inc. Common Stock,nyse,Basic Materials,Major Chemicals,355004809.00
+NMT,Nuveen Massachusetts Quality Municipal Income Fund Common Stock,nyse,Finance,Finance/Investors Services,0.00
+NOC,Northrop Grumman Corporation Common Stock,nyse,Industrials,Industrial Machinery/Components,79330941625.00
+NSP,Insperity Inc. Common Stock,nyse,Consumer Discretionary,Professional Services,1556606891.00
+NUE,Nucor Corporation Common Stock,nyse,Industrials,Steel/Iron Ore,54231791633.00
+NXP,Nuveen Select Tax Free Income Portfolio Common Stock,nyse,Finance,Trusts Except Educational Religious and Charitable,601836593.00
+ODC,Oil-Dri Corporation Of America Common Stock,nyse,Consumer Discretionary,Miscellaneous manufacturing industries,1007281337.00
+OXY,Occidental Petroleum Corporation Common Stock,nyse,Energy,Oil & Gas Production,47844963548.00
+PB,Prosperity Bancshares Inc. Common Stock,nyse,Finance,Major Banks,7395641295.00
+PLD,Prologis Inc. Common Stock,nyse,Real Estate,Real Estate Investment Trusts,120933768990.00
+PPT,Franklin Premier Income Trust Shares of Beneficial Interest,nyse,Finance,Finance Companies,324959779.00
+PSO,Pearson Plc Common Stock,nyse,Consumer Discretionary,Books,10082453346.00
+RJF,Raymond James Financial Inc. Common Stock,nyse,Finance,Investment Bankers/Brokers/Service,28160826336.00
+RPM,RPM International Inc. Common Stock,nyse,Consumer Discretionary,Paints/Coatings,12800556465.00
+SBI,Western Asset Intermediate Muni Fund Inc Common Stock,nyse,Finance,Finance/Investors Services,0.00
+SCCO,Southern Copper Corporation Common Stock,nyse,Basic Materials,Metal Mining,112335649825.00
+SIG,Signet Jewelers Limited Common Shares,nyse,Consumer Discretionary,Consumer Specialties,3716070186.00
+SJT,San Juan Basin Royalty Trust Common Stock,nyse,Energy,Oil & Gas Production,195290855.00
+SMG,Scotts Miracle-Gro Company (The) Common Stock,nyse,Industrials,Agricultural Chemicals,3048321447.00
+SPB,Spectrum Brands Holdings Inc. Common Stock,nyse,Miscellaneous,Industrial Machinery/Components,1625284528.00
+SRI,Stoneridge Inc. Common Stock,nyse,Consumer Discretionary,Auto Parts:O.E.M.,89371015.00
+SSL,Sasol Ltd. American Depositary Shares,nyse,Energy,Oil & Gas Production,6727004943.00
+STE,STERIS plc (Ireland) Ordinary Shares,nyse,Health Care,Industrial Specialties,24090309522.00
+STM,STMicroelectronics N.V. Common Stock,nyse,Technology,Semiconductors,35649536140.00
+TAP,Molson Coors Beverage Company Class B Common Stock,nyse,Consumer Staples,Beverages (Production/Distribution),6779307920.00
+TCI,Transcontinental Realty Investors Inc. Common Stock,nyse,Real Estate,Real Estate Investment Trusts,402286295.00
+TEX,Terex Corporation Common Stock,nyse,Industrials,Construction/Ag Equipment/Trucks,6187620000.00
+TGT,Target Corporation Common Stock,nyse,Consumer Discretionary,Department/Specialty Retail Stores,71818485510.00
+TR,Tootsie Roll Industries Inc. Common Stock,nyse,Consumer Staples,Specialty Foods,2566912914.00
+TRV,The Travelers Companies Inc. Common Stock,nyse,Finance,Property-Casualty Insurers,76383503527.00
+TSM,Taiwan Semiconductor Manufacturing Company Ltd.,nyse,Technology,Semiconductors,1646404116726.00
+TVE,Tennessee Valley Authority,nyse,Utilities,Electric Utilities: Central,0.00
+UFI,Unifi Inc. New Common Stock,nyse,Consumer Discretionary,Textiles,94431292.00
+UNH,UnitedHealth Group Incorporated Common Stock (DE),nyse,Health Care,Medical Specialities,302618196526.00
+VFC,V.F. Corporation Common Stock,nyse,Industrials,Garments and Clothing,6874906218.00
+VVR,Invesco Senior Income Trust Common Stock (DE),nyse,Finance,Trusts Except Educational Religious and Charitable,0.00
+WST,West Pharmaceutical Services Inc. Common Stock,nyse,Health Care,Medical/Dental Instruments,25603217171.00
+ACU,Acme United Corporation. Common Stock,amex,Consumer Discretionary,Industrial Machinery/Components,251138420.00
+AMS,American Shared Hospital Services Common Stock,amex,Health Care,Medical Specialities,6942000.00
+AWX,Avalon Holdings Corporation Common Stock,amex,Utilities,Environmental Services,10781927.00
+BDL,Flanigan's Enterprises Inc. Common Stock,amex,Consumer Discretionary,Restaurants,68314570.00
+CET,Central Securities Corporation Common Stock,amex,Finance,Finance/Investors Services,12469114101.00
+CVM,Cel-Sci Corporation Common Stock,amex,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),22209849.00
+ECF,Ellsworth Growth and Income Fund Ltd.,amex,Finance,Finance/Investors Services,0.00
+EVI,EVI Industries Inc.  Common Stock,amex,Consumer Discretionary,Other Consumer Services,258963138.00
+GBR,New Concept Energy Inc Common Stock,amex,Energy,Oil & Gas Production,3353435.00
+INTT,inTest Corporation Common Stock,amex,Industrials,Electrical Products,145369591.00
+NHC,National HealthCare Corporation Common Stock,amex,Health Care,Hospital/Nursing Management,2817460039.00
+PLX,Protalix BioTherapeutics Inc. (DE) Common Stock,amex,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),287949122.00
+PRK,Park National Corporation Common Stock,amex,Finance,Major Banks,2748496889.00
+VKI,Invesco Advantage Municipal Income Trust II Common Shares of Beneficial Interest (DE),amex,Finance,Finance Companies,330158759.00
