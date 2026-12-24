@@ -20,3 +20,4 @@ for s in [k for k in F if k.endswith(KR) == (mode == "kr_annual")]:
     time.sleep(0.3)
 json.dump(out, open(f"diag/{mode}.json", "w"))
 print(len(out), sum("err" in v for v in out.values()))
+# 미장 재실행
