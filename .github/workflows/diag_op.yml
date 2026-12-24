@@ -1,0 +1,23 @@
+name: 진단 - 국장 영업이익 원본
+on:
+  push:
+    branches: [diag/kr-op-source]
+    paths: ["diag/dump.py"]
+permissions:
+  contents: write
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -r requirements.txt
+      - run: python diag/dump.py
+      - run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add diag/out.json
+          git commit -m "진단 자료 [skip ci]"
+          git push
