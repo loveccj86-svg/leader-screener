@@ -8,6 +8,10 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -17,12 +21,14 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install yfinance pandas pyarrow
-      - run: mkdir -p backtest/results_dotcom && python backtest/dotcom_fetch.py 2>&1 | tee backtest/results_dotcom/fetch_log.txt
+      - run: mkdir -p backtest/results_dotcom && python backtest/dotcom_fetch.py ${{ matrix.part }} 8 2>&1 | tee backtest/results_dotcom/fetch_log_${{ matrix.part }}.txt
       - if: always()
         run: |
           git config user.name "screener-bot"
           git config user.email "screener-bot@users.noreply.github.com"
           git add backtest/results_dotcom
           git commit -m "닷컴버블 비교용 미국 일봉 수집 결과 [skip ci]" || true
-          git pull --rebase || true
-          git push origin HEAD:backtest-ema60
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull --rebase && git push origin HEAD:backtest-ema60 && break
+            sleep $((i * 5))
+          done
