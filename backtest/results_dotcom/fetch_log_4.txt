@@ -1,0 +1,462 @@
+대상 389 예전 S&P500 367 조각 4 8
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+0 0 제한 0
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+200 108 제한 0
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+/home/runner/work/leader-screener/leader-screener/backtest/dotcom_fetch.py:40: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  q = yf.Ticker(t).history(start="1998-01-01", end="2007-01-01", auto_adjust=True, raise_errors=True).reset_index()
+완료 190 (425900, 6) 호출 제한으로 못 받음 0 []
