@@ -15,18 +15,22 @@ CACHE_FILE = DATA / "fundamentals.json"
 
 REV_ROWS = ["Total Revenue", "Operating Revenue"]
 OP_ROWS = ["Operating Income", "Total Operating Income As Reported"]
+# 국장은 공시된 영업이익 행을 먼저 쓴다. 야후의 "Operating Income"에 매출총이익이 들어오는 분기가 있다
+# (2026년 3분기 338종목 중 135종목. 예: 셀트리온 9,548억 원, 공시 5,253억 원)
+OP_ROWS_KR = OP_ROWS[::-1]
 NI_ROWS = ["Net Income", "Net Income Common Stockholders"]
 EPS_ROWS = ["Diluted EPS", "Basic EPS"]
 
 
 def _row(df, names, col):
     for n in names:
-        if n in df.index:
-            return num(df.at[n, col])
+        v = num(df.at[n, col]) if n in df.index else None
+        if v is not None:
+            return v
     return None
 
 
-def _table(df, quarterly=False):
+def _table(df, quarterly=False, op_rows=OP_ROWS):
     out = []
     if df is None or getattr(df, "empty", True):
         return out
@@ -35,7 +39,7 @@ def _table(df, quarterly=False):
         rec = {
             "end": ts.strftime("%Y-%m-%d"),
             "revenue": _row(df, REV_ROWS, col),
-            "op": _row(df, OP_ROWS, col),
+            "op": _row(df, op_rows, col),
             "ni": _row(df, NI_ROWS, col),
             "eps": _row(df, EPS_ROWS, col),
         }
@@ -57,13 +61,14 @@ def fetch_yf(symbol):
         info = t.get_info() or {}
     except Exception:  # noqa: BLE001
         pass
+    op_rows = OP_ROWS_KR if symbol.endswith((".KS", ".KQ")) else OP_ROWS
     annual, quarters = [], []
     try:
-        annual = _table(t.income_stmt)
+        annual = _table(t.income_stmt, op_rows=op_rows)
     except Exception:  # noqa: BLE001
         pass
     try:
-        quarters = _table(t.quarterly_income_stmt, quarterly=True)
+        quarters = _table(t.quarterly_income_stmt, quarterly=True, op_rows=op_rows)
     except Exception:  # noqa: BLE001
         pass
     summary = info.get("longBusinessSummary") or ""
