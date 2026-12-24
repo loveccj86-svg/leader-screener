@@ -1,0 +1,8 @@
+$NQZ26.CME: possibly delisted; no timezone found
+$NQZ26.CME: possibly delisted; no timezone found
+$NQZ26.CME: possibly delisted; no timezone found
+NQ=F 6633 2000-09-18 2026-12-24 28272.5
+NQH27.CME 320 2025-09-18 2026-12-24 28272.5
+NQZ26.CME 실패
+ES=F 6633 2000-09-18 2026-12-24 7494.25
+^NDX 10389 1985-10-01 2026-12-24 28003.51171875
