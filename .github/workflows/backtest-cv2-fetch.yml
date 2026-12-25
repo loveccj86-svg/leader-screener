@@ -5,6 +5,7 @@ on:
     branches: [backtest-ema60]
     paths:
       - backtest/cv2_fetch.py
+      - backtest/cv2_old.py
       - backtest/cv2_codes.txt
       - backtest/cv2_run.txt
       - .github/workflows/backtest-cv2-fetch.yml
@@ -29,7 +30,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -q -r _main/requirements.txt pyarrow
+      - run: pip install -q -r _main/requirements.txt pyarrow finance-datareader
       - run: python backtest/cv2_fetch.py _main
       - run: |
           git config user.name "screener-bot"

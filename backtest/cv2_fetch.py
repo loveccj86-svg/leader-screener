@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, sys.argv[1])
 from screener import theme_live as TL
-from screener.prices import naver_daily
+from screener.prices import naver_daily, naver_prev_close, naver_regular_close
 
 H = Path(__file__).resolve().parent
 OUT = H / "results_cv2"
@@ -22,6 +22,16 @@ KEEP = 10            # base 에 넣지 않는 최근 봉 수 (공식 고가·저
 codes = [x.strip() for x in (H / "cv2_codes.txt").read_text().split() if x.strip()]
 last = TL.last_closed_day()
 krx = TL.official(set(codes), True, datetime.fromisoformat(last).date())
+
+
+def new_code_close(d, code):
+    """영문이 섞인 새 코드(0091L0 등)는 krx_close_fix 가 건너뛰어 시간외 종가가 남는다 → 정규장 종가로 바꾼다"""
+    pc = naver_prev_close(code, len(d) + 2)
+    for i in range(len(d)):
+        k = pc.get(d.index[i + 1], (0, 0))[1] if i + 1 < len(d) else naver_regular_close(code, d.index[-1])
+        if k and abs(k / d["Close"].iloc[i] - 1) < 0.1:
+            d.iloc[i, d.columns.get_loc("Close")] = k
+    return d
 
 
 def one(code):
@@ -35,6 +45,8 @@ def one(code):
         except Exception as e:  # noqa: BLE001
             err = e
         time.sleep(3)
+    if not ix and not code.isdigit():
+        d = new_code_close(d, code)
     d = d[d.index <= last]
     d = d[(d["Volume"] > 0) | (d["High"] > d["Low"])]
     rd = (lambda x: round(float(x), 2)) if ix else (lambda x: int(round(float(x))))
@@ -76,4 +88,9 @@ with ThreadPoolExecutor(6) as p:
         else:
             tail[code] = t
 (OUT / "tail.json").write_text(json.dumps({"last": last, "made": datetime.now(TL.KST).strftime("%Y-%m-%d %H:%M"), "bad": bad, "s": tail}, ensure_ascii=False, separators=(",", ":")))
+need = {c: json.loads((BASE / f"{c}.json").read_text())["t"] for c in codes if (BASE / f"{c}.json").exists()}
+need = {c: t[0] for c, t in need.items() if len(t) > 2900 and not (OUT / "old" / f"{c}.json").exists()}
+if need:
+    import cv2_old
+    cv2_old.make(need)
 print("실패", bad)
