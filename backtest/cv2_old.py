@@ -21,7 +21,7 @@ def dump(code, d, nd):
         o[k] = [f(x) if k != "v" else int(x) for x in d[c].fillna(0)]
     (OUT / "old").mkdir(exist_ok=True)
     (OUT / "old" / f"{code}.json").write_text(json.dumps(o, separators=(",", ":")))
-    print("옛 자료", code, len(d), o["t"][0], "~", o["t"][-1])
+    print("옛 자료", code, len(d), o["t"][:1], "~", o["t"][-1:])
 
 
 def index(code, end):
@@ -68,7 +68,8 @@ def make(need):
     d["Code"], d["Date"] = d.Code.astype(str), pd.to_datetime(d.Date)
     for c, g in d.groupby("Code"):
         g = g[(g.Date <= stocks[c] + pd.Timedelta(days=40)) & (g.Close > 0) & (g.Volume > 0)].drop_duplicates("Date").sort_values("Date").set_index("Date")
-        if len(g) < 5:
+        if len(g) < 5:                      # 그때 막 상장한 종목. 다시 찾지 않게 빈 파일을 남긴다
+            dump(c, pd.DataFrame(columns=["Open", "High", "Low", "Close", "Volume"], index=pd.DatetimeIndex([])), 2)
             continue
         C = g.Close.astype(float)
         f = ((C - g.Changes.astype(float)) / C.shift(1)).fillna(1.0)     # 기준가 ÷ 전날 종가 = 그날의 증자·분할 계수
