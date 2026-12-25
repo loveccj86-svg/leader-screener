@@ -745,7 +745,7 @@ function rbMarks(sym,ch){ const ts=new Set(ch.t), out=[];
 function rbSum(){ const s=RB.st; if(!s) return '';
   const a=s.acct||{}, pos=(a.positions||[]);
   return `<div class="rbsum"><span class="tag ${s.mode==='live'?'hot':''}">${s.mode==='live'?'🔴 실전':'모의'}</span>${s.paused?'<span class="tag hot">⏸ 전체 정지</span>':''}
-   ${s.account?`<span>계좌 <b>${esc(s.account)}</b></span>`:''}<span>주문가능 <b class="mono">${won(a.deposit)}</b>원</span><span>${esc(s.limit||'')}</span>
+   <span>${esc(s.limit||'')}</span>
    ${pos.length?`<span>보유 ${pos.map(p=>`${esc(p.name)} <span class="mono">${won(p.qty)}주 @${won(p.avg)}</span>`).join(' · ')}</span>`:'<span>보유 없음</span>'}
    <span class="mono" style="color:var(--ink3)">${RB.demo?'미리보기(가짜 데이터)':'갱신 '+esc(s.at)}</span></div>`; }
 function rbTable(){ const s=RB.st; if(!s||!s.rules.length) return '<div class="empty">등록된 규칙이 없어요. 텔레그램으로 주문하면 여기에 나타나요.</div>';
@@ -826,7 +826,7 @@ function rbDemo(){   // 서버 없이 화면 미리보기: 국장 후보 차트 
       watch:{sym:code,name:r.name},buy:{sym:code,name:r.name,total:k>1?'총 1,000,000원 (1회 10만원)':'총 500,000원'},order:'limit',basis:'intraday',
       cond:k>1?'20EMA→60EMA 구간 10분할 · 아래로':'60EMA 이격 +0.00% 이하',steps:k,done:k>1?2:0,spent:k>1?200000:0,levels:lv,ladder:null,
       now:{price:p,text:''},next:nx?{i:nx.i,price:nx.price,gap:(nx.price/p-1)*100}:null}); });
-  RB.st={at:'미리보기',mode:'mock',paused:false,limit:'오늘 사용 200,000원 · 한도 없음',account:'(예시)',acct:{deposit:4900000,positions:[]},rules,watch:[]};
+  RB.st={at:'미리보기',mode:'mock',paused:false,limit:'오늘 사용 200,000원 · 한도 없음',acct:{positions:[]},rules,watch:[]};
   RB.rows=rbRows(); for(const r of RB.rows){ const ch=RB.charts[r.sym]; if(ch) ch.mk={od:rbMarks(r.sym,ch)}; }
   RB.set=false; rbRender(); }
 $('#root').addEventListener('click',async e=>{
