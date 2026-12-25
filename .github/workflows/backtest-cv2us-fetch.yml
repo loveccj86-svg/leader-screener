@@ -1,0 +1,37 @@
+name: 관심종목 미장 일봉 받기
+
+on:
+  push:
+    branches: [backtest-ema60]
+    paths:
+      - backtest/cv2us_fetch.py
+      - backtest/cv2us_codes.txt
+      - backtest/cv2us_run.txt
+      - .github/workflows/backtest-cv2us-fetch.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cv2us-fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q yfinance pandas
+      - run: python backtest/cv2us_fetch.py
+      - run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add backtest/results_cv2us
+          git diff --cached --quiet && exit 0
+          git commit -qm "관심종목 미장 일봉 [skip ci]"
+          for i in 1 2 3 4; do git push && exit 0; git pull --rebase; sleep 5; done
+          exit 1
