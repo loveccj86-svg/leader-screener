@@ -170,6 +170,9 @@ def kr(main, data):
 
     with ThreadPoolExecutor(8) as ex:
         rec = dict(ex.map(recent, now.index))
+    seen = [f"{v[-1][0][:4]}-{v[-1][0][4:6]}-{v[-1][0][6:8]}" for v in rec.values() if v]
+    last = max(t for t in set(seen) if t <= last and seen.count(t) > len(seen) / 4)      # 쉬는 날이면 그 앞의 마지막 거래일
+    print("마지막 거래일", last)
     cut, px, met, bad = np.datetime64(end), {}, {}, 0
     for c, g in d.groupby("Code", sort=False):
         v = [x for x in rec.get(c, []) if len(x) > 5 and int(float(x[5])) > 0 and f"{x[0][:4]}-{x[0][4:6]}-{x[0][6:8]}" <= last]
