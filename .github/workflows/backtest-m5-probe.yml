@@ -1,0 +1,31 @@
+name: 5분봉 자료 확인
+
+on:
+  push:
+    branches: [backtest-ema60]
+    paths:
+      - backtest/m5_probe.py
+      - .github/workflows/backtest-m5-probe.yml
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q yfinance requests
+      - run: python backtest/m5_probe.py
+      - run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add backtest/results_m5
+          git diff --cached --quiet && exit 0
+          git commit -qm "5분봉 자료 확인 [skip ci]"
+          for i in 1 2 3 4; do git push && exit 0; git pull --rebase; sleep 5; done
+          exit 1
