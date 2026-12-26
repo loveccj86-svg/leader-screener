@@ -3,6 +3,7 @@
 결과: backtest/results_cv2/old/<코드>.json (수정주가. 쓰는 쪽에서 겹치는 날의 종가 비율로 단위를 맞춘다)
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -10,8 +11,8 @@ import numpy as np
 import pandas as pd
 
 H = Path(__file__).resolve().parent
-OUT = H / "results_cv2"
-YEAR = "https://raw.githubusercontent.com/Horororong/quant-marcap-runner/HEAD/data/krx_equities/yearly/marcap-{}.parquet"
+OUT = H / os.environ.get("CV2_OUT", "results_cv2")
+YEAR = os.environ.get("CV2_YEAR", "https://raw.githubusercontent.com/Horororong/quant-marcap-runner/HEAD/data/krx_equities/yearly/marcap-{}.parquet")
 
 
 def dump(code, d, nd):

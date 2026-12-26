@@ -5,7 +5,7 @@ python backtest/cv2_fetch.py <main 체크아웃 폴더>
 - 결과: backtest/results_cv2/base/<코드>.json = 받은 때까지의 전체, tail.json = base 뒤에 이어 붙일 최근 봉
 - 수정주가가 바뀌면(증자·분할) 그 종목의 base 를 새로 쓴다
 """
-import json, sys, time
+import json, os, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
@@ -15,11 +15,11 @@ from screener import theme_live as TL
 from screener.prices import naver_daily, naver_prev_close, naver_regular_close
 
 H = Path(__file__).resolve().parent
-OUT = H / "results_cv2"
+OUT = H / os.environ.get("CV2_OUT", "results_cv2")   # 전략 타점 칸은 results_cv2pick 에 따로 둔다
 BASE = OUT / "base"
 BASE.mkdir(parents=True, exist_ok=True)
 KEEP = 10            # base 에 넣지 않는 최근 봉 수 (공식 고가·저가로 며칠 뒤 바뀔 수 있음)
-codes = [x.strip() for x in (H / "cv2_codes.txt").read_text().split() if x.strip()]
+codes = [x.strip() for x in (H / os.environ.get("CV2_CODES", "cv2_codes.txt")).read_text().split() if x.strip()]
 last = TL.last_closed_day()
 krx = TL.official(set(codes), True, datetime.fromisoformat(last).date())
 

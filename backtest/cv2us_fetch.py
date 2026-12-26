@@ -6,6 +6,7 @@ python backtest/cv2us_fetch.py
 - 분할만 반영한 가격(배당 반영 안 함, 트레이딩뷰 기본과 같음). 분할로 옛 가격이 바뀌면 base 를 새로 쓴다
 """
 import json
+import os
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -14,7 +15,7 @@ from zoneinfo import ZoneInfo
 import yfinance as yf
 
 H = Path(__file__).resolve().parent
-OUT = H / "results_cv2us"
+OUT = H / os.environ.get("CV2_OUT", "results_cv2us")   # 전략 타점 칸은 results_cv2pick 에 따로 둔다
 BASE = OUT / "base"
 BASE.mkdir(parents=True, exist_ok=True)
 KEEP = 10
@@ -47,7 +48,7 @@ def one(y):
 
 
 tail, bad = {}, []
-for ln in (H / "cv2us_codes.txt").read_text().splitlines():
+for ln in (H / os.environ.get("CV2_CODES", "cv2us_codes.txt")).read_text().splitlines():
     if not ln.strip():
         continue
     y, code = ln.split()

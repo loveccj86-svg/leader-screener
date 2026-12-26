@@ -1,0 +1,68 @@
+name: 관심종목 전략 타점 고르기
+
+on:
+  push:
+    branches: [backtest-ema60]
+    paths:
+      - backtest/cv2pick.py
+      - backtest/cv2pick_run.txt
+      - .github/workflows/backtest-cv2pick-fetch.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cv2pick-fetch
+  cancel-in-progress: false
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: _main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q -r _main/requirements.txt pyarrow finance-datareader yfinance
+      - id: m
+        run: |
+          echo "mk=$(head -1 backtest/cv2pick_run.txt | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "y=$(TZ=Asia/Seoul date +%Y)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        if: steps.m.outputs.mk != 'us'
+        with:
+          path: _pq
+          key: marcap-old-${{ steps.m.outputs.y }}
+      - name: 과거 일봉 (지난해까지는 저장해 둔 것, 올해는 새로)
+        if: steps.m.outputs.mk != 'us'
+        run: |
+          mkdir -p _pq _all; Y=${{ steps.m.outputs.y }}
+          U=https://raw.githubusercontent.com/Horororong/quant-marcap-runner/HEAD/data/krx_equities/yearly
+          for y in $(seq 1995 $((Y-1))); do [ -s _pq/marcap-$y.parquet ] || echo $y; done | xargs -r -P8 -I{} curl -sfL --retry 3 -o _pq/marcap-{}.parquet $U/marcap-{}.parquet
+          [ $(ls _pq | wc -l) -ge $((Y-1995)) ]
+          cp _pq/*.parquet _all/; curl -sfL --retry 3 -o _all/marcap-$Y.parquet $U/marcap-$Y.parquet || echo "올해 자료 아직 없음"
+      - name: 국장
+        if: steps.m.outputs.mk != 'us'
+        env: {CV2_OUT: results_cv2pick/kr, CV2_CODES: results_cv2pick/codes_kr.txt}
+        run: |
+          python backtest/cv2pick.py kr _main _all
+          CV2_YEAR="$PWD/_all/marcap-{}.parquet" python backtest/cv2_fetch.py _main
+      - name: 미장
+        if: steps.m.outputs.mk != 'kr'
+        env: {CV2_OUT: results_cv2pick/us, CV2_CODES: results_cv2pick/codes_us.txt}
+        run: |
+          python backtest/cv2pick.py us _main
+          python backtest/cv2us_fetch.py
+      - run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add backtest/results_cv2pick
+          git diff --cached --quiet && exit 0
+          git commit -qm "관심종목 전략 타점 [skip ci]"
+          for i in 1 2 3 4; do git push && exit 0; git pull --rebase; sleep 5; done
+          exit 1
