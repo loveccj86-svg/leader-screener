@@ -118,7 +118,7 @@ def plain(p):
 
 
 def sort_cards(cards):
-    """운용 중(pin) 먼저, 그다음 날짜 내림차순. index.html 과 같은 순서."""
+    """고정 카드(pin) 먼저, 그다음 날짜 내림차순. index.html 과 같은 순서."""
     cards.sort(key=lambda c: c["date"], reverse=True)
     cards.sort(key=lambda c: not c.get("pin"))
 
