@@ -1,0 +1,25 @@
+name: 올인원 지표 검증 데이터 수집
+on:
+  push:
+    branches: [backtest-ema60]
+    paths: ["backtest/tv_crypto_fetch.py", ".github/workflows/backtest-tv-crypto-fetch.yml"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install yfinance pandas requests pyarrow
+      - run: mkdir -p backtest/results_tv && python backtest/tv_crypto_fetch.py 2>&1 | tee backtest/results_tv/fetch_log.txt
+      - if: always()
+        run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add backtest/results_tv
+          git commit -m "올인원 지표 검증 데이터 수집 결과 [skip ci]" || true
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 7; done
