@@ -6,7 +6,7 @@ python backtest/cv2pick.py kr|us <main 체크아웃 폴더> [자료 폴더]
   e2020  엔벨 20-20: 역사적 신고가를 새로 쓴 뒤 20일선 −20% 선에 처음 닿는 자리. 테마 대장주(1년 상승률이나 60일 거래대금 1~3등)만, 3등은 비추천
   half   반토막 분할: 역사적 신고가 뒤 고점 −50%(대형)·−55%(소형 테마주)에 처음 닿은 가격부터 그 가격의 −10%까지. 하루 음봉이 고점의 40% 이상이면 뺀다
   ipo85  수직 낙하 신규상장주: 상장 뒤 고점에서 −85%까지 60거래일 넘게 걸린 종목. −85%부터 그 가격의 −10%까지 5분할, 10거래일. 미장은 본전이라 쓰지 않는다
-- 대형 = 시가총액 200위 안 (백테스트에서 쓴 기준. Jin이 정한 값이 아닌 임시값)
+- 대형 = 국장은 고점을 찍은 날 시가총액 200위 안 (Jin 확정 2026-12-26, 백테스트와 같은 기준). 5번, 소형은 10번 나눠 산다. 미장은 정한 것이 없어 지금 시가총액 200위를 임시로 쓴다
 - 닿기 전에는 종가가 첫 매수가 위 SOON 안이면 넣는다. 닿은 뒤에는 첫 매수가의 −10%~+5% 사이이고 KEEP 거래일 안일 때만 남긴다
 국장: 과거 일봉(marcap, 1995~)에 네이버 최근 봉을 이어 전 종목을 거르고, 걸린 종목만 네이버 전체 일봉으로 다시 판정한다
 미장: 스크리너 docs/data/entry.json 의 후보(선 위 15% 안)를 야후 전체 일봉으로 다시 판정한다
@@ -28,6 +28,14 @@ OUT = H / "results_cv2pick"
 NEAR, SOON, WIDE = 0.05, 0.15, 0.25
 KEEP = {"e2020": 20, "half": 20, "ipo85": 10}
 BIG, MIN_AMT, MIN_TH = 200, 10e8, 5
+# Jin이 전략을 직접 정한 종목 {코드: {"s": 전략, "a": 그때 고점 날}}. 그 전략으로만 넣고 15%보다 멀어도 보인다. 고점 날이 바뀌면(새 신고가) 다시 자동으로 고른다
+FORCE = json.loads((H / "cv2pick_force.json").read_text()) if (H / "cv2pick_force.json").exists() else {}
+
+
+def forced(c, r):
+    """이 자리에 정해 둔 전략이 있으면 그 전략, 없으면 None"""
+    f = FORCE.get(c)
+    return f["s"] if f and f["a"] == r["a"] else None
 
 
 def sma(c, n):
@@ -60,8 +68,8 @@ def ipo(o, h, l, c):
     return ip
 
 
-def judge(p, key, big=False):
-    """한 종목·한 전략 → 자리 정보. 해당 없으면 None. st: hit 닿음 / near 5% 안 / soon 15% 안 / far 그보다 멂(가장 가까운 종목 안내용)"""
+def judge(p, key, big=lambda day: False):
+    """한 종목·한 전략 → 자리 정보. 해당 없으면 None. big(고점 날) = 대형인지. st: hit 닿음 / near 5% 안 / soon 15% 안 / far 그보다 멂(가장 가까운 종목 안내용)"""
     o, h, l, c, D = p["o"], p["h"], p["l"], p["c"], p["t"]
     n = len(c)
     if n < 25:
@@ -70,6 +78,7 @@ def judge(p, key, big=False):
     if a is None or a >= n - 1:
         return None
     pk = float(h[a])
+    big = key == "half" and big(D[a])
     f = {"half": 0.5 if big else 0.45, "ipo85": 0.15}.get(key)
     nxt = sma(c, 20) * 0.8 if key == "e2020" else np.full(n, pk * f)
     k = np.flatnonzero(l[a + 1:] <= nxt[a:-1])
@@ -111,7 +120,7 @@ def rank(th, met):
 
 
 def save(mk, rows, nx, last, extra):
-    order = {"hit": 0, "near": 1, "soon": 2}
+    order = {"hit": 0, "near": 1, "soon": 2, "far": 3}
     rows.sort(key=lambda r: (order[r["st"]], abs(r["d"]) if r["st"] == "hit" else r["d"]))
     OUT.mkdir(exist_ok=True)
     made = datetime.now(ZoneInfo("Asia/Seoul")).strftime("%Y-%m-%d %H:%M")
@@ -126,7 +135,12 @@ def collect(items):
     rows, nx = [], {}
     for info, r in items:
         r = {**info, **r}
-        if r["st"] != "far":
+        s = forced(r["c"], r)
+        if s:
+            if s != r["s"]:
+                continue
+            r["pin"] = 1
+        if r["st"] != "far" or s:
             rows.append(r)
         elif r["s"] not in nx or r["d"] < nx[r["s"]]["d"]:
             nx[r["s"]] = r
@@ -149,6 +163,9 @@ def kr(main, data):
     end = d.Date.max()
     now = d[(d.Date == end) & d.Market.isin(["KOSPI", "KOSDAQ", "KOSDAQ GLOBAL"]) & d.Code.str.endswith("0")
             & ~d.Name.str.contains("스팩|기업인수목적|리츠|맥쿼리|인프라|유전$|선박")].set_index("Code")
+    q = d[d.Market.isin(["KOSPI", "KOSDAQ", "KOSDAQ GLOBAL"]) & d.Code.str.endswith("0")]
+    q = q[q.groupby("Date").Marcap.rank(ascending=False) <= BIG]
+    top = {str(k)[:10]: set(v) for k, v in q.groupby("Date").Code}      # 그날의 시가총액 200위 안
     d = d[d.Code.isin(now.index) & (d.Volume > 0) & (d.Open > 0) & (d.Close > 0)].drop_duplicates(["Code", "Date"], keep="last").sort_values(["Code", "Date"])
     f = ((d.Close - d.Changes) / d.groupby("Code").Close.shift(1)).fillna(1.0)
     f = f.where((f - 1).abs() > 0.004, 1.0)
@@ -215,15 +232,15 @@ def kr(main, data):
         info = {"c": c, "n": now.Name[c], "m": "KOSPI" if now.Market[c] == "KOSPI" else "KOSDAQ", "mc": round(cap[c] / 1e8), "amt": round(met[c][1] / 1e8, 1)}
         for k in ("e2020", "half", "ipo85"):
             ld = lead.get(c)
-            if k == "e2020" and not ld or k == "half" and c not in big and not inth.get(c) or k == "ipo85" and P["t"][0] < "2005-06-15":
+            if k == "e2020" and not ld or k == "ipo85" and P["t"][0] < "2005-06-15":
                 continue
-            r = judge(P, k, c in big)
-            if r:
+            r = judge(P, k, lambda day: c in top.get(day, big))
+            if r and not (k == "half" and r["lv"] == 55 and not inth.get(c)):      # 소형은 테마 종목만
                 yield {**info, "th": ld[:3] if k == "e2020" else [[t] for t in inth.get(c, [])[:3]]}, r
 
     # 1차로 거른 뒤, 걸린 종목은 네이버 전체 일봉(수정주가)으로 다시 판정한다. 전략마다 가장 가까운 후보도 넉넉히 본다
     first = [(i["c"], r) for c, P in px.items() for i, r in tries(c, P)]
-    cand = {c for c, r in first if r["st"] != "far" or r["d"] <= WIDE}
+    cand = {c for c, r in first if r["st"] != "far" or r["d"] <= WIDE or forced(c, r)}
     for k in KEEP:
         cand |= {c for c, r in sorted((x for x in first if x[1]["s"] == k), key=lambda x: x[1]["d"])[:6]}
 
@@ -287,7 +304,7 @@ def us(main, data):
         info = {"c": s.replace("-", "."), "n": re.sub(r",? (Inc\.?|Corporation|Corp\.?|Company|Common Stock|Ordinary Shares?|Class [A-C]|Incorporated|Ltd\.?|plc).*$", "", r["name"]),
                 "k": "US", "x": ex, "m": "IXIC" if ex == "NASDAQ" else "SPX", "mc": round((caps.get(s) or 0) / 1e8), "amt": round(r["amt"] / 1e8, 1)}
         for k in ("e2020", "half"):
-            q = judge(P, k, s in big)
+            q = judge(P, k, lambda day: s in big)
             if q:
                 items.append(({**info, "th": [[t[0], t[1], t[2], t[4]] for t in r["th"][:3]] if k == "e2020" else [[t[0]] for t in r["th"][:3]]}, q, P["t"][-1]))
     rows, nx = collect((i, q) for i, q, t in items if t == last)
