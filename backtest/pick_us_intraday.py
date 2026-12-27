@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 import yfinance as yf
 
-TKS = "TEM SDGR".split()
+TKS = """TEM SDGR OUST ONDS CEG NTAP GAP RL XOM CF HII LMT HOG SPOT PM FRO PSX LNG GD PVH BE AEHR AXTI V MA LLY ONON ETHU CRCL PLTZ SQQQ SOXS SOXL SOXX QQQ BOIL COPX GDXU NTSK IONQ PLTR RBLX DUOL RKLB LEN NVDA SPCX MCD HLF INTC MU LITE NBIS WELL GOOGL ORCL ASTS BITX TQQQ KRE SPY AAPL HYG ARM TSLL BABX KORU""".split()
 OUT = Path(__file__).parent / "results_pick_us"
 OUT.mkdir(exist_ok=True)
 for name, kw in dict(m60=dict(period="1y", interval="60m", prepost=True),
@@ -14,10 +14,13 @@ for name, kw in dict(m60=dict(period="1y", interval="60m", prepost=True),
     fr = []
     for t in TKS:
         x = yf.Ticker(t).history(auto_adjust=False, **kw)
+        if x.empty:
+            print(name, t, "없음", flush=True)
+            continue
         x.index = x.index.tz_convert("UTC")
         x = x[["Open", "High", "Low", "Close", "Volume"]].round(4)
         x.insert(0, "tk", t)
         fr.append(x)
         print(name, t, len(x), x.index.min(), x.index.max(), flush=True)
-        time.sleep(3)
+        time.sleep(1)
     pd.concat(fr).to_csv(OUT / f"{name}.csv.gz", index_label="t")
