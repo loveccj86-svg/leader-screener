@@ -1,0 +1,166 @@
+0 20 miss 0
+20 40 miss 0
+$005390.KS: No data found, symbol may be delisted
+
+1 Failed download:
+['005390.KS']: No data found, symbol may be delisted
+40 59 miss 1
+60 79 miss 1
+80 99 miss 1
+100 119 miss 1
+120 139 miss 1
+140 159 miss 1
+160 179 miss 1
+180 199 miss 1
+200 219 miss 1
+$052670.KQ: No data found, symbol may be delisted
+
+1 Failed download:
+['052670.KQ']: No data found, symbol may be delisted
+220 238 miss 2
+240 258 miss 2
+260 278 miss 2
+$084180.KQ: No data found, symbol may be delisted
+
+1 Failed download:
+['084180.KQ']: No data found, symbol may be delisted
+280 297 miss 3
+$088340.KQ: 1h data not available for startTime=1723766400 and endTime=1798374303. The requested range must be within the last 730 days.
+
+1 Failed download:
+['088340.KQ']: 1h data not available for startTime=1723766400 and endTime=1798374303. The requested range must be within the last 730 days.
+300 316 miss 4
+$097780.KQ: No data found, symbol may be delisted
+
+1 Failed download:
+['097780.KQ']: No data found, symbol may be delisted
+320 335 miss 5
+340 355 miss 5
+$138580.KQ: No data found, symbol may be delisted
+$126730.KQ: 1h data not available for startTime=1715040000 and endTime=1798374332. The requested range must be within the last 730 days.
+$121850.KQ: No data found, symbol may be delisted
+
+3 Failed downloads:
+['138580.KQ', '121850.KQ']: No data found, symbol may be delisted
+['126730.KQ']: 1h data not available for startTime=1715040000 and endTime=1798374332. The requested range must be within the last 730 days.
+360 372 miss 8
+$145170.KQ: 1h data not available for startTime=1716422400 and endTime=1798374341. The requested range must be within the last 730 days.
+
+1 Failed download:
+['145170.KQ']: 1h data not available for startTime=1716422400 and endTime=1798374341. The requested range must be within the last 730 days.
+380 391 miss 9
+$199430.KQ: 1h data not available for startTime=1709769600 and endTime=1798374352. The requested range must be within the last 730 days.
+
+1 Failed download:
+['199430.KQ']: 1h data not available for startTime=1709769600 and endTime=1798374352. The requested range must be within the last 730 days.
+400 410 miss 10
+$222810.KQ: No data found, symbol may be delisted
+
+1 Failed download:
+['222810.KQ']: No data found, symbol may be delisted
+420 429 miss 11
+440 449 miss 11
+$278470.KS: 1h data not available for startTime=1708992000 and endTime=1798374381. The requested range must be within the last 730 days.
+
+1 Failed download:
+['278470.KS']: 1h data not available for startTime=1708992000 and endTime=1798374381. The requested range must be within the last 730 days.
+460 468 miss 12
+$282690.KS: No data found, symbol may be delisted
+$299900.KQ: No data found, symbol may be delisted
+
+2 Failed downloads:
+['282690.KS', '299900.KQ']: No data found, symbol may be delisted
+480 486 miss 14
+500 506 miss 14
+520 526 miss 14
+$398120.KQ: 1h data not available for startTime=1734566400 and endTime=1798374419. The requested range must be within the last 730 days.
+
+1 Failed download:
+['398120.KQ']: 1h data not available for startTime=1734566400 and endTime=1798374419. The requested range must be within the last 730 days.
+540 545 miss 15
+$413390.KQ: 1h data not available for startTime=1731888000 and endTime=1798374430. The requested range must be within the last 730 days.
+$440290.KQ: 1h data not available for startTime=1706140800 and endTime=1798374430. The requested range must be within the last 730 days.
+$420570.KQ: 1h data not available for startTime=1711324800 and endTime=1798374430. The requested range must be within the last 730 days.
+
+3 Failed downloads:
+['413390.KQ']: 1h data not available for startTime=1731888000 and endTime=1798374430. The requested range must be within the last 730 days.
+['440290.KQ']: 1h data not available for startTime=1706140800 and endTime=1798374430. The requested range must be within the last 730 days.
+['420570.KQ']: 1h data not available for startTime=1711324800 and endTime=1798374430. The requested range must be within the last 730 days.
+560 562 miss 18
+$473980.KQ: 1h data not available for startTime=1731369600 and endTime=1798374439. The requested range must be within the last 730 days.
+$475150.KS: 1h data not available for startTime=1711670400 and endTime=1798374440. The requested range must be within the last 730 days.
+$461300.KQ: 1h data not available for startTime=1724976000 and endTime=1798374440. The requested range must be within the last 730 days.
+$458650.KQ: 1h data not available for startTime=1730332800 and endTime=1798374440. The requested range must be within the last 730 days.
+$457370.KQ: 1h data not available for startTime=1729555200 and endTime=1798374441. The requested range must be within the last 730 days.
+
+5 Failed downloads:
+['473980.KQ']: 1h data not available for startTime=1731369600 and endTime=1798374439. The requested range must be within the last 730 days.
+['475150.KS']: 1h data not available for startTime=1711670400 and endTime=1798374440. The requested range must be within the last 730 days.
+['461300.KQ']: 1h data not available for startTime=1724976000 and endTime=1798374440. The requested range must be within the last 730 days.
+['458650.KQ']: 1h data not available for startTime=1730332800 and endTime=1798374440. The requested range must be within the last 730 days.
+['457370.KQ']: 1h data not available for startTime=1729555200 and endTime=1798374441. The requested range must be within the last 730 days.
+580 577 miss 23
+$489790.KS: 1h data not available for startTime=1727395200 and endTime=1798374449. The requested range must be within the last 730 days.
+$484870.KS: 1h data not available for startTime=1734307200 and endTime=1798374450. The requested range must be within the last 730 days.
+$476080.KQ: 1h data not available for startTime=1724284800 and endTime=1798374450. The requested range must be within the last 730 days.
+
+3 Failed downloads:
+['489790.KS']: 1h data not available for startTime=1727395200 and endTime=1798374449. The requested range must be within the last 730 days.
+['484870.KS']: 1h data not available for startTime=1734307200 and endTime=1798374450. The requested range must be within the last 730 days.
+['476080.KQ']: 1h data not available for startTime=1724284800 and endTime=1798374450. The requested range must be within the last 730 days.
+600 587 miss 26
+$145170.KQ: 1h data not available for startTime=1716422400 and endTime=1798374518. The requested range must be within the last 730 days.
+$088340.KQ: 1h data not available for startTime=1723766400 and endTime=1798374519. The requested range must be within the last 730 days.
+$138580.KQ: No data found, symbol may be delisted
+$084180.KQ: No data found, symbol may be delisted
+$005390.KS: No data found, symbol may be delisted
+$126730.KQ: 1h data not available for startTime=1715040000 and endTime=1798374519. The requested range must be within the last 730 days.
+$121850.KQ: No data found, symbol may be delisted
+$199430.KQ: 1h data not available for startTime=1709769600 and endTime=1798374519. The requested range must be within the last 730 days.
+$097780.KQ: No data found, symbol may be delisted
+$052670.KQ: No data found, symbol may be delisted
+
+10 Failed downloads:
+['145170.KQ']: 1h data not available for startTime=1716422400 and endTime=1798374518. The requested range must be within the last 730 days.
+['088340.KQ']: 1h data not available for startTime=1723766400 and endTime=1798374519. The requested range must be within the last 730 days.
+['138580.KQ', '084180.KQ', '005390.KS', '121850.KQ', '097780.KQ', '052670.KQ']: No data found, symbol may be delisted
+['126730.KQ']: 1h data not available for startTime=1715040000 and endTime=1798374519. The requested range must be within the last 730 days.
+['199430.KQ']: 1h data not available for startTime=1709769600 and endTime=1798374519. The requested range must be within the last 730 days.
+0 0 miss 10
+$222810.KQ: No data found, symbol may be delisted
+$278470.KS: 1h data not available for startTime=1708992000 and endTime=1798374535. The requested range must be within the last 730 days.
+$420570.KQ: 1h data not available for startTime=1711324800 and endTime=1798374535. The requested range must be within the last 730 days.
+$299900.KQ: No data found, symbol may be delisted
+$282690.KS: No data found, symbol may be delisted
+$457370.KQ: 1h data not available for startTime=1729555200 and endTime=1798374535. The requested range must be within the last 730 days.
+$398120.KQ: 1h data not available for startTime=1734566400 and endTime=1798374535. The requested range must be within the last 730 days.
+$458650.KQ: 1h data not available for startTime=1730332800 and endTime=1798374535. The requested range must be within the last 730 days.
+$440290.KQ: 1h data not available for startTime=1706140800 and endTime=1798374535. The requested range must be within the last 730 days.
+$413390.KQ: 1h data not available for startTime=1731888000 and endTime=1798374535. The requested range must be within the last 730 days.
+
+10 Failed downloads:
+['222810.KQ', '299900.KQ', '282690.KS']: No data found, symbol may be delisted
+['278470.KS']: 1h data not available for startTime=1708992000 and endTime=1798374535. The requested range must be within the last 730 days.
+['420570.KQ']: 1h data not available for startTime=1711324800 and endTime=1798374535. The requested range must be within the last 730 days.
+['457370.KQ']: 1h data not available for startTime=1729555200 and endTime=1798374535. The requested range must be within the last 730 days.
+['398120.KQ']: 1h data not available for startTime=1734566400 and endTime=1798374535. The requested range must be within the last 730 days.
+['458650.KQ']: 1h data not available for startTime=1730332800 and endTime=1798374535. The requested range must be within the last 730 days.
+['440290.KQ']: 1h data not available for startTime=1706140800 and endTime=1798374535. The requested range must be within the last 730 days.
+['413390.KQ']: 1h data not available for startTime=1731888000 and endTime=1798374535. The requested range must be within the last 730 days.
+10 0 miss 20
+$489790.KS: 1h data not available for startTime=1727395200 and endTime=1798374550. The requested range must be within the last 730 days.
+$461300.KQ: 1h data not available for startTime=1724976000 and endTime=1798374550. The requested range must be within the last 730 days.
+$473980.KQ: 1h data not available for startTime=1731369600 and endTime=1798374550. The requested range must be within the last 730 days.
+$475150.KS: 1h data not available for startTime=1711670400 and endTime=1798374550. The requested range must be within the last 730 days.
+$476080.KQ: 1h data not available for startTime=1724284800 and endTime=1798374550. The requested range must be within the last 730 days.
+$484870.KS: 1h data not available for startTime=1734307200 and endTime=1798374550. The requested range must be within the last 730 days.
+
+6 Failed downloads:
+['489790.KS']: 1h data not available for startTime=1727395200 and endTime=1798374550. The requested range must be within the last 730 days.
+['461300.KQ']: 1h data not available for startTime=1724976000 and endTime=1798374550. The requested range must be within the last 730 days.
+['473980.KQ']: 1h data not available for startTime=1731369600 and endTime=1798374550. The requested range must be within the last 730 days.
+['475150.KS']: 1h data not available for startTime=1711670400 and endTime=1798374550. The requested range must be within the last 730 days.
+['476080.KQ']: 1h data not available for startTime=1724284800 and endTime=1798374550. The requested range must be within the last 730 days.
+['484870.KS']: 1h data not available for startTime=1734307200 and endTime=1798374550. The requested range must be within the last 730 days.
+20 0 miss 26
+rows 814671 tickers 587 2023-12-26 09:00:00 2026-12-24 13:00:00 missing ['005390.KS', '052670.KQ', '084180.KQ', '088340.KQ', '097780.KQ', '121850.KQ', '126730.KQ', '138580.KQ', '145170.KQ', '199430.KQ', '222810.KQ', '278470.KS', '282690.KS', '299900.KQ', '398120.KQ', '413390.KQ', '420570.KQ', '440290.KQ', '457370.KQ', '458650.KQ', '461300.KQ', '473980.KQ', '475150.KS', '476080.KQ', '484870.KS', '489790.KS']
