@@ -1,6 +1,6 @@
-$TEM: 1h data not available for startTime=1718371800 and endTime=1798370675. The requested range must be within the last 730 days.
-Traceback (most recent call last):
-  File "/home/runner/work/leader-screener/leader-screener/backtest/pick_us_intraday.py", line 17, in <module>
-    x.index = x.index.tz_convert("UTC")
-              ^^^^^^^^^^^^^^^^^^
-AttributeError: 'Index' object has no attribute 'tz_convert'
+m60 TEM 4112 2025-12-26 09:00:00+00:00 2026-12-24 21:00:00+00:00
+m60 SDGR 3664 2025-12-26 13:00:00+00:00 2026-12-24 19:00:00+00:00
+m5 TEM 8291 2026-10-01 08:00:00+00:00 2026-12-24 21:55:00+00:00
+m5 SDGR 5640 2026-10-01 08:00:00+00:00 2026-12-24 19:30:00+00:00
+d1 TEM 635 2024-06-14 04:00:00+00:00 2026-12-24 05:00:00+00:00
+d1 SDGR 753 2023-12-26 05:00:00+00:00 2026-12-24 05:00:00+00:00
