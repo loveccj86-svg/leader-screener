@@ -1047,9 +1047,9 @@ function renderStreak(){
 const mkOf=k=>/^KOS/.test(k||'KOSPI200')?'KR':'US';
 const curM=()=>SV.view==='ip'?'KR':['br','kj','en','dd'].includes(SV.view)?W.m:mkOf(S.idx);
 const NEAR={
-  sw(b,m){ const kr=m==='KR', d=SW.data||{};   // 다음 하락이면 3일째·4일째 신호가 되는 종목 = 2일 이상 연속하락 중
-    return ['2일 이상 연속하락 중',[...(d.always||[]).filter(t=>/\.K[SQ]$/.test(t.symbol)===kr),
-      ...Object.entries(d.indexes||{}).filter(([k])=>mkOf(k)===m).flatMap(([,b])=>[...(b.top||[]),...(b.surge||[])])].filter(t=>(t.streak||0)>=2)]; },
+  sw(b,m){ const kr=m==='KR', d=SW.data||{};   // 3일째부터 셈 (Jin 12/30)
+    return ['3일 이상 연속하락 중',[...(d.always||[]).filter(t=>/\.K[SQ]$/.test(t.symbol)===kr),
+      ...Object.entries(d.indexes||{}).filter(([k])=>mkOf(k)===m).flatMap(([,b])=>[...(b.top||[]),...(b.surge||[])])].filter(t=>(t.streak||0)>=3)]; },
   br(b){ return ['EMA20·EMA60 첫 이탈 대기',[...(b.br?.wait||[]),...(b.br?.wait60||[])]]; },
   kj(b){ return ['기준선 120 첫 이탈 근접',(b.kj?.near||[]).filter(r=>(r.next_n??1)===1)]; },
   en(_,m){ const b=(EW.data||{})[m]||{}; return ['엔벨 3종·반토막 선 중 하나라도 근접',(b.rows||[]).filter(r=>EN.LINES.some(l=>EN.state(r,l[0],b.conf||{})==='near'))]; },
