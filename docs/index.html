@@ -207,6 +207,7 @@ html.embed aside{width:100%;transform:none;transition:none;border-left:0}
 .cls{font-size:11.5px;font-weight:600;border-radius:5px;padding:1px 6px}.cls.실적{background:var(--accent-soft);color:var(--accent)}.cls.테마{background:var(--warn-soft);color:var(--warn)}
 .emab{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px}
 .wst td.l{font-weight:500}
+.views .nc{color:#d9480f;font-weight:700;margin-left:4px}.views button[aria-pressed="true"] .nc{color:inherit}
 .views{max-width:100%;overflow-x:auto}.views button{white-space:nowrap}
 .yc .crash{color:var(--bad);font-weight:700}
 .mk{font-size:10.5px;font-weight:600;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
@@ -311,10 +312,10 @@ async function load(){
     return `<button class="tab" role="tab" data-k="${k}" aria-selected="${k===S.idx}">${esc(b.label)}<span class="c">후보 ${n}</span></button>`;}).join('');
   $('#tabs').onclick = e => { const b=e.target.closest('.tab'); if(!b) return; S.idx=b.dataset.k; try{localStorage.setItem('idx',S.idx)}catch(e){}
     document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected', t.dataset.k===S.idx)); rkHide();
-    SV.view==='sv'?renderSurvival():SV.view==='rk'?renderRanks():SV.view==='sw'?renderStreak():render(); };
+    SV.view==='sv'?renderSurvival():SV.view==='rk'?renderRanks():SV.view==='sw'?renderStreak():render(); nearCounts(); };
   let sv0=null; try{sv0=localStorage.getItem('view')}catch(e){}
   setView(['sv','rk','sw','pl','br','kj','en','dd','ip'].includes(sv0)?sv0:'list');
-  loadRanks();
+  loadRanks(); loadNear();
 }
 
 function renderMarkets(){
@@ -695,7 +696,7 @@ function setView(v){
   $('#listWrap').hidden=sv||rk||sw||pl||wv||ip;
   $('#filtersBar').style.display=(sv||rk||sw||pl||wv||ip)?'none':'';
   $('#tabs').style.display=(pl||wv||ip)?'none':'';
-  rkHide();
+  rkHide(); nearCounts();
   if(ip) loadIpo().then(renderIpo);
   else if(v==='en') Promise.all([loadWatch(),loadEntry()]).then(renderEntry);
   else if(wv) loadWatch().then(renderWatch);
@@ -909,7 +910,7 @@ function renderWatch(){
   html+=`<p class="note" style="margin-top:10px">매 스크리닝 실행마다 최근 ${c.log_days??500}거래일 신호와 이후 성과를 다시 계산합니다 (국장 장 마감 후 · 미장 장 마감 후). 감시 대상은 현재 지수 구성 종목 + 과거 주도주라 상장폐지 종목은 빠져 있습니다. 종목명을 누르면 TradingView 차트가 열립니다.</p>`;
   box.innerHTML=html; wbind(); bindSort(box);
 }
-function wbind(){ $('#wWrap').querySelectorAll('button[data-wm]').forEach(b=>b.onclick=()=>{W.m=b.dataset.wm; try{localStorage.setItem('wm',W.m)}catch(e){} SV.view==='en'?renderEntry():renderWatch();}); const z=$('#z240'); if(z) z.onchange=e=>{W.z240=e.target.checked; try{localStorage.setItem('z240',W.z240?'1':'0')}catch(e){} renderWatch();}; const lv=$('#ddLive'); if(lv) lv.onchange=e=>{W.live=e.target.checked; renderWatch();}; }
+function wbind(){ nearCounts(); $('#wWrap').querySelectorAll('button[data-wm]').forEach(b=>b.onclick=()=>{W.m=b.dataset.wm; try{localStorage.setItem('wm',W.m)}catch(e){} SV.view==='en'?renderEntry():renderWatch();}); const z=$('#z240'); if(z) z.onchange=e=>{W.z240=e.target.checked; try{localStorage.setItem('z240',W.z240?'1':'0')}catch(e){} renderWatch();}; const lv=$('#ddLive'); if(lv) lv.onchange=e=>{W.live=e.target.checked; renderWatch();}; }
 
 // ---------- 과거 주도주 (리서치 2026-12-02 · 연도별 지수 장세 · 테마 장세) ----------
 const PL={data:null,m:'ALL',by:'trough',reg:'',cyc:'',all:false,q:''};
@@ -1042,8 +1043,33 @@ function renderStreak(){
   <tbody>${rows||'<tr><td colspan="12" class="l sub">신호 없음</td></tr>'}</tbody></table></div>`;
   $('#swAll').onchange=e=>{SW.all=e.target.checked;renderStreak()};
 }
+// ---------- 감시 탭 옆 근접 종목 수 — 지금 보고 있는 시장(국장/미장) 기준, 같은 종목은 한 번만, 0이면 표시 안 함 ----------
+const mkOf=k=>/^KOS/.test(k||'KOSPI200')?'KR':'US';
+const curM=()=>SV.view==='ip'?'KR':['br','kj','en','dd'].includes(SV.view)?W.m:mkOf(S.idx);
+const NEAR={
+  sw(b,m){ const kr=m==='KR', d=SW.data||{};   // 다음 하락이면 3일째·4일째 신호가 되는 종목 = 2일 이상 연속하락 중
+    return ['2일 이상 연속하락 중',[...(d.always||[]).filter(t=>/\.K[SQ]$/.test(t.symbol)===kr),
+      ...Object.entries(d.indexes||{}).filter(([k])=>mkOf(k)===m).flatMap(([,b])=>[...(b.top||[]),...(b.surge||[])])].filter(t=>(t.streak||0)>=2)]; },
+  br(b){ return ['EMA20·EMA60 첫 이탈 대기',[...(b.br?.wait||[]),...(b.br?.wait60||[])]]; },
+  kj(b){ return ['기준선 120 첫 이탈 근접',(b.kj?.near||[]).filter(r=>(r.next_n??1)===1)]; },
+  en(_,m){ const b=(EW.data||{})[m]||{}; return ['엔벨 3종·반토막 선 중 하나라도 근접',(b.rows||[]).filter(r=>EN.LINES.some(l=>EN.state(r,l[0],b.conf||{})==='near'))]; },
+  dd(b){ return ['-50% / -55% 근접'+(W.z240?' (240일선 겹침만)':''),[...(b.dd?.near50||[]),...(b.dd?.near55||[])].filter(v=>!W.z240||v.e240_zone||v.e240_zone_now)]; },
+  ip(_,m){ return ['다음 선까지 10% 안 (근접·접근)',m!=='KR'?[]:((IP.data||{}).rows||[]).filter(r=>r.state==='근접'||r.state==='접근')]; },
+};
+function nearCounts(){ const m=curM();
+  document.querySelectorAll('#views2 button[data-v]').forEach(b=>{ const f=NEAR[b.dataset.v]; if(!f) return;
+    const [why,rows]=f((W.data||{})[m]||{},m), u=[...new Map(rows.map(r=>[r.sym||r.symbol,r.name||r.sym||r.symbol])).values()];
+    b.querySelector('.nc')?.remove(); b.removeAttribute('title'); if(!u.length) return;
+    b.insertAdjacentHTML('beforeend',`<span class="nc">(${u.length})</span>`);
+    b.title=`${m==='KR'?'국장':'미장'} · ${why} ${u.length}종목\n${u.slice(0,15).join(', ')}${u.length>15?` 외 ${u.length-15}`:''}`; }); }
+function loadNear(){ for(const f of [loadStreak,loadWatch,loadEntry,loadIpo]) f().then(nearCounts); }
 $('#views').onclick=e=>{const b=e.target.closest('button[data-v]'); if(b) setView(b.dataset.v);};
-$('#views2').onclick=e=>{const b=e.target.closest('button[data-v]'); if(b) setView(b.dataset.v);};
+$('#views2').onclick=e=>{const b=e.target.closest('button[data-v]'); if(!b) return; const v=b.dataset.v, m=curM();
+  // 보던 시장 그대로 옮겨 감 (괄호 숫자와 눌러서 나온 목록이 같은 시장이 되게)
+  if(v==='sw'){ if(mkOf(S.idx)!==m){ const t=[...document.querySelectorAll('.tab')].find(x=>mkOf(x.dataset.k)===m); if(t){ S.idx=t.dataset.k; try{localStorage.setItem('idx',S.idx)}catch(e){}
+      document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t)); } } }
+  else if(v!=='ip'){ W.m=m; try{localStorage.setItem('wm',m)}catch(e){} }
+  setView(v);};
 $('#toCharts').onclick=e=>{const v=SV.view; const t=['sw','br','kj','en','dd','ip'].includes(v)?v:'all'; e.currentTarget.href='charts.html?tab='+t+(typeof W!=='undefined'&&W.m?'&m='+W.m:'');};
 document.querySelectorAll('header button[data-v]').forEach(b=>b.onclick=()=>setView(b.dataset.v));
 function ddChart(s, d, ib){
