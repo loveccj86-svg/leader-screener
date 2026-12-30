@@ -14,6 +14,7 @@ H = Path(__file__).resolve().parent
 OUT = H / "results_gjb"
 OUT.mkdir(exist_ok=True)
 codes = [x.strip() for x in (H / "gjb_codes.txt").read_text().split() if x.strip()]
+NAME = codes.pop(0)[4:] if codes[0].startswith("OUT=") else "day"   # 첫 줄 OUT=이름 이면 그 이름으로 따로 저장
 last = TL.last_closed_day()
 krx = TL.official(set(codes), True, datetime.fromisoformat(last).date())
 
@@ -64,5 +65,5 @@ with ThreadPoolExecutor(6) as p:
         else:
             bad.append(c)
             print(c, m)
-(OUT / "day.json.gz").write_bytes(gzip.compress(json.dumps({"last": last, "made": datetime.now(TL.KST).strftime("%Y-%m-%d %H:%M"), "bad": bad, "s": S}, separators=(",", ":")).encode(), 9, mtime=0))
+(OUT / f"{NAME}.json.gz").write_bytes(gzip.compress(json.dumps({"last": last, "made": datetime.now(TL.KST).strftime("%Y-%m-%d %H:%M"), "bad": bad, "s": S}, separators=(",", ":")).encode(), 9, mtime=0))
 print("종목", len(S), "실패", bad, last)
