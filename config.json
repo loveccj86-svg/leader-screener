@@ -120,6 +120,15 @@
     "min_amt_kr": 1000000000,
     "bear": 0.4
   },
+  "step3_watch": {
+    "_comment": "240분봉 3단 통과 감시 (screener/step3_watch.py). 일봉 볼밴·엔벨 -10% 하단 → 240분봉 RSI rsi 미만 → MFI mfi 미만. touch_days = 1단 유효 거래일, pass_days = 통과를 화면에 두는 거래일, near = 하단 선 위 이 거리 안이면 60분봉을 미리 받아 둠",
+    "rsi": 30,
+    "mfi": 10,
+    "mfi_reset": 20,
+    "touch_days": 5,
+    "pass_days": 5,
+    "near": 0.05
+  },
   "ipo_watch": {
     "_comment": "신규 상장 급등 → 반토막 감시 (주문 없음). 사양: backtest-ema60 브랜치 backtest/HANDOFF_ipo_watch.md. exclude = 분할 재상장·이전상장 등 신규 상장이 아닌 종목 이름 또는 코드",
     "run_min": 3,
