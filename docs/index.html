@@ -232,7 +232,7 @@ html.embed aside{width:100%;transform:none;transition:none;border-left:0}
   <section class="markets" id="markets"></section>
   <div class="vrow">
     <nav class="views" id="views"><button data-v="list" aria-pressed="true">주도주 후보</button><button data-v="sv" aria-pressed="false">생존 보드</button><button data-v="rk" aria-pressed="false">순위 추이</button></nav>
-    <nav class="views" id="views2"><button data-v="sw" aria-pressed="false">연속하락 감시</button><button data-v="br" aria-pressed="false">신고가 후 첫 이탈</button><button data-v="kj" aria-pressed="false">기준선 120</button><button data-v="en" aria-pressed="false">엔벨·반토막</button><button data-v="s3" aria-pressed="false">240분봉 3단</button><button data-v="dd" aria-pressed="false">고점대비 급락</button><button data-v="ip" aria-pressed="false">신규 상장 급등</button></nav><a class="btn" id="toCharts" href="charts.html" style="text-decoration:none;margin-left:8px">차트로 보기 ↗</a>
+    <nav class="views" id="views2"><button data-v="sw" aria-pressed="false">연속하락 감시</button><button data-v="br" aria-pressed="false">신고가 후 첫 이탈</button><button data-v="kj" aria-pressed="false">기준선 120</button><button data-v="en" aria-pressed="false">엔벨</button><button data-v="hf" aria-pressed="false">반토막</button><button data-v="s3" aria-pressed="false">240분봉 3단</button><button data-v="dd" aria-pressed="false">고점대비 급락</button><button data-v="ip" aria-pressed="false">신규 상장 급등</button></nav><a class="btn" id="toCharts" href="charts.html" style="text-decoration:none;margin-left:8px">차트로 보기 ↗</a>
   </div>
   <nav class="tabs" id="tabs" role="tablist"></nav>
   <div class="filters" id="filtersBar">
@@ -314,7 +314,7 @@ async function load(){
     document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected', t.dataset.k===S.idx)); rkHide();
     SV.view==='sv'?renderSurvival():SV.view==='rk'?renderRanks():SV.view==='sw'?renderStreak():render(); nearCounts(); };
   let sv0=null; try{sv0=localStorage.getItem('view')}catch(e){}
-  setView(['sv','rk','sw','pl','br','kj','en','s3','dd','ip'].includes(sv0)?sv0:'list');
+  setView(['sv','rk','sw','pl','br','kj','en','hf','s3','dd','ip'].includes(sv0)?sv0:'list');
   loadRanks(); loadNear();
 }
 
@@ -691,7 +691,7 @@ const rkHide=()=>{$('#rkPop').hidden=true};
 function setView(v){
   SV.view=v; try{localStorage.setItem('view',v)}catch(e){}
   document.querySelectorAll('button[data-v]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v));
-  const sv=v==='sv', rk=v==='rk', sw=v==='sw', pl=v==='pl', wv=['br','kj','en','s3','dd'].includes(v), ip=v==='ip';
+  const sv=v==='sv', rk=v==='rk', sw=v==='sw', pl=v==='pl', wv=['br','kj','en','hf','s3','dd'].includes(v), ip=v==='ip';
   $('#svWrap').hidden=!sv; $('#rkWrap').hidden=!rk; $('#swWrap').hidden=!sw; $('#plWrap').hidden=!pl; $('#wWrap').hidden=!wv; $('#ipWrap').hidden=!ip;
   $('#listWrap').hidden=sv||rk||sw||pl||wv||ip;
   $('#filtersBar').style.display=(sv||rk||sw||pl||wv||ip)?'none':'';
@@ -699,7 +699,7 @@ function setView(v){
   $('#toCharts').style.display=v==='s3'?'none':'';
   rkHide(); nearCounts();
   if(ip) loadIpo().then(renderIpo);
-  else if(v==='en') Promise.all([loadWatch(),loadEntry()]).then(renderEntry);
+  else if(v==='en'||v==='hf') Promise.all([loadWatch(),loadEntry(),loadWeek()]).then(renderEntry);
   else if(v==='s3') Promise.all([loadWatch(),loadStep3()]).then(renderStep3);
   else if(wv) loadWatch().then(renderWatch);
   else if(pl) loadPast().then(renderPast);
@@ -762,14 +762,45 @@ async function loadEntry(){ if(EW.data) return EW.data;
   try{ const r=await fetch('data/entry.json',{cache:'no-store'}); if(!r.ok) throw 0; EW.data=await r.json(); }catch(e){ EW.data={}; }
   return EW.data; }
 const wamt=v=>v==null?'–':W.m==='US'?(v>=1e9?`$${(v/1e9).toFixed(1)}B`:`$${Math.round(v/1e6)}M`):(v>=1e12?(v/1e12).toFixed(1)+'조':Math.round(v/1e8).toLocaleString()+'억');
+// 주봉 엔벨 (screener/week_env.py → data/week_env.json · 국장 시총 1~200위)
+const WE={data:null};
+async function loadWeek(){ if(WE.data) return WE.data;
+  try{ const r=await fetch('data/week_env.json',{cache:'no-store'}); if(!r.ok) throw 0; WE.data=await r.json(); }catch(e){ WE.data={}; }
+  return WE.data; }
+const weSt=(r,k,c)=>{ const x=(r.ln||{})[k]; return !x?null:x.dist<0?'below':x.dist<((c||{}).near??0.05)?'near':null; };
+function renderWeek(box,btn,tf){
+  const b=W.m==='KR'?(WE.data||{}).KR:null, S=EN.S, k=S.wl;
+  let html=`<div class="svchips" style="margin-bottom:8px">${btn('data-wm="KR"',W.m==='KR','국장')}${btn('data-wm="US"',W.m==='US','미장')}
+    <span class="sub" style="margin-left:8px">${b?`기준일 ${esc(b.asof)}${b.live?` · <b class="pos">장중 갱신 ${esc(b.live.at)}</b>`:''} · 시총 1~${b.conf.top}위 중 ${b.universe}종목`:''}</span></div>${tf}`;
+  const end=()=>{ box.innerHTML=html; wbind(); bindSort(box); box.querySelectorAll('[data-tf]').forEach(x=>x.onclick=()=>{ S.tf=x.dataset.tf; EN.save(); renderEntry(); });
+    box.querySelectorAll('[data-wl]').forEach(x=>x.onclick=()=>{ S.wl=x.dataset.wl; EN.save(); renderEntry(); }); };
+  if(!b){ html+=`<div class="tablewrap"><div class="empty">${W.m==='US'?'주봉 엔벨은 국장(시총 1~200위)만 봅니다.':'주봉 엔벨 데이터가 아직 없습니다. 다음 스크리닝 실행부터 표시됩니다.'}</div></div>`; end(); return; }
+  const c=b.conf, L=EN.WLINES.find(l=>l[0]===k), pick=(q,s)=>b.rows.filter(r=>weSt(r,q,c)===s), nr=Math.round(c.near*100);
+  html+=`<div class="svchips">${EN.WLINES.map(([q,t])=>btn(`data-wl="${q}"`,k===q,`${t} <span style="opacity:.75;font-size:11px">근접 ${pick(q,'near').length} · 선 아래 ${pick(q,'below').length}</span>`)).join('')}</div>
+    <div class="wdef"><b>주봉 ${L[1]}</b> (${L[2]}) — 코스피·코스닥 시가총액 1~${c.top}위 중 가격이 선 위 <b>${nr}% 미만</b>으로 다가온 종목. 신고가 조건은 없습니다. 우선주·ETF·스팩·리츠는 뺐습니다.
+      <b>걸 가격</b>은 직전 주까지 끝난 주봉의 이동평균으로 만들어 ${esc(b.week)}에 시작하는 주 내내 같습니다. 진행 중인 주까지 넣어 그리는 차트의 선과는 조금 다를 수 있습니다.</div>`;
+  const head=bl=>`<th>#</th><th class="l">종목</th><th>시총 순위</th><th>시총</th><th>걸 가격</th><th>${bl?'선 대비':'남은 거리'}</th><th>현재가</th>${bl?'<th>선 아래로</th>':''}<th>52주 고점대비</th><th class="l">시장</th>`;
+  const row=bl=>(r,i)=>{ const x=r.ln[k]; return `<tr><td>${i+1}</td><td class="l">${wname(r)}${!bl&&x.touch?' <span class="tag warn" title="이번 주 저가가 선에 닿았고 지금은 선 위">이번 주 닿음</span>':''}</td><td class="mono">${r.rank}위</td><td class="mono">${wcap(r.cap)}</td>
+    <td class="mono"><b>${wn(x.lv)}</b></td><td class="mono">${bl?wp(x.dist):`<b>${wp(-x.dist)}</b>`}</td><td class="mono">${wn(r.close)}</td>${bl?`<td class="mono">${x.below}주째</td>`:''}<td class="mono">${wp(r.close/r.hi52-1)}</td><td class="l"><span class="sub">${esc(r.src)}</span></td></tr>`; };
+  const near=pick(k,'near').sort((a,z)=>a.ln[k].dist-z.ln[k].dist), below=pick(k,'below').sort((a,z)=>z.ln[k].dist-a.ln[k].dist);
+  html+=`<div class="wh"><h3>근접</h3><span class="sub">${near.length}종목 · 가까운 순</span></div>`+wtable(head(0),near.map(row(0)).join(''),'지금 해당 종목이 없습니다.')
+    +`<div class="wh"><h3>이미 선 아래</h3><span class="sub">${below.length}종목 · 선에 가까운 순</span></div>`+wtable(head(1),below.map(row(1)).join(''),'지금 해당 종목이 없습니다.');
+  if((b.missing||[]).length) html+=`<p class="note" style="margin-top:10px">거래정지이거나 시세를 받지 못해 빠진 종목: ${esc(b.missing.join(', '))}</p>`;
+  end();
+}
 function renderEntry(){
+  const kind=SV.view==='hf'?'hf':'en'; EN.pick(kind);
   const box=$('#wWrap'), b=(EW.data||{})[W.m], S=EN.S;
   const btn=(at,on,t)=>`<button ${at} aria-pressed="${on}">${t}</button>`;
+  const tf=kind==='en'?`<div class="svchips">${btn('data-tf="d"',S.tf!=='w','일봉')}${btn('data-tf="w"',S.tf==='w','주봉')}</div>`:'';
+  $('#toCharts').style.display=kind==='en'&&S.tf==='w'?'none':'';
+  if(kind==='en'&&S.tf==='w') return renderWeek(box,btn,tf);
   let html=`<div class="svchips" style="margin-bottom:8px">${btn('data-wm="KR"',W.m==='KR','국장')}${btn('data-wm="US"',W.m==='US','미장')}
     <span class="sub" style="margin-left:8px">${b?`기준일 ${esc(b.asof)}${b.live?` · <b class="pos">장중 갱신 ${esc(b.live.at)}</b>`:''} · 감시 ${b.universe}종목`:''}</span></div>`;
-  if(!b){ box.innerHTML=html+'<div class="tablewrap"><div class="empty">엔벨·반토막 데이터가 아직 없습니다. 다음 스크리닝 실행부터 표시됩니다.</div></div>'; wbind(); return; }
+  if(!b){ box.innerHTML=html+'<div class="tablewrap"><div class="empty">엔벨로프 데이터가 아직 없습니다. 다음 스크리닝 실행부터 표시됩니다.</div></div>'; wbind(); return; }
+  html+=tf;
   const c=b.conf||{}, k=S.line, L=EN.LINES.find(l=>l[0]===k), half=EN.half(k), o=EN.split(b.rows,k,c), near=Math.round((c.near??0.05)*100), grp=W.m==='KR'?'테마':'업종';
-  html+=`<div class="svchips">${EN.bar(b.rows,c,btn)}</div>
+  html+=`<div class="svchips">${EN.bar(b.rows,c,btn,kind)}</div>
     <div class="svchips"><span class="sub">대장주 기준</span>${EN.keyBar(btn)}<span class="sub">${S.keys.length>1?`켠 기준이 같은 ${grp} 안에서 모두 1~3등인 종목`:S.keys?`${grp} 안에서 1~3등`:'기준을 켜면 대장주를 따로 묶습니다'}</span>
       <span style="flex:1"></span>${btn('data-eno',S.old,`${S.old?'✓ ':''}오래된 이탈도 보기`)}</div>
     <div class="wdef"><b>${L[1]}</b> (${L[2]}) — <b>역사적 신고가</b>를 새로 쓴 뒤 이 가격에 <b>처음</b> 닿는 자리만. <b>근접</b> = 아직 안 닿았고 가격이 선 위 ${near}% 안 · <b>이탈</b> = 장중 저가가 선에 닿음(최근 ${c.broke_days??20}거래일). 종가가 선 위로 올라오면 다음 날부터 빠지고, 신고가를 다시 쓰면 새로 셉니다.
@@ -783,7 +814,7 @@ function renderEntry(){
       <td class="mono">${esc(r.ath.d)}</td><td class="mono">${wn(r.ath.p)}</td><td class="mono">${wp(r.close/r.ath.p-1)}</td><td class="mono">${wp(r.ret,0)}</td><td class="mono">${wamt(r.amt)}</td>${ld?`<td class="l">${th(r)}</td>`:''}<td class="l">${wsrc(r)}</td></tr>`; };
   for(const [g,t,rows] of EN.blocks(o)){ const bk=g[1]==='b', ld=g[0]==='l';
     html+=`<div class="wh"><h3>${t}</h3><span class="sub">${rows.length}종목 · 시가총액 큰 순</span></div>`+wtable(head(bk,ld),rows.map(row(bk,ld)).join(''),'지금 해당 종목이 없습니다.'); }
-  box.innerHTML=html; wbind(); bindSort(box); EN.bind(box,renderEntry);
+  box.innerHTML=html; wbind(); bindSort(box); EN.bind(box,renderEntry); box.querySelectorAll('[data-tf]').forEach(x=>x.onclick=()=>{ S.tf=x.dataset.tf; EN.save(); renderEntry(); });
 }
 // ---------- 240분봉 3단 통과 (screener/step3_watch.py → data/step3.json · 주문 연결 없음) ----------
 const S3={data:null};
@@ -944,7 +975,7 @@ function renderWatch(){
   html+=`<p class="note" style="margin-top:10px">매 스크리닝 실행마다 최근 ${c.log_days??500}거래일 신호와 이후 성과를 다시 계산합니다 (국장 장 마감 후 · 미장 장 마감 후). 감시 대상은 현재 지수 구성 종목 + 과거 주도주라 상장폐지 종목은 빠져 있습니다. 종목명을 누르면 TradingView 차트가 열립니다.</p>`;
   box.innerHTML=html; wbind(); bindSort(box);
 }
-function wbind(){ nearCounts(); $('#wWrap').querySelectorAll('button[data-wm]').forEach(b=>b.onclick=()=>{W.m=b.dataset.wm; try{localStorage.setItem('wm',W.m)}catch(e){} SV.view==='en'?renderEntry():SV.view==='s3'?renderStep3():renderWatch();}); const z=$('#z240'); if(z) z.onchange=e=>{W.z240=e.target.checked; try{localStorage.setItem('z240',W.z240?'1':'0')}catch(e){} renderWatch();}; const lv=$('#ddLive'); if(lv) lv.onchange=e=>{W.live=e.target.checked; renderWatch();}; }
+function wbind(){ nearCounts(); $('#wWrap').querySelectorAll('button[data-wm]').forEach(b=>b.onclick=()=>{W.m=b.dataset.wm; try{localStorage.setItem('wm',W.m)}catch(e){} SV.view==='en'||SV.view==='hf'?renderEntry():SV.view==='s3'?renderStep3():renderWatch();}); const z=$('#z240'); if(z) z.onchange=e=>{W.z240=e.target.checked; try{localStorage.setItem('z240',W.z240?'1':'0')}catch(e){} renderWatch();}; const lv=$('#ddLive'); if(lv) lv.onchange=e=>{W.live=e.target.checked; renderWatch();}; }
 
 // ---------- 과거 주도주 (리서치 2026-12-02 · 연도별 지수 장세 · 테마 장세) ----------
 const PL={data:null,m:'ALL',by:'trough',reg:'',cyc:'',all:false,q:''};
@@ -1079,14 +1110,16 @@ function renderStreak(){
 }
 // ---------- 감시 탭 옆 근접 종목 수 — 지금 보고 있는 시장(국장/미장) 기준, 같은 종목은 한 번만, 0이면 표시 안 함 ----------
 const mkOf=k=>/^KOS/.test(k||'KOSPI200')?'KR':'US';
-const curM=()=>SV.view==='ip'?'KR':['br','kj','en','s3','dd'].includes(SV.view)?W.m:mkOf(S.idx);
+const curM=()=>SV.view==='ip'?'KR':['br','kj','en','hf','s3','dd'].includes(SV.view)?W.m:mkOf(S.idx);
 const NEAR={
   sw(b,m){ const kr=m==='KR', d=SW.data||{};   // 3일째부터 셈 (Jin 12/30)
     return ['3일 이상 연속하락 중',[...(d.always||[]).filter(t=>/\.K[SQ]$/.test(t.symbol)===kr),
       ...Object.entries(d.indexes||{}).filter(([k])=>mkOf(k)===m).flatMap(([,b])=>[...(b.top||[]),...(b.surge||[])])].filter(t=>(t.streak||0)>=3)]; },
   br(b){ return ['EMA20·EMA60 첫 이탈 대기',[...(b.br?.wait||[]),...(b.br?.wait60||[])]]; },
   kj(b){ return ['기준선 120 첫 이탈 근접',(b.kj?.near||[]).filter(r=>(r.next_n??1)===1)]; },
-  en(_,m){ const b=(EW.data||{})[m]||{}; return ['엔벨 3종·반토막 선 중 하나라도 근접',(b.rows||[]).filter(r=>EN.LINES.some(l=>EN.state(r,l[0],b.conf||{})==='near'))]; },
+  en(_,m){ const b=(EW.data||{})[m]||{}, w=m==='KR'?(WE.data||{}).KR||{}:{}; return [m==='KR'?'일봉 엔벨 3종·주봉 엔벨 2종 중 하나라도 근접':'일봉 엔벨 3종 중 하나라도 근접',
+    [...(b.rows||[]).filter(r=>EN.of('en').some(l=>EN.state(r,l[0],b.conf||{})==='near')),...(w.rows||[]).filter(r=>EN.WLINES.some(l=>weSt(r,l[0],w.conf)==='near'))]]; },
+  hf(_,m){ const b=(EW.data||{})[m]||{}; return ['고점 -50%·-55% 근접',(b.rows||[]).filter(r=>EN.of('hf').some(l=>EN.state(r,l[0],b.conf||{})==='near'))]; },
   s3(_,m){ return ['1·2단 통과 (MFI 10 대기)',(((S3.data||{})[m]||{}).rows||[]).filter(r=>r.stage==='wait_mfi')]; },
   dd(b){ return ['-50% / -55% 근접'+(W.z240?' (240일선 겹침만)':''),[...(b.dd?.near50||[]),...(b.dd?.near55||[])].filter(v=>!W.z240||v.e240_zone||v.e240_zone_now)]; },
   ip(_,m){ return ['다음 선까지 10% 안 (근접·접근)',m!=='KR'?[]:((IP.data||{}).rows||[]).filter(r=>r.state==='근접'||r.state==='접근')]; },
@@ -1097,7 +1130,7 @@ function nearCounts(){ const m=curM();
     b.querySelector('.nc')?.remove(); b.removeAttribute('title'); if(!u.length) return;
     b.insertAdjacentHTML('beforeend',`<span class="nc">(${u.length})</span>`);
     b.title=`${m==='KR'?'국장':'미장'} · ${why} ${u.length}종목\n${u.slice(0,15).join(', ')}${u.length>15?` 외 ${u.length-15}`:''}`; }); }
-function loadNear(){ for(const f of [loadStreak,loadWatch,loadEntry,loadStep3,loadIpo]) f().then(nearCounts); }
+function loadNear(){ for(const f of [loadStreak,loadWatch,loadEntry,loadWeek,loadStep3,loadIpo]) f().then(nearCounts); }
 $('#views').onclick=e=>{const b=e.target.closest('button[data-v]'); if(b) setView(b.dataset.v);};
 $('#views2').onclick=e=>{const b=e.target.closest('button[data-v]'); if(!b) return; const v=b.dataset.v, m=curM();
   // 보던 시장 그대로 옮겨 감 (괄호 숫자와 눌러서 나온 목록이 같은 시장이 되게)
@@ -1105,7 +1138,7 @@ $('#views2').onclick=e=>{const b=e.target.closest('button[data-v]'); if(!b) retu
       document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t)); } } }
   else if(v!=='ip'){ W.m=m; try{localStorage.setItem('wm',m)}catch(e){} }
   setView(v);};
-$('#toCharts').onclick=e=>{const v=SV.view; const t=['sw','br','kj','en','dd','ip'].includes(v)?v:'all'; e.currentTarget.href='charts.html?tab='+t+(typeof W!=='undefined'&&W.m?'&m='+W.m:'');};
+$('#toCharts').onclick=e=>{const v=SV.view; const t=v==='hf'?'en':['sw','br','kj','en','dd','ip'].includes(v)?v:'all'; e.currentTarget.href='charts.html?tab='+t+(typeof W!=='undefined'&&W.m?'&m='+W.m:'');};
 document.querySelectorAll('header button[data-v]').forEach(b=>b.onclick=()=>setView(b.dataset.v));
 function ddChart(s, d, ib){
   if(!ib||!d.dd||!ib.series) return '';
