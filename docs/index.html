@@ -762,26 +762,26 @@ async function loadEntry(){ if(EW.data) return EW.data;
   try{ const r=await fetch('data/entry.json',{cache:'no-store'}); if(!r.ok) throw 0; EW.data=await r.json(); }catch(e){ EW.data={}; }
   return EW.data; }
 const wamt=v=>v==null?'–':W.m==='US'?(v>=1e9?`$${(v/1e9).toFixed(1)}B`:`$${Math.round(v/1e6)}M`):(v>=1e12?(v/1e12).toFixed(1)+'조':Math.round(v/1e8).toLocaleString()+'억');
-// 주봉 엔벨 (screener/week_env.py → data/week_env.json · 국장 시총 1~200위)
+// 주봉 엔벨 (screener/week_env.py → data/week_env.json · 국장·미장 시총 1~200위)
 const WE={data:null};
 async function loadWeek(){ if(WE.data) return WE.data;
   try{ const r=await fetch('data/week_env.json',{cache:'no-store'}); if(!r.ok) throw 0; WE.data=await r.json(); }catch(e){ WE.data={}; }
   return WE.data; }
 const weSt=(r,k,c)=>{ const x=(r.ln||{})[k]; return !x?null:x.dist<0?'below':x.dist<((c||{}).near??0.05)?'near':null; };
 function renderWeek(box,btn,tf){
-  const b=W.m==='KR'?(WE.data||{}).KR:null, S=EN.S, k=S.wl;
+  const b=(WE.data||{})[W.m], kr=W.m==='KR', S=EN.S, k=S.wl;
   let html=`<div class="svchips" style="margin-bottom:8px">${btn('data-wm="KR"',W.m==='KR','국장')}${btn('data-wm="US"',W.m==='US','미장')}
     <span class="sub" style="margin-left:8px">${b?`기준일 ${esc(b.asof)}${b.live?` · <b class="pos">장중 갱신 ${esc(b.live.at)}</b>`:''} · 시총 1~${b.conf.top}위 중 ${b.universe}종목`:''}</span></div>${tf}`;
   const end=()=>{ box.innerHTML=html; wbind(); bindSort(box); box.querySelectorAll('[data-tf]').forEach(x=>x.onclick=()=>{ S.tf=x.dataset.tf; EN.save(); renderEntry(); });
     box.querySelectorAll('[data-wl]').forEach(x=>x.onclick=()=>{ S.wl=x.dataset.wl; EN.save(); renderEntry(); }); };
-  if(!b){ html+=`<div class="tablewrap"><div class="empty">${W.m==='US'?'주봉 엔벨은 국장(시총 1~200위)만 봅니다.':'주봉 엔벨 데이터가 아직 없습니다. 다음 스크리닝 실행부터 표시됩니다.'}</div></div>`; end(); return; }
+  if(!b){ html+=`<div class="tablewrap"><div class="empty">주봉 엔벨 데이터가 아직 없습니다. 다음 스크리닝 실행부터 표시됩니다.</div></div>`; end(); return; }
   const c=b.conf, L=EN.WLINES.find(l=>l[0]===k), pick=(q,s)=>b.rows.filter(r=>weSt(r,q,c)===s), nr=Math.round(c.near*100);
   html+=`<div class="svchips">${EN.WLINES.map(([q,t])=>btn(`data-wl="${q}"`,k===q,`${t} <span style="opacity:.75;font-size:11px">근접 ${pick(q,'near').length} · 선 아래 ${pick(q,'below').length}</span>`)).join('')}</div>
-    <div class="wdef"><b>주봉 ${L[1]}</b> (${L[2]}) — 코스피·코스닥 시가총액 1~${c.top}위 중 가격이 선 위 <b>${nr}% 미만</b>으로 다가온 종목. 신고가 조건은 없습니다. 우선주·ETF·스팩·리츠는 뺐습니다.
+    <div class="wdef"><b>주봉 ${L[1]}</b> (${L[2]}) — ${kr?'코스피·코스닥':'S&P 500·나스닥 100 종목의'} 시가총액 1~${c.top}위 중 가격이 선 위 <b>${nr}% 미만</b>으로 다가온 종목. 신고가 조건은 없습니다. ${kr?'우선주·ETF·스팩·리츠는 뺐습니다.':'두 지수에 없는 종목(TSMC 등)은 들어가지 않습니다.'}
       <b>걸 가격</b>은 직전 주까지 끝난 주봉의 이동평균으로 만들어 ${esc(b.week)}에 시작하는 주 내내 같습니다. 진행 중인 주까지 넣어 그리는 차트의 선과는 조금 다를 수 있습니다.</div>`;
-  const head=bl=>`<th>#</th><th class="l">종목</th><th>시총 순위</th><th>시총</th><th>걸 가격</th><th>${bl?'선 대비':'남은 거리'}</th><th>현재가</th>${bl?'<th>선 아래로</th>':''}<th>52주 고점대비</th><th class="l">시장</th>`;
+  const head=bl=>`<th>#</th><th class="l">종목</th><th>시총 순위</th><th>시총</th><th>걸 가격</th><th>${bl?'선 대비':'남은 거리'}</th><th>현재가</th>${bl?'<th>선 아래로</th>':''}<th>52주 고점대비</th><th class="l">${kr?'시장':'출처'}</th>`;
   const row=bl=>(r,i)=>{ const x=r.ln[k]; return `<tr><td>${i+1}</td><td class="l">${wname(r)}${!bl&&x.touch?' <span class="tag warn" title="이번 주 저가가 선에 닿았고 지금은 선 위">이번 주 닿음</span>':''}</td><td class="mono">${r.rank}위</td><td class="mono">${wcap(r.cap)}</td>
-    <td class="mono"><b>${wn(x.lv)}</b></td><td class="mono">${bl?wp(x.dist):`<b>${wp(-x.dist)}</b>`}</td><td class="mono">${wn(r.close)}</td>${bl?`<td class="mono">${x.below}주째</td>`:''}<td class="mono">${wp(r.close/r.hi52-1)}</td><td class="l"><span class="sub">${esc(r.src)}</span></td></tr>`; };
+    <td class="mono"><b>${wn(x.lv)}</b></td><td class="mono">${bl?wp(x.dist):`<b>${wp(-x.dist)}</b>`}</td><td class="mono">${wn(r.close)}</td>${bl?`<td class="mono">${x.below}주째</td>`:''}<td class="mono">${wp(r.close/r.hi52-1)}</td><td class="l">${wsrc(r)}</td></tr>`; };
   const near=pick(k,'near').sort((a,z)=>a.ln[k].dist-z.ln[k].dist), below=pick(k,'below').sort((a,z)=>z.ln[k].dist-a.ln[k].dist);
   html+=`<div class="wh"><h3>근접</h3><span class="sub">${near.length}종목 · 가까운 순</span></div>`+wtable(head(0),near.map(row(0)).join(''),'지금 해당 종목이 없습니다.')
     +`<div class="wh"><h3>이미 선 아래</h3><span class="sub">${below.length}종목 · 선에 가까운 순</span></div>`+wtable(head(1),below.map(row(1)).join(''),'지금 해당 종목이 없습니다.');
@@ -1117,7 +1117,7 @@ const NEAR={
       ...Object.entries(d.indexes||{}).filter(([k])=>mkOf(k)===m).flatMap(([,b])=>[...(b.top||[]),...(b.surge||[])])].filter(t=>(t.streak||0)>=3)]; },
   br(b){ return ['EMA20·EMA60 첫 이탈 대기',[...(b.br?.wait||[]),...(b.br?.wait60||[])]]; },
   kj(b){ return ['기준선 120 첫 이탈 근접',(b.kj?.near||[]).filter(r=>(r.next_n??1)===1)]; },
-  en(_,m){ const b=(EW.data||{})[m]||{}, w=m==='KR'?(WE.data||{}).KR||{}:{}; return [m==='KR'?'일봉 엔벨 3종·주봉 엔벨 2종 중 하나라도 근접':'일봉 엔벨 3종 중 하나라도 근접',
+  en(_,m){ const b=(EW.data||{})[m]||{}, w=(WE.data||{})[m]||{}; return ['일봉 엔벨 3종·주봉 엔벨 2종 중 하나라도 근접',
     [...(b.rows||[]).filter(r=>EN.of('en').some(l=>EN.state(r,l[0],b.conf||{})==='near')),...(w.rows||[]).filter(r=>EN.WLINES.some(l=>weSt(r,l[0],w.conf)==='near'))]]; },
   hf(_,m){ const b=(EW.data||{})[m]||{}; return ['고점 -50%·-55% 근접',(b.rows||[]).filter(r=>EN.of('hf').some(l=>EN.state(r,l[0],b.conf||{})==='near'))]; },
   s3(_,m){ return ['1·2단 통과 (MFI 10 대기)',(((S3.data||{})[m]||{}).rows||[]).filter(r=>r.stage==='wait_mfi')]; },

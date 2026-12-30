@@ -205,12 +205,13 @@ if __name__ == "__main__":
             print("240분봉 3단 감시", step3_watch.refresh_live(m.upper()))
         except Exception as e:  # noqa: BLE001
             print(f"!!! 240분봉 3단 감시 장중 갱신 실패: {e}")
+        from . import week_env
+        try:   # 주봉 엔벨: 선 근처 종목의 거리를 현재가로 다시 계산
+            print("주봉 엔벨 감시", week_env.refresh_live(quotes_us if m.upper() == "US" else quotes_kr, m.upper()))
+        except Exception as e:  # noqa: BLE001
+            print(f"!!! 주봉 엔벨 감시 장중 갱신 실패: {e}")
         if m.upper() == "KR":
-            from . import ipo_watch, week_env
-            try:   # 주봉 엔벨: 선 근처 종목의 거리를 현재가로 다시 계산
-                print("주봉 엔벨 감시", week_env.refresh_live(quotes_kr))
-            except Exception as e:  # noqa: BLE001
-                print(f"!!! 주봉 엔벨 감시 장중 갱신 실패: {e}")
+            from . import ipo_watch
             try:   # 신규 상장 반토막 감시도 현재가로 상태·터치 다시 계산
                 print("신규 상장 감시", ipo_watch.refresh_live(quotes_kr, update_chart))
             except Exception as e:  # noqa: BLE001
