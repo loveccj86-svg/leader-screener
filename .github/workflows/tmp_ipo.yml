@@ -1,0 +1,29 @@
+name: tmp ipo
+on:
+  push:
+    branches: [claude/ipo-bear0]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: python -m tests.test_ipo_watch
+      - run: |
+          python - <<'P'
+          from screener import ipo_watch as w
+          from screener.common import load_config
+          from screener.prices import naver_daily
+          print("BUILD", w.build(load_config()))
+          for c in ("476830", "0158J0"):
+              d = naver_daily(c, count=400); print(c, len(d)); print(d.head(6).to_string())
+          P
+      - run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add docs/data/ipo_watch.json data/ipo_watch_log.json data/ipo_list.csv && git commit -m "ipo 시험 [skip ci]" && git push

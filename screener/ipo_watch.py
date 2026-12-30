@@ -5,6 +5,7 @@
 
 판정은 백테스트(backtest/ipo_crash.py)와 똑같이, 그날까지의 데이터만 쓴다.
   연속 급등: 상장일 종가 > 시초가, 이후 매일 종가 > 전일 종가 → run 일
+    상장일이 음봉·보합이면 둘째 날부터 센다 (2026-12-30 Jin: 제논 같은 종목도 넣기. 화면에 "첫날 음봉" 표시)
   급등폭: 연속 구간 최고가 / 상장일 시가 - 1
   고점: 상장일부터의 러닝 최고가. 저가가 처음 고점×0.5 이하가 된 날(-50% 첫 도달) 이후로 고정
   터치: 그 선 이하 저가 (-55·-60은 -50 첫 도달일부터 찾음). 진입가 = min(그날 시가, 선)
@@ -37,7 +38,8 @@ DEFAULTS = {
     # 분할 재상장·이전상장 등 '신규 상장'이 아닌 것 (이름 또는 6자리 코드)
     "exclude": ["효성화학", "두산퓨얼셀", "솔루스첨단소재", "SK이터닉스", "이지바이오"],
 }
-BACKTEST_NOTE = "백테스트(2015-06~, 49종목): -55% 진입 20일 안 +10% 이상 반등 74%, 바닥 중앙 -62%"
+BACKTEST_NOTE = ("백테스트(2015-06~2026-12, 상장폐지 포함): -55% 진입 뒤 20일 안 +10% 이상 반등 — 첫날 양봉 75%(48종목), "
+                 "첫날 음봉 72%(18종목)")
 
 
 def conf(cfg):
@@ -114,15 +116,15 @@ def analyze(t, o, h, l, c, cf):
     if n < 2:
         return None
     o, h, l, c = (np.asarray(a, float) for a in (o, h, l, c))
-    if not c[0] > o[0]:
-        return None
-    run = 1
-    while run < n and c[run] > c[run - 1]:
-        run += 1
+    s = 0 if c[0] > o[0] else 1          # 첫날이 양봉이 아니면 둘째 날부터
+    e = 1
+    while e < n and c[e] > c[e - 1]:
+        e += 1
+    run = e - s
     if run < int(cf["run_min"]):
         return None
     open0 = o[0]
-    surge = h[:run].max() / open0 - 1
+    surge = h[s:e].max() / open0 - 1
     if surge < float(cf["surge_min"]):
         return None
     f50 = float(cf["levels"][0])
@@ -163,7 +165,7 @@ def analyze(t, o, h, l, c, cf):
     else:
         state = "하락 중"
     return {
-        "run": int(run), "surge": _r(surge), "open0": _r(open0, 0), "peak": _r(pk, 0), "peak_date": t[pki], "peak_i": pki,
+        "run": int(run), "bear0": bool(s), "surge": _r(surge), "open0": _r(open0, 0), "peak": _r(pk, 0), "peak_date": t[pki], "peak_i": pki,
         "levels": {k: _r(v, 0) for k, v in lv.items()}, "touched": touched, "state": state, "next_lv": nxt,
         "dist": _r(dist), "close": _r(close, 0), "dd": _r(close / pk - 1), "days": n, "ended": bool(ended),
     }
@@ -213,7 +215,7 @@ def row_of(sym, name, list_date, a):
     touched = [{k: v for k, v in x.items() if k != "i"} for x in a["touched"]]
     return {
         "symbol": sym, "sym": sym, "name": name, "list_date": list_date, "new_rule": list_date >= NEW_RULE,
-        "run": a["run"], "surge": a["surge"], "cls": surge_cls(a["surge"]), "open0": a["open0"],
+        "run": a["run"], "bear0": a["bear0"], "surge": a["surge"], "cls": surge_cls(a["surge"]), "open0": a["open0"],
         "peak": a["peak"], "peak_date": a["peak_date"], "levels": a["levels"], "touched": touched,
         "state": a["state"], "next_lv": a["next_lv"], "dist": a["dist"], "close": a["close"], "dd": a["dd"],
         "days": a["days"],
@@ -231,7 +233,7 @@ def update_log(log, sym, name, list_date, a, surge):
     for x in a["touched"]:
         key = f"{sym}|{x['lv']}"
         rec = {k: v for k, v in x.items() if k != "i"}
-        rec.update(sym=sym, name=name, list_date=list_date, new_rule=list_date >= NEW_RULE, surge=surge)
+        rec.update(sym=sym, name=name, list_date=list_date, new_rule=list_date >= NEW_RULE, surge=surge, bear0=a["bear0"])
         rec["complete"] = rec.get("r60") is not None
         log[key] = rec
 
