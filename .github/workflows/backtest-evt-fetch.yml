@@ -1,0 +1,37 @@
+name: 행사 전후 일봉 받기
+
+on:
+  push:
+    branches: [backtest-ema60]
+    paths:
+      - backtest/evt_fetch.py
+      - backtest/evt_kr.txt
+      - backtest/evt_run.txt
+      - .github/workflows/backtest-evt-fetch.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: evt-fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q yfinance pandas pyarrow
+      - run: python backtest/evt_fetch.py
+      - run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add backtest/results_evt
+          git diff --cached --quiet && exit 0
+          git commit -qm "행사 전후 일봉 [skip ci]"
+          for i in 1 2 3 4; do git push && exit 0; git pull --rebase; sleep 5; done
+          exit 1
