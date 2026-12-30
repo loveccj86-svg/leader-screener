@@ -120,6 +120,11 @@
     "min_amt_kr": 1000000000,
     "bear": 0.4
   },
+  "week_env": {
+    "_comment": "주봉 엔벨로프 10-10·20-20 하단 근접 감시 (screener/week_env.py, 국장). top = 시가총액 순위, near = 근접 거리(미만)",
+    "top": 200,
+    "near": 0.05
+  },
   "step3_watch": {
     "_comment": "240분봉 3단 통과 감시 (screener/step3_watch.py). 일봉 볼밴·엔벨 -10% 하단 → 240분봉 RSI rsi 미만 → MFI mfi 미만. touch_days = 1단 유효 거래일, pass_days = 통과를 화면에 두는 거래일, near = 하단 선 위 이 거리 안이면 60분봉을 미리 받아 둠",
     "rsi": 30,

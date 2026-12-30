@@ -1,0 +1,20 @@
+name: 주봉 엔벨 시험
+on:
+  push:
+    branches: [claude/week-env]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: python -m tests.test_week_env && python -m screener.week_env && python -c "from screener import step3_watch as s,week_env as w;from screener.intraday import quotes_kr;print('장중 3단 US',s.refresh_live('US'));print('장중 3단 KR',s.refresh_live('KR'));print('장중 주봉',w.refresh_live(quotes_kr))"
+      - run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add docs/data/week_env.json docs/data/step3.json && git commit -m "주봉 엔벨 시험 자료 [skip ci]" && git push
