@@ -11,7 +11,7 @@ import yfinance as yf
 H = Path(__file__).resolve().parent
 OUT = H / "results_msig"
 OUT.mkdir(exist_ok=True)
-CLOSE = {"SPX": 17, "IXIC": 17, "SOX": 17, "USD2X": 17, "N225": 16, "TWII": 14, "SSE": 16, "HSI": 17,
+CLOSE = {"SPX": 16.5, "IXIC": 16.5, "SOX": 16.5, "USD2X": 16.5, "N225": 16, "TWII": 14, "SSE": 16, "HSI": 17,
          "K122630": 16, "K233740": 16, "KS11": 16, "KQ11": 16}  # 거래소 현지 시각, 나머지는 하루가 지나야 끝난 봉
 bad = []
 for ln in (H / "msig_codes.txt").read_text().splitlines():
@@ -33,7 +33,7 @@ for ln in (H / "msig_codes.txt").read_text().splitlines():
     tz = str(d.index.tz)
     now = datetime.now(ZoneInfo(tz))
     d = d[(d.Close > 0) & (d.Open > 0) & (d.High > 0) & (d.Low > 0)]
-    if d.index[-1].strftime("%Y-%m-%d") >= now.strftime("%Y-%m-%d") and now.hour < CLOSE.get(code, 24):
+    if d.index[-1].strftime("%Y-%m-%d") >= now.strftime("%Y-%m-%d") and now.hour + now.minute / 60 < CLOSE.get(code, 24):
         d = d[:-1]
     r = lambda x: round(float(x), 2 if x >= 20 else 4)
     s = {"t": [i.strftime("%Y-%m-%d") for i in d.index]}
