@@ -718,11 +718,11 @@ function renderIpo(){ const d=IP.data||{}, box=$('#ipWrap'), P_=v=>v==null?'–'
   const rows=(d.rows||[]).slice().sort((a,b)=>(/^터치/.test(b.state)-/^터치/.test(a.state))||((a.dist??9)-(b.dist??9)));
   const st=d.stats||{}, sl=['-50','-55','-60'].map(k=>{ const x=st[k]||{}; return `${k}% ${x.n||0}건${x.n20?` (20일 +10%↑ ${Math.round(x.hit10*100)}%)`:''}`; }).join(' · ');
   const cls=s=>/^터치|근접/.test(s)?'color:var(--up);font-weight:700':s==='접근'?'color:#f08c00;font-weight:700':'';
-  box.innerHTML=`<div class="tablewrap" style="padding:10px 14px;font-size:13px"><b>신규 상장 급등 → 반토막 감시</b> <span class="sub">상장 직후 3일+ 연속 급등(+30%↑) 종목을 고점 대비 -50/-55/-60% 선까지 감시 · 주문 연결 없음 ·
+  box.innerHTML=`<div class="tablewrap" style="padding:10px 14px;font-size:13px"><b>신규 상장 급등 → 반토막 감시</b> <span class="sub">상장 직후 3일+ 연속 급등(+30%↑, 첫날이 음봉이면 둘째 날부터) 종목을 고점 대비 -50/-55/-60% 선까지 감시 · 주문 연결 없음 ·
     <a href="charts.html?tab=ip&m=KR">차트로 보기 ↗</a></span><div class="sub" style="margin-top:4px">근거: ${esc(d.note||'')} · 2023-06-26 이후 상장(신제도)은 바닥 중앙 -72%로 더 깊음</div>
     <div class="sub">실전 기록: ${sl}${d.asof?` · 기준일 ${esc(d.asof)}`:''}${d.live?` · 장중 갱신 ${esc(d.live.at)}`:''}</div></div>
   <div class="tablewrap" style="margin-top:8px"><table><thead><tr><th>#</th><th class="l">종목</th><th>상장일</th><th>상태</th><th>다음 선</th><th>남은 거리</th><th>현재가</th><th>고점</th><th>고점대비</th><th>연속 급등</th><th>급등폭</th><th class="l">터치</th></tr></thead><tbody>${
-    rows.map((r,i)=>`<tr><td>${i+1}</td><td class="l"><a href="charts.html?tab=ip&m=KR">${esc(r.name)}</a>${r.new_rule?' <span class="sub">신제도</span>':''}</td><td class="mono">${esc(r.list_date)}</td><td style="${cls(r.state)}">${esc(r.state)}</td>
+    rows.map((r,i)=>`<tr><td>${i+1}</td><td class="l"><a href="charts.html?tab=ip&m=KR">${esc(r.name)}</a>${r.bear0?' <span class="tag warn" title="상장일이 음봉이거나 보합이고 둘째 날부터 연속 급등">첫날 음봉</span>':''}${r.new_rule?' <span class="sub">신제도</span>':''}</td><td class="mono">${esc(r.list_date)}</td><td style="${cls(r.state)}">${esc(r.state)}</td>
       <td>${r.next_lv?esc(r.next_lv)+'% '+W_(r.levels[r.next_lv]):'–'}</td><td class="mono">${r.dist==null?'–':P_(-r.dist)}</td><td class="mono">${W_(r.close)}</td><td class="mono">${W_(r.peak)}</td><td class="mono">${P_(r.dd)}</td>
       <td>${r.run}일</td><td class="mono">${P_(r.surge)}</td><td class="l">${(r.touched||[]).map(x=>`${esc(x.lv)}% ${esc(x.date)}`).join(' · ')||'–'}</td></tr>`).join('')
     ||'<tr><td colspan="12" class="l sub" style="padding:18px">지금 감시 중인 신규 상장주가 없어요. 최근 1년 상장주 중 조건에 맞는 종목이 없거나 감시 기간이 끝났어요.</td></tr>'}</tbody></table></div>`; }
