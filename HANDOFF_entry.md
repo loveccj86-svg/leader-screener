@@ -1,3 +1,23 @@
+# 주봉 엔벨에 미장 추가 (2026-12-30, Jin 요청)
+
+## 한 일
+- 엔벨 → 주봉에 **미장**을 넣었다. 규칙은 국장과 같음(10-10·20-20, 선까지 5% 미만, 신고가 조건 없음, 선 아래는 따로)
+- 대상은 S&P 500·나스닥 100 종목의 시가총액 1~200위. 두 지수에 없는 종목(TSMC 등)은 없고, GOOG 는 GOOGL 과 겹쳐 뺐다
+- 시가총액은 재무 캐시(`data/fundamentals.json`, 며칠 간격 갱신) 값
+- 장 마감 뒤 스크리닝(06:40)과 장중 갱신이 미장도 다시 계산한다. 주말·휴장은 뉴욕 휴장일 달력으로 판단
+- 따로 돌리기 `python -m screener.week_env US`
+
+## 확인
+- NVDA·DELL 의 10주·20주 선이 트레이딩뷰 주봉 종가로 계산한 값과 일치
+
+## 바뀐 파일
+`screener/week_env.py`, `screener/main.py`, `screener/intraday.py`, `docs/index.html`, `config.json`, `tests/test_week_env.py`
+
+## 다음 할 일
+- 없음
+
+---
+
 # 엔벨 / 반토막 탭 분리 + 주봉 엔벨 (2026-12-30, Jin 요청)
 
 ## 한 일

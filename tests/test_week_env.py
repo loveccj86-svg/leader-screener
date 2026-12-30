@@ -17,6 +17,17 @@ def test_week_done():
     assert t("2026-12-24")                              # 12/25 금 휴장
 
 
+def test_us():
+    t = lambda s: we.week_done(pd.Timestamp(s), "US")
+    assert t("2026-12-18") and not t("2026-12-17") and not t("2026-12-30")
+    assert t("2026-12-31") and t("2026-12-24") and not t("2026-11-25")      # 1/1·12/25 휴장, 추수감사절 다음 날은 개장
+    df = pd.DataFrame({"symbol": [f"S{i}" for i in range(5)] + ["GOOG"], "name": "x"})
+    keep, we.read_json = we.read_json, lambda *a: {**{f"S{i}": {"mktcap": i + 1} for i in range(5)}, "GOOG": {"mktcap": 99}}
+    r = we.top_caps_us(3, {"NASDAQ100": (df, ""), "SP500": (df.iloc[:5], "")})
+    we.read_json = keep
+    assert [x["sym"] for x in r] == ["S4", "S3", "S2"] and r[0]["rank"] == 1 and r[0]["src"] == "NASDAQ100·SP500"
+
+
 def test_midweek():
     """수요일: 지난주까지 10주 종가로 만든 선을 쓰고, 이번 주 하락은 선에 들어가지 않는다"""
     d = mk([100] * 150 + [100, 95, 93], "2026-12-16")
