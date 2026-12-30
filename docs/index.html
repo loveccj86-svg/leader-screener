@@ -232,7 +232,7 @@ html.embed aside{width:100%;transform:none;transition:none;border-left:0}
   <section class="markets" id="markets"></section>
   <div class="vrow">
     <nav class="views" id="views"><button data-v="list" aria-pressed="true">주도주 후보</button><button data-v="sv" aria-pressed="false">생존 보드</button><button data-v="rk" aria-pressed="false">순위 추이</button></nav>
-    <nav class="views" id="views2"><button data-v="sw" aria-pressed="false">연속하락 감시</button><button data-v="br" aria-pressed="false">신고가 후 첫 이탈</button><button data-v="kj" aria-pressed="false">기준선 120</button><button data-v="en" aria-pressed="false">엔벨·반토막</button><button data-v="dd" aria-pressed="false">고점대비 급락</button><button data-v="ip" aria-pressed="false">신규 상장 급등</button></nav><a class="btn" id="toCharts" href="charts.html" style="text-decoration:none;margin-left:8px">차트로 보기 ↗</a>
+    <nav class="views" id="views2"><button data-v="sw" aria-pressed="false">연속하락 감시</button><button data-v="br" aria-pressed="false">신고가 후 첫 이탈</button><button data-v="kj" aria-pressed="false">기준선 120</button><button data-v="en" aria-pressed="false">엔벨·반토막</button><button data-v="s3" aria-pressed="false">240분봉 3단</button><button data-v="dd" aria-pressed="false">고점대비 급락</button><button data-v="ip" aria-pressed="false">신규 상장 급등</button></nav><a class="btn" id="toCharts" href="charts.html" style="text-decoration:none;margin-left:8px">차트로 보기 ↗</a>
   </div>
   <nav class="tabs" id="tabs" role="tablist"></nav>
   <div class="filters" id="filtersBar">
@@ -314,7 +314,7 @@ async function load(){
     document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected', t.dataset.k===S.idx)); rkHide();
     SV.view==='sv'?renderSurvival():SV.view==='rk'?renderRanks():SV.view==='sw'?renderStreak():render(); nearCounts(); };
   let sv0=null; try{sv0=localStorage.getItem('view')}catch(e){}
-  setView(['sv','rk','sw','pl','br','kj','en','dd','ip'].includes(sv0)?sv0:'list');
+  setView(['sv','rk','sw','pl','br','kj','en','s3','dd','ip'].includes(sv0)?sv0:'list');
   loadRanks(); loadNear();
 }
 
@@ -691,14 +691,16 @@ const rkHide=()=>{$('#rkPop').hidden=true};
 function setView(v){
   SV.view=v; try{localStorage.setItem('view',v)}catch(e){}
   document.querySelectorAll('button[data-v]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v));
-  const sv=v==='sv', rk=v==='rk', sw=v==='sw', pl=v==='pl', wv=['br','kj','en','dd'].includes(v), ip=v==='ip';
+  const sv=v==='sv', rk=v==='rk', sw=v==='sw', pl=v==='pl', wv=['br','kj','en','s3','dd'].includes(v), ip=v==='ip';
   $('#svWrap').hidden=!sv; $('#rkWrap').hidden=!rk; $('#swWrap').hidden=!sw; $('#plWrap').hidden=!pl; $('#wWrap').hidden=!wv; $('#ipWrap').hidden=!ip;
   $('#listWrap').hidden=sv||rk||sw||pl||wv||ip;
   $('#filtersBar').style.display=(sv||rk||sw||pl||wv||ip)?'none':'';
   $('#tabs').style.display=(pl||wv||ip)?'none':'';
+  $('#toCharts').style.display=v==='s3'?'none':'';
   rkHide(); nearCounts();
   if(ip) loadIpo().then(renderIpo);
   else if(v==='en') Promise.all([loadWatch(),loadEntry()]).then(renderEntry);
+  else if(v==='s3') Promise.all([loadWatch(),loadStep3()]).then(renderStep3);
   else if(wv) loadWatch().then(renderWatch);
   else if(pl) loadPast().then(renderPast);
   else if(sv) renderSurvival();
@@ -782,6 +784,38 @@ function renderEntry(){
   for(const [g,t,rows] of EN.blocks(o)){ const bk=g[1]==='b', ld=g[0]==='l';
     html+=`<div class="wh"><h3>${t}</h3><span class="sub">${rows.length}종목 · 시가총액 큰 순</span></div>`+wtable(head(bk,ld),rows.map(row(bk,ld)).join(''),'지금 해당 종목이 없습니다.'); }
   box.innerHTML=html; wbind(); bindSort(box); EN.bind(box,renderEntry);
+}
+// ---------- 240분봉 3단 통과 (screener/step3_watch.py → data/step3.json · 주문 연결 없음) ----------
+const S3={data:null};
+async function loadStep3(){ if(S3.data) return S3.data;
+  try{ const r=await fetch('data/step3.json',{cache:'no-store'}); if(!r.ok) throw 0; S3.data=await r.json(); }catch(e){ S3.data={}; }
+  return S3.data; }
+function s3Rank(sym){ let b=null; for(const [k,x] of Object.entries((S.data||{}).indexes||{})){ const s=(x.stocks||[]).find(v=>v.symbol===sym); if(s&&(!b||s.rank<b.rank)) b={rank:s.rank,grade:s.grade,k}; } return b; }
+function renderStep3(){
+  const box=$('#wWrap'), b=(S3.data||{})[W.m], kr=W.m==='KR';
+  const btn=(at,on,t)=>`<button ${at} aria-pressed="${on}">${t}</button>`;
+  let html=`<div class="svchips" style="margin-bottom:8px">${btn('data-wm="KR"',kr,'국장')}${btn('data-wm="US"',!kr,'미장')}
+    <span class="sub" style="margin-left:8px">${b?`${esc(b.generated)} 갱신${b.bar?` · 마지막 240분봉 ${esc(b.bar)} 마감(한국 시간)`:''} · 감시 ${b.universe}종목`:''}</span></div>`;
+  if(!b){ box.innerHTML=html+'<div class="tablewrap"><div class="empty">240분봉 3단 데이터가 아직 없습니다. 다음 스크리닝 실행부터 표시됩니다.</div></div>'; wbind(); return; }
+  const c=b.conf||{};
+  html+=`<div class="wdef"><b>1단</b> 일봉이 볼린저밴드(20, 2) 하단이나 엔벨로프(20, -10%) 하단에 닿음 → <b>2단</b> 240분봉 RSI(14) ${c.rsi} 미만 → <b>3단</b> 그 상태에서 240분봉 MFI(14)가 ${c.mfi} 미만으로 내려가면 <b>통과</b>. MFI가 먼저 급락했는데 RSI가 아직 ${c.rsi} 이상이면 <b>매수 금지</b>.
+      1단은 최근 ${c.touch_days}거래일 안에 닿은 것만, 통과는 ${c.pass_days}거래일 동안 보여 줍니다. 다 끝난 240분봉만 씁니다.<br>
+      ${kr?`<b>국장 주의</b> — RSI 30·MFI 10 매수는 코스피가 20거래일에 5% 넘게 빠진 뒤에만 성적이 좋았고, 아무 때나 사면 손실이었습니다. 지금 코스피 20거래일 등락 <b>${wp(b.idx20)}</b> → ${b.idx20==null?'확인 안 됨':b.idx20<=-0.05?'<b class="pos">조건에 맞음</b>':'<b class="neg">조건에 안 맞음</b>'}. 240분봉은 09~13시, 13~15시 30분 두 개입니다(시간외 거래 제외).`
+        :`<b>미장 검증</b> — 통과 3,608건 승률 66%, PF 1.75였지만 시장 평균보다 확실히 낫지는 않았습니다. <b>엔벨까지</b> 닿은 자리가 볼밴만 닿은 자리보다 나았습니다. 240분봉은 24시간 기준(한국 02·06·10·14·18·22시 시작)이고, 자료가 없는 시간외 거래량은 0으로 두어 증권사 앱 값과 조금 다를 수 있습니다.`}</div>`;
+  const f1=v=>v==null?'–':(+v).toFixed(1);
+  const head=ev=>`<th>#</th><th class="l">종목</th><th>스크리너 순위</th><th>시총</th><th>현재가</th><th>닿은 하단</th><th>하단 닿은 날</th><th>지금 RSI</th><th>지금 MFI</th>${ev?`<th>${ev} 시각</th><th>그때 RSI</th><th>그때 MFI</th><th>그때 가격</th><th>그 뒤 등락</th>`:'<th>다음 하단 선</th>'}<th class="l">출처</th>`;
+  const row=ev=>(r,i)=>{ const k=s3Rank(r.sym), t=r.touch||{}, e=r.ev||{};
+    return `<tr><td>${i+1}</td><td class="l">${wname(r)}</td><td class="mono">${k?`${k.rank}위 <span class="sub">${esc(k.grade||'')}</span>`:'–'}</td><td class="mono">${wcap(r.cap)}</td><td class="mono">${wn(r.close)}</td>
+      <td>${t.env?'<span class="tag good">엔벨까지</span>':'볼밴만'}</td><td class="mono">${esc(t.d||'–')} <span class="sub">${t.ago?t.ago+'일 전':t.d?'최근 거래일':''}</span></td><td class="mono">${f1(r.rsi)}</td><td class="mono">${f1(r.mfi)}</td>
+      ${ev?`<td class="mono">${esc(e.t||'–')}</td><td class="mono">${f1(e.rsi)}</td><td class="mono">${f1(e.mfi)}</td><td class="mono">${wn(e.px)}</td><td class="mono">${e.px?wp(r.close/e.px-1):'–'}</td>`:`<td class="mono">${wn(r.line)}</td>`}<td class="l">${wsrc(r)}</td></tr>`; };
+  const G=[['pass','3단 통과','통과',`최근 ${c.pass_days}거래일 안에 통과`],['wait_mfi','1·2단 통과 · MFI 기다리는 중','',`RSI ${c.rsi} 미만, MFI가 ${c.mfi} 밑으로 내려가면 통과`],
+    ['ban','매수 금지','금지',`MFI가 ${c.mfi} 밑으로 급락했는데 RSI는 ${c.rsi} 이상`],['late','순서가 반대','RSI 도착',`MFI가 먼저 급락하고 RSI가 나중에 ${c.rsi} 밑으로 옴 · 통과로 치지 않음`],['wait_rsi','1단만 통과','',`하단에 닿았고 RSI가 아직 ${c.rsi} 이상`]];
+  for(const [k,t,ev,why] of G){ const rows=b.rows.filter(r=>r.stage===k); if(!rows.length&&k==='late') continue;
+    const tb=wtable(head(ev),rows.map(row(ev)).join(''),'지금 해당 종목이 없습니다.'), h=`<h3>${t}</h3><span class="sub">${rows.length}종목 · ${why} · 시가총액 큰 순</span>`;
+    html+=k==='wait_rsi'?`<details style="margin-top:14px"><summary style="cursor:pointer"><span class="wh" style="display:inline-flex;margin:0">${h}</span></summary>${tb}</details>`:`<div class="wh">${h}</div>${tb}`; }
+  if((b.missing||[]).length) html+=`<p class="note" style="margin-top:10px">60분봉을 받지 못해 빠진 종목 ${b.missing.length}개: ${esc(b.missing.slice(0,12).join(', '))}${b.missing.length>12?' 외':''}</p>`;
+  html+='<p class="note" style="margin-top:10px">매수 권유가 아니며 주문과 연결되어 있지 않습니다. 종목명을 누르면 TradingView 차트가 열립니다.</p>';
+  box.innerHTML=html; wbind(); bindSort(box);
 }
 function bindSort(root){
   root.querySelectorAll('table').forEach(tb=>{
@@ -910,7 +944,7 @@ function renderWatch(){
   html+=`<p class="note" style="margin-top:10px">매 스크리닝 실행마다 최근 ${c.log_days??500}거래일 신호와 이후 성과를 다시 계산합니다 (국장 장 마감 후 · 미장 장 마감 후). 감시 대상은 현재 지수 구성 종목 + 과거 주도주라 상장폐지 종목은 빠져 있습니다. 종목명을 누르면 TradingView 차트가 열립니다.</p>`;
   box.innerHTML=html; wbind(); bindSort(box);
 }
-function wbind(){ nearCounts(); $('#wWrap').querySelectorAll('button[data-wm]').forEach(b=>b.onclick=()=>{W.m=b.dataset.wm; try{localStorage.setItem('wm',W.m)}catch(e){} SV.view==='en'?renderEntry():renderWatch();}); const z=$('#z240'); if(z) z.onchange=e=>{W.z240=e.target.checked; try{localStorage.setItem('z240',W.z240?'1':'0')}catch(e){} renderWatch();}; const lv=$('#ddLive'); if(lv) lv.onchange=e=>{W.live=e.target.checked; renderWatch();}; }
+function wbind(){ nearCounts(); $('#wWrap').querySelectorAll('button[data-wm]').forEach(b=>b.onclick=()=>{W.m=b.dataset.wm; try{localStorage.setItem('wm',W.m)}catch(e){} SV.view==='en'?renderEntry():SV.view==='s3'?renderStep3():renderWatch();}); const z=$('#z240'); if(z) z.onchange=e=>{W.z240=e.target.checked; try{localStorage.setItem('z240',W.z240?'1':'0')}catch(e){} renderWatch();}; const lv=$('#ddLive'); if(lv) lv.onchange=e=>{W.live=e.target.checked; renderWatch();}; }
 
 // ---------- 과거 주도주 (리서치 2026-12-02 · 연도별 지수 장세 · 테마 장세) ----------
 const PL={data:null,m:'ALL',by:'trough',reg:'',cyc:'',all:false,q:''};
@@ -1045,7 +1079,7 @@ function renderStreak(){
 }
 // ---------- 감시 탭 옆 근접 종목 수 — 지금 보고 있는 시장(국장/미장) 기준, 같은 종목은 한 번만, 0이면 표시 안 함 ----------
 const mkOf=k=>/^KOS/.test(k||'KOSPI200')?'KR':'US';
-const curM=()=>SV.view==='ip'?'KR':['br','kj','en','dd'].includes(SV.view)?W.m:mkOf(S.idx);
+const curM=()=>SV.view==='ip'?'KR':['br','kj','en','s3','dd'].includes(SV.view)?W.m:mkOf(S.idx);
 const NEAR={
   sw(b,m){ const kr=m==='KR', d=SW.data||{};   // 3일째부터 셈 (Jin 12/30)
     return ['3일 이상 연속하락 중',[...(d.always||[]).filter(t=>/\.K[SQ]$/.test(t.symbol)===kr),
@@ -1053,6 +1087,7 @@ const NEAR={
   br(b){ return ['EMA20·EMA60 첫 이탈 대기',[...(b.br?.wait||[]),...(b.br?.wait60||[])]]; },
   kj(b){ return ['기준선 120 첫 이탈 근접',(b.kj?.near||[]).filter(r=>(r.next_n??1)===1)]; },
   en(_,m){ const b=(EW.data||{})[m]||{}; return ['엔벨 3종·반토막 선 중 하나라도 근접',(b.rows||[]).filter(r=>EN.LINES.some(l=>EN.state(r,l[0],b.conf||{})==='near'))]; },
+  s3(_,m){ return ['1·2단 통과 (MFI 10 대기)',(((S3.data||{})[m]||{}).rows||[]).filter(r=>r.stage==='wait_mfi')]; },
   dd(b){ return ['-50% / -55% 근접'+(W.z240?' (240일선 겹침만)':''),[...(b.dd?.near50||[]),...(b.dd?.near55||[])].filter(v=>!W.z240||v.e240_zone||v.e240_zone_now)]; },
   ip(_,m){ return ['다음 선까지 10% 안 (근접·접근)',m!=='KR'?[]:((IP.data||{}).rows||[]).filter(r=>r.state==='근접'||r.state==='접근')]; },
 };
@@ -1062,7 +1097,7 @@ function nearCounts(){ const m=curM();
     b.querySelector('.nc')?.remove(); b.removeAttribute('title'); if(!u.length) return;
     b.insertAdjacentHTML('beforeend',`<span class="nc">(${u.length})</span>`);
     b.title=`${m==='KR'?'국장':'미장'} · ${why} ${u.length}종목\n${u.slice(0,15).join(', ')}${u.length>15?` 외 ${u.length-15}`:''}`; }); }
-function loadNear(){ for(const f of [loadStreak,loadWatch,loadEntry,loadIpo]) f().then(nearCounts); }
+function loadNear(){ for(const f of [loadStreak,loadWatch,loadEntry,loadStep3,loadIpo]) f().then(nearCounts); }
 $('#views').onclick=e=>{const b=e.target.closest('button[data-v]'); if(b) setView(b.dataset.v);};
 $('#views2').onclick=e=>{const b=e.target.closest('button[data-v]'); if(!b) return; const v=b.dataset.v, m=curM();
   // 보던 시장 그대로 옮겨 감 (괄호 숫자와 눌러서 나온 목록이 같은 시장이 되게)

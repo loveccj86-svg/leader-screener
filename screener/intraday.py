@@ -200,6 +200,11 @@ def refresh(mkt):
 if __name__ == "__main__":
     for m in (sys.argv[1:] or ["KR"]):
         print(m, refresh(m.upper()))
+        from . import step3_watch
+        try:   # 240분봉이 새로 끝났을 때만 3단 판정을 다시 한다
+            print("240분봉 3단 감시", step3_watch.refresh_live(m.upper()))
+        except Exception as e:  # noqa: BLE001
+            print(f"!!! 240분봉 3단 감시 장중 갱신 실패: {e}")
         if m.upper() == "KR":
             from . import ipo_watch
             try:   # 신규 상장 반토막 감시도 현재가로 상태·터치 다시 계산

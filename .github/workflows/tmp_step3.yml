@@ -1,0 +1,20 @@
+name: 3단 감시 시험
+on:
+  push:
+    branches: [claude/step3-watch]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: python -m tests.test_step3_watch && python -m screener.step3_watch KR US
+      - run: |
+          git config user.name "screener-bot"
+          git config user.email "screener-bot@users.noreply.github.com"
+          git add docs/data/step3.json && git commit -m "3단 감시 시험 자료 [skip ci]" && git push
