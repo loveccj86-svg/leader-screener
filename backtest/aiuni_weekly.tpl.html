@@ -55,7 +55,7 @@ const D=/*DATA*/null;
 const M=D.meta,R=D.rows,S=D.ser;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pc=(v,d=1)=>(v>0?'+':'')+Number(v).toFixed(d)+'%';
-const TVX={S:'NYSE:S',AI:'NYSE:AI',ON:'NASDAQ:ON',DE:'NYSE:DE',RR:'NASDAQ:RR',V:'NYSE:V',MA:'NYSE:MA',GE:'NYSE:GE',MS:'NYSE:MS',GS:'NYSE:GS',BA:'NYSE:BA',KO:'NYSE:KO',PG:'NYSE:PG',GD:'NYSE:GD'};
+const TVX={S:'NYSE:S',AI:'NYSE:AI',ON:'NASDAQ:ON',DE:'NYSE:DE',RR:'NASDAQ:RR',V:'NYSE:V',MA:'NYSE:MA',GE:'NYSE:GE',MS:'NYSE:MS',GS:'NYSE:GS',BA:'NYSE:BA',KO:'NYSE:KO',PG:'NYSE:PG',GD:'NYSE:GD',RBRK:'NYSE:RBRK'};
 const tv=t=>'https://www.tradingview.com/chart/?symbol='+encodeURIComponent(TVX[t]||t);
 const tl=t=>`<a class="tv" href="${tv(t)}" target="_blank" rel="noopener">${esc(t)}</a>`;
 const cls=v=>v>0?'p':v<0?'n':'';
