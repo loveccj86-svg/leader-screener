@@ -80,11 +80,17 @@ def run(code):
 
 
 tail, bad = {}, []
+try:   # 시세 서버가 빈 값을 줄 때(1/2 토요일 밤) 앞서 받은 봉을 지우지 않는다
+    prev = json.loads((OUT / "tail.json").read_text())["s"]
+except Exception:  # noqa: BLE001
+    prev = {}
 with ThreadPoolExecutor(6) as p:
     for code, t, n, msg in p.map(run, codes):
         print(code, n, msg)
         if t is None:
             bad.append(code)
+            if code in prev and (BASE / f"{code}.json").exists():
+                tail[code] = prev[code]
         else:
             tail[code] = t
 (OUT / "tail.json").write_text(json.dumps({"last": last, "made": datetime.now(TL.KST).strftime("%Y-%m-%d %H:%M"), "bad": bad, "s": tail}, ensure_ascii=False, separators=(",", ":")))
