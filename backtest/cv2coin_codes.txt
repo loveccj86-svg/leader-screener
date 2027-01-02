@@ -1,0 +1,4 @@
+binance BTCUSDT BTC
+binance ETHUSDT ETH
+coinbase VVV-USD VVV
+binance JSTUSDT JST

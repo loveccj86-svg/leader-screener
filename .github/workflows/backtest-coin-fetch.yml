@@ -4,7 +4,6 @@ on:
   push:
     branches: [backtest-ema60]
     paths:
-      - backtest/coin_probe.py
       - backtest/cv2coin_fetch.py
       - backtest/cv2coin_codes.txt
       - backtest/cv2coin_run.txt
@@ -26,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python backtest/coin_probe.py
+      - run: python backtest/cv2coin_fetch.py
       - run: |
           git config user.name "screener-bot"
           git config user.email "screener-bot@users.noreply.github.com"
